@@ -1,24 +1,22 @@
 # No Way Home — AI Agent & Contributor Operating Guide
 
-Any AI agent or contributor directed to this repository must read this file and `TASKS.md` before making changes.
+Any AI agent or contributor directed to this repository must read `GAME_BRIEF.md`, this file, and `TASKS.md` before making changes.
 
-## 1. Project Scope
-- **Game:** *No Way Home* — AAA-grade, realistic open-world game set strictly in **Harare, Zimbabwe**, built in **Godot 4 (Forward+)** with **solo and local 2-player co-op** support.
-- **Core Rule:** Ship **complete location blocks / street frontages / zones** in-engine (Godot 4), not isolated status recaps or single-prop tweaks.
+## 1. Project Scope & Build Order
+- **Game:** *No Way Home* — realistic open-world crime thriller set strictly in **Harare, Zimbabwe**, built in **Godot 4 (Forward+)** with **solo (character switching) and 2-player co-op** support.
+- **Build First, Missions Second:** Complete the playable base game (full Harare map, enterable buildings, movement, vehicles, weapons/combat, NPCs & AI) before building campaign missions.
+- **Full-Zone Handoffs:** Ship complete location blocks, street frontages, or working Godot systems—not isolated status recaps or single-prop tweaks.
 
-## 2. Mandatory Coding & Documentation Rules
-- **Comment all code:** Every `.gd` script must include a top-of-file header explaining what the script does, its required node hierarchy, exported parameters, and how another agent can extend or swap it. Comment non-obvious physics, co-op, and streaming logic inline.
-- **Handoff notes on every commit:** After finishing a task, update `TASKS.md` (mark done or in-progress with your agent name) and append an entry to `HANDOFF_LOG.md` listing:
-  1. What was built or changed
-  2. Exact file paths added/modified
-  3. How to test it in Godot 4 (solo + local co-op)
-  4. What the next agent should pick up
+## 2. Mandatory Asset Approval Gate
+- **Nothing external goes in without user approval:** Before committing or integrating any third-party 3D asset (including from `https://repeatloader.itch.io/`, Sketchfab, CGTrader, or TurboSquid), agents MUST present the shortlisted assets to the project owner and receive explicit approval first.
 
-## 3. Cleanup & Space-Saving Protocol (Mandatory)
-- **Delete unused/obsolete files:** Whenever a temporary blockout mesh, superseded Blender study, duplicate texture, or unused test scene is replaced by a newer in-engine asset, **delete the obsolete file** in the same commit to keep the repo lean.
-- **No bloated raw files in standard Git:** All `.glb`, `.gltf`, `.fbx`, `.blend`, `.png`, `.jpg`, `.wav`, and `.ogg` files are tracked via **Git LFS** (`.gitattributes`). Never commit unoptimized multi-million-poly sculpts directly into `scenes/`—export game-ready `.glb` meshes with LODs and collision shapes.
+## 3. Mandatory Coding & Documentation Rules
+- **Comment all code:** Every `.gd` script must include a top-of-file header explaining what the script does, its required node hierarchy, exported parameters, and how another agent can extend or swap it. Comment non-obvious physics, co-op, combat, AI, and streaming logic inline.
+- **Handoff notes on every commit:** Update `TASKS.md` and append an entry to `HANDOFF_LOG.md` listing what was built, exact paths changed, what unused files were deleted, how to test it (solo + co-op), and the next pickup step.
 
-## 4. Enterable Building Standard
-A landmark or building only counts as **done** when:
-1. It is placed accurately on the Harare road/terrain grid in Godot 4.
-2. Both solo and local co-op players can walk in through the entrance and back out cleanly with proper collision and lighting.
+## 4. Cleanup & Space-Saving Protocol (Mandatory)
+- **Delete unused/obsolete files:** Whenever a temporary blockout mesh, superseded Blender study, duplicate texture, or unused test scene is replaced, **delete the obsolete file** in the same commit to keep the repo lean.
+- **Git LFS:** All `.glb`, `.gltf`, `.fbx`, `.blend`, `.png`, `.jpg`, `.wav`, and `.ogg` files are tracked via Git LFS (`.gitattributes`). Export optimized, game-ready `.glb` meshes with LODs and collision shapes.
+
+## 5. Enterable Building Standard
+A building only counts as **done** when it is placed accurately on the Harare road/terrain grid in Godot 4 and both solo and local co-op players can walk in and back out cleanly with working collision and lighting.
