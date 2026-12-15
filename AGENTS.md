@@ -6,7 +6,7 @@ Any AI agent or contributor directed to this repository must read `GAME_BRIEF.md
 - **ALL agents pointed at this repository (including all active workers) MUST work exclusively on completing the full Harare map FIRST.**
 - **DO NOT touch** vehicles, weapons/combat, NPCs/AI, civic dynamics, or missions until **every task under Phase 1 (Full Harare Map) in `TASKS.md` is completed and signed off.**
 - **Scope:** Strictly **Harare, Zimbabwe**, built in **Godot 4.3 (Forward+)** with **solo (character switching) and 2-player co-op** support.
-- **Full-Zone Handoffs:** Ship complete location blocks, street frontages, or full zones in-engine (Godot 4), never isolated status recaps or single-prop tweaks.
+- **Push Verified Finished Work Immediately (OWNER DIRECTIVE):** Do NOT sit on finished work locally. As soon as any zone, scene, landmark, script, or Blender `.glb` asset is finished and verified (passing `tests/core_tests.tscn` / `tests/zone_smoke_tests.tscn` or in-engine checks), immediately commit and push it to your task branch (`agent/<agent-name>/<task-id>`) and open a Pull Request into `main`.
 
 ## 2. MANDATORY BLENDER-FIRST 3D ASSET PIPELINE (OWNER DIRECTIVE)
 - **All agents MUST use Blender for 3D art and hero geometry** rather than relying solely on raw Godot primitive boxes for final assets.
@@ -21,7 +21,7 @@ No two agents may ever work on the same task or overwrite each other's files. Ev
    - Check both `TASKS.md` and `TASK_LOCKS.json` on `main`. Only pick a task marked `[ ] OPEN`.
    - Before writing code or assets, immediately update the task in `TASKS.md` to `[/] CLAIMED` (with your agent handle, UTC timestamp, and branch name) AND add your lock entry to `TASK_LOCKS.json`, then commit and push that claim to `main`.
 2. **One Agent, One Task, One Dedicated Branch (`agent/<agent-name>/<task-id>`):**
-   - Never work directly on `main` for implementation. Create a dedicated branch `agent/<agent-name>/<task-id>` for your claimed task and only edit files inside that task's assigned scope/folder. Open a Pull Request into `main` once the full block/zone is finished.
+   - Never work directly on `main` for implementation. Create a dedicated branch `agent/<agent-name>/<task-id>` for your claimed task and only edit files inside that task's assigned scope/folder. Open a Pull Request into `main` as soon as the finished work is verified.
 3. **Strict `LOCKED_INCOMPLETE` Rule for Unfinished Work:**
    - If you stop, hit a usage limit, or cannot finish a claimed task, push your partial work to your task branch, set the task status to `[!] LOCKED_INCOMPLETE` in both `TASKS.md` and `TASK_LOCKS.json`, and log where you stopped in `HANDOFF_LOG.md`.
    - **Other agents are STRICTLY FORBIDDEN from auto-claiming, resuming, or overwriting any `[!] LOCKED_INCOMPLETE` task.** A `LOCKED_INCOMPLETE` task remains locked until the project owner explicitly unlocks or reassigns it.
