@@ -127,18 +127,20 @@
       "updated_utc": "2026-12-15T20:53:00Z"
     },
     "MAP-16": {
-      "status": "CLAIMED",
+      "status": "MERGED",
       "owner": "gemini-map16",
       "branch": "agent/gemini/MAP-16",
       "scope": "scenes/zones/mabelreign_marlborough/, data/osm/mabelreign_marlborough.json, assets/blender/mabelreign_marlborough/, HANDOFFS/gemini_map16.md",
-      "updated_utc": "2026-12-15T20:53:00Z"
+      "updated_utc": "2026-12-15T21:07:00Z",
+      "pr": 9
     },
     "MAP-17": {
-      "status": "CLAIMED",
+      "status": "MERGED",
       "owner": "gemini-map17",
       "branch": "agent/gemini/MAP-17",
       "scope": "scenes/zones/hatfield_cranborne/, data/osm/hatfield_cranborne.json, assets/blender/hatfield_cranborne/, HANDOFFS/gemini_map17.md",
-      "updated_utc": "2026-12-15T20:53:00Z"
+      "updated_utc": "2026-12-15T21:07:00Z",
+      "pr": 8
     }
   }
 }
