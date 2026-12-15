@@ -1,9 +1,13 @@
 {
-  "district": "waterfalls_airport_road",
+  "zone": "waterfalls_airport_road",
+  "origin": [
+    -17.8292,
+    31.0522
+  ],
   "bbox": [
     -17.942,
-    31.01,
     -17.875,
+    31.01,
     31.115
   ],
   "roads": [
