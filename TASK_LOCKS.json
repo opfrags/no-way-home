@@ -110,6 +110,13 @@
       "pr": 3,
       "scope": "scenes/zones/greendale_msasa/, data/osm/greendale_msasa.json, HANDOFFS/gemini_map13.md",
       "updated_utc": "2026-12-15T20:00:49Z"
+    },
+    "MAP-14": {
+      "status": "CLAIMED",
+      "owner": "gemini",
+      "branch": "agent/gemini/MAP-14",
+      "scope": "scenes/zones/waterfalls_airport_road/, data/osm/waterfalls_airport_road.json, assets/blender/waterfalls_airport_road/, HANDOFFS/gemini_map14.md",
+      "updated_utc": "2026-12-15T20:44:00Z"
     }
   }
 }
