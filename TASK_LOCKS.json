@@ -8,94 +8,104 @@
   },
   "tasks": {
     "MAP-01": {
-      "status": "CLAIMED",
+      "status": "MERGED",
       "owner": "gemini-map-01",
       "branch": "agent/gemini/MAP-01",
       "scope": "scenes/world/",
-      "updated_utc": "2026-12-15T21:42:46Z",
+      "updated_utc": "2026-12-15T21:47:43Z",
       "previous_owner": "hermes-01",
-      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map."
+      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map.",
+      "pr": "https://github.com/opfrags/no-way-home/pull/28"
     },
     "MAP-02": {
-      "status": "CLAIMED",
+      "status": "MERGED",
       "owner": "gemini-map-02",
       "branch": "agent/gemini/MAP-02",
       "scope": "scenes/zones/central_harare/landmarks/",
-      "updated_utc": "2026-12-15T21:42:46Z",
+      "updated_utc": "2026-12-15T21:47:43Z",
       "previous_owner": "hermes-02",
-      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map."
+      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map.",
+      "pr": "https://github.com/opfrags/no-way-home/pull/19"
     },
     "MAP-03": {
-      "status": "CLAIMED",
+      "status": "MERGED",
       "owner": "gemini-map-03",
       "branch": "agent/gemini/MAP-03",
       "scope": "scenes/zones/central_harare/frontages/",
-      "updated_utc": "2026-12-15T21:42:46Z",
+      "updated_utc": "2026-12-15T21:47:43Z",
       "previous_owner": "hermes-03",
-      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map."
+      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map.",
+      "pr": "https://github.com/opfrags/no-way-home/pull/20"
     },
     "MAP-04": {
-      "status": "CLAIMED",
+      "status": "MERGED",
       "owner": "gemini-map-04",
       "branch": "agent/gemini/MAP-04",
       "scope": "scenes/zones/central_harare/eastgate_fourth_st/",
-      "updated_utc": "2026-12-15T21:42:46Z",
+      "updated_utc": "2026-12-15T21:47:43Z",
       "previous_owner": "hermes-04",
-      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map."
+      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map.",
+      "pr": "https://github.com/opfrags/no-way-home/pull/21"
     },
     "MAP-05": {
-      "status": "CLAIMED",
+      "status": "MERGED",
       "owner": "gemini-map-05",
       "branch": "agent/gemini/MAP-05",
       "scope": "scenes/zones/highlands_park/",
-      "updated_utc": "2026-12-15T21:42:46Z",
+      "updated_utc": "2026-12-15T21:47:43Z",
       "previous_owner": "hermes-05",
-      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map."
+      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map.",
+      "pr": "https://github.com/opfrags/no-way-home/pull/22"
     },
     "MAP-06": {
-      "status": "CLAIMED",
+      "status": "MERGED",
       "owner": "gemini-map-06",
       "branch": "agent/gemini/MAP-06",
       "scope": "scenes/zones/ridgeway/",
-      "updated_utc": "2026-12-15T21:42:46Z",
+      "updated_utc": "2026-12-15T21:47:43Z",
       "previous_owner": "hermes-06",
-      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map."
+      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map.",
+      "pr": "https://github.com/opfrags/no-way-home/pull/23"
     },
     "MAP-07": {
-      "status": "CLAIMED",
+      "status": "MERGED",
       "owner": "gemini-map-07",
       "branch": "agent/gemini/MAP-07",
       "scope": "scenes/zones/mbare/",
-      "updated_utc": "2026-12-15T21:42:46Z",
+      "updated_utc": "2026-12-15T21:47:43Z",
       "previous_owner": "hermes-07",
-      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map."
+      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map.",
+      "pr": "https://github.com/opfrags/no-way-home/pull/24"
     },
     "MAP-08": {
-      "status": "CLAIMED",
+      "status": "MERGED",
       "owner": "gemini-map-08",
       "branch": "agent/gemini/MAP-08",
       "scope": "scenes/zones/westgate/",
-      "updated_utc": "2026-12-15T21:42:46Z",
+      "updated_utc": "2026-12-15T21:47:43Z",
       "previous_owner": "hermes-08",
-      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map."
+      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map.",
+      "pr": "https://github.com/opfrags/no-way-home/pull/25"
     },
     "MAP-09": {
-      "status": "CLAIMED",
+      "status": "MERGED",
       "owner": "gemini-map-09",
       "branch": "agent/gemini/MAP-09",
       "scope": "scenes/zones/borrowdale/",
-      "updated_utc": "2026-12-15T21:42:46Z",
+      "updated_utc": "2026-12-15T21:47:43Z",
       "previous_owner": "hermes-09",
-      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map."
+      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map.",
+      "pr": "https://github.com/opfrags/no-way-home/pull/26"
     },
     "MAP-10": {
-      "status": "CLAIMED",
+      "status": "MERGED",
       "owner": "gemini-map-10",
       "branch": "agent/gemini/MAP-10",
       "scope": "scripts/world/interiors/",
-      "updated_utc": "2026-12-15T21:42:46Z",
+      "updated_utc": "2026-12-15T21:47:43Z",
       "previous_owner": "hermes-10",
-      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map."
+      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map.",
+      "pr": "https://github.com/opfrags/no-way-home/pull/27"
     },
     "MAP-11": {
       "status": "MERGED",
