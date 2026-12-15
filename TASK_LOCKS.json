@@ -1,6 +1,7 @@
 {
   "policy": {
     "active_phase": "PHASE_1_MAP_ONLY",
+    "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT",
     "one_agent_per_task": true,
     "allow_auto_claim_locked_incomplete": false,
     "branch_pattern": "agent/<agent-name>/<task-id>"
@@ -87,25 +88,28 @@
       "claimed_by_crew": "Hermes 10-agent map crew (coordinator: hermes-main)"
     },
     "MAP-11": {
-      "status": "CLAIMED",
+      "status": "MERGED",
       "owner": "gemini",
       "branch": "agent/gemini/MAP-11",
+      "pr": 1,
       "scope": "scenes/world/environment/, scripts/world/environment/, docs/HARARE_REFERENCE_GUIDE.md",
-      "updated_utc": "2026-12-15T19:21:00Z"
+      "updated_utc": "2026-12-15T19:55:39Z"
     },
     "MAP-12": {
-      "status": "CLAIMED",
+      "status": "MERGED",
       "owner": "gemini",
       "branch": "agent/gemini/MAP-12",
+      "pr": 2,
       "scope": "scenes/zones/avondale_mount_pleasant/, data/osm/avondale_mount_pleasant.json, HANDOFFS/gemini_map12.md",
-      "updated_utc": "2026-12-15T19:49:00Z"
+      "updated_utc": "2026-12-15T20:00:19Z"
     },
     "MAP-13": {
-      "status": "CLAIMED",
+      "status": "MERGED",
       "owner": "gemini",
       "branch": "agent/gemini/MAP-13",
+      "pr": 3,
       "scope": "scenes/zones/greendale_msasa/, data/osm/greendale_msasa.json, HANDOFFS/gemini_map13.md",
-      "updated_utc": "2026-12-15T19:54:00Z"
+      "updated_utc": "2026-12-15T20:00:49Z"
     }
   }
 }
