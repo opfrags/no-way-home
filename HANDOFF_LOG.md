@@ -4,6 +4,13 @@ Every agent must append a short entry here after each commit so the next agent c
 
 ---
 
+### 2026-12-15 — Gemini (Owner Directive: Blender-First 3D Pipeline + PRs #1–#3 Merged)
+- **Updated:**
+  - `AGENTS.md` — Added **Section 2: Mandatory Blender-First 3D Asset Pipeline**. All agents (Hermes crew + Gemini + any contributor) must author hero buildings, landmarks, street furniture, vehicles, and characters in **Blender** (`.blend` source + optimized `.glb` export tracked via Git LFS, with LODs and collision shapes) and drop them into Godot 4.3 `ZoneRoot` / scene sockets. Keep existing Godot primitive blockouts intact until their replacement `.glb` is verified in-engine.
+  - `TASK_LOCKS.json` — Added `"asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT"` to `policy` and marked `MAP-11` (PR #1), `MAP-12` (PR #2), and `MAP-13` (PR #3) as `MERGED`.
+- **Deleted/Pruned:** None.
+- **Next for all agents:** Pull `main` before starting new geometry work and follow the Blender-to-`.glb`-to-Godot 4.3 pipeline in `AGENTS.md`.
+
 ### 2026-12-15 — Gemini (`MAP-11` on branch `agent/gemini/MAP-11`)
 - **Built:**
   - `scripts/world/environment/harare_day_night_cycle.gd` — Harare latitude (`-17.8292°`) sun/moon cycle, highveld sky transitions, dusk streetlight group triggers, and load-shedding hook.
