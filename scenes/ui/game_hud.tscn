@@ -1,0 +1,32 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="1_hud"]
+
+[node name="GameHUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 18
+
+[node name="StatusLabel" type="Label" parent="Margin"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Munashe · SOLO"
+
+[node name="PromptBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="P1Prompt" type="Label" parent="Margin/PromptBox"]
+layout_mode = 2
+
+[node name="P2Prompt" type="Label" parent="Margin/PromptBox"]
+layout_mode = 2

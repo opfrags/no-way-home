@@ -21,7 +21,7 @@
   - [ ] **Mbare** (Mbare Musika, bus/kombi rank, high-density blocks & markets)
   - [ ] **Westgate** (shopping complex & surrounding road network)
   - [ ] **Borrowdale** (Sam Levy's Village & residential suburbs)
-- [ ] **5. Reusable Enterable Building & Doorway System (Solo + Local Co-op):**
+- [/] **5. Reusable Enterable Building & Doorway System (Solo + Local Co-op):** — *Hermes: `Doorway` + `InteriorZone` complete and headless-tested (per-player occupancy, interior only unloads when the last player leaves), plus the solo/co-op walking harness and first enterable interior. Remaining: apply it to every priority building as each zone lands, and verify occlusion/LOD/FPS in-editor.*
   - Ensure all priority Harare buildings are walkable in-and-out in Godot 4 (solo and 2-player co-op) with lighting, collision, occlusion culling, and LODs verified at target FPS.
 
 ---
