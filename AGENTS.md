@@ -3,12 +3,18 @@
 Any AI agent or contributor directed to this repository must read `GAME_BRIEF.md`, this file, `TASKS.md`, and `TASK_LOCKS.json` before making changes.
 
 ## 1. HARD PRIORITY RULE — FULL HARARE MAP FIRST
-- **ALL agents pointed at this repository (including all 9 active workers) MUST work exclusively on completing the full Harare map FIRST.**
+- **ALL agents pointed at this repository (including all active workers) MUST work exclusively on completing the full Harare map FIRST.**
 - **DO NOT touch** vehicles, weapons/combat, NPCs/AI, civic dynamics, or missions until **every task under Phase 1 (Full Harare Map) in `TASKS.md` is completed and signed off.**
-- **Scope:** Strictly **Harare, Zimbabwe**, built in **Godot 4 (Forward+)** with **solo (character switching) and 2-player co-op** support.
+- **Scope:** Strictly **Harare, Zimbabwe**, built in **Godot 4.3 (Forward+)** with **solo (character switching) and 2-player co-op** support.
 - **Full-Zone Handoffs:** Ship complete location blocks, street frontages, or full zones in-engine (Godot 4), never isolated status recaps or single-prop tweaks.
 
-## 2. STRICT ANTI-COLLISION & TASK-LOCKING PROTOCOL (MANDATORY)
+## 2. MANDATORY BLENDER-FIRST 3D ASSET PIPELINE (OWNER DIRECTIVE)
+- **All agents MUST use Blender for 3D art and hero geometry** rather than relying solely on raw Godot primitive boxes for final assets.
+- **Workflow:** Author hero landmarks, architectural facades, enterable buildings, street furniture, vehicles, and characters in **Blender** (`.blend` source files where practical), then export optimized, game-ready **`.glb`** assets (with clean UVs, PBR materials, LODs, and collision shapes) to drop directly into Godot 4.3 `ZoneRoot` / scene sockets alongside the procedural Harare road and terrain grid.
+- **Keep Existing Work Intact:** Do not delete or break existing Godot primitive blockouts until the replacement Blender `.glb` asset is verified in-engine; once replaced, prune the superseded blockout per Section 6.
+- **LFS Tracking:** Store `.blend` and `.glb` files under the appropriate `assets/` or zone folder — Git LFS already tracks `.blend`, `.glb`, `.gltf`, and textures via `.gitattributes`.
+
+## 3. STRICT ANTI-COLLISION & TASK-LOCKING PROTOCOL (MANDATORY)
 No two agents may ever work on the same task or overwrite each other's files. Every agent MUST follow all four rules:
 
 1. **Claim Before Working (Commit Lock to `main` First):**
@@ -22,16 +28,16 @@ No two agents may ever work on the same task or overwrite each other's files. Ev
 4. **Pull Before Claiming:**
    - Always `git pull origin main` immediately before claiming a task so you never claim a task another agent just locked.
 
-## 3. Mandatory Asset Approval Gate
+## 4. Mandatory Asset Approval Gate
 - **Nothing external goes in without user approval:** Before committing or integrating any third-party 3D asset (including from `https://repeatloader.itch.io/`, Sketchfab, CGTrader, or TurboSquid), agents MUST present the shortlisted assets to the project owner and receive explicit approval first.
 
-## 4. Mandatory Coding & Documentation Rules
+## 5. Mandatory Coding & Documentation Rules
 - **Comment all code:** Every `.gd` script must include a top-of-file header explaining what the script does, its required node hierarchy, exported parameters, and how another agent can extend or swap it. Comment non-obvious physics, co-op, combat, AI, and streaming logic inline.
 - **Handoff notes on every commit:** Update `TASKS.md`, `TASK_LOCKS.json`, and append an entry to `HANDOFF_LOG.md` listing what was built, exact paths changed, what unused files were deleted, how to test it (solo + co-op), and the next pickup step.
 
-## 5. Cleanup & Space-Saving Protocol (Mandatory)
+## 6. Cleanup & Space-Saving Protocol (Mandatory)
 - **Delete unused/obsolete files:** Whenever a temporary blockout mesh, superseded Blender study, duplicate texture, or unused test scene is replaced, **delete the obsolete file** in the same commit to keep the repo lean.
 - **Git LFS:** All `.glb`, `.gltf`, `.fbx`, `.blend`, `.png`, `.jpg`, `.wav`, and `.ogg` files are tracked via Git LFS (`.gitattributes`). Export optimized, game-ready `.glb` meshes with LODs and collision shapes.
 
-## 6. Enterable Building Standard
+## 7. Enterable Building Standard
 A building only counts as **done** when it is placed accurately on the Harare road/terrain grid in Godot 4 and both solo and local co-op players can walk in and back out cleanly with working collision and lighting.
