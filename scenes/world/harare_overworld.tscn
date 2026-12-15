@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/world/harare_overworld.gd" id="1_overworld"]
+[ext_resource type="PackedScene" path="res://scenes/world/environment/harare_world_environment.tscn" id="2_env"]
+[ext_resource type="Script" path="res://scripts/world/environment/harare_zone_streamer.gd" id="3_streamer"]
+
+[node name="HarareOverworld" type="Node3D"]
+script = ExtResource("1_overworld")
+
+[node name="HarareWorldEnvironment" parent="." instance=ExtResource("2_env")]
+
+[node name="HarareZoneStreamer" type="Node3D" parent="."]
+script = ExtResource("3_streamer")
+
+[node name="SpawnPoints" type="Node3D" parent="."]
