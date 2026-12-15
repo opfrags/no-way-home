@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/harare_terrain_foundation.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="mat_curb"]
+albedo_color = Color(0.62, 0.61, 0.58, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="mat_plinth"]
+albedo_color = Color(0.28, 0.28, 0.30, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="mesh_origin_marker"]
+top_radius = 1.6
+bottom_radius = 2.0
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="shape_origin_marker"]
+radius = 2.0
+height = 0.16
+
+[node name="HarareTerrainFoundation" type="Node3D"]
+script = ExtResource("1")
+atlas_file = "res://data/atlas/harare_district_atlas.json"
+ground_extent_x = 36000.0
+ground_extent_z = 28000.0
+ground_center_x = -7700.0
+ground_center_z = -6300.0
+build_on_ready = true
+build_connectors = true
+
+[node name="OriginDatumIsland" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+collision_layer = 1
+collision_mask = 1
+
+[node name="IslandMesh" type="MeshInstance3D" parent="OriginDatumIsland"]
+mesh = SubResource("mesh_origin_marker")
+surface_material_override/0 = SubResource("mat_curb")
+
+[node name="IslandCollision" type="CollisionShape3D" parent="OriginDatumIsland"]
+shape = SubResource("shape_origin_marker")
+
+[node name="DrainageVerges" type="Node3D" parent="."]

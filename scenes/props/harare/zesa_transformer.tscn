@@ -1,0 +1,127 @@
+[gd_scene load_steps=14 format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_plinth"]
+albedo_color = Color(0.6, 0.58, 0.55, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="mat_cabinet"]
+albedo_color = Color(0.42, 0.45, 0.44, 1)
+metallic = 0.45
+roughness = 0.52
+
+[sub_resource type="StandardMaterial3D" id="mat_roof"]
+albedo_color = Color(0.3, 0.33, 0.34, 1)
+metallic = 0.5
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="mat_hazard"]
+albedo_color = Color(0.95, 0.78, 0.1, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="mat_bollard"]
+albedo_color = Color(0.92, 0.74, 0.12, 1)
+metallic = 0.3
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="mesh_plinth"]
+size = Vector3(1.9, 0.2, 1.5)
+
+[sub_resource type="BoxMesh" id="mesh_cabinet"]
+size = Vector3(1.45, 1.55, 1.05)
+
+[sub_resource type="BoxMesh" id="mesh_roof"]
+size = Vector3(1.56, 0.1, 1.16)
+
+[sub_resource type="BoxMesh" id="mesh_fin"]
+size = Vector3(0.12, 1.25, 0.8)
+
+[sub_resource type="BoxMesh" id="mesh_hazard"]
+size = Vector3(0.36, 0.28, 0.02)
+
+[sub_resource type="CylinderMesh" id="mesh_bollard"]
+top_radius = 0.075
+bottom_radius = 0.075
+height = 0.9
+
+[sub_resource type="BoxShape3D" id="shape_cabinet"]
+size = Vector3(1.9, 1.85, 1.5)
+
+[sub_resource type="CylinderShape3D" id="shape_bollard"]
+height = 0.9
+radius = 0.08
+
+[node name="ZesaTransformer" type="Node3D"]
+
+[node name="ConcretePlinth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("mesh_plinth")
+surface_material_override/0 = SubResource("mat_plinth")
+
+[node name="CabinetBody" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
+mesh = SubResource("mesh_cabinet")
+surface_material_override/0 = SubResource("mat_cabinet")
+
+[node name="CabinetRoof" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+mesh = SubResource("mesh_roof")
+surface_material_override/0 = SubResource("mat_roof")
+
+[node name="CoolingFinLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 0.95, 0)
+mesh = SubResource("mesh_fin")
+surface_material_override/0 = SubResource("mat_roof")
+
+[node name="CoolingFinRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 0.95, 0)
+mesh = SubResource("mesh_fin")
+surface_material_override/0 = SubResource("mat_roof")
+
+[node name="HazardSign" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.28, -0.535)
+mesh = SubResource("mesh_hazard")
+surface_material_override/0 = SubResource("mat_hazard")
+
+[node name="BollardFL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12, 0.45, -0.92)
+mesh = SubResource("mesh_bollard")
+surface_material_override/0 = SubResource("mat_bollard")
+
+[node name="BollardFR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12, 0.45, -0.92)
+mesh = SubResource("mesh_bollard")
+surface_material_override/0 = SubResource("mat_bollard")
+
+[node name="BollardBL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12, 0.45, 0.92)
+mesh = SubResource("mesh_bollard")
+surface_material_override/0 = SubResource("mat_bollard")
+
+[node name="BollardBR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12, 0.45, 0.92)
+mesh = SubResource("mesh_bollard")
+surface_material_override/0 = SubResource("mat_bollard")
+
+[node name="Solid" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="CabinetShape" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
+shape = SubResource("shape_cabinet")
+
+[node name="BollardFLShape" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12, 0.45, -0.92)
+shape = SubResource("shape_bollard")
+
+[node name="BollardFRShape" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12, 0.45, -0.92)
+shape = SubResource("shape_bollard")
+
+[node name="BollardBLShape" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12, 0.45, 0.92)
+shape = SubResource("shape_bollard")
+
+[node name="BollardBRShape" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12, 0.45, 0.92)
+shape = SubResource("shape_bollard")

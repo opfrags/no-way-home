@@ -1,0 +1,122 @@
+[gd_scene load_steps=14 format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_timber"]
+albedo_color = Color(0.58, 0.42, 0.26, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="mat_tarp_blue"]
+albedo_color = Color(0.1, 0.42, 0.78, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="mat_tarp_gold"]
+albedo_color = Color(0.92, 0.72, 0.14, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="mat_crate_red"]
+albedo_color = Color(0.76, 0.22, 0.16, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="mat_crate_green"]
+albedo_color = Color(0.24, 0.56, 0.22, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="mesh_table_top"]
+size = Vector3(2.0, 0.06, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_table_leg"]
+size = Vector3(0.07, 0.8, 0.07)
+
+[sub_resource type="CylinderMesh" id="mesh_canopy_pole"]
+top_radius = 0.032
+bottom_radius = 0.038
+height = 2.3
+
+[sub_resource type="BoxMesh" id="mesh_canopy"]
+size = Vector3(2.35, 0.05, 1.55)
+
+[sub_resource type="BoxMesh" id="mesh_canopy_stripe"]
+size = Vector3(2.36, 0.056, 0.46)
+
+[sub_resource type="BoxMesh" id="mesh_crate_a"]
+size = Vector3(0.48, 0.24, 0.36)
+
+[sub_resource type="BoxMesh" id="mesh_crate_b"]
+size = Vector3(0.46, 0.22, 0.36)
+
+[sub_resource type="BoxShape3D" id="shape_table"]
+size = Vector3(2.05, 0.9, 1.05)
+
+[node name="VendorStall" type="Node3D"]
+
+[node name="TableTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+mesh = SubResource("mesh_table_top")
+surface_material_override/0 = SubResource("mat_timber")
+
+[node name="LegFL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 0.4, -0.42)
+mesh = SubResource("mesh_table_leg")
+surface_material_override/0 = SubResource("mat_timber")
+
+[node name="LegFR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.4, -0.42)
+mesh = SubResource("mesh_table_leg")
+surface_material_override/0 = SubResource("mat_timber")
+
+[node name="LegBL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 0.4, 0.42)
+mesh = SubResource("mesh_table_leg")
+surface_material_override/0 = SubResource("mat_timber")
+
+[node name="LegBR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.4, 0.42)
+mesh = SubResource("mesh_table_leg")
+surface_material_override/0 = SubResource("mat_timber")
+
+[node name="CanopyPoleFL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.02, 1.15, -0.58)
+mesh = SubResource("mesh_canopy_pole")
+surface_material_override/0 = SubResource("mat_timber")
+
+[node name="CanopyPoleFR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02, 1.15, -0.58)
+mesh = SubResource("mesh_canopy_pole")
+surface_material_override/0 = SubResource("mat_timber")
+
+[node name="CanopyPoleBL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.02, 1.15, 0.58)
+mesh = SubResource("mesh_canopy_pole")
+surface_material_override/0 = SubResource("mat_timber")
+
+[node name="CanopyPoleBR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02, 1.15, 0.58)
+mesh = SubResource("mesh_canopy_pole")
+surface_material_override/0 = SubResource("mat_timber")
+
+[node name="CanopyMain" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.994522, -0.104528, 0, 0.104528, 0.994522, 0, 2.3, 0)
+mesh = SubResource("mesh_canopy")
+surface_material_override/0 = SubResource("mat_tarp_blue")
+
+[node name="CanopyStripe" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.994522, -0.104528, 0, 0.104528, 0.994522, 0, 2.305, 0)
+mesh = SubResource("mesh_canopy_stripe")
+surface_material_override/0 = SubResource("mat_tarp_gold")
+
+[node name="GoodsCrateLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52, 0.98, 0.05)
+mesh = SubResource("mesh_crate_a")
+surface_material_override/0 = SubResource("mat_crate_red")
+
+[node name="GoodsCrateRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.97, -0.04)
+mesh = SubResource("mesh_crate_b")
+surface_material_override/0 = SubResource("mat_crate_green")
+
+[node name="Solid" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="TableShape" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("shape_table")

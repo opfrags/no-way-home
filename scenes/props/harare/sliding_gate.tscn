@@ -1,0 +1,154 @@
+[gd_scene load_steps=14 format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_pillar"]
+albedo_color = Color(0.8, 0.76, 0.68, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="mat_cap"]
+albedo_color = Color(0.32, 0.33, 0.35, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="mat_steel"]
+albedo_color = Color(0.16, 0.22, 0.18, 1)
+metallic = 0.45
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="mat_rail"]
+albedo_color = Color(0.45, 0.47, 0.5, 1)
+metallic = 0.65
+roughness = 0.42
+
+[sub_resource type="BoxMesh" id="mesh_pillar"]
+size = Vector3(0.42, 2.3, 0.42)
+
+[sub_resource type="BoxMesh" id="mesh_pillar_cap"]
+size = Vector3(0.5, 0.1, 0.5)
+
+[sub_resource type="BoxMesh" id="mesh_track"]
+size = Vector3(4.5, 0.04, 0.08)
+
+[sub_resource type="BoxMesh" id="mesh_frame_horiz"]
+size = Vector3(4.46, 0.08, 0.06)
+
+[sub_resource type="BoxMesh" id="mesh_frame_vert"]
+size = Vector3(0.08, 2.02, 0.06)
+
+[sub_resource type="BoxMesh" id="mesh_lower_sheet"]
+size = Vector3(4.36, 0.94, 0.03)
+
+[sub_resource type="BoxMesh" id="mesh_picket"]
+size = Vector3(0.04, 0.94, 0.04)
+
+[sub_resource type="BoxShape3D" id="shape_gate"]
+size = Vector3(4.5, 2.1, 0.14)
+
+[sub_resource type="BoxShape3D" id="shape_pillar"]
+size = Vector3(0.44, 2.4, 0.44)
+
+[node name="SlidingGate" type="Node3D"]
+
+[node name="PillarLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.46, 1.15, 0)
+mesh = SubResource("mesh_pillar")
+surface_material_override/0 = SubResource("mat_pillar")
+
+[node name="PillarCapLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.46, 2.35, 0)
+mesh = SubResource("mesh_pillar_cap")
+surface_material_override/0 = SubResource("mat_cap")
+
+[node name="PillarRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.46, 1.15, 0)
+mesh = SubResource("mesh_pillar")
+surface_material_override/0 = SubResource("mat_pillar")
+
+[node name="PillarCapRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.46, 2.35, 0)
+mesh = SubResource("mesh_pillar_cap")
+surface_material_override/0 = SubResource("mat_cap")
+
+[node name="TrackRail" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("mesh_track")
+surface_material_override/0 = SubResource("mat_rail")
+
+[node name="GateFrameBottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("mesh_frame_horiz")
+surface_material_override/0 = SubResource("mat_steel")
+
+[node name="GateFrameMid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0)
+mesh = SubResource("mesh_frame_horiz")
+surface_material_override/0 = SubResource("mat_steel")
+
+[node name="GateFrameTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.06, 0)
+mesh = SubResource("mesh_frame_horiz")
+surface_material_override/0 = SubResource("mat_steel")
+
+[node name="GateFrameLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.08, 0)
+mesh = SubResource("mesh_frame_vert")
+surface_material_override/0 = SubResource("mat_steel")
+
+[node name="GateFrameRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 1.08, 0)
+mesh = SubResource("mesh_frame_vert")
+surface_material_override/0 = SubResource("mat_steel")
+
+[node name="GateLowerSheet" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.59, 0)
+mesh = SubResource("mesh_lower_sheet")
+surface_material_override/0 = SubResource("mat_steel")
+
+[node name="Picket1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.57, 0)
+mesh = SubResource("mesh_picket")
+surface_material_override/0 = SubResource("mat_steel")
+
+[node name="Picket2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1.57, 0)
+mesh = SubResource("mesh_picket")
+surface_material_override/0 = SubResource("mat_steel")
+
+[node name="Picket3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.57, 0)
+mesh = SubResource("mesh_picket")
+surface_material_override/0 = SubResource("mat_steel")
+
+[node name="Picket4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.57, 0)
+mesh = SubResource("mesh_picket")
+surface_material_override/0 = SubResource("mat_steel")
+
+[node name="Picket5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.57, 0)
+mesh = SubResource("mesh_picket")
+surface_material_override/0 = SubResource("mat_steel")
+
+[node name="Picket6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.57, 0)
+mesh = SubResource("mesh_picket")
+surface_material_override/0 = SubResource("mat_steel")
+
+[node name="Picket7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.57, 0)
+mesh = SubResource("mesh_picket")
+surface_material_override/0 = SubResource("mat_steel")
+
+[node name="Solid" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="GateShape" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("shape_gate")
+
+[node name="PillarLeftShape" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.46, 1.2, 0)
+shape = SubResource("shape_pillar")
+
+[node name="PillarRightShape" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.46, 1.2, 0)
+shape = SubResource("shape_pillar")
