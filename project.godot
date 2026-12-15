@@ -1,0 +1,9 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+config/name="No Way Home"
+config/features=PackedStringArray("4.3", "Forward Plus")
+
+[rendering]
+renderer/rendering_method="forward_plus"
