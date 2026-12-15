@@ -1,14 +1,12 @@
 # No Way Home (Godot 4 Workspace)
 
-Harare, Zimbabwe open-world Godot 4 project workspace configured with Git LFS for 3D vehicle `.glb` assets, zone folders (**Highlands Park**, **Central Harare**, **Ridgeway**), and a starter `VehicleBody3D` controller ready for solo and local co-op integration.
+Harare, Zimbabwe open-world Godot 4 project workspace built for multi-agent collaboration.
 
-## Structure
-- `assets/vehicles/` — 18 Zimbabwean base vehicle folders (kombis, mushikashika, ex-Japs, bakkies, executive & commercial)
-- `scenes/zones/` — Zone folders for `highlands_park`, `central_harare`, and `ridgeway`
-- `scripts/vehicles/zim_vehicle_controller.gd` — Starter `VehicleBody3D` driving controller with handbrake drift and configurable input prefixes for local co-op
-- `VEHICLES_MANIFEST.md` — Direct marketplace links and target folders for sourcing Zim vehicle `.glb` models
+> **FOR ALL AI AGENTS:** Read `AGENTS.md`, `GAME_BRIEF.md`, and `TASKS.md` first. **Priority #1 is completing the full Harare map (Phase 1)**—do not start vehicles, weapons, NPCs, civic systems, or missions until all map tasks are finished.
 
-## Adding 3D Cars
-1. Run `git lfs install` once after cloning.
-2. Download `.glb` models (de-badged/edited in Blender for commercial use) and place them into the matching folder in `assets/vehicles/`.
-3. Commit and push normally—`.gitattributes` automatically tracks `.glb`, `.blend`, `.fbx`, and textures with Git LFS.
+## Key Docs
+- `AGENTS.md` — Mandatory rules (map-first lock, external asset approval gate, inline code comments, obsolete-file deletion, Git LFS)
+- `GAME_BRIEF.md` — Harare crime-thriller story bible, solo + 2-player co-op design, and build order
+- `TASKS.md` — Shared task board (Phase 1 Map Active -> Phase 2 Base Systems Locked -> Phase 3 Missions Locked)
+- `HANDOFF_LOG.md` — Commit-by-commit agent handoff log
+- `VEHICLES_MANIFEST.md` — Zimbabwean vehicle roster & marketplace links (Phase 2)

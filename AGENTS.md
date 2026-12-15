@@ -1,11 +1,12 @@
 # No Way Home — AI Agent & Contributor Operating Guide
 
-Any AI agent or contributor directed to this repository must read `GAME_BRIEF.md`, this file, and `TASKS.md` before making changes.
+Any AI agent or contributor directed to this repository must read `GAME_BRIEF.md`, this file, and `TASKS.md` before making any changes.
 
-## 1. Project Scope & Build Order
-- **Game:** *No Way Home* — realistic open-world crime thriller set strictly in **Harare, Zimbabwe**, built in **Godot 4 (Forward+)** with **solo (character switching) and 2-player co-op** support.
-- **Build First, Missions Second:** Complete the playable base game (full Harare map, enterable buildings, movement, vehicles, weapons/combat, NPCs & AI) before building campaign missions.
-- **Full-Zone Handoffs:** Ship complete location blocks, street frontages, or working Godot systems—not isolated status recaps or single-prop tweaks.
+## 1. HARD PRIORITY RULE — FULL HARARE MAP FIRST
+- **ALL agents pointed at this repository (including all 9 active workers) MUST work exclusively on completing the full Harare map FIRST.**
+- **DO NOT touch** vehicles, weapons/combat, NPCs/AI, civic dynamics, or missions until **every task under Phase 1 (Full Harare Map) in `TASKS.md` is completed and signed off.**
+- **Scope:** Strictly **Harare, Zimbabwe**, built in **Godot 4 (Forward+)** with **solo (character switching) and 2-player co-op** support.
+- **Full-Zone Handoffs:** Ship complete location blocks, street frontages, or full zones in-engine (Godot 4), never isolated status recaps or single-prop tweaks.
 
 ## 2. Mandatory Asset Approval Gate
 - **Nothing external goes in without user approval:** Before committing or integrating any third-party 3D asset (including from `https://repeatloader.itch.io/`, Sketchfab, CGTrader, or TurboSquid), agents MUST present the shortlisted assets to the project owner and receive explicit approval first.
