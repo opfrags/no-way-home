@@ -264,115 +264,144 @@ static func get_gemini_districts() -> Array[Dictionary]:
 	]
 
 
-## Reserved streaming slots for the Hermes 10-agent crew (MAP-01..MAP-10).
-## MAP-01 owns the top-level world assembly (`scenes/world/`) and MAP-10 owns
-## shared interior scripting (`scripts/world/interiors/`), while MAP-02..MAP-09
-## own the core Harare districts below. These slots remain dormant until their
-## `.tscn` files exist on disk.
-static func get_hermes_reserved_districts() -> Array[Dictionary]:
+## Completed Core Harare districts (MAP-02..MAP-09, unlocked & finished by Gemini).
+## MAP-01 owns the top-level world assembly (`scenes/world/harare_overworld.tscn`)
+## and MAP-10 owns shared interior scripting (`scripts/world/interiors/`).
+static func get_core_harare_districts() -> Array[Dictionary]:
 	return [
 		{
 			"task_id": "MAP-02..MAP-04",
 			"id": "central_harare",
 			"display_name": "Central Harare CBD (Landmarks, Frontages, Eastgate & 4th St)",
-			"owner": "hermes-02/03/04",
-			"reserved": true,
+			"owner": "gemini-map-02..04",
+			"reserved": false,
 			"scene_path": "res://scenes/zones/central_harare/central_harare.tscn",
+			"data_path": "res://data/osm/cbd_core.json",
 			"center_lat_lon": Vector2(-17.8292, 31.0522),
 			"center": HarareGeo.to_world(-17.8292, 31.0522),
 			"load_radius": 1800.0,
 			"unload_radius": 2200.0,
-			"hero_glbs": [],
+			"hero_glbs": [
+				"res://assets/blender/central_harare/rbz_tower.glb",
+				"res://assets/blender/central_harare/joina_city_tower.glb",
+				"res://assets/blender/central_harare/first_street_mall_canopy.glb",
+				"res://assets/blender/central_harare/africa_unity_square_fountain.glb",
+				"res://assets/blender/central_harare/eastgate_biomimetic_centre.glb",
+				"res://assets/blender/central_harare/fourth_street_kombi_rank.glb",
+			],
 		},
 		{
 			"task_id": "MAP-05",
 			"id": "highlands_park",
 			"display_name": "Highlands Park",
-			"owner": "hermes-05",
-			"reserved": true,
+			"owner": "gemini-map-05",
+			"reserved": false,
 			"scene_path": "res://scenes/zones/highlands_park/highlands_park.tscn",
-			"center_lat_lon": Vector2(-17.8010, 31.0920),
-			"center": HarareGeo.to_world(-17.8010, 31.0920),
+			"data_path": "res://data/osm/highlands_park.json",
+			"center_lat_lon": Vector2(-17.7990, 31.0900),
+			"center": HarareGeo.to_world(-17.7990, 31.0900),
 			"load_radius": 2000.0,
 			"unload_radius": 2400.0,
-			"hero_glbs": [],
+			"hero_glbs": [
+				"res://assets/blender/highlands_park/highlands_park_mall_pavilion.glb",
+				"res://assets/blender/highlands_park/highlands_enterprise_gate.glb",
+			],
 		},
 		{
 			"task_id": "MAP-06",
 			"id": "ridgeway",
 			"display_name": "Ridgeway",
-			"owner": "hermes-06",
-			"reserved": true,
+			"owner": "gemini-map-06",
+			"reserved": false,
 			"scene_path": "res://scenes/zones/ridgeway/ridgeway.tscn",
-			"center_lat_lon": Vector2(-17.8080, 31.0800),
-			"center": HarareGeo.to_world(-17.8080, 31.0800),
+			"data_path": "res://data/osm/ridgeway.json",
+			"center_lat_lon": Vector2(-17.7992, 31.1062),
+			"center": HarareGeo.to_world(-17.7992, 31.1062),
 			"load_radius": 1800.0,
 			"unload_radius": 2200.0,
-			"hero_glbs": [],
+			"hero_glbs": [
+				"res://assets/blender/ridgeway/ridgeway_north_estate_villa.glb",
+				"res://assets/blender/ridgeway/ridgeway_corner_veranda.glb",
+			],
 		},
 		{
 			"task_id": "MAP-07",
 			"id": "mbare",
 			"display_name": "Mbare / Musika",
-			"owner": "hermes-07",
-			"reserved": true,
+			"owner": "gemini-map-07",
+			"reserved": false,
 			"scene_path": "res://scenes/zones/mbare/mbare.tscn",
-			"center_lat_lon": Vector2(-17.8590, 31.0390),
-			"center": HarareGeo.to_world(-17.8590, 31.0390),
+			"data_path": "res://data/osm/mbare.json",
+			"center_lat_lon": Vector2(-17.8590, 31.0375),
+			"center": HarareGeo.to_world(-17.8590, 31.0375),
 			"load_radius": 2200.0,
 			"unload_radius": 2600.0,
-			"hero_glbs": [],
+			"hero_glbs": [
+				"res://assets/blender/mbare/mbare_musika_market_shed.glb",
+				"res://assets/blender/mbare/rufaro_stadium_stand.glb",
+			],
 		},
 		{
 			"task_id": "MAP-08",
 			"id": "westgate",
 			"display_name": "Westgate",
-			"owner": "hermes-08",
-			"reserved": true,
+			"owner": "gemini-map-08",
+			"reserved": false,
 			"scene_path": "res://scenes/zones/westgate/westgate.tscn",
-			"center_lat_lon": Vector2(-17.7720, 30.9680),
-			"center": HarareGeo.to_world(-17.7720, 30.9680),
+			"data_path": "res://data/osm/westgate.json",
+			"center_lat_lon": Vector2(-17.7660, 30.9740),
+			"center": HarareGeo.to_world(-17.7660, 30.9740),
 			"load_radius": 2600.0,
 			"unload_radius": 3100.0,
-			"hero_glbs": [],
+			"hero_glbs": [
+				"res://assets/blender/westgate/westgate_mall_fountain_court.glb",
+				"res://assets/blender/westgate/westgate_traffic_circle_monument.glb",
+			],
 		},
 		{
 			"task_id": "MAP-09",
 			"id": "borrowdale",
 			"display_name": "Borrowdale / Sam Levy's Village",
-			"owner": "hermes-09",
-			"reserved": true,
+			"owner": "gemini-map-09",
+			"reserved": false,
 			"scene_path": "res://scenes/zones/borrowdale/borrowdale.tscn",
-			"center_lat_lon": Vector2(-17.7610, 31.0850),
-			"center": HarareGeo.to_world(-17.7610, 31.0850),
+			"data_path": "res://data/osm/borrowdale.json",
+			"center_lat_lon": Vector2(-17.7595, 31.0905),
+			"center": HarareGeo.to_world(-17.7595, 31.0905),
 			"load_radius": 2800.0,
 			"unload_radius": 3300.0,
-			"hero_glbs": [],
+			"hero_glbs": [
+				"res://assets/blender/borrowdale/sam_levys_clock_tower.glb",
+				"res://assets/blender/borrowdale/borrowdale_racecourse_grandstand.glb",
+			],
 		},
 	]
 
 
-## Returns the combined list of Gemini districts + Hermes reserved slots.
+## Backwards-compatible alias for callers expecting the previous method name.
+static func get_hermes_reserved_districts() -> Array[Dictionary]:
+	return get_core_harare_districts()
+
+
+## Returns all 20 live Harare streaming districts (14 Greater Harare + 6 Core Harare).
 static func get_all_districts(include_reserved: bool = true) -> Array[Dictionary]:
 	var combined: Array[Dictionary] = get_gemini_districts()
 	if include_reserved:
-		combined.append_array(get_hermes_reserved_districts())
+		combined.append_array(get_core_harare_districts())
 	return combined
 
 
-## Returns every registered Blender `.glb` hero landmark path across MAP-12..MAP-25.
+## Returns every registered Blender `.glb` hero landmark path across MAP-02..MAP-26 (44 total).
 static func get_all_hero_glbs() -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
-	for entry: Dictionary in get_gemini_districts():
+	for entry: Dictionary in get_all_districts(true):
 		var glbs: Array = entry.get("hero_glbs", [])
 		for path in glbs:
 			out.append(str(path))
 	return out
 
 
-## Populates a `HarareZoneStreamer` instance with all Harare district entries
-## (skipping any duplicate `id` already present in `streamer.zones`).
-## Returns the total number of newly registered zones.
+## Populates a `HarareZoneStreamer` instance with all 20 Harare district entries.
 static func register_all_zones(streamer: HarareZoneStreamer, include_reserved: bool = true) -> int:
 	if streamer == null:
 		return 0
