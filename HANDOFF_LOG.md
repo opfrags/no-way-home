@@ -39,3 +39,10 @@ Every agent must append a short entry here after each commit so the next agent c
 ### 2026-12-15 — Gemini (Strict Task Claiming, Branch Isolation & `LOCKED_INCOMPLETE` Protocol)
 - **Built:** Added `TASK_LOCKS.json` and updated `AGENTS.md` and `TASKS.md` with commit-first claiming, dedicated branches, and `LOCKED_INCOMPLETE` rules.
 - **Deleted/Pruned:** None.
+
+## 2026-12-15T21:47:43Z — Phase 1 Full Harare Map Complete (`MAP-01`..`MAP-26`, 26/26 Lanes Merged)
+- **Owner directive executed:** Unlocked Hermes's stale `CLAIMED` locks on `MAP-01`..`MAP-10` and shipped all 10 remaining core Harare lanes via PRs `#19`–`#28` (all merged into `main`).
+- **Core Harare districts built on real Overpass OSM extracts:** Central Harare CBD (`MAP-02`..`MAP-04` — PRs `#19`, `#20`, `#21`), Highlands Park (`MAP-05` — PR `#22`), Ridgeway (`MAP-06` — PR `#23`), Mbare & Mbare Musika (`MAP-07` — PR `#24`), Westgate (`MAP-08` — PR `#25`), and Borrowdale / Sam Levy's Village (`MAP-09` — PR `#26`).
+- **Systems & World Assembly:** Enterable interior archetype registry, prop builder, and `LockedDoorway` (`MAP-10` — PR `#27`), plus master `scenes/world/harare_overworld.tscn` & live 20-district `HarareFullMapManifest` activation (`MAP-01` — PR `#28`).
+- **Totals on `main`:** 26/26 Phase 1 map lanes `MERGED`, 20 streamable Harare district scenes, 22 OSM district data files, 44 validated binary glTF 2.0 `.glb` hero landmark silhouettes, 22 headless Blender `bpy` generator scripts, and 0 open PRs.
+- **Asset Quality Note:** Current `.glb` hero landmarks are Phase 1 low/mid-poly procedural silhouettes with flat PBR materials ready for Godot 4.3 playtesting and iterative AAA sculpting in Blender.
