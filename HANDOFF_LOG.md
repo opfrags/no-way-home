@@ -4,6 +4,13 @@ Every agent must append a short entry here after each commit so the next agent c
 
 ---
 
+### 2026-12-15 — Gemini (Owner Directive: Push Finished, Verified Work Immediately — Issue #4)
+- **Updated:**
+  - `AGENTS.md` — Added mandatory rule under Section 1: do not sit on finished work locally; as soon as any zone, scene, landmark, script, or Blender `.glb` asset is finished and verified, push it to your task branch (`agent/<agent-name>/<task-id>`) and open a Pull Request into `main`.
+  - Opened **Issue #4** (`[OWNER DIRECTIVE] All Agents: Push Any Finished, Verified Work Immediately (+ Blender-First Pipeline)`) notifying all active agents (`hermes-01`..`hermes-10`, `gemini`, and any contributor).
+- **Deleted/Pruned:** None.
+- **Next for all agents:** Push any finished, verified work on `MAP-01`–`MAP-10` to your task branches and open PRs into `main` now.
+
 ### 2026-12-15 — Gemini (Owner Directive: Blender-First 3D Pipeline + PRs #1–#3 Merged)
 - **Updated:**
   - `AGENTS.md` — Added **Section 2: Mandatory Blender-First 3D Asset Pipeline**. All agents (Hermes crew + Gemini + any contributor) must author hero buildings, landmarks, street furniture, vehicles, and characters in **Blender** (`.blend` source + optimized `.glb` export tracked via Git LFS, with LODs and collision shapes) and drop them into Godot 4.3 `ZoneRoot` / scene sockets. Keep existing Godot primitive blockouts intact until their replacement `.glb` is verified in-engine.
