@@ -1,0 +1,20 @@
+{
+  "policy": {
+    "active_phase": "PHASE_1_MAP_ONLY",
+    "one_agent_per_task": true,
+    "allow_auto_claim_locked_incomplete": false,
+    "branch_pattern": "agent/<agent-name>/<task-id>"
+  },
+  "tasks": {
+    "MAP-01": { "status": "OPEN", "owner": null, "branch": null, "scope": "scenes/world/", "updated_utc": null },
+    "MAP-02": { "status": "OPEN", "owner": null, "branch": null, "scope": "scenes/zones/central_harare/landmarks/", "updated_utc": null },
+    "MAP-03": { "status": "OPEN", "owner": null, "branch": null, "scope": "scenes/zones/central_harare/frontages/", "updated_utc": null },
+    "MAP-04": { "status": "OPEN", "owner": null, "branch": null, "scope": "scenes/zones/central_harare/eastgate_fourth_st/", "updated_utc": null },
+    "MAP-05": { "status": "OPEN", "owner": null, "branch": null, "scope": "scenes/zones/highlands_park/", "updated_utc": null },
+    "MAP-06": { "status": "OPEN", "owner": null, "branch": null, "scope": "scenes/zones/ridgeway/", "updated_utc": null },
+    "MAP-07": { "status": "OPEN", "owner": null, "branch": null, "scope": "scenes/zones/mbare/", "updated_utc": null },
+    "MAP-08": { "status": "OPEN", "owner": null, "branch": null, "scope": "scenes/zones/westgate/", "updated_utc": null },
+    "MAP-09": { "status": "OPEN", "owner": null, "branch": null, "scope": "scenes/zones/borrowdale/", "updated_utc": null },
+    "MAP-10": { "status": "OPEN", "owner": null, "branch": null, "scope": "scripts/world/interiors/", "updated_utc": null }
+  }
+}
