@@ -120,11 +120,12 @@
       "pr": 5
     },
     "MAP-15": {
-      "status": "CLAIMED",
+      "status": "MERGED",
       "owner": "gemini-map15",
       "branch": "agent/gemini/MAP-15",
       "scope": "scenes/zones/belvedere_warren_park/, data/osm/belvedere_warren_park.json, assets/blender/belvedere_warren_park/, HANDOFFS/gemini_map15.md",
-      "updated_utc": "2026-12-15T20:53:00Z"
+      "updated_utc": "2026-12-15T21:05:00Z",
+      "pr": 7
     },
     "MAP-16": {
       "status": "MERGED",
@@ -141,6 +142,41 @@
       "scope": "scenes/zones/hatfield_cranborne/, data/osm/hatfield_cranborne.json, assets/blender/hatfield_cranborne/, HANDOFFS/gemini_map17.md",
       "updated_utc": "2026-12-15T21:07:00Z",
       "pr": 8
+    },
+    "MAP-18": {
+      "status": "CLAIMED",
+      "owner": "gemini-map18",
+      "branch": "agent/gemini/MAP-18",
+      "scope": "scenes/zones/highfield_glen_norah/, data/osm/highfield_glen_norah.json, assets/blender/highfield_glen_norah/, HANDOFFS/gemini_map18.md",
+      "updated_utc": "2026-12-15T21:09:00Z"
+    },
+    "MAP-19": {
+      "status": "CLAIMED",
+      "owner": "gemini-map19",
+      "branch": "agent/gemini/MAP-19",
+      "scope": "scenes/zones/kuwadzana_dzivarasekwa/, data/osm/kuwadzana_dzivarasekwa.json, assets/blender/kuwadzana_dzivarasekwa/, HANDOFFS/gemini_map19.md",
+      "updated_utc": "2026-12-15T21:09:00Z"
+    },
+    "MAP-20": {
+      "status": "CLAIMED",
+      "owner": "gemini-map20",
+      "branch": "agent/gemini/MAP-20",
+      "scope": "scenes/zones/chisipite_glen_lorne/, data/osm/chisipite_glen_lorne.json, assets/blender/chisipite_glen_lorne/, HANDOFFS/gemini_map20.md",
+      "updated_utc": "2026-12-15T21:09:00Z"
+    },
+    "MAP-21": {
+      "status": "CLAIMED",
+      "owner": "gemini-map21",
+      "branch": "agent/gemini/MAP-21",
+      "scope": "scenes/zones/budiriro_glen_view/, data/osm/budiriro_glen_view.json, assets/blender/budiriro_glen_view/, HANDOFFS/gemini_map21.md",
+      "updated_utc": "2026-12-15T21:09:00Z"
+    },
+    "MAP-22": {
+      "status": "CLAIMED",
+      "owner": "gemini-map22",
+      "branch": "agent/gemini/MAP-22",
+      "scope": "scenes/zones/mabvuku_tafara_epworth/, data/osm/mabvuku_tafara_epworth.json, assets/blender/mabvuku_tafara_epworth/, HANDOFFS/gemini_map22.md",
+      "updated_utc": "2026-12-15T21:09:00Z"
     }
   }
 }
