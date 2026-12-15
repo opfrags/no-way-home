@@ -144,39 +144,72 @@
       "pr": 8
     },
     "MAP-18": {
-      "status": "CLAIMED",
+      "status": "MERGED",
       "owner": "gemini-map18",
       "branch": "agent/gemini/MAP-18",
       "scope": "scenes/zones/highfield_glen_norah/, data/osm/highfield_glen_norah.json, assets/blender/highfield_glen_norah/, HANDOFFS/gemini_map18.md",
-      "updated_utc": "2026-12-15T21:09:00Z"
+      "updated_utc": "2026-12-15T21:14:30Z",
+      "pr": 13
     },
     "MAP-19": {
-      "status": "CLAIMED",
+      "status": "MERGED",
       "owner": "gemini-map19",
       "branch": "agent/gemini/MAP-19",
       "scope": "scenes/zones/kuwadzana_dzivarasekwa/, data/osm/kuwadzana_dzivarasekwa.json, assets/blender/kuwadzana_dzivarasekwa/, HANDOFFS/gemini_map19.md",
-      "updated_utc": "2026-12-15T21:09:00Z"
+      "updated_utc": "2026-12-15T21:14:30Z",
+      "pr": 12
     },
     "MAP-20": {
-      "status": "CLAIMED",
+      "status": "MERGED",
       "owner": "gemini-map20",
       "branch": "agent/gemini/MAP-20",
       "scope": "scenes/zones/chisipite_glen_lorne/, data/osm/chisipite_glen_lorne.json, assets/blender/chisipite_glen_lorne/, HANDOFFS/gemini_map20.md",
-      "updated_utc": "2026-12-15T21:09:00Z"
+      "updated_utc": "2026-12-15T21:14:30Z",
+      "pr": 14
     },
     "MAP-21": {
-      "status": "CLAIMED",
+      "status": "MERGED",
       "owner": "gemini-map21",
       "branch": "agent/gemini/MAP-21",
       "scope": "scenes/zones/budiriro_glen_view/, data/osm/budiriro_glen_view.json, assets/blender/budiriro_glen_view/, HANDOFFS/gemini_map21.md",
-      "updated_utc": "2026-12-15T21:09:00Z"
+      "updated_utc": "2026-12-15T21:14:30Z",
+      "pr": 11
     },
     "MAP-22": {
-      "status": "CLAIMED",
+      "status": "MERGED",
       "owner": "gemini-map22",
       "branch": "agent/gemini/MAP-22",
       "scope": "scenes/zones/mabvuku_tafara_epworth/, data/osm/mabvuku_tafara_epworth.json, assets/blender/mabvuku_tafara_epworth/, HANDOFFS/gemini_map22.md",
-      "updated_utc": "2026-12-15T21:09:00Z"
+      "updated_utc": "2026-12-15T21:14:30Z",
+      "pr": 10
+    },
+    "MAP-23": {
+      "status": "CLAIMED",
+      "owner": "gemini-map23",
+      "branch": "agent/gemini/MAP-23",
+      "scope": "scenes/zones/southerton_workington/, data/osm/southerton_workington.json, assets/blender/southerton_workington/, HANDOFFS/gemini_map23.md",
+      "updated_utc": "2026-12-15T21:14:30Z"
+    },
+    "MAP-24": {
+      "status": "CLAIMED",
+      "owner": "gemini-map24",
+      "branch": "agent/gemini/MAP-24",
+      "scope": "scenes/zones/eastlea_milton_park/, data/osm/eastlea_milton_park.json, assets/blender/eastlea_milton_park/, HANDOFFS/gemini_map24.md",
+      "updated_utc": "2026-12-15T21:14:30Z"
+    },
+    "MAP-25": {
+      "status": "CLAIMED",
+      "owner": "gemini-map25",
+      "branch": "agent/gemini/MAP-25",
+      "scope": "scenes/zones/vainona_pomona/, data/osm/vainona_pomona.json, assets/blender/vainona_pomona/, HANDOFFS/gemini_map25.md",
+      "updated_utc": "2026-12-15T21:14:30Z"
+    },
+    "MAP-26": {
+      "status": "CLAIMED",
+      "owner": "gemini-map26",
+      "branch": "agent/gemini/MAP-26",
+      "scope": "assets/blender/avondale_mount_pleasant/, assets/blender/greendale_msasa/, scenes/zones/avondale_mount_pleasant/avondale_mount_pleasant_dressing.gd, scenes/zones/greendale_msasa/greendale_msasa_dressing.gd, scripts/world/environment/harare_full_map_manifest.gd, docs/HARARE_MAP_COMPLETION_INDEX.md, HANDOFFS/gemini_map26.md",
+      "updated_utc": "2026-12-15T21:14:30Z"
     }
   }
 }
