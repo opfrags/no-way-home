@@ -99,6 +99,13 @@
       "branch": "agent/gemini/MAP-12",
       "scope": "scenes/zones/avondale_mount_pleasant/, data/osm/avondale_mount_pleasant.json, HANDOFFS/gemini_map12.md",
       "updated_utc": "2026-12-15T19:49:00Z"
+    },
+    "MAP-13": {
+      "status": "CLAIMED",
+      "owner": "gemini",
+      "branch": "agent/gemini/MAP-13",
+      "scope": "scenes/zones/greendale_msasa/, data/osm/greendale_msasa.json, HANDOFFS/gemini_map13.md",
+      "updated_utc": "2026-12-15T19:54:00Z"
     }
   }
 }
