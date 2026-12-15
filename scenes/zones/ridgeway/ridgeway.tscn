@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/map/zone_root.gd" id="1_zone_root"]
+[ext_resource type="PackedScene" path="res://scenes/world/generic_shop_interior.tscn" id="2_interior"]
+[ext_resource type="Script" path="res://scenes/zones/ridgeway/ridgeway_dressing.gd" id="3_dressing"]
+
+[node name="Ridgeway" type="Node3D"]
+script = ExtResource("1_zone_root")
+data_file = "res://data/osm/ridgeway.json"
+zone_display_name = "Ridgeway"
+enterable_names = PackedStringArray("Ridgeway North Estate", "Ridgeway Corner Courtyard", "Ridgeway Diplomatic Residence", "Ridgeway Garden Cafe")
+interior_scene = ExtResource("2_interior")
+
+[node name="RidgewayDressing" type="Node3D" parent="."]
+script = ExtResource("3_dressing")
