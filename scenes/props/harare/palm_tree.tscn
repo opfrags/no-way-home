@@ -1,0 +1,103 @@
+[gd_scene load_steps=10 format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_trunk"]
+albedo_color = Color(0.52, 0.47, 0.41, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="mat_crownshaft"]
+albedo_color = Color(0.26, 0.48, 0.22, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="mat_frond"]
+albedo_color = Color(0.19, 0.43, 0.17, 1)
+roughness = 0.78
+
+[sub_resource type="CylinderMesh" id="mesh_trunk_lower"]
+top_radius = 0.22
+bottom_radius = 0.28
+height = 3.8
+
+[sub_resource type="CylinderMesh" id="mesh_trunk_upper"]
+top_radius = 0.17
+bottom_radius = 0.22
+height = 3.6
+
+[sub_resource type="CylinderMesh" id="mesh_crownshaft"]
+top_radius = 0.16
+bottom_radius = 0.18
+height = 1.1
+
+[sub_resource type="BoxMesh" id="mesh_frond_outer"]
+size = Vector3(0.42, 0.08, 2.3)
+
+[sub_resource type="BoxMesh" id="mesh_frond_upper"]
+size = Vector3(0.36, 0.08, 1.75)
+
+[sub_resource type="CylinderShape3D" id="shape_trunk"]
+height = 7.4
+radius = 0.26
+
+[node name="PalmTree" type="Node3D"]
+
+[node name="TrunkLower" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+mesh = SubResource("mesh_trunk_lower")
+surface_material_override/0 = SubResource("mat_trunk")
+
+[node name="TrunkUpper" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.6, 0)
+mesh = SubResource("mesh_trunk_upper")
+surface_material_override/0 = SubResource("mat_trunk")
+
+[node name="Crownshaft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.95, 0)
+mesh = SubResource("mesh_crownshaft")
+surface_material_override/0 = SubResource("mat_crownshaft")
+
+[node name="FrondNorth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 8.38, -1.12)
+mesh = SubResource("mesh_frond_outer")
+surface_material_override/0 = SubResource("mat_frond")
+
+[node name="FrondSouth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 8.38, 1.12)
+mesh = SubResource("mesh_frond_outer")
+surface_material_override/0 = SubResource("mat_frond")
+
+[node name="FrondNE" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0.224144, 0.836516, 0, 0.965926, -0.258819, -0.866025, 0.12941, 0.482963, 0.97, 8.38, -0.56)
+mesh = SubResource("mesh_frond_outer")
+surface_material_override/0 = SubResource("mat_frond")
+
+[node name="FrondSW" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5, -0.224144, -0.836516, 0, 0.965926, -0.258819, 0.866025, -0.12941, -0.482963, -0.97, 8.38, 0.56)
+mesh = SubResource("mesh_frond_outer")
+surface_material_override/0 = SubResource("mat_frond")
+
+[node name="FrondNW" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, -0.224144, -0.836516, 0, 0.965926, -0.258819, 0.866025, 0.12941, 0.482963, -0.97, 8.38, -0.56)
+mesh = SubResource("mesh_frond_outer")
+surface_material_override/0 = SubResource("mat_frond")
+
+[node name="FrondSE" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5, 0.224144, 0.836516, 0, 0.965926, -0.258819, -0.866025, -0.12941, -0.482963, 0.97, 8.38, 0.56)
+mesh = SubResource("mesh_frond_outer")
+surface_material_override/0 = SubResource("mat_frond")
+
+[node name="FrondUpperEast" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0.5, 0.866025, 0, 0.866025, -0.5, -1, 0, 0, 0.72, 8.88, 0)
+mesh = SubResource("mesh_frond_upper")
+surface_material_override/0 = SubResource("mat_crownshaft")
+
+[node name="FrondUpperWest" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -0.5, -0.866025, 0, 0.866025, -0.5, 1, 0, 0, -0.72, 8.88, 0)
+mesh = SubResource("mesh_frond_upper")
+surface_material_override/0 = SubResource("mat_crownshaft")
+
+[node name="Solid" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="TrunkShape" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0)
+shape = SubResource("shape_trunk")

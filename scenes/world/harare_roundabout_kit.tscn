@@ -1,0 +1,92 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_asphalt"]
+albedo_color = Color(0.15, 0.15, 0.16, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="mat_curb"]
+albedo_color = Color(0.68, 0.67, 0.64, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="mat_grass"]
+albedo_color = Color(0.27, 0.42, 0.21, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="mat_marking"]
+albedo_color = Color(0.92, 0.90, 0.82, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="mesh_apron"]
+top_radius = 18.0
+bottom_radius = 18.0
+height = 0.04
+
+[sub_resource type="CylinderMesh" id="mesh_curb_ring"]
+top_radius = 8.4
+bottom_radius = 8.6
+height = 0.22
+
+[sub_resource type="CylinderMesh" id="mesh_island_lawn"]
+top_radius = 7.9
+bottom_radius = 8.0
+height = 0.26
+
+[sub_resource type="BoxMesh" id="mesh_yield_bar"]
+size = Vector3(4.2, 0.015, 0.45)
+
+[sub_resource type="CylinderShape3D" id="shape_apron"]
+radius = 18.0
+height = 0.04
+
+[sub_resource type="CylinderShape3D" id="shape_island"]
+radius = 8.5
+height = 0.26
+
+[node name="HarareRoundaboutKit" type="Node3D"]
+
+[node name="AsphaltApron" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("mesh_apron")
+surface_material_override/0 = SubResource("mat_asphalt")
+
+[node name="CenterCurb" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("mesh_curb_ring")
+surface_material_override/0 = SubResource("mat_curb")
+
+[node name="CenterLawn" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
+mesh = SubResource("mesh_island_lawn")
+surface_material_override/0 = SubResource("mat_grass")
+
+[node name="YieldNorth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, -17.4)
+mesh = SubResource("mesh_yield_bar")
+surface_material_override/0 = SubResource("mat_marking")
+
+[node name="YieldSouth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 17.4)
+mesh = SubResource("mesh_yield_bar")
+surface_material_override/0 = SubResource("mat_marking")
+
+[node name="YieldEast" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17.4, 0.045, 0)
+mesh = SubResource("mesh_yield_bar")
+surface_material_override/0 = SubResource("mat_marking")
+
+[node name="YieldWest" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -17.4, 0.045, 0)
+mesh = SubResource("mesh_yield_bar")
+surface_material_override/0 = SubResource("mat_marking")
+
+[node name="Solid" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="ApronCollision" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+shape = SubResource("shape_apron")
+
+[node name="IslandCollision" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
+shape = SubResource("shape_island")
