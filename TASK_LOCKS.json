@@ -85,6 +85,13 @@
       "scope": "scripts/world/interiors/",
       "updated_utc": "2026-12-15T19:12:33Z",
       "claimed_by_crew": "Hermes 10-agent map crew (coordinator: hermes-main)"
+    },
+    "MAP-11": {
+      "status": "CLAIMED",
+      "owner": "gemini",
+      "branch": "agent/gemini/MAP-11",
+      "scope": "scenes/world/environment/, scripts/world/environment/, docs/HARARE_REFERENCE_GUIDE.md",
+      "updated_utc": "2026-12-15T19:21:00Z"
     }
   }
 }

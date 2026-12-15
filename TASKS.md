@@ -36,10 +36,12 @@
   - Build Sam Levy's Village and Borrowdale residential suburbs from real Harare references.
 - [/] `MAP-10` CLAIMED by hermes-10 on branch agent/hermes-10/MAP-10 (2026-12-15T19:12:33Z) — **Enterable Building & Doorway System (Solo + Local Co-op)** (`scripts/world/interiors/`):
   - Reusable doorway/interior streaming, lighting, collision, occlusion culling, and LOD verification across all priority Harare buildings.
+- [/] `MAP-11` CLAIMED by gemini on branch agent/gemini/MAP-11 (2026-12-15T19:21:00Z) — **Harare World Environment, Day/Night Sun/Sky Cycle, Co-op Zone Streamer & Reference Standard** (`scenes/world/environment/`, `scripts/world/environment/`, `docs/HARARE_REFERENCE_GUIDE.md`):
+  - Physically grounded Harare latitude (`-17.8292°`) lighting, ACES Filmic `WorldEnvironment`, dusk streetlight/load-shedding hooks, asymmetric 2-player co-op zone streaming, and shared Harare architectural reference guide.
 
 ---
 
-## PHASE 2 (LOCKED — DO NOT CLAIM UNTIL ALL `MAP-01`..`MAP-10` ARE `[x] DONE`)
+## PHASE 2 (LOCKED — DO NOT CLAIM UNTIL ALL `MAP-01`..`MAP-11` ARE `[x] DONE`)
 - [ ] `SYS-01` **Player Movement, Camera & Character Switching** (solo + 2-player co-op: Munashe/Jeremy & Tariro)
 - [ ] `SYS-02` **Zimbabwe Vehicle Fleet** (`assets/vehicles/` — user-approved `.glb` cars + enter/exit car logic)
 - [ ] `SYS-03` **Weapons & Combat System** (grounded gunplay, cover, aiming, co-op cover/revive)
