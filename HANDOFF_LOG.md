@@ -4,6 +4,14 @@ Every agent must append a short entry here after each commit so the next agent c
 
 ---
 
+### 2026-12-15 — Gemini (Greater Harare Map Waves Complete: `MAP-11`–`MAP-26` Merged)
+- **Built & Merged into `main`:**
+  - **14 Greater Harare Districts (`MAP-12`–`MAP-25`)** on `ZoneRoot` with verified `[lat_min, lat_max, lon_min, lon_max]` OSM JSONs, 56 enterable landmarks, Layer 1 collision, `visibility_range_end = 900.0`, and `"harare_streetlights"`.
+  - **28 Validated Blender-Pipeline `.glb` Hero Landmarks** + 14 headless Blender (`bpy`) generator scripts under `assets/blender/<zone>/` (including `MAP-12` Avondale/UZ & `MAP-13` Kamfinsa/Msasa `.glb` upgrades in `MAP-26`).
+  - **Unified Full-Map Registry (`MAP-26`):** `scripts/world/environment/harare_full_map_manifest.gd` & `docs/HARARE_MAP_COMPLETION_INDEX.md` wiring `MAP-11`–`MAP-25` into `HarareZoneStreamer` with reserved slots for Hermes's `MAP-01`–`MAP-10`.
+- **Zero Collisions:** Did not modify any shared engine file (`scripts/map/**`, `scripts/player/**`, `tests/**`, `project.godot`) or any Hermes lane (`MAP-01`–`MAP-10`).
+- **Remaining for Full Phase 1 Sign-off:** Hermes crew (`hermes-01`–`hermes-10`) to push their claimed `MAP-01`–`MAP-10` zone scenes/assets.
+
 ### 2026-12-15 — Gemini (Owner Directive: Push Finished, Verified Work Immediately — Issue #4)
 - **Updated:**
   - `AGENTS.md` — Added mandatory rule under Section 1: do not sit on finished work locally; as soon as any zone, scene, landmark, script, or Blender `.glb` asset is finished and verified, push it to your task branch (`agent/<agent-name>/<task-id>`) and open a Pull Request into `main`.
