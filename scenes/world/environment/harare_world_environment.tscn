@@ -1,0 +1,52 @@
+[gd_scene load_steps=5 format=3 uid="uid://harare_world_env_01"]
+
+[ext_resource type="Script" path="res://scripts/world/environment/harare_day_night_cycle.gd" id="1_cycle"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_harare"]
+sky_top_color = Color(0.18, 0.44, 0.82, 1)
+sky_horizon_color = Color(0.68, 0.8, 0.92, 1)
+ground_bottom_color = Color(0.14, 0.13, 0.11, 1)
+ground_horizon_color = Color(0.45, 0.52, 0.6, 1)
+sun_angle_max = 28.0
+sun_curve = 0.12
+
+[sub_resource type="Sky" id="Sky_harare"]
+sky_material = SubResource("ProceduralSkyMaterial_harare")
+
+[sub_resource type="Environment" id="Environment_harare"]
+background_mode = 2
+sky = SubResource("Sky_harare")
+tonemap_mode = 3
+tonemap_exposure = 1.05
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+glow_enabled = true
+glow_bloom = 0.15
+fog_enabled = true
+fog_light_color = Color(0.72, 0.78, 0.86, 1)
+fog_density = 0.00045
+fog_sky_affect = 0.25
+
+[node name="HarareWorldEnvironment" type="Node3D" node_paths=PackedStringArray("world_environment", "sun_light", "moon_light")]
+script = ExtResource("1_cycle")
+world_environment = NodePath("WorldEnvironment")
+sun_light = NodePath("SunLight")
+moon_light = NodePath("MoonLight")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_harare")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.951057, -0.190809, 0.242705, 0, 0.786023, 0.618197, -0.309017, -0.587941, 0.747552, 0, 50, 0)
+light_color = Color(1, 0.95, 0.88, 1)
+light_energy = 1.25
+shadow_enabled = true
+directional_shadow_mode = 2
+directional_shadow_max_distance = 220.0
+
+[node name="MoonLight" type="DirectionalLight3D" parent="."]
+visible = false
+light_color = Color(0.62, 0.74, 0.95, 1)
+light_energy = 0.18
+shadow_enabled = true
+directional_shadow_max_distance = 120.0
