@@ -9,83 +9,93 @@
   "tasks": {
     "MAP-01": {
       "status": "CLAIMED",
-      "owner": "hermes-01",
-      "branch": "agent/hermes-01/MAP-01",
+      "owner": "gemini-map-01",
+      "branch": "agent/gemini/MAP-01",
       "scope": "scenes/world/",
-      "updated_utc": "2026-12-15T19:12:33Z",
-      "claimed_by_crew": "Hermes 10-agent map crew (coordinator: hermes-main)"
+      "updated_utc": "2026-12-15T21:42:46Z",
+      "previous_owner": "hermes-01",
+      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map."
     },
     "MAP-02": {
       "status": "CLAIMED",
-      "owner": "hermes-02",
-      "branch": "agent/hermes-02/MAP-02",
+      "owner": "gemini-map-02",
+      "branch": "agent/gemini/MAP-02",
       "scope": "scenes/zones/central_harare/landmarks/",
-      "updated_utc": "2026-12-15T19:12:33Z",
-      "claimed_by_crew": "Hermes 10-agent map crew (coordinator: hermes-main)"
+      "updated_utc": "2026-12-15T21:42:46Z",
+      "previous_owner": "hermes-02",
+      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map."
     },
     "MAP-03": {
       "status": "CLAIMED",
-      "owner": "hermes-03",
-      "branch": "agent/hermes-03/MAP-03",
+      "owner": "gemini-map-03",
+      "branch": "agent/gemini/MAP-03",
       "scope": "scenes/zones/central_harare/frontages/",
-      "updated_utc": "2026-12-15T19:12:33Z",
-      "claimed_by_crew": "Hermes 10-agent map crew (coordinator: hermes-main)"
+      "updated_utc": "2026-12-15T21:42:46Z",
+      "previous_owner": "hermes-03",
+      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map."
     },
     "MAP-04": {
       "status": "CLAIMED",
-      "owner": "hermes-04",
-      "branch": "agent/hermes-04/MAP-04",
+      "owner": "gemini-map-04",
+      "branch": "agent/gemini/MAP-04",
       "scope": "scenes/zones/central_harare/eastgate_fourth_st/",
-      "updated_utc": "2026-12-15T19:12:33Z",
-      "claimed_by_crew": "Hermes 10-agent map crew (coordinator: hermes-main)"
+      "updated_utc": "2026-12-15T21:42:46Z",
+      "previous_owner": "hermes-04",
+      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map."
     },
     "MAP-05": {
       "status": "CLAIMED",
-      "owner": "hermes-05",
-      "branch": "agent/hermes-05/MAP-05",
+      "owner": "gemini-map-05",
+      "branch": "agent/gemini/MAP-05",
       "scope": "scenes/zones/highlands_park/",
-      "updated_utc": "2026-12-15T19:12:33Z",
-      "claimed_by_crew": "Hermes 10-agent map crew (coordinator: hermes-main)"
+      "updated_utc": "2026-12-15T21:42:46Z",
+      "previous_owner": "hermes-05",
+      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map."
     },
     "MAP-06": {
       "status": "CLAIMED",
-      "owner": "hermes-06",
-      "branch": "agent/hermes-06/MAP-06",
+      "owner": "gemini-map-06",
+      "branch": "agent/gemini/MAP-06",
       "scope": "scenes/zones/ridgeway/",
-      "updated_utc": "2026-12-15T19:12:33Z",
-      "claimed_by_crew": "Hermes 10-agent map crew (coordinator: hermes-main)"
+      "updated_utc": "2026-12-15T21:42:46Z",
+      "previous_owner": "hermes-06",
+      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map."
     },
     "MAP-07": {
       "status": "CLAIMED",
-      "owner": "hermes-07",
-      "branch": "agent/hermes-07/MAP-07",
+      "owner": "gemini-map-07",
+      "branch": "agent/gemini/MAP-07",
       "scope": "scenes/zones/mbare/",
-      "updated_utc": "2026-12-15T19:12:33Z",
-      "claimed_by_crew": "Hermes 10-agent map crew (coordinator: hermes-main)"
+      "updated_utc": "2026-12-15T21:42:46Z",
+      "previous_owner": "hermes-07",
+      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map."
     },
     "MAP-08": {
       "status": "CLAIMED",
-      "owner": "hermes-08",
-      "branch": "agent/hermes-08/MAP-08",
+      "owner": "gemini-map-08",
+      "branch": "agent/gemini/MAP-08",
       "scope": "scenes/zones/westgate/",
-      "updated_utc": "2026-12-15T19:12:33Z",
-      "claimed_by_crew": "Hermes 10-agent map crew (coordinator: hermes-main)"
+      "updated_utc": "2026-12-15T21:42:46Z",
+      "previous_owner": "hermes-08",
+      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map."
     },
     "MAP-09": {
       "status": "CLAIMED",
-      "owner": "hermes-09",
-      "branch": "agent/hermes-09/MAP-09",
+      "owner": "gemini-map-09",
+      "branch": "agent/gemini/MAP-09",
       "scope": "scenes/zones/borrowdale/",
-      "updated_utc": "2026-12-15T19:12:33Z",
-      "claimed_by_crew": "Hermes 10-agent map crew (coordinator: hermes-main)"
+      "updated_utc": "2026-12-15T21:42:46Z",
+      "previous_owner": "hermes-09",
+      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map."
     },
     "MAP-10": {
       "status": "CLAIMED",
-      "owner": "hermes-10",
-      "branch": "agent/hermes-10/MAP-10",
+      "owner": "gemini-map-10",
+      "branch": "agent/gemini/MAP-10",
       "scope": "scripts/world/interiors/",
-      "updated_utc": "2026-12-15T19:12:33Z",
-      "claimed_by_crew": "Hermes 10-agent map crew (coordinator: hermes-main)"
+      "updated_utc": "2026-12-15T21:42:46Z",
+      "previous_owner": "hermes-10",
+      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map."
     },
     "MAP-11": {
       "status": "MERGED",
