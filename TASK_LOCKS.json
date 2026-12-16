@@ -1,1011 +1,449 @@
 {
+  "schema_version": "v5_full_city_harare_taskboard",
+  "updated_at": "2026-12-16T21:50:00Z",
   "policy": {
-    "active_phase": "PHASE_1_MAP_ONLY",
-    "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT",
+    "active_phase": "V5_FULL_CITY_HARARE_AND_GAMEPLAY",
+    "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT_4_3_OPENGL3",
     "one_agent_per_task": true,
     "allow_auto_claim_locked_incomplete": false,
     "branch_pattern": "agent/<agent-name>/<task-id>",
-    "phase_1_signoff": "BLOCKED_PENDING_VERIFICATION"
+    "pbr_texture_root": "assets/textures/pbr_cc0/",
+    "animation_driver": "V5AnimationDriver",
+    "hdri_lighting": "harare_highveld_sky_1k.hdr (ACES Filmic)",
+    "forbid_private_content_and_rokoko_tres": true
   },
+  "non_negotiables": [
+    "True Harare Lookalike (Reference-First): Fetch real photos/Google Street View/reference images of every landmark and street before building; compare Godot 4.3 OpenGL3 renders side-by-side against references before submitting.",
+    "Zero Grass in Urban Streets & Realistic Photographic PBR Roads: Use CC0 Poly Haven PBR textures (assets/textures/pbr_cc0/), raised 15 cm concrete curbs, crisp lane markings, zebra crosswalks, landscaped medians, and active Harare traffic (kombis, ZUPCO buses, taxis, sedans). Grass ONLY in parks/lawns/suburban yards.",
+    "Zero Filler Blocks & Every Building Built: No blank boxes or empty terrain; every building matches real Harare architecture with solid StaticBody3D collisions.",
+    "Enterable Key Buildings: Every zone has enterable landmark/commercial buildings with open 4-wall doorway colliders (never solid blocking boxes) and furnished interiors.",
+    "Full-Joint GTA 6-Grade Animations & Highveld HDRI Lighting: Use V5AnimationDriver for player & pedestrians + harare_highveld_sky_1k.hdr ACES Filmic lighting.",
+    "Strict Public/Private Boundary: Never commit private_content/ or Rokoko .tres clips to public GitHub."
+  ],
   "tasks": {
-    "MAP-01": {
-      "status": "MERGED",
-      "owner": "gemini-map-01",
-      "branch": "agent/gemini/MAP-01",
-      "scope": "scenes/world/",
-      "updated_utc": "2026-12-15T21:47:43Z",
-      "previous_owner": "hermes-01",
-      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map.",
-      "pr": "https://github.com/opfrags/no-way-home/pull/28"
+    "ZONE-00A": {
+      "status": "V5_CORE_DONE",
+      "ready_to_claim": false,
+      "ring": "RING_0",
+      "priority": "COMPLETE_POLISH_OPTIONAL",
+      "owner": "v5-core-merged",
+      "branch": "main",
+      "title": "CBD Core (RBZ Tower, Joina City, Karigamombe, Samora Machel Ave, Julius Nyerere Way)",
+      "districts": ["Harare CBD Core"],
+      "landmarks": ["Reserve Bank of Zimbabwe Tower", "Joina City", "Karigamombe Centre", "Fidelity Life Tower", "Samora Machel Ave", "Julius Nyerere Way"],
+      "scope": "scenes/zones/central_harare/cbd_core/",
+      "notes": "V5 Core Done; polish & Mission 01 ready.",
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-02": {
-      "status": "MERGED",
-      "owner": "gemini-map-02",
-      "branch": "agent/gemini/MAP-02",
-      "scope": "scenes/zones/central_harare/landmarks/",
-      "updated_utc": "2026-12-15T21:47:43Z",
-      "previous_owner": "hermes-02",
-      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map.",
-      "pr": "https://github.com/opfrags/no-way-home/pull/19"
+    "ZONE-00B": {
+      "status": "V5_CORE_DONE",
+      "ready_to_claim": false,
+      "ring": "RING_0",
+      "priority": "COMPLETE_POLISH_OPTIONAL",
+      "owner": "v5-core-merged",
+      "branch": "main",
+      "title": "Civic & Square Core (Africa Unity Square, Old Parliament, Anglican Cathedral, Meikles Hotel, Old Mutual, ZB Life, Herald House, Harvest House)",
+      "districts": ["Harare CBD Civic Core"],
+      "landmarks": ["Africa Unity Square", "Old Parliament of Zimbabwe", "Anglican Cathedral", "Meikles Hotel", "Old Mutual Centre", "ZB Life Towers", "Herald House", "Harvest House"],
+      "scope": "scenes/zones/central_harare/civic_square/",
+      "notes": "V5 Core Done.",
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-03": {
-      "status": "MERGED",
-      "owner": "gemini-map-03",
-      "branch": "agent/gemini/MAP-03",
-      "scope": "scenes/zones/central_harare/frontages/",
-      "updated_utc": "2026-12-15T21:47:43Z",
-      "previous_owner": "hermes-03",
-      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map.",
-      "pr": "https://github.com/opfrags/no-way-home/pull/20"
-    },
-    "MAP-04": {
-      "status": "MERGED",
-      "owner": "gemini-map-04",
-      "branch": "agent/gemini/MAP-04",
+    "ZONE-00C": {
+      "status": "V5_CORE_DONE",
+      "ready_to_claim": false,
+      "ring": "RING_0",
+      "priority": "COMPLETE_POLISH_OPTIONAL",
+      "owner": "v5-core-merged",
+      "branch": "main",
+      "title": "First Street Mall, Eastgate Centre & Fourth Street Kombi Rank",
+      "districts": ["Harare CBD East / First Street"],
+      "landmarks": ["First Street Mall", "Eastgate Centre", "Eastgate Market", "Fourth Street Kombi Rank"],
       "scope": "scenes/zones/central_harare/eastgate_fourth_st/",
-      "updated_utc": "2026-12-15T21:47:43Z",
-      "previous_owner": "hermes-04",
-      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map.",
-      "pr": "https://github.com/opfrags/no-way-home/pull/21"
+      "notes": "V5 Core Done.",
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-05": {
-      "status": "MERGED",
-      "owner": "gemini-map-05",
-      "branch": "agent/gemini/MAP-05",
-      "scope": "scenes/zones/highlands_park/",
-      "updated_utc": "2026-12-15T21:47:43Z",
-      "previous_owner": "hermes-05",
-      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map.",
-      "pr": "https://github.com/opfrags/no-way-home/pull/22"
+    "ZONE-00D": {
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_0",
+      "priority": "HIGH",
+      "owner": null,
+      "branch": null,
+      "title": "CBD West / Kopje / Market Square / Speke Ave & Chinhoyi St",
+      "districts": ["CBD West", "Kopje", "Market Square"],
+      "landmarks": ["Harare Kopje", "Market Square Bus Terminus", "Speke Avenue", "Chinhoyi Street", "Kaguvi Street", "Rotten Row / Magistrates Court"],
+      "scope": "scenes/zones/central_harare/cbd_west_kopje/",
+      "enterable_targets": ["Chinhoyi Street commercial/hardware shop", "Market Square covered pavilion"],
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-06": {
-      "status": "MERGED",
-      "owner": "gemini-map-06",
-      "branch": "agent/gemini/MAP-06",
-      "scope": "scenes/zones/ridgeway/",
-      "updated_utc": "2026-12-15T21:47:43Z",
-      "previous_owner": "hermes-06",
-      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map.",
-      "pr": "https://github.com/opfrags/no-way-home/pull/23"
+    "ZONE-01": {
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_1",
+      "priority": "HIGH",
+      "owner": null,
+      "branch": null,
+      "title": "The Avenues",
+      "districts": ["The Avenues"],
+      "landmarks": ["Baines Avenue", "Josiah Chinamano Avenue", "Parirenyatwa Hospital", "Fife Avenue Shopping Centre", "Avenues Apartments"],
+      "scope": "scenes/zones/the_avenues/",
+      "enterable_targets": ["Fife Avenue Shopping Centre supermarket/arcade", "Parirenyatwa Hospital main reception lobby"],
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-07": {
-      "status": "MERGED",
-      "owner": "gemini-map-07",
-      "branch": "agent/gemini/MAP-07",
+    "ZONE-02": {
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_1",
+      "priority": "HIGH",
+      "owner": null,
+      "branch": null,
+      "title": "Milton Park & Belvedere",
+      "districts": ["Milton Park", "Belvedere"],
+      "landmarks": ["National Sports Stadium corridor", "Belvedere Technical Teachers College", "Bishop Gaul Avenue", "Belvedere Shops"],
+      "scope": "scenes/zones/milton_park_belvedere/",
+      "enterable_targets": ["Belvedere shopping parade store", "National Sports Stadium concourse hall"],
+      "updated_utc": "2026-12-16T21:50:00Z"
+    },
+    "ZONE-03": {
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_1",
+      "priority": "HIGH",
+      "owner": null,
+      "branch": null,
+      "title": "Eastlea & Braeside",
+      "districts": ["Eastlea", "Braeside"],
+      "landmarks": ["Samora Machel Ave East", "Robert Mugabe Road East", "Chapman Golf Club", "Braeside Shopping Centre"],
+      "scope": "scenes/zones/eastlea_braeside/",
+      "enterable_targets": ["Braeside Shopping Centre retail hall", "Chapman Golf Club clubhouse lobby"],
+      "updated_utc": "2026-12-16T21:50:00Z"
+    },
+    "ZONE-04": {
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_1",
+      "priority": "HIGH",
+      "owner": null,
+      "branch": null,
+      "title": "Mbare (Full Non-Filler Overhaul)",
+      "districts": ["Mbare"],
+      "landmarks": ["Mbare Musika", "Rufaro Stadium", "Matapi Flats", "Magaba Market"],
       "scope": "scenes/zones/mbare/",
-      "updated_utc": "2026-12-15T21:47:43Z",
-      "previous_owner": "hermes-07",
-      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map.",
-      "pr": "https://github.com/opfrags/no-way-home/pull/24"
+      "enterable_targets": ["Mbare Musika covered market hall", "Magaba Market trader warehouse", "Rufaro Stadium gatehouse"],
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-08": {
-      "status": "MERGED",
-      "owner": "gemini-map-08",
-      "branch": "agent/gemini/MAP-08",
-      "scope": "scenes/zones/westgate/",
-      "updated_utc": "2026-12-15T21:47:43Z",
-      "previous_owner": "hermes-08",
-      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map.",
-      "pr": "https://github.com/opfrags/no-way-home/pull/25"
-    },
-    "MAP-09": {
-      "status": "MERGED",
-      "owner": "gemini-map-09",
-      "branch": "agent/gemini/MAP-09",
-      "scope": "scenes/zones/borrowdale/",
-      "updated_utc": "2026-12-15T21:47:43Z",
-      "previous_owner": "hermes-09",
-      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map.",
-      "pr": "https://github.com/opfrags/no-way-home/pull/26"
-    },
-    "MAP-10": {
-      "status": "MERGED",
-      "owner": "gemini-map-10",
-      "branch": "agent/gemini/MAP-10",
-      "scope": "scripts/world/interiors/",
-      "updated_utc": "2026-12-15T21:47:43Z",
-      "previous_owner": "hermes-10",
-      "reclaimed_reason": "Owner unlocked stale Hermes locks (0 branches/PRs since 19:16 UTC) to complete Phase 1 Harare map.",
-      "pr": "https://github.com/opfrags/no-way-home/pull/27"
-    },
-    "MAP-11": {
-      "status": "MERGED",
-      "owner": "gemini",
-      "branch": "agent/gemini/MAP-11",
-      "pr": 1,
-      "scope": "scenes/world/environment/, scripts/world/environment/, docs/HARARE_REFERENCE_GUIDE.md",
-      "updated_utc": "2026-12-15T19:55:39Z"
-    },
-    "MAP-12": {
-      "status": "MERGED",
-      "owner": "gemini",
-      "branch": "agent/gemini/MAP-12",
-      "pr": 2,
-      "scope": "scenes/zones/avondale_mount_pleasant/, data/osm/avondale_mount_pleasant.json, HANDOFFS/gemini_map12.md",
-      "updated_utc": "2026-12-15T20:00:19Z"
-    },
-    "MAP-13": {
-      "status": "MERGED",
-      "owner": "gemini",
-      "branch": "agent/gemini/MAP-13",
-      "pr": 3,
-      "scope": "scenes/zones/greendale_msasa/, data/osm/greendale_msasa.json, HANDOFFS/gemini_map13.md",
-      "updated_utc": "2026-12-15T20:00:49Z"
-    },
-    "MAP-14": {
-      "status": "MERGED",
-      "owner": "gemini",
-      "branch": "agent/gemini/MAP-14",
-      "scope": "scenes/zones/waterfalls_airport_road/, data/osm/waterfalls_airport_road.json, assets/blender/waterfalls_airport_road/, HANDOFFS/gemini_map14.md",
-      "updated_utc": "2026-12-15T20:46:44Z",
-      "pr": 5
-    },
-    "MAP-15": {
-      "status": "MERGED",
-      "owner": "gemini-map15",
-      "branch": "agent/gemini/MAP-15",
-      "scope": "scenes/zones/belvedere_warren_park/, data/osm/belvedere_warren_park.json, assets/blender/belvedere_warren_park/, HANDOFFS/gemini_map15.md",
-      "updated_utc": "2026-12-15T21:05:00Z",
-      "pr": 7
-    },
-    "MAP-16": {
-      "status": "MERGED",
-      "owner": "gemini-map16",
-      "branch": "agent/gemini/MAP-16",
-      "scope": "scenes/zones/mabelreign_marlborough/, data/osm/mabelreign_marlborough.json, assets/blender/mabelreign_marlborough/, HANDOFFS/gemini_map16.md",
-      "updated_utc": "2026-12-15T21:07:00Z",
-      "pr": 9
-    },
-    "MAP-17": {
-      "status": "MERGED",
-      "owner": "gemini-map17",
-      "branch": "agent/gemini/MAP-17",
-      "scope": "scenes/zones/hatfield_cranborne/, data/osm/hatfield_cranborne.json, assets/blender/hatfield_cranborne/, HANDOFFS/gemini_map17.md",
-      "updated_utc": "2026-12-15T21:07:00Z",
-      "pr": 8
-    },
-    "MAP-18": {
-      "status": "MERGED",
-      "owner": "gemini-map18",
-      "branch": "agent/gemini/MAP-18",
-      "scope": "scenes/zones/highfield_glen_norah/, data/osm/highfield_glen_norah.json, assets/blender/highfield_glen_norah/, HANDOFFS/gemini_map18.md",
-      "updated_utc": "2026-12-15T21:14:30Z",
-      "pr": 13
-    },
-    "MAP-19": {
-      "status": "MERGED",
-      "owner": "gemini-map19",
-      "branch": "agent/gemini/MAP-19",
-      "scope": "scenes/zones/kuwadzana_dzivarasekwa/, data/osm/kuwadzana_dzivarasekwa.json, assets/blender/kuwadzana_dzivarasekwa/, HANDOFFS/gemini_map19.md",
-      "updated_utc": "2026-12-15T21:14:30Z",
-      "pr": 12
-    },
-    "MAP-20": {
-      "status": "MERGED",
-      "owner": "gemini-map20",
-      "branch": "agent/gemini/MAP-20",
-      "scope": "scenes/zones/chisipite_glen_lorne/, data/osm/chisipite_glen_lorne.json, assets/blender/chisipite_glen_lorne/, HANDOFFS/gemini_map20.md",
-      "updated_utc": "2026-12-15T21:14:30Z",
-      "pr": 14
-    },
-    "MAP-21": {
-      "status": "MERGED",
-      "owner": "gemini-map21",
-      "branch": "agent/gemini/MAP-21",
-      "scope": "scenes/zones/budiriro_glen_view/, data/osm/budiriro_glen_view.json, assets/blender/budiriro_glen_view/, HANDOFFS/gemini_map21.md",
-      "updated_utc": "2026-12-15T21:14:30Z",
-      "pr": 11
-    },
-    "MAP-22": {
-      "status": "MERGED",
-      "owner": "gemini-map22",
-      "branch": "agent/gemini/MAP-22",
-      "scope": "scenes/zones/mabvuku_tafara_epworth/, data/osm/mabvuku_tafara_epworth.json, assets/blender/mabvuku_tafara_epworth/, HANDOFFS/gemini_map22.md",
-      "updated_utc": "2026-12-15T21:14:30Z",
-      "pr": 10
-    },
-    "MAP-23": {
-      "status": "MERGED",
-      "owner": "gemini-map23",
-      "branch": "agent/gemini/MAP-23",
-      "scope": "scenes/zones/southerton_workington/, data/osm/southerton_workington.json, assets/blender/southerton_workington/, HANDOFFS/gemini_map23.md",
-      "updated_utc": "2026-12-15T21:21:30Z",
-      "pr": 16
-    },
-    "MAP-24": {
-      "status": "MERGED",
-      "owner": "gemini-map24",
-      "branch": "agent/gemini/MAP-24",
-      "scope": "scenes/zones/eastlea_milton_park/, data/osm/eastlea_milton_park.json, assets/blender/eastlea_milton_park/, HANDOFFS/gemini_map24.md",
-      "updated_utc": "2026-12-15T21:21:30Z",
-      "pr": 17
-    },
-    "MAP-25": {
-      "status": "MERGED",
-      "owner": "gemini-map25",
-      "branch": "agent/gemini/MAP-25",
-      "scope": "scenes/zones/vainona_pomona/, data/osm/vainona_pomona.json, assets/blender/vainona_pomona/, HANDOFFS/gemini_map25.md",
-      "updated_utc": "2026-12-15T21:21:30Z",
-      "pr": 15
-    },
-    "MAP-26": {
-      "status": "MERGED",
-      "owner": "gemini-map26",
-      "branch": "agent/gemini/MAP-26",
-      "scope": "assets/blender/avondale_mount_pleasant/, assets/blender/greendale_msasa/, scenes/zones/avondale_mount_pleasant/avondale_mount_pleasant_dressing.gd, scenes/zones/greendale_msasa/greendale_msasa_dressing.gd, scripts/world/environment/harare_full_map_manifest.gd, docs/HARARE_MAP_COMPLETION_INDEX.md, HANDOFFS/gemini_map26.md",
-      "updated_utc": "2026-12-15T21:21:30Z",
-      "pr": 18
-    },
-    "MAP-27": {
-      "status": "MERGED",
-      "owner": "toji",
-      "branch": "agent/toji/MAP-RUNTIME-REVIEW",
-      "scope": "scripts/map/ and district runtime; tests stay intact.",
-      "updated_utc": "2026-12-16T09:04:00Z",
-      "pr": "https://github.com/opfrags/no-way-home/pull/30",
-      "note": "Owner approved merging PR #30 while deferring the real entrance checks to issue #41.",
-      "merge_commit": "bf229f0e3f3499741c14cc284b02d1c3f4c1ae81"
-    },
-    "MAP-28": {
-      "status": "LOCKED_INCOMPLETE",
-      "owner": "toji",
-      "branch": "agent/toji/MAP-28",
-      "scope": "District-owned entrance evidence and scenes; use the existing doorway contract.",
-      "updated_utc": "2026-12-16T09:04:00Z",
-      "depends_on": "Merged PR #30 runtime repair",
-      "merge_gate": "Required for Phase 1 sign-off. One-time exception applied to PR #30 only.",
-      "checkpoint": "f1f73471fb94589ad2b30a763db3a6cda98b9679",
-      "note": "Eight real district entrance checks remain. Keep the distributed scopes and existing evidence.",
-      "issue": "https://github.com/opfrags/no-way-home/issues/41"
-    },
-    "MAP-29": {
-      "status": "CLAIMED",
-      "owner": "toji",
-      "branch": "agent/toji/MAP-29",
-      "scope": "Source registry, coordinate/height compatibility, isolated terrain integration.",
-      "updated_utc": "2026-12-16T07:51:30Z"
-    },
-    "MAP-30": {
-      "status": "CLAIMED",
-      "owner": "gemini",
-      "branch": "agent/gemini/MAP-30",
-      "scope": "Original Blender sources, optimized GLB candidates and exact placement checks.",
-      "updated_utc": "2026-12-16T08:08:17Z",
-      "note": "Draft PR #32 active (44-site comparison, placement verifier, GLB texture optimizer). Optimizing priority landmark GLB candidates without unapproved main overwrites.",
-      "pr": "https://github.com/opfrags/no-way-home/pull/32"
-    },
-    "MAP-31": {
-      "status": "CLAIMED",
-      "owner": "map_terrain",
-      "branch": "agent/map_terrain/MAP-31",
-      "scope": "terrain only; use the documented alignment and EGM2008 elevations. Stage single coherent Central/Highlands/Ridgeway intake with a safe default and no doubled ground colliders. Prove seams and fallback.",
-      "updated_utc": "2026-12-16T07:53:59Z",
-      "depends_on": "MAP-29 alignment; integrate in a common candidate without touching main"
-    },
-    "MAP-32": {
-      "status": "CLAIMED",
-      "owner": "map_roads",
-      "branch": "agent/map_roads/MAP-32",
-      "scope": "road sample paths only; identify the seven Highlands outliers without inventing connector geometry. Produce reversible grade-following road data and explicit bridge/width holds.",
-      "updated_utc": "2026-12-16T07:53:59Z",
-      "depends_on": "MAP-29 alignment; integrate in a common candidate without touching main"
-    },
-    "MAP-33": {
-      "status": "CLAIMED",
-      "owner": "map_buildings",
-      "branch": "agent/map_buildings/MAP-33",
-      "scope": "building-site placement only; match stable public source IDs with exact evidence, preserve footprints, and stage elevation-ready replacements or holds. No unverified real interiors.",
-      "updated_utc": "2026-12-16T07:53:59Z",
-      "depends_on": "MAP-29 alignment; integrate in a common candidate without touching main"
-    },
-    "MAP-34": {
-      "status": "CLAIMED",
-      "owner": "entry_east",
-      "branch": "agent/entry_east/MAP-34",
-      "scope": "Three district entrance failures; first verify true site ID, existing fixture, visible approach and documented public threshold. Stage only evidence-backed routes. No speculative or private residences.",
-      "updated_utc": "2026-12-16T08:03:17Z",
-      "depends_on": "MAP-28 parent acceptance; draft PR #30 stays held"
-    },
-    "MAP-35": {
-      "status": "CLAIMED",
-      "owner": "entry_central",
-      "branch": "agent/entry_central/MAP-35",
-      "scope": "Three district entrance failures; distinguish Eastgate Centre/Market, street/garden non-buildings, and real verified visitor thresholds. No security, restricted areas or bypasses.",
-      "updated_utc": "2026-12-16T08:03:17Z",
-      "depends_on": "MAP-28 parent acceptance; draft PR #30 stays held"
-    },
-    "MAP-36": {
-      "status": "CLAIMED",
-      "owner": "entry_west",
-      "branch": "agent/entry_west/MAP-36",
-      "scope": "Two district entrance failures; distinguish the rebuilt market and named mall footprints. Verify useable door under solo/co-op when evidence is sufficient.",
-      "updated_utc": "2026-12-16T08:03:17Z",
-      "depends_on": "MAP-28 parent acceptance; draft PR #30 stays held"
-    },
-    "MAP-37": {
-      "status": "CLAIMED",
-      "owner": "gemini-qa",
-      "branch": "agent/gemini-qa/MAP-37",
-      "scope": "Independently rerun complete Godot 4.3 baseline and candidates, maintain a compact stdout/error report, verify no skipped or falsely passing tests. No shared code or suppressing assertions.",
-      "updated_utc": "2026-12-16T08:08:17Z",
-      "note": "Independent cold Godot 4.3 smoke validation of main baseline and candidate PR #30 with full stdout/error audit."
-    },
-    "MAP-38": {
-      "status": "CLAIMED",
-      "owner": "gemini-legal",
-      "branch": "agent/gemini-legal/MAP-38",
-      "scope": "Pin public DSM/OSM licensing, required notices and provenance recipes for reproducible GitHub distribution. No data upload before root checks.",
-      "updated_utc": "2026-12-16T08:08:17Z",
-      "note": "Public DSM (Copernicus/SRTM/EGM2008) and OSM ODbL licensing, attribution notices, and reproducible provenance recipes; zero data uploads."
-    },
-    "MAP-39": {
-      "status": "CLAIMED",
-      "owner": "gemini-gis",
-      "branch": "agent/gemini-gis/MAP-39",
-      "scope": "Compare official public source coverage against GitHub district extents, record missing spans and map source IDs without publishing positions of sensitive or private entrances. No overlapping runtime or site geometry edits.",
-      "updated_utc": "2026-12-16T08:08:17Z",
-      "note": "Independent real-Harare coverage audit comparing official public OSM/district extents against all 20 GitHub district JSONs; no sensitive/private entrance coordinates or runtime edits."
-    },
-    "MAP-40": {
-      "status": "CLAIMED",
-      "owner": "toji",
-      "branch": "agent/toji/MAP-40",
-      "scope": "Audit the entire Greater Harare envelope against authoritative municipal/metro references, including all named gaps and fringe connectors. Pin source/date and rasterize a 200 m inclusion grid at the existing Harare origin. Assign every intersecting cell exactly one owner, including parks, water, industrial land and gaps with no named suburb. Record edge polygons and unresolved boundary discrepancies; leave no in-scope unassigned or silently excluded cell.",
-      "updated_utc": "2026-12-16T09:20:12Z",
-      "title": "Freeze the whole-map boundary and publish the cell ownership ledger",
-      "depends_on": [
-        "MAP-39"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "note": "Owner-assigned first build wave. Keep local authoring in an isolated zone worktree; do not edit shared files or publish production placement before cell ownership is approved."
-    },
-    "MAP-41": {
+    "ZONE-05": {
       "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_1",
+      "priority": "HIGH",
       "owner": null,
       "branch": null,
-      "scope": "Extend existing MAP-29/MAP-31/MAP-32/MAP-33 work in one intake pipeline; consume MAP-38/39 provenance work. Use the existing coordinate and elevation contract, stable feature type/ID/version, valid clipping, source permissions and metrics. Keep water/park topology and source gaps visible. Never turn a synthetic stub into a source-backed claim.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build reproducible source-based terrain, road and footprint intake",
-      "depends_on": [
-        "MAP-38",
-        "MAP-40"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md"
+      "title": "Southerton, Workington & Graniteside",
+      "districts": ["Southerton", "Workington", "Graniteside"],
+      "landmarks": ["Industrial Warehouses", "NRZ Rail Yards", "Simon Mazorodze Road", "Seke Road"],
+      "scope": "scenes/zones/southerton_workington_graniteside/",
+      "enterable_targets": ["Workington logistics warehouse", "Graniteside hardware/auto depot"],
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-42": {
+    "ZONE-06": {
       "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_2",
+      "priority": "MEDIUM",
       "owner": null,
       "branch": null,
-      "scope": "Implement only shared streaming/ownership; district owners stay out of shared files. Use stable cell/feature ownership, eliminate doubled collision and geometry at intersections, coordinate both directions of every actual boundary crossing, verify no holes or jumps, and prove native solo plus two-player traversal.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Integrate city streaming, seams and shared feature ownership",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md"
+      "title": "Avondale & Strathaven",
+      "districts": ["Avondale", "Strathaven"],
+      "landmarks": ["Avondale Shopping Centre", "Reps Theatre", "King George Road", "Strathaven Shopping Centre"],
+      "scope": "scenes/zones/avondale_strathaven/",
+      "enterable_targets": ["Avondale Shopping Centre retail hall", "Reps Theatre foyer"],
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-43": {
-      "status": "CLAIMED",
-      "owner": "gemini-art",
-      "branch": "agent/gemini-art/MAP-43",
-      "scope": "Publish a reusable real-reference/native-render checklist and a scene-ready material/LOD convention. Review street-level realism, public interiors where evidence permits, and use MAP-28/#41 for the eight existing entrance blockers rather than duplicating them. Keep private/restricted details out; do not claim guessed interiors or unapproved assets.",
-      "updated_utc": "2026-12-16T09:32:30Z",
-      "title": "Set the zone-wide Blender and public-building acceptance pack",
-      "depends_on": [
-        "MAP-30",
-        "MAP-28"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "note": "Parallel whole-map build wave. Isolated zone worktree; no shared runtime edits; author-side Godot 4.3 look-alike review required before submission."
-    },
-    "MAP-44": {
-      "status": "CLAIMED",
-      "owner": "gemini-borrowdale",
-      "branch": "agent/gemini-borrowdale/MAP-44",
-      "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Vainona, Greystone Park and Borrowdale Brooke. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:32:30Z",
-      "title": "Build Borrowdale / Sam Levy\u2019s Village",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "borrowdale",
-      "note": "Parallel whole-map build wave. Isolated zone worktree; no shared runtime edits; author-side Godot 4.3 look-alike review required before submission."
-    },
-    "MAP-45": {
-      "status": "CLAIMED",
-      "owner": "map_buildings",
-      "branch": "agent/map_buildings/MAP-45",
-      "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Central Core/Frontages/Eastgate, Mbare and Eastlea. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:20:12Z",
-      "title": "Build Central Harare CBD Core",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "cbd_core",
-      "note": "Owner-assigned first build wave. Keep local authoring in an isolated zone worktree; do not edit shared files or publish production placement before cell ownership is approved."
-    },
-    "MAP-46": {
-      "status": "CLAIMED",
-      "owner": "gemini-cbd-frontages",
-      "branch": "agent/gemini-cbd-frontages/MAP-46",
-      "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with First Street, CBD Core and Eastlea/Milton Park. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:32:30Z",
-      "title": "Build Central Harare / First Street Frontages",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "cbd_frontages",
-      "note": "Parallel whole-map build wave. Isolated zone worktree; no shared runtime edits; author-side Godot 4.3 look-alike review required before submission."
-    },
-    "MAP-47": {
-      "status": "CLAIMED",
-      "owner": "gemini-eastgate",
-      "branch": "agent/gemini-eastgate/MAP-47",
-      "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with CBD Core, Eastlea and Mbare. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:32:30Z",
-      "title": "Build Eastgate / Fourth Street",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "eastgate_fourth",
-      "note": "Parallel whole-map build wave. Isolated zone worktree; no shared runtime edits; author-side Godot 4.3 look-alike review required before submission."
-    },
-    "MAP-48": {
-      "status": "CLAIMED",
-      "owner": "entry_east",
-      "branch": "agent/entry_east/MAP-48",
-      "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Ridgeway, Eastlea and Chisipite. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:20:12Z",
-      "title": "Build Highlands Park",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "highlands_park",
-      "note": "Owner-assigned first build wave. Keep local authoring in an isolated zone worktree; do not edit shared files or publish production placement before cell ownership is approved."
-    },
-    "MAP-49": {
-      "status": "CLAIMED",
-      "owner": "entry_central",
-      "branch": "agent/entry_central/MAP-49",
-      "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with CBD, Southerton and Sunningdale. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:20:12Z",
-      "title": "Build Mbare / Musika",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "mbare",
-      "note": "Owner-assigned first build wave. Keep local authoring in an isolated zone worktree; do not edit shared files or publish production placement before cell ownership is approved."
-    },
-    "MAP-50": {
-      "status": "CLAIMED",
-      "owner": "gemini-ridgeway",
-      "branch": "agent/gemini-ridgeway/MAP-50",
-      "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Highlands Park and Chisipite/Glen Lorne. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:32:30Z",
-      "title": "Build Ridgeway",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "ridgeway",
-      "note": "Parallel whole-map build wave. Isolated zone worktree; no shared runtime edits; author-side Godot 4.3 look-alike review required before submission."
-    },
-    "MAP-51": {
-      "status": "CLAIMED",
-      "owner": "entry_west",
-      "branch": "agent/entry_west/MAP-51",
-      "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Bluff Hill, Mount Hampden and Mabelreign. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:20:12Z",
-      "title": "Build Westgate",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "westgate",
-      "note": "Owner-assigned first build wave. Keep local authoring in an isolated zone worktree; do not edit shared files or publish production placement before cell ownership is approved."
-    },
-    "MAP-52": {
-      "status": "CLAIMED",
-      "owner": "gemini-avondale",
-      "branch": "agent/gemini-avondale/MAP-52",
-      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with CBD fringe, Marlborough and Vainona. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:32:30Z",
-      "title": "Build Avondale / Mount Pleasant / Alexandra Park",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "avondale_mount_pleasant",
-      "note": "Parallel whole-map build wave. Isolated zone worktree; no shared runtime edits; author-side Godot 4.3 look-alike review required before submission."
-    },
-    "MAP-53": {
-      "status": "CLAIMED",
-      "owner": "gemini-belvedere",
-      "branch": "agent/gemini-belvedere/MAP-53",
-      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Eastlea/Milton Park, Westlea and Kambuzuma. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Belvedere / Warren Park / Westlea",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "belvedere_warren_park",
-      "claimed_at": "2026-12-16T09:56:00Z"
-    },
-    "MAP-54": {
-      "status": "CLAIMED",
-      "owner": "gemini-budiriro",
-      "branch": "agent/gemini-budiriro/MAP-54",
-      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Mufakose and Highfield/Glen Norah. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Budiriro / Glen View",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "budiriro_glen_view",
-      "claimed_at": "2026-12-16T09:56:00Z"
-    },
-    "MAP-55": {
-      "status": "CLAIMED",
-      "owner": "gemini-chisipite",
-      "branch": "agent/gemini-chisipite/MAP-55",
-      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Ridgeway, Highlands and Greystone Park. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Chisipite / Glen Lorne",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "chisipite_glen_lorne",
-      "claimed_at": "2026-12-16T09:56:00Z"
-    },
-    "MAP-56": {
-      "status": "CLAIMED",
-      "owner": "gemini-eastlea",
-      "branch": "agent/gemini-eastlea/MAP-56",
-      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Central Core, Belvedere and Highlands. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Eastlea / Milton Park",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "eastlea_milton_park",
-      "claimed_at": "2026-12-16T09:56:00Z"
-    },
-    "MAP-57": {
-      "status": "CLAIMED",
-      "owner": "gemini-greendale",
-      "branch": "agent/gemini-greendale/MAP-57",
-      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Eastlea, Highlands and Mabvuku. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Greendale / Msasa",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "greendale_msasa",
-      "claimed_at": "2026-12-16T09:56:00Z"
-    },
-    "MAP-58": {
-      "status": "CLAIMED",
-      "owner": "gemini-hatfield",
-      "branch": "agent/gemini-hatfield/MAP-58",
-      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Arcadia, Sunningdale and Waterfalls. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Hatfield / Cranborne / Braeside",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "hatfield_cranborne",
-      "claimed_at": "2026-12-16T09:56:00Z"
-    },
-    "MAP-59": {
-      "status": "CLAIMED",
-      "owner": "gemini-highfield",
-      "branch": "agent/gemini-highfield/MAP-59",
-      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Mbare, Southerton and Glen View. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Highfield / Glen Norah",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "highfield_glen_norah",
-      "claimed_at": "2026-12-16T09:56:00Z"
-    },
-    "MAP-60": {
-      "status": "CLAIMED",
-      "owner": "map_roads",
-      "branch": "agent/map_roads/MAP-60",
-      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Mufakose, Warren Park and Westgate. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:20:12Z",
-      "title": "Build Kuwadzana / Dzivarasekwa / Marimba",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "kuwadzana_dzivarasekwa",
-      "note": "Owner-assigned first build wave. Keep local authoring in an isolated zone worktree; do not edit shared files or publish production placement before cell ownership is approved."
-    },
-    "MAP-61": {
+    "ZONE-07": {
       "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_2",
+      "priority": "MEDIUM",
       "owner": null,
       "branch": null,
-      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Avondale, Westgate and Bluff Hill. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Mabelreign / Marlborough / Emerald Hill",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "mabelreign_marlborough"
+      "title": "Mount Pleasant, Alexandra Park & Gunhill",
+      "districts": ["Mount Pleasant", "Alexandra Park", "Gunhill"],
+      "landmarks": ["University of Zimbabwe Campus", "Arundel Village", "Borrowdale Road", "Bond Street Shops"],
+      "scope": "scenes/zones/mount_pleasant_alex_gunhill/",
+      "enterable_targets": ["Arundel Village market/cafe hall", "UZ Great Hall / Library foyer"],
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-62": {
+    "ZONE-08": {
       "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_2",
+      "priority": "MEDIUM",
       "owner": null,
       "branch": null,
-      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Msasa, Highlands fringe and Airport Road. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Mabvuku / Tafara / Epworth",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "mabvuku_tafara_epworth"
+      "title": "Newlands, Highlands & Ridgeway",
+      "districts": ["Newlands", "Highlands", "Ridgeway"],
+      "landmarks": ["Newlands Shopping Centre", "Enterprise Road", "Highlands Park Mall", "Ridgeway Residential Compounds"],
+      "scope": "scenes/zones/newlands_highlands_ridgeway/",
+      "enterable_targets": ["Highlands Park Pick n Pay / retail gallery", "Newlands Shopping Centre anchor store"],
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-63": {
+    "ZONE-09": {
       "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_2",
+      "priority": "MEDIUM",
       "owner": null,
       "branch": null,
-      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Mbare, Rugare and Highfield. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Southerton / Workington / Lochinvar",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "southerton_workington"
+      "title": "Greendale & Msasa",
+      "districts": ["Greendale", "Msasa"],
+      "landmarks": ["Kamfinsa Shopping Centre", "Msasa Industrial Park", "Mutare Road"],
+      "scope": "scenes/zones/greendale_msasa/",
+      "enterable_targets": ["Kamfinsa Shopping Centre retail store", "Msasa industrial showroom/warehouse"],
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-64": {
+    "ZONE-10": {
       "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_2",
+      "priority": "MEDIUM",
       "owner": null,
       "branch": null,
-      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Mount Pleasant, Borrowdale and Greystone Park. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Vainona / Pomona / Groombridge",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "vainona_pomona"
+      "title": "Cranborne, Hatfield & Airport Road",
+      "districts": ["Cranborne", "Hatfield", "Airport Road"],
+      "landmarks": ["Seke Road", "Joshua Nkomo Expressway", "RGM International Airport Approach", "Hatfield Shopping Centre"],
+      "scope": "scenes/zones/cranborne_hatfield_airport/",
+      "enterable_targets": ["Hatfield Shopping Centre supermarket", "Airport Road service station shop"],
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-65": {
+    "ZONE-11": {
       "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_2",
+      "priority": "MEDIUM",
       "owner": null,
       "branch": null,
-      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Hatfield, Highfield and the Chitungwiza corridor. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Waterfalls / Airport Road / Parktown",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "waterfalls_airport_road"
+      "title": "Arcadia, Sunningdale & Waterfalls",
+      "districts": ["Arcadia", "Sunningdale", "Waterfalls"],
+      "landmarks": ["Simon Mazorodze Road South", "Parktown Shopping Centre", "Mukuvisi Woodlands"],
+      "scope": "scenes/zones/arcadia_sunningdale_waterfalls/",
+      "enterable_targets": ["Parktown Shopping Centre anchor store", "Mukuvisi Woodlands visitor centre"],
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-66": {
+    "ZONE-12": {
       "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_2",
+      "priority": "MEDIUM",
       "owner": null,
       "branch": null,
-      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Waterfalls, Hatfield and the documented outer metro boundary. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Chitungwiza Corridor",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "chitungwiza_corridor"
+      "title": "Highfield & Glen Norah",
+      "districts": ["Highfield", "Glen Norah"],
+      "landmarks": ["Machipisa Shopping Centre", "Gwanzura Stadium", "Highfield Historic Blocks", "Glen Norah Commercial Nodes"],
+      "scope": "scenes/zones/highfield_glen_norah/",
+      "enterable_targets": ["Machipisa Shopping Centre retail arcade", "Highfield general dealer interior"],
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-67": {
+    "ZONE-13": {
       "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_3",
+      "priority": "STANDARD",
       "owner": null,
       "branch": null,
-      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Borrowdale, Greystone Park and northeastern edge. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Borrowdale Brooke",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "borrowdale_brooke"
+      "title": "Borrowdale & Sam Levy's Village",
+      "districts": ["Borrowdale"],
+      "landmarks": ["Sam Levy's Village Clock Tower", "Borrowdale Racecourse", "Borrowdale Road"],
+      "scope": "scenes/zones/borrowdale_sam_levys/",
+      "enterable_targets": ["Sam Levy's Village anchor store/cafe", "Borrowdale Racecourse grandstand foyer"],
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-68": {
+    "ZONE-14": {
       "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_3",
+      "priority": "STANDARD",
       "owner": null,
       "branch": null,
-      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Borrowdale, Borrowdale Brooke and Glen Lorne. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Greystone Park",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "greystone_park"
+      "title": "Borrowdale Brooke, Vainona & Pomona",
+      "districts": ["Borrowdale Brooke", "Vainona", "Pomona"],
+      "landmarks": ["Pomona Barracks & Market", "Borrowdale Brooke Golf Estate", "Vainona Shops"],
+      "scope": "scenes/zones/borrowdale_brooke_vainona_pomona/",
+      "enterable_targets": ["Pomona Market retail warehouse", "Borrowdale Brooke clubhouse/gatehouse shop"],
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-69": {
+    "ZONE-15": {
       "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_3",
+      "priority": "STANDARD",
       "owner": null,
       "branch": null,
-      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Mbare, Hatfield and Arcadia. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Sunningdale",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "sunningdale"
+      "title": "Chisipite & Glen Lorne",
+      "districts": ["Chisipite", "Glen Lorne", "Greystone Park"],
+      "landmarks": ["Chisipite Shopping Centre", "Enterprise Road Hills", "Glen Lorne Hillside Estates"],
+      "scope": "scenes/zones/chisipite_glen_lorne/",
+      "enterable_targets": ["Chisipite Shopping Centre supermarket", "Chisipite boutique cafe"],
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-70": {
+    "ZONE-16": {
       "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_3",
+      "priority": "STANDARD",
       "owner": null,
       "branch": null,
-      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with CBD fringe, Sunningdale and Braeside. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Arcadia",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "arcadia"
+      "title": "Mabelreign, Marlborough & Bluff Hill",
+      "districts": ["Mabelreign", "Marlborough", "Bluff Hill"],
+      "landmarks": ["Mabelreign Shopping Centre (Stortford Parade)", "Marlborough Civic Centre", "Westgate Approach"],
+      "scope": "scenes/zones/mabelreign_marlborough_bluff_hill/",
+      "enterable_targets": ["Mabelreign Stortford Parade retail shop", "Bluff Hill commercial showroom"],
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-71": {
+    "ZONE-17": {
       "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_3",
+      "priority": "STANDARD",
       "owner": null,
       "branch": null,
-      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Southerton, Workington and Kambuzuma. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Rugare",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "rugare"
+      "title": "Westgate & Mount Hampden",
+      "districts": ["Westgate", "Mount Hampden"],
+      "landmarks": ["Westgate Mall Fountain Court", "New Parliament of Zimbabwe at Mount Hampden", "Lomagundi Road"],
+      "scope": "scenes/zones/westgate_mount_hampden/",
+      "enterable_targets": ["Westgate Mall Fountain Court atrium & anchor shop", "New Parliament visitor pavilion"],
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-72": {
+    "ZONE-18": {
       "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_3",
+      "priority": "STANDARD",
       "owner": null,
       "branch": null,
-      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Warren Park, Rugare and Mufakose. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Kambuzuma",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "kambuzuma"
+      "title": "Warren Park, Kambuzuma & Rugare",
+      "districts": ["Warren Park", "Kambuzuma", "Rugare", "Westlea"],
+      "landmarks": ["Bulawayo Road", "Kirkman Road", "Warren Park 1 Shopping Centre", "Kambuzuma Sections"],
+      "scope": "scenes/zones/warren_park_kambuzuma_rugare/",
+      "enterable_targets": ["Warren Park 1 Shopping Centre supermarket", "Kambuzuma community retail shop"],
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-73": {
+    "ZONE-19": {
       "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_3",
+      "priority": "STANDARD",
       "owner": null,
       "branch": null,
-      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Kambuzuma, Kuwadzana and Budiriro. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Mufakose",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "mufakose"
+      "title": "Kuwadzana & Dzivarasekwa",
+      "districts": ["Kuwadzana", "Dzivarasekwa", "Marimba"],
+      "landmarks": ["Bulawayo Road West", "Kuwadzana 2 Shopping Centre", "Kuwadzana 4 Shopping Centre", "Dzivarasekwa Commercial Strip"],
+      "scope": "scenes/zones/kuwadzana_dzivarasekwa/",
+      "enterable_targets": ["Kuwadzana 2 Shopping Centre retail store", "Bulawayo Road service station shop"],
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-74": {
-      "status": "CLAIMED",
-      "owner": "map_terrain",
-      "branch": "agent/map_terrain/MAP-74",
-      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Westgate, Mabelreign and Mount Hampden corridor. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:20:12Z",
-      "title": "Build Bluff Hill",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "bluff_hill",
-      "note": "Owner-assigned first build wave. Keep local authoring in an isolated zone worktree; do not edit shared files or publish production placement before cell ownership is approved."
-    },
-    "MAP-75": {
+    "ZONE-20": {
       "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_3",
+      "priority": "STANDARD",
       "owner": null,
       "branch": null,
-      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Highlands fringe and northern inner-city approaches. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Gunhill",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "gunhill"
+      "title": "Budiriro, Glen View & Mufakose",
+      "districts": ["Budiriro", "Glen View", "Mufakose"],
+      "landmarks": ["Patrenda Way", "Glen View 8 Furniture Complex", "Willowvale Road", "Budiriro & Mufakose Centres"],
+      "scope": "scenes/zones/budiriro_glen_view_mufakose/",
+      "enterable_targets": ["Glen View 8 furniture showroom/workshop", "Budiriro 1 main supermarket"],
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-76": {
+    "ZONE-21": {
       "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_3",
+      "priority": "STANDARD",
       "owner": null,
       "branch": null,
-      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Westgate, Bluff Hill and confirmed metropolitan edge. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Mount Hampden",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-43"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "mount_hampden"
+      "title": "Mabvuku, Tafara & Epworth",
+      "districts": ["Mabvuku", "Tafara", "Epworth"],
+      "landmarks": ["Mutare Road East", "Balancing Rocks Epworth", "Mabvuku & Tafara Shopping Centres"],
+      "scope": "scenes/zones/mabvuku_tafara_epworth/",
+      "enterable_targets": ["Mabvuku Shopping Centre general dealer", "Epworth Balancing Rocks visitor kiosk"],
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-77": {
+    "ZONE-22": {
       "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "RING_3",
+      "priority": "STANDARD",
       "owner": null,
       "branch": null,
-      "scope": "Test the assembled city against the complete MAP-40 cell ledger, not a list of showcases. Require zero unassigned in-scope cells, zero duplicate feature/ground ownership, connected mapped routes, complete zone handoffs, approved visuals, and all outstanding public entrance and traversal acceptance. Report unknowns explicitly and keep Phase 2 locked until owner sign-off.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Prove full map coverage and submit Phase 1 for sign-off",
-      "depends_on": [
-        "MAP-28",
-        "MAP-42",
-        "MAP-43",
-        "MAP-44",
-        "MAP-45",
-        "MAP-46",
-        "MAP-47",
-        "MAP-48",
-        "MAP-49",
-        "MAP-50",
-        "MAP-51",
-        "MAP-52",
-        "MAP-53",
-        "MAP-54",
-        "MAP-55",
-        "MAP-56",
-        "MAP-57",
-        "MAP-58",
-        "MAP-59",
-        "MAP-60",
-        "MAP-61",
-        "MAP-62",
-        "MAP-63",
-        "MAP-64",
-        "MAP-65",
-        "MAP-66",
-        "MAP-67",
-        "MAP-68",
-        "MAP-69",
-        "MAP-70",
-        "MAP-71",
-        "MAP-72",
-        "MAP-73",
-        "MAP-74",
-        "MAP-75",
-        "MAP-76",
-        "MAP-78"
-      ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md"
+      "title": "Chitungwiza Corridor",
+      "districts": ["Chitungwiza", "Makoni", "St Mary's", "Zengeza", "Seke"],
+      "landmarks": ["Seke Road South", "Makoni Shopping Centre", "St Mary's (Chigovanyika)", "Zengeza 2 & 4"],
+      "scope": "scenes/zones/chitungwiza_corridor/",
+      "enterable_targets": ["Makoni Shopping Centre retail hall", "Chigovanyika market building"],
+      "updated_utc": "2026-12-16T21:50:00Z"
     },
-    "MAP-78": {
-      "status": "CLAIMED",
-      "owner": "toji",
-      "branch": "agent/toji/MAP-78",
-      "scope": "Assemble one opt-in playable Godot world scene using the existing player, HUD, manifest, and measured terrain. Own only the assembly entry point and preview wiring. Start with Central, Highlands Park and Ridgeway; integrate the remaining finished zones and genuine terrain as evidence arrives. Do not change default launch, claim district art, substitute artificial connections or duplicate MAP-42 shared seam/streaming implementation.",
-      "updated_utc": "2026-12-16T09:36:12Z",
-      "title": "Assemble the whole terrain map inside the playable Godot game",
-      "depends_on": [
-        "MAP-40",
-        "MAP-41",
-        "MAP-42"
-      ],
-      "handoff": "docs/MAP78_PLAYABLE_MAP_ASSEMBLY.md",
-      "note": "Owner requested start immediately. The opt-in pilot can be tested now; global release remains blocked by coverage and verification."
+    "GAME-01": {
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "GAMEPLAY",
+      "priority": "HIGH",
+      "owner": null,
+      "branch": null,
+      "title": "Mission 01 Polish & Cutscene/Dialogue ('Samora Machel Drop' — RBZ -> Joina City -> Africa Unity Square)",
+      "scope": "scripts/missions/mission_01/",
+      "dependencies": ["ZONE-00A", "ZONE-00B"],
+      "summary": "Polish Mission 01 state machine, cutscenes, dialogue/subtitles, objective markers, and V5AnimationDriver acting.",
+      "updated_utc": "2026-12-16T21:50:00Z"
+    },
+    "GAME-02": {
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "GAMEPLAY",
+      "priority": "HIGH",
+      "owner": null,
+      "branch": null,
+      "title": "Mission 02 ('Mbare Musika Hustle' — Drive from CBD to Mbare, ZRP chase, enterable market)",
+      "scope": "scripts/missions/mission_02/",
+      "dependencies": ["ZONE-00A", "ZONE-04", "GAME-03"],
+      "summary": "Build Mission 02 driving sequence from CBD to Mbare, ZRP chase escalation, and enterable Mbare Musika market objective.",
+      "updated_utc": "2026-12-16T21:50:00Z"
+    },
+    "GAME-03": {
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "GAMEPLAY",
+      "priority": "HIGH",
+      "owner": null,
+      "branch": null,
+      "title": "Full Vehicle Physics, Traffic AI & ZRP Heat Pursuit Integration",
+      "scope": "scripts/vehicles/",
+      "dependencies": ["ZONE-00A"],
+      "summary": "Implement drivable Zimbabwe vehicle physics, V5AnimationDriver enter/exit animations, Harare traffic AI (kombis, ZUPCO, taxis, sedans), and ZRP heat pursuit.",
+      "updated_utc": "2026-12-16T21:50:00Z"
+    },
+    "GAME-04": {
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "ring": "GAMEPLAY",
+      "priority": "HIGH",
+      "owner": null,
+      "branch": null,
+      "title": "Soundscape & Harare Audio (Kombi horns, CBD street ambience, footsteps, radio)",
+      "scope": "assets/audio/",
+      "dependencies": [],
+      "summary": "Implement spatialized Harare ambience, kombi horns, diesel bus/traffic audio, surface-aware footsteps, and CC0/licensed in-car radio hooks.",
+      "updated_utc": "2026-12-16T21:50:00Z"
     }
   },
-  "runtime_audit": {
-    "godot": "4.3 stable",
-    "baseline": "0075f95e2442e0bfaf0862281bbe04504bb1d798",
-    "baseline_core": {
-      "checks": 38,
-      "failures": 0
-    },
-    "baseline_district": {
-      "checks": 135,
-      "failures": 63
-    },
-    "candidate_district": {
-      "checks": 539,
-      "passed": 531,
-      "failures": 8,
-      "gdscript_exceptions": 0
-    },
-    "candidate": "https://github.com/opfrags/no-way-home/pull/30",
-    "incomplete_prior_candidate": {
-      "checks": 163,
-      "reported_failures": 8,
-      "aborted_entrance_checks": 15
-    },
-    "candidate_commit": "79c9c6868092e03192ea0fba2208b588ea849bf8",
-    "remaining_gate": "Eight real-district entrance matches; no verified replacement or final Phase 1 sign-off.",
-    "candidate_core": {
-      "checks": 42,
-      "failures": 0
-    },
-    "candidate_import": "clean, zero GDScript exceptions"
+  "summary": {
+    "total_tasks": 30,
+    "v5_core_done": 3,
+    "open_ready_to_claim": 27,
+    "claimed": 0,
+    "locked_incomplete": 0
   },
-  "updated_at": "2026-12-16T09:56:00Z"
+  "legacy_note": "Previous MAP-01..MAP-78 tasks were consolidated into V5 Concentric Full-City Harare Taskboard (ZONE-00A..ZONE-22 + GAME-01..GAME-04). All 27 READY TO CLAIM tasks are unlocked for immediate pickup."
 }
