@@ -1,0 +1,285 @@
+{
+  "system": "P3-05",
+  "title": "Dynamic Harare Street Events",
+  "city": "Harare, Zimbabwe",
+  "currency": "USD",
+  "version": "1.0.0",
+  "district_aliases": {
+    "central_harare": "cbd",
+    "harare_cbd": "cbd",
+    "mbare_musika": "mbare",
+    "sam_levys": "borrowdale",
+    "rgm_airport_road": "airport_road"
+  },
+  "events": [
+    {
+      "id": "EVT_KOMBI_BREAKDOWN",
+      "title": "Kombi Breakdown",
+      "event_type": "kombi_breakdown",
+      "summary": "A packed Toyota HiAce kombi has blown a radiator hose across a busy lane while the hwindi argues with impatient commuters and traffic backs up behind them.",
+      "districts": ["cbd", "mbare", "avondale"],
+      "weight": 1.3,
+      "trigger_radius_m": 65.0,
+      "interaction_radius_m": 18.0,
+      "despawn_radius_m": 220.0,
+      "duration_seconds": 150.0,
+      "cooldown_seconds": 180.0,
+      "min_heat_level": 0,
+      "max_heat_level": 2,
+      "time_of_day": "any",
+      "heat_risk": 0.1,
+      "heat_stars": 1,
+      "anchor_points": [
+        {
+          "label": "Samora Machel & Fourth Street",
+          "district": "cbd",
+          "lat": -17.8286,
+          "lon": 31.0548
+        },
+        {
+          "label": "Simon Mazorodze Mbare Flyover",
+          "district": "mbare",
+          "lat": -17.8542,
+          "lon": 31.0415
+        },
+        {
+          "label": "Second Street Extension Avondale",
+          "district": "avondale",
+          "lat": -17.8035,
+          "lon": 31.0389
+        }
+      ],
+      "rewards": {
+        "usd": 60,
+        "bonus_usd": 25,
+        "reputation": {
+          "mbare_syndicate": 6,
+          "cbd_fixers": 3
+        }
+      },
+      "tags": ["kombi", "roadside_assist", "commuters", "traffic"]
+    },
+    {
+      "id": "EVT_ZRP_CHECKPOINT_SHAKEDOWN",
+      "title": "ZRP Checkpoint Shakedown",
+      "event_type": "zrp_checkpoint_shakedown",
+      "summary": "An impromptu ZRP traffic roadblock has waved down a local delivery driver for a spot fine; pay off the sergeant, talk them down, or create a diversion to clear the lane.",
+      "districts": ["cbd", "airport_road", "borrowdale", "westgate"],
+      "weight": 1.15,
+      "trigger_radius_m": 80.0,
+      "interaction_radius_m": 22.0,
+      "despawn_radius_m": 250.0,
+      "duration_seconds": 140.0,
+      "cooldown_seconds": 240.0,
+      "min_heat_level": 0,
+      "max_heat_level": 3,
+      "time_of_day": "any",
+      "heat_risk": 0.45,
+      "heat_stars": 2,
+      "anchor_points": [
+        {
+          "label": "Joshua Mqabuko Nkomo Expressway Check",
+          "district": "airport_road",
+          "lat": -17.8964,
+          "lon": 31.0782
+        },
+        {
+          "label": "Julius Nyerere Way Junction",
+          "district": "cbd",
+          "lat": -17.8318,
+          "lon": 31.0466
+        },
+        {
+          "label": "Borrowdale Road Racecourse Stop",
+          "district": "borrowdale",
+          "lat": -17.7685,
+          "lon": 31.0842
+        }
+      ],
+      "rewards": {
+        "usd": 95,
+        "bonus_usd": 40,
+        "reputation": {
+          "zrp_internal": 8,
+          "cbd_fixers": 4
+        }
+      },
+      "tags": ["zrp", "roadblock", "shakedown", "bribe_or_evade"]
+    },
+    {
+      "id": "EVT_MBARE_INFORMANT_TIP",
+      "title": "Mbare Informant Tip",
+      "event_type": "mbare_informant_tip",
+      "summary": "A hooded Mbare Musika spotter flags you down beside the hardware stalls with live intel on an unguarded contraband drop and ZRP patrol gaps.",
+      "districts": ["mbare"],
+      "weight": 1.25,
+      "trigger_radius_m": 55.0,
+      "interaction_radius_m": 14.0,
+      "despawn_radius_m": 190.0,
+      "duration_seconds": 120.0,
+      "cooldown_seconds": 210.0,
+      "min_heat_level": 0,
+      "max_heat_level": 2,
+      "time_of_day": "any",
+      "heat_risk": 0.15,
+      "heat_stars": 1,
+      "anchor_points": [
+        {
+          "label": "Mbare Musika North Bus Terminus",
+          "district": "mbare",
+          "lat": -17.8581,
+          "lon": 31.0389
+        },
+        {
+          "label": "Siya-So Hardware Alley",
+          "district": "mbare",
+          "lat": -17.8529,
+          "lon": 31.0445
+        }
+      ],
+      "rewards": {
+        "usd": 110,
+        "bonus_usd": 45,
+        "reputation": {
+          "mbare_syndicate": 12
+        }
+      },
+      "tags": ["informant", "mbare", "intel", "syndicate"]
+    },
+    {
+      "id": "EVT_ARMORED_CASH_VAN_SIGHTING",
+      "title": "Armored Cash-Van Sighting",
+      "event_type": "armored_cash_van_sighting",
+      "summary": "A private security cash-in-transit van has paused off-route with its rear doors unlocked during a rushed USD pickup; hit the transfer fast or shadow it for a clean score.",
+      "districts": ["cbd", "borrowdale", "airport_road"],
+      "weight": 0.75,
+      "trigger_radius_m": 95.0,
+      "interaction_radius_m": 25.0,
+      "despawn_radius_m": 300.0,
+      "duration_seconds": 180.0,
+      "cooldown_seconds": 360.0,
+      "min_heat_level": 0,
+      "max_heat_level": 4,
+      "time_of_day": "day",
+      "heat_risk": 0.8,
+      "heat_stars": 3,
+      "anchor_points": [
+        {
+          "label": "Samora Machel Reserve Bank Corridor",
+          "district": "cbd",
+          "lat": -17.8267,
+          "lon": 31.0494
+        },
+        {
+          "label": "Sam Levy's Village Bank Arcade",
+          "district": "borrowdale",
+          "lat": -17.7608,
+          "lon": 31.0891
+        },
+        {
+          "label": "Airport Road Freight Depot",
+          "district": "airport_road",
+          "lat": -17.9124,
+          "lon": 31.0885
+        }
+      ],
+      "rewards": {
+        "usd": 420,
+        "bonus_usd": 130,
+        "reputation": {
+          "cbd_fixers": 10,
+          "borrowdale_brokers": 6,
+          "zrp_internal": -8
+        }
+      },
+      "tags": ["armored_van", "high_value", "heist_opportunity", "high_heat"]
+    },
+    {
+      "id": "EVT_MUSHIKASHIKA_TURF_DISPUTE",
+      "title": "Mushikashika Turf Dispute",
+      "event_type": "mushikashika_turf_dispute",
+      "summary": "Two rival mushikashika sedan crews are squaring off over an evening pickup corner; break up the standoff or back the local crew before ZRP patrol vans roll in.",
+      "districts": ["avondale", "westgate", "cbd"],
+      "weight": 1.0,
+      "trigger_radius_m": 65.0,
+      "interaction_radius_m": 18.0,
+      "despawn_radius_m": 220.0,
+      "duration_seconds": 135.0,
+      "cooldown_seconds": 200.0,
+      "min_heat_level": 0,
+      "max_heat_level": 3,
+      "time_of_day": "night",
+      "heat_risk": 0.35,
+      "heat_stars": 2,
+      "anchor_points": [
+        {
+          "label": "Avondale Shopping Centre Rank",
+          "district": "avondale",
+          "lat": -17.8015,
+          "lon": 31.0362
+        },
+        {
+          "label": "Westgate Roundabout Lay-By",
+          "district": "westgate",
+          "lat": -17.7684,
+          "lon": 30.9749
+        },
+        {
+          "label": "Copacabana Night Strip",
+          "district": "cbd",
+          "lat": -17.8281,
+          "lon": 31.0445
+        }
+      ],
+      "rewards": {
+        "usd": 140,
+        "bonus_usd": 45,
+        "reputation": {
+          "cbd_fixers": 8,
+          "mbare_syndicate": 5
+        }
+      },
+      "tags": ["mushikashika", "rival_crew", "street_dispute", "night"]
+    },
+    {
+      "id": "EVT_BORROWDALE_STRANDED_BROKER",
+      "title": "Borrowdale Stranded Broker",
+      "event_type": "borrowdale_stranded_broker",
+      "summary": "An estate broker with a shredded tire and a locked briefcase is stranded outside a walled avenue while opportunistic bikes circle the block; escort them safely to their gate.",
+      "districts": ["borrowdale", "avondale"],
+      "weight": 0.95,
+      "trigger_radius_m": 75.0,
+      "interaction_radius_m": 20.0,
+      "despawn_radius_m": 240.0,
+      "duration_seconds": 160.0,
+      "cooldown_seconds": 260.0,
+      "min_heat_level": 0,
+      "max_heat_level": 2,
+      "time_of_day": "any",
+      "heat_risk": 0.2,
+      "heat_stars": 1,
+      "anchor_points": [
+        {
+          "label": "Borrowdale Brooke Approach",
+          "district": "borrowdale",
+          "lat": -17.7495,
+          "lon": 31.1042
+        },
+        {
+          "label": "King George Road Avondale North",
+          "district": "avondale",
+          "lat": -17.7952,
+          "lon": 31.0431
+        }
+      ],
+      "rewards": {
+        "usd": 210,
+        "bonus_usd": 65,
+        "reputation": {
+          "borrowdale_brokers": 14
+        }
+      },
+      "tags": ["escort", "broker", "vip", "borrowdale"]
+    }
+  ]
+}

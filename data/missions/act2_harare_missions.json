@@ -1,0 +1,266 @@
+{
+  "act": 2,
+  "schema_version": "1.0.0",
+  "task_id": "P3-01",
+  "city": "Harare, Zimbabwe",
+  "missions": [
+    {
+      "id": "M05_AVONDALE_SIGNAL_DROP",
+      "title": "Avondale Signal Drop",
+      "district_primary": "avondale",
+      "synopsis": "Following the encrypted ledger seized on Airport Road, Tariro traces a syndicate dead-drop relay to Avondale Shopping Centre, uncovering a Borrowdale Brokers courier line running alongside corrupt ZRP taps.",
+      "prerequisite_missions": [
+        "M04_AIRPORT_ROAD_INTERCEPTION"
+      ],
+      "lead_characters": [
+        "tariro",
+        "munashe"
+      ],
+      "reward_usd": 4500,
+      "faction_impacts": {
+        "cbd_fixers": 10,
+        "borrowdale_brokers": -15
+      },
+      "betrayal_flags": [
+        "zrp_internal_mole_exposed"
+      ],
+      "stages": [
+        {
+          "objective": "Reach Avondale Shopping Centre courtyard along King George Road to triangulate the relay signal",
+          "district": "avondale",
+          "lat": -17.8027,
+          "lon": 31.0368,
+          "type": "reach",
+          "trigger_radius_m": 25.0,
+          "hook_id": "on_avondale_relay_enter"
+        },
+        {
+          "objective": "Infiltrate the Reps Theatre service alley and tap the rooftop telecom junction box",
+          "district": "avondale",
+          "lat": -17.8035,
+          "lon": 31.0381,
+          "type": "hack_terminal",
+          "trigger_radius_m": 12.0,
+          "hook_id": "on_avondale_tap_started"
+        },
+        {
+          "objective": "Intercept the Borrowdale courier sedan heading down Cork Road toward Sam Nujoma Street",
+          "district": "avondale",
+          "lat": -17.8058,
+          "lon": 31.0455,
+          "type": "vehicle_intercept",
+          "trigger_radius_m": 35.0,
+          "hook_id": "on_avondale_courier_ambush",
+          "convoy_id": "avondale_courier_escort",
+          "escort_count": 2,
+          "heat_severity": 2
+        },
+        {
+          "objective": "Lose ZRP pursuit and stash the cloned SIM manifest at the Avondale West lockup",
+          "district": "avondale",
+          "lat": -17.7988,
+          "lon": 31.0245,
+          "type": "evade",
+          "trigger_radius_m": 20.0,
+          "hook_id": "on_avondale_manifest_stashed",
+          "betrayal_flag": "zrp_internal_mole_exposed",
+          "betrayal_faction": "zrp_internal"
+        }
+      ]
+    },
+    {
+      "id": "M06_HIGHFIELD_DEAD_RECKONING",
+      "title": "Highfield Dead Reckoning",
+      "district_primary": "highfield",
+      "synopsis": "The cloned manifest fingers a Mbare Musika Syndicate lieutenant skimming fuel vouchers and hardware out of Machipisa. Munashe and Gary drive into Highfield to collect answers and walk straight into a rank-wide ambush.",
+      "prerequisite_missions": [
+        "M05_AVONDALE_SIGNAL_DROP"
+      ],
+      "lead_characters": [
+        "munashe",
+        "gary"
+      ],
+      "reward_usd": 6200,
+      "faction_impacts": {
+        "mbare_syndicate": -35
+      },
+      "betrayal_flags": [
+        "mbare_syndicate_ambush_confirmed"
+      ],
+      "stages": [
+        {
+          "objective": "Meet the syndicate informant behind Machipisa Shopping Centre",
+          "district": "highfield",
+          "lat": -17.8825,
+          "lon": 30.9964,
+          "type": "reach",
+          "trigger_radius_m": 20.0,
+          "hook_id": "on_highfield_meet_triggered"
+        },
+        {
+          "objective": "Survive the Mbare Syndicate betrayal ambush inside the Machipisa kombi rank",
+          "district": "highfield",
+          "lat": -17.8832,
+          "lon": 30.9972,
+          "type": "combat_survive",
+          "trigger_radius_m": 30.0,
+          "hook_id": "on_highfield_syndicate_ambush",
+          "betrayal_flag": "mbare_syndicate_ambush_confirmed",
+          "betrayal_faction": "mbare_syndicate",
+          "heat_severity": 2
+        },
+        {
+          "objective": "Pursue the fleeing syndicate lieutenant past Gwanzura Stadium",
+          "district": "highfield",
+          "lat": -17.8861,
+          "lon": 30.9986,
+          "type": "vehicle_pursuit",
+          "trigger_radius_m": 40.0,
+          "hook_id": "on_highfield_lieutenant_chase"
+        },
+        {
+          "objective": "Corner the lieutenant at the Willowvale and High Glen junction to extract the Southerton depot codes",
+          "district": "highfield",
+          "lat": -17.8895,
+          "lon": 30.9875,
+          "type": "interrogate",
+          "trigger_radius_m": 18.0,
+          "hook_id": "on_highfield_codes_extracted"
+        }
+      ]
+    },
+    {
+      "id": "M07_SOUTHERTON_IRON_CONVOY",
+      "title": "Southerton Iron Convoy",
+      "district_primary": "southerton",
+      "synopsis": "Armed with the depot codes, the crew hits the Southerton industrial rail yards at night to hijack a heavily escorted syndicate bullion convoy. Mid-ambush, the CBD Fixers kill the crew's comms, proving the double-cross goes all the way to the top.",
+      "prerequisite_missions": [
+        "M06_HIGHFIELD_DEAD_RECKONING"
+      ],
+      "lead_characters": [
+        "munashe",
+        "tariro",
+        "gary"
+      ],
+      "reward_usd": 11500,
+      "faction_impacts": {
+        "mbare_syndicate": -25,
+        "cbd_fixers": -40
+      },
+      "betrayal_flags": [
+        "cbd_fixers_comms_cut"
+      ],
+      "stages": [
+        {
+          "objective": "Scout the Birmingham Road warehouse loading bays in Southerton industrial area",
+          "district": "southerton",
+          "lat": -17.8548,
+          "lon": 31.0242,
+          "type": "stealth_reach",
+          "trigger_radius_m": 25.0,
+          "hook_id": "on_southerton_yard_recon"
+        },
+        {
+          "objective": "Breach the Paisley Road rail-siding gate and disable the convoy signal jammers",
+          "district": "southerton",
+          "lat": -17.8520,
+          "lon": 31.0290,
+          "type": "breach",
+          "trigger_radius_m": 15.0,
+          "hook_id": "on_southerton_jammer_breach"
+        },
+        {
+          "objective": "Spring the convoy ambush along Highfield Road and seize the armored lead truck",
+          "district": "southerton",
+          "lat": -17.8612,
+          "lon": 31.0185,
+          "type": "convoy_ambush",
+          "trigger_radius_m": 45.0,
+          "hook_id": "on_southerton_convoy_ambush",
+          "convoy_id": "southerton_iron_convoy",
+          "escort_count": 4,
+          "armor_level": 3,
+          "heat_severity": 3
+        },
+        {
+          "objective": "Break through the syndicate pincer toward Simon Mazorodze Road after CBD Fixers cut comms",
+          "district": "southerton",
+          "lat": -17.8592,
+          "lon": 31.0338,
+          "type": "vehicle_escape",
+          "trigger_radius_m": 30.0,
+          "hook_id": "on_southerton_betrayal_escape",
+          "betrayal_flag": "cbd_fixers_comms_cut",
+          "betrayal_faction": "cbd_fixers"
+        }
+      ]
+    },
+    {
+      "id": "M08_BORROWDALE_DOUBLE_CROSS",
+      "title": "Borrowdale Double-Cross",
+      "district_primary": "borrowdale",
+      "synopsis": "The trail ends at a fortified Borrowdale Brooke estate where the Borrowdale Brokers and corrupt ZRP commanders are auctioning the crew's stolen ledger and identities. Gary calls in his last Sam Levy's favour to get the team through the gate.",
+      "prerequisite_missions": [
+        "M07_SOUTHERTON_IRON_CONVOY"
+      ],
+      "lead_characters": [
+        "munashe",
+        "tariro",
+        "gary"
+      ],
+      "reward_usd": 18000,
+      "faction_impacts": {
+        "borrowdale_brokers": -50,
+        "zrp_internal": -30
+      },
+      "betrayal_flags": [
+        "borrowdale_brokers_open_war"
+      ],
+      "stages": [
+        {
+          "objective": "Stage getaway vehicles near Borrowdale Racecourse along Borrowdale Road",
+          "district": "borrowdale",
+          "lat": -17.7662,
+          "lon": 31.0828,
+          "type": "vehicle_reach",
+          "trigger_radius_m": 25.0,
+          "hook_id": "on_borrowdale_staging_ready"
+        },
+        {
+          "objective": "Infiltrate the Borrowdale Brooke estate perimeter and loop the gatehouse CCTV",
+          "district": "borrowdale",
+          "lat": -17.7348,
+          "lon": 31.1195,
+          "type": "stealth_breach",
+          "trigger_radius_m": 20.0,
+          "hook_id": "on_borrowdale_estate_infiltrate"
+        },
+        {
+          "objective": "Confront the Borrowdale Broker boss in the estate study and recover the master ledger",
+          "district": "borrowdale",
+          "lat": -17.7342,
+          "lon": 31.1204,
+          "type": "interior_interact",
+          "trigger_radius_m": 12.0,
+          "hook_id": "on_borrowdale_broker_betrayal",
+          "betrayal_flag": "borrowdale_brokers_open_war",
+          "betrayal_faction": "borrowdale_brokers",
+          "heat_severity": 3
+        },
+        {
+          "objective": "Punch through the estate convoy blockade and exfiltrate past Sam Levy's Village",
+          "district": "borrowdale",
+          "lat": -17.7605,
+          "lon": 31.0895,
+          "type": "convoy_escape",
+          "trigger_radius_m": 35.0,
+          "hook_id": "on_borrowdale_final_exfil",
+          "convoy_id": "borrowdale_estate_blockade",
+          "escort_count": 3,
+          "armor_level": 2,
+          "heat_severity": 4
+        }
+      ]
+    }
+  ]
+}
