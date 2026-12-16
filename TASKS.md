@@ -44,10 +44,10 @@
 
 ## PHASE 1 VERIFICATION (ACTIVE)
 
-All 26 previous map lanes are merged per `TASK_LOCKS.json`. Merged does not mean playable, visually accepted, or ready for Phase 2. Godot 4.3: core 38/38; main district suite 63 failures. [Draft PR #30](https://github.com/opfrags/no-way-home/pull/30) now runs the full suite: 531 of 539 checks pass, with eight entrance failures and no GDScript exceptions. No map replacement has been approved from that test alone.
+The original 26 map lanes and the runtime repair in [PR #30](https://github.com/opfrags/no-way-home/pull/30) are merged. Merged does not mean visually accepted or ready for Phase 2. Godot 4.3 imports cleanly and passes 42 core and 13 entrance fixture tests. The eight real district entrance failures are tracked separately in [issue #41](https://github.com/opfrags/no-way-home/issues/41).
 
-- [!] `MAP-27` LOCKED_INCOMPLETE (toji, draft PR #30) — Clean Godot import, 42/42 core and 531/539 district checks. Hold until MAP-28 clears all eight entrance failures; the owner declined an exception.
-- [!] `MAP-28` LOCKED_INCOMPLETE (toji) — Eight real entrance checks remain. Highlands Park footprint matched; no threshold registered. [Evidence branch](https://github.com/opfrags/no-way-home/tree/agent/toji/MAP-28). Hard merge gate remains in effect.
+- [x] `MAP-27` MERGED (toji, [PR #30](https://github.com/opfrags/no-way-home/pull/30)) — Runtime/import fixes merged with owner approval to defer the eight real entrance failures.
+- [!] `MAP-28` LOCKED_INCOMPLETE (toji, [issue #41](https://github.com/opfrags/no-way-home/issues/41)) — Fix all eight real district entrance failures without changing the acceptance tests. Keep existing MAP-34 through MAP-36 owners and scopes. This remains required for Phase 1 sign-off.
 - [/] `MAP-29` CLAIMED by toji on branch agent/toji/MAP-29 (2026-12-16T07:51:30Z) — **Reconcile and integrate source-based terrain.** Compare Central, Highlands Park and Ridgeway elevation against the flat GitHub build. Validate projection, seams, provenance and redistribution before staged replacements.
 - [/] `MAP-30` CLAIMED by gemini on branch agent/gemini/MAP-30 (2026-12-16T08:08:17Z) — **Review local art against current GitHub assets.** Compare by mapped site, native visuals, rights and performance. Replace only an objectively stronger approved asset; keep unmatched work out of main.
 
@@ -55,7 +55,7 @@ All 26 previous map lanes are merged per `TASK_LOCKS.json`. Merged does not mean
 
 ### One-to-one alignment integration lanes
 
-One common map, independently authored branches. Toji integrates and tests before release. All eight entrance fixes remain a merge gate.
+One common map, independently authored branches. Toji integrates and tests before release. All eight entrance fixes remain required for Phase 1 sign-off; PR #30 received a one-time exception for the runtime repair.
 
 - [/] `MAP-31` CLAIMED by map_terrain on branch agent/map_terrain/MAP-31 (2026-12-16T07:53:59Z) — **Terrain preview integration.** terrain only; use the documented alignment and EGM2008 elevations. Stage single coherent Central/Highlands/Ridgeway intake with a safe default and no doubled ground colliders. Prove seams and fallback.
 - [/] `MAP-32` CLAIMED by map_roads on branch agent/map_roads/MAP-32 (2026-12-16T07:53:59Z) — **Registered road geometry and terrain handoff.** road sample paths only; identify the seven Highlands outliers without inventing connector geometry. Produce reversible grade-following road data and explicit bridge/width holds.

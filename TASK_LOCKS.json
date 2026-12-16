@@ -237,24 +237,26 @@
       "pr": 18
     },
     "MAP-27": {
-      "status": "LOCKED_INCOMPLETE",
+      "status": "MERGED",
       "owner": "toji",
       "branch": "agent/toji/MAP-RUNTIME-REVIEW",
       "scope": "scripts/map/ and district runtime; tests stay intact.",
-      "updated_utc": "2026-12-16T07:44:15Z",
+      "updated_utc": "2026-12-16T09:04:00Z",
       "pr": "https://github.com/opfrags/no-way-home/pull/30",
-      "note": "Protected draft PR #30 waits for MAP-28. User explicitly declined an exception."
+      "note": "Owner approved merging PR #30 while deferring the real entrance checks to issue #41.",
+      "merge_commit": "bf229f0e3f3499741c14cc284b02d1c3f4c1ae81"
     },
     "MAP-28": {
       "status": "LOCKED_INCOMPLETE",
       "owner": "toji",
       "branch": "agent/toji/MAP-28",
       "scope": "District-owned entrance evidence and scenes; use the existing doorway contract.",
-      "updated_utc": "2026-12-16T07:51:30Z",
-      "depends_on": "Draft PR #30 runtime candidate",
-      "merge_gate": "All eight failing districts independently verified; no merge exception.",
+      "updated_utc": "2026-12-16T09:04:00Z",
+      "depends_on": "Merged PR #30 runtime repair",
+      "merge_gate": "Required for Phase 1 sign-off. One-time exception applied to PR #30 only.",
       "checkpoint": "f1f73471fb94589ad2b30a763db3a6cda98b9679",
-      "note": "Evidence preserved. Integrator has explicit owner direction to line up terrain next; MAP-28 remains the required merge gate."
+      "note": "Eight real district entrance checks remain. Keep the distributed scopes and existing evidence.",
+      "issue": "https://github.com/opfrags/no-way-home/issues/41"
     },
     "MAP-29": {
       "status": "CLAIMED",
