@@ -1,0 +1,70 @@
+--- a/scripts/map/zone_builder.gd
++++ b/scripts/map/zone_builder.gd
+@@ -23,8 +23,9 @@
+ ## Extension notes for other agents:
+ ##   - Finished frontages replace masses cell by cell: keep the same cell size
+ ##     so streaming stays seamless.
+-##   - Terrain height: pass opts.terrain_callable (Callable(Vector2) -> float)
+-##     once terrain_builder.gd lands; everything else stays unchanged.
++##   - Optional flat_ground_fragments(world_rect: Rect2) -> Array[Rect2] clips only
++##     the flat ground mesh and its faces, before the combined road/build collision.
++##     Absent by default; only pass it once corresponding native relief is staged.
+ ## =============================================================================
+ 
+ class_name ZoneBuilder
+@@ -47,6 +48,7 @@
+ static func build_into(root: Node3D, data: Dictionary, opts: Dictionary = {}) -> Dictionary:
+ 	var chunk: float = float(opts.get("chunk_size", DEFAULT_CHUNK))
+ 	var stream_distance: float = float(opts.get("stream_distance", DEFAULT_STREAM_DISTANCE))
++	var flat_ground_fragments: Callable = opts.get("flat_ground_fragments", Callable())
+ 	var center: Vector3 = zone_center_world(data)
+ 	root.position = center
+ 
+@@ -118,17 +120,28 @@
+ 		var origin: Vector3 = Vector3(float(k.x) * chunk, 0.0, float(k.y) * chunk)
+ 
+ 		# Ground first so every cell is walkable even where OSM has no data.
+-		var gst: SurfaceTool = SurfaceTool.new()
+-		gst.begin(Mesh.PRIMITIVE_TRIANGLES)
+ 		var pad: float = 0.5
+-		RoadBuilder._quad(gst,
+-			Vector3(origin.x - pad, GROUND_Y, origin.z - pad),
+-			Vector3(origin.x + chunk + pad, GROUND_Y, origin.z - pad),
+-			Vector3(origin.x + chunk + pad, GROUND_Y, origin.z + chunk + pad),
+-			Vector3(origin.x - pad, GROUND_Y, origin.z + chunk + pad))
+-		gst.index()
+-		_add_mesh(cell_node, "Ground", gst.commit(), ground_mat, stream_distance)
+-		faces.append_array(gst.commit().get_faces())
++		var local_lo := Vector2(origin.x-pad,origin.z-pad)
++		var local_hi := Vector2(origin.x+chunk+pad,origin.z+chunk+pad)
++		var flat_rects: Array[Rect2] = []
++		var world_offset := Vector2(center.x,center.z)
++		if flat_ground_fragments.is_valid():
++			for fragment: Rect2 in flat_ground_fragments.call(Rect2(local_lo+world_offset,local_hi-local_lo)):
++				flat_rects.append(Rect2(fragment.position-world_offset,fragment.size))
++		else:
++			flat_rects.append(Rect2(local_lo,local_hi-local_lo))
++		if not flat_rects.is_empty():
++			var gst := SurfaceTool.new()
++			gst.begin(Mesh.PRIMITIVE_TRIANGLES)
++			for rect: Rect2 in flat_rects:
++				var lo := rect.position
++				var hi := rect.end
++				RoadBuilder._quad(gst,Vector3(lo.x,GROUND_Y,lo.y),Vector3(hi.x,GROUND_Y,lo.y),
++					Vector3(hi.x,GROUND_Y,hi.y),Vector3(lo.x,GROUND_Y,hi.y))
++			gst.index()
++			var ground := gst.commit()
++			_add_mesh(cell_node, "Ground", ground, ground_mat, stream_distance)
++			faces.append_array(ground.get_faces())
+ 
+ 		var bag: Dictionary = cells[k]
+ 		for layer: String in ["road", "build"]:
+@@ -143,6 +156,8 @@
+ 			_add_mesh(cell_node, label, mesh, road_mat if layer == "road" else build_mat, stream_distance)
+ 			faces.append_array(mesh.get_faces())
+ 
++		if faces.is_empty():
++			continue
+ 		var solid: StaticBody3D = StaticBody3D.new()
+ 		solid.name = "Solid"
+ 		solid.collision_layer = 1
