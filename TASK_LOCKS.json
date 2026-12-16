@@ -405,7 +405,7 @@
       "branch": "agent/gemini-borrowdale/MAP-44",
       "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Vainona, Greystone Park and Borrowdale Brooke. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
       "updated_utc": "2026-12-16T09:32:30Z",
-      "title": "Build Borrowdale / Sam Levy’s Village",
+      "title": "Build Borrowdale / Sam Levy\u2019s Village",
       "depends_on": [
         "MAP-40",
         "MAP-41",
@@ -544,9 +544,9 @@
       "note": "Parallel whole-map build wave. Isolated zone worktree; no shared runtime edits; author-side Godot 4.3 look-alike review required before submission."
     },
     "MAP-53": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "gemini-belvedere",
+      "branch": "agent/gemini-belvedere/MAP-53",
       "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Eastlea/Milton Park, Westlea and Kambuzuma. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
       "updated_utc": "2026-12-16T09:16:00Z",
       "title": "Build Belvedere / Warren Park / Westlea",
@@ -556,12 +556,13 @@
         "MAP-43"
       ],
       "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "belvedere_warren_park"
+      "zone_slug": "belvedere_warren_park",
+      "claimed_at": "2026-12-16T09:56:00Z"
     },
     "MAP-54": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "gemini-budiriro",
+      "branch": "agent/gemini-budiriro/MAP-54",
       "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Mufakose and Highfield/Glen Norah. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
       "updated_utc": "2026-12-16T09:16:00Z",
       "title": "Build Budiriro / Glen View",
@@ -571,12 +572,13 @@
         "MAP-43"
       ],
       "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "budiriro_glen_view"
+      "zone_slug": "budiriro_glen_view",
+      "claimed_at": "2026-12-16T09:56:00Z"
     },
     "MAP-55": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "gemini-chisipite",
+      "branch": "agent/gemini-chisipite/MAP-55",
       "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Ridgeway, Highlands and Greystone Park. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
       "updated_utc": "2026-12-16T09:16:00Z",
       "title": "Build Chisipite / Glen Lorne",
@@ -586,12 +588,13 @@
         "MAP-43"
       ],
       "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "chisipite_glen_lorne"
+      "zone_slug": "chisipite_glen_lorne",
+      "claimed_at": "2026-12-16T09:56:00Z"
     },
     "MAP-56": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "gemini-eastlea",
+      "branch": "agent/gemini-eastlea/MAP-56",
       "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Central Core, Belvedere and Highlands. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
       "updated_utc": "2026-12-16T09:16:00Z",
       "title": "Build Eastlea / Milton Park",
@@ -601,12 +604,13 @@
         "MAP-43"
       ],
       "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "eastlea_milton_park"
+      "zone_slug": "eastlea_milton_park",
+      "claimed_at": "2026-12-16T09:56:00Z"
     },
     "MAP-57": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "gemini-greendale",
+      "branch": "agent/gemini-greendale/MAP-57",
       "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Eastlea, Highlands and Mabvuku. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
       "updated_utc": "2026-12-16T09:16:00Z",
       "title": "Build Greendale / Msasa",
@@ -616,12 +620,13 @@
         "MAP-43"
       ],
       "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "greendale_msasa"
+      "zone_slug": "greendale_msasa",
+      "claimed_at": "2026-12-16T09:56:00Z"
     },
     "MAP-58": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "gemini-hatfield",
+      "branch": "agent/gemini-hatfield/MAP-58",
       "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Arcadia, Sunningdale and Waterfalls. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
       "updated_utc": "2026-12-16T09:16:00Z",
       "title": "Build Hatfield / Cranborne / Braeside",
@@ -631,12 +636,13 @@
         "MAP-43"
       ],
       "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "hatfield_cranborne"
+      "zone_slug": "hatfield_cranborne",
+      "claimed_at": "2026-12-16T09:56:00Z"
     },
     "MAP-59": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "gemini-highfield",
+      "branch": "agent/gemini-highfield/MAP-59",
       "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Mbare, Southerton and Glen View. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
       "updated_utc": "2026-12-16T09:16:00Z",
       "title": "Build Highfield / Glen Norah",
@@ -646,7 +652,8 @@
         "MAP-43"
       ],
       "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "highfield_glen_norah"
+      "zone_slug": "highfield_glen_norah",
+      "claimed_at": "2026-12-16T09:56:00Z"
     },
     "MAP-60": {
       "status": "CLAIMED",
@@ -999,5 +1006,6 @@
       "failures": 0
     },
     "candidate_import": "clean, zero GDScript exceptions"
-  }
+  },
+  "updated_at": "2026-12-16T09:56:00Z"
 }

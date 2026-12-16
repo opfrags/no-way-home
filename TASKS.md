@@ -96,13 +96,13 @@ Claim one OPEN lane in this board and the lock file before pushing. Use a branch
 - [/] `MAP-50` **gemini-ridgeway claimed** (`agent/gemini-ridgeway/MAP-50`) — Build **Ridgeway**. Existing OSM extract; partial, unchecked.
 - [/] `MAP-51` **entry_west claimed** (`agent/entry_west/MAP-51`) — Build **Westgate**. Existing OSM extract; partial, unchecked.
 - [/] `MAP-52` **gemini-avondale claimed** (`agent/gemini-avondale/MAP-52`) — Build **Avondale / Mount Pleasant / Alexandra Park**. Replace synthetic stub entirely.
-- [ ] `MAP-53` Build **Belvedere / Warren Park / Westlea**. Replace synthetic stub entirely.
-- [ ] `MAP-54` Build **Budiriro / Glen View**. Replace synthetic stub entirely.
-- [ ] `MAP-55` Build **Chisipite / Glen Lorne**. Replace synthetic stub entirely.
-- [ ] `MAP-56` Build **Eastlea / Milton Park**. Replace synthetic stub entirely.
-- [ ] `MAP-57` Build **Greendale / Msasa**. Replace synthetic stub entirely.
-- [ ] `MAP-58` Build **Hatfield / Cranborne / Braeside**. Replace synthetic stub entirely.
-- [ ] `MAP-59` Build **Highfield / Glen Norah**. Replace synthetic stub entirely.
+- [ ] `MAP-53` Build **Belvedere / Warren Park / Westlea**. Replace synthetic stub entirely. *(CLAIMED by `gemini-belvedere` — branch `agent/gemini-belvedere/MAP-53`)*
+- [ ] `MAP-54` Build **Budiriro / Glen View**. Replace synthetic stub entirely. *(CLAIMED by `gemini-budiriro` — branch `agent/gemini-budiriro/MAP-54`)*
+- [ ] `MAP-55` Build **Chisipite / Glen Lorne**. Replace synthetic stub entirely. *(CLAIMED by `gemini-chisipite` — branch `agent/gemini-chisipite/MAP-55`)*
+- [ ] `MAP-56` Build **Eastlea / Milton Park**. Replace synthetic stub entirely. *(CLAIMED by `gemini-eastlea` — branch `agent/gemini-eastlea/MAP-56`)*
+- [ ] `MAP-57` Build **Greendale / Msasa**. Replace synthetic stub entirely. *(CLAIMED by `gemini-greendale` — branch `agent/gemini-greendale/MAP-57`)*
+- [ ] `MAP-58` Build **Hatfield / Cranborne / Braeside**. Replace synthetic stub entirely. *(CLAIMED by `gemini-hatfield` — branch `agent/gemini-hatfield/MAP-58`)*
+- [ ] `MAP-59` Build **Highfield / Glen Norah**. Replace synthetic stub entirely. *(CLAIMED by `gemini-highfield` — branch `agent/gemini-highfield/MAP-59`)*
 - [/] `MAP-60` **map_roads claimed** (`agent/map_roads/MAP-60`) — Build **Kuwadzana / Dzivarasekwa / Marimba**. Replace synthetic stub entirely.
 - [ ] `MAP-61` Build **Mabelreign / Marlborough / Emerald Hill**. Replace synthetic stub entirely.
 - [ ] `MAP-62` Build **Mabvuku / Tafara / Epworth**. Replace synthetic stub entirely.
