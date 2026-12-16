@@ -51,6 +51,12 @@ Each row is a claimable task in [TASK_LOCKS.json](../TASK_LOCKS.json). Teams can
 | `MAP-75` | Gunhill | Add missing district/corridor | Gunhill | Highlands fringe and northern inner-city approaches |
 | `MAP-76` | Mount Hampden | Add missing district/corridor | Mount Hampden | Westgate, Bluff Hill and confirmed metropolitan edge |
 
+## When there is no usable map
+
+Do not put a whole zone on hold just because a map, floor plan, or footprint is missing. Start building the parts visible in dated public photographs, aerials, the owner’s approved reference photos, or a public walkthrough. Triangulate with more than one view where possible. Anchor location and scale to unchanged real features that can be verified independently, and use reliable elevation or measured controls where available. Save your reference links, known measurements, and which dimensions were inferred.
+
+Label the result **reference-derived** until registration and dimensions are checked. Keep building the rest of the zone while unresolved parts remain on **HOLD**. Do not invent streets, façades, or doorway locations hidden from the reference. Never claim surveyed accuracy from a visual estimate. Approvals and the same final Godot/realism checks still apply.
+
 ## What a complete zone delivers
 
 - **Coverage:** One compact manifest for every assigned cell with measured/source-backed relief, real road and water/park extents, mapped footprints, usable terrain boundaries, source IDs and version/credit. No rectangular voids, synthetic filler, or hidden unlabeled gaps. If evidence is missing, mark the cell or feature HOLD and state what evidence is missing.
