@@ -1,0 +1,201 @@
+{
+  "system": "SYS-17",
+  "city": "Harare, Zimbabwe",
+  "currency": "USD",
+  "district_heat_modifiers": {
+    "cbd": 1.15,
+    "mbare": 1.1,
+    "avondale": 0.9,
+    "borrowdale": 1.3,
+    "westgate": 1.0,
+    "airport_road": 1.25
+  },
+  "activities": [
+    {
+      "id": "SJ01_CBD_KOMBI_RUSH",
+      "title": "Fourth Street Kombi Rush",
+      "category": "kombi_run",
+      "district": "cbd",
+      "district_label": "Harare CBD",
+      "repeatable": true,
+      "recommended_vehicle": "harare_kombi",
+      "summary": "Haul packed peak-hour commuters from Fourth Street Rank across Samora Machel to Copacabana Terminus before municipal traffic cops box in the lane.",
+      "payout_usd": 45,
+      "bonus_payout_usd": 15,
+      "heat_risk": 0.25,
+      "heat_stars": 1,
+      "cooldown_seconds": 90.0,
+      "time_limit_seconds": 150.0,
+      "pickup": {
+        "label": "Fourth Street Kombi Rank",
+        "lat": -17.829,
+        "lon": 31.0558
+      },
+      "dropoff": {
+        "label": "Copacabana Terminus",
+        "lat": -17.8278,
+        "lon": 31.0442
+      },
+      "encounter_tags": [
+        "rush_hour",
+        "kombi_touts",
+        "municipal_police"
+      ]
+    },
+    {
+      "id": "SJ02_MBARE_FENCE_DROP",
+      "title": "Mbare Musika Fence Drop",
+      "category": "fence_drop",
+      "district": "mbare",
+      "district_label": "Mbare",
+      "repeatable": true,
+      "recommended_vehicle": "mushikashika_sedan",
+      "summary": "Move boxed contraband and salvaged spares out of Mbare Musika stalls and drop them with the Siya-So fence without drawing ZRP foot patrols.",
+      "payout_usd": 120,
+      "bonus_payout_usd": 35,
+      "heat_risk": 0.45,
+      "heat_stars": 2,
+      "cooldown_seconds": 120.0,
+      "time_limit_seconds": 180.0,
+      "pickup": {
+        "label": "Mbare Musika Market",
+        "lat": -17.8588,
+        "lon": 31.0385
+      },
+      "dropoff": {
+        "label": "Siya-So Industrial Stalls",
+        "lat": -17.8524,
+        "lon": 31.0448
+      },
+      "encounter_tags": [
+        "fence_network",
+        "market_crowd",
+        "zrp_foot_patrol"
+      ]
+    },
+    {
+      "id": "SJ03_AVONDALE_NIGHT_COURIER",
+      "title": "Avondale Night Courier",
+      "category": "street_encounter",
+      "district": "avondale",
+      "district_label": "Avondale",
+      "repeatable": true,
+      "recommended_vehicle": "mushikashika_sedan",
+      "summary": "Run an off-the-books cash envelope from Avondale Shopping Centre flea market to a discreet handover along King George Road.",
+      "payout_usd": 85,
+      "bonus_payout_usd": 25,
+      "heat_risk": 0.2,
+      "heat_stars": 1,
+      "cooldown_seconds": 100.0,
+      "time_limit_seconds": 140.0,
+      "pickup": {
+        "label": "Avondale Shopping Centre",
+        "lat": -17.8012,
+        "lon": 31.0365
+      },
+      "dropoff": {
+        "label": "King George Road Drop",
+        "lat": -17.7945,
+        "lon": 31.0428
+      },
+      "encounter_tags": [
+        "night_courier",
+        "mushikashika",
+        "low_profile"
+      ]
+    },
+    {
+      "id": "SJ04_BORROWDALE_VEHICLE_BOOST",
+      "title": "Sam Levy's Vehicle Boost",
+      "category": "vehicle_boost",
+      "district": "borrowdale",
+      "district_label": "Borrowdale",
+      "repeatable": true,
+      "recommended_vehicle": "mushikashika_sedan",
+      "summary": "Boost a high-trim SUV parked near Sam Levy's Village and deliver it north past Borrowdale Racecourse to a Domboshava Road chop garage.",
+      "payout_usd": 320,
+      "bonus_payout_usd": 80,
+      "heat_risk": 0.7,
+      "heat_stars": 3,
+      "cooldown_seconds": 210.0,
+      "time_limit_seconds": 200.0,
+      "pickup": {
+        "label": "Sam Levy's Village Car Park",
+        "lat": -17.7605,
+        "lon": 31.0895
+      },
+      "dropoff": {
+        "label": "Domboshava Road Chop Garage",
+        "lat": -17.742,
+        "lon": 31.1015
+      },
+      "encounter_tags": [
+        "vehicle_boost",
+        "private_security",
+        "high_heat_response"
+      ]
+    },
+    {
+      "id": "SJ05_WESTGATE_SYNDICATE_DROP",
+      "title": "Lomagundi Syndicate Drop",
+      "category": "street_encounter",
+      "district": "westgate",
+      "district_label": "Westgate",
+      "repeatable": true,
+      "recommended_vehicle": "mushikashika_sedan",
+      "summary": "Collect a trunk load of untaxed electronics behind Westgate Mall and beat a rival crew to the Bluff Hill service-station handoff.",
+      "payout_usd": 165,
+      "bonus_payout_usd": 45,
+      "heat_risk": 0.4,
+      "heat_stars": 2,
+      "cooldown_seconds": 150.0,
+      "time_limit_seconds": 175.0,
+      "pickup": {
+        "label": "Westgate Mall Service Yard",
+        "lat": -17.7678,
+        "lon": 30.9738
+      },
+      "dropoff": {
+        "label": "Bluff Hill Service Station",
+        "lat": -17.7815,
+        "lon": 30.9862
+      },
+      "encounter_tags": [
+        "rival_crew",
+        "lomagundi_corridor",
+        "syndicate_drop"
+      ]
+    },
+    {
+      "id": "SJ06_AIRPORT_ROAD_EXPRESS",
+      "title": "RGM Airport Road Express",
+      "category": "kombi_run",
+      "district": "airport_road",
+      "district_label": "Airport Road",
+      "repeatable": true,
+      "recommended_vehicle": "harare_kombi",
+      "summary": "Thread a fast courier shuttle down Joshua Mqabuko Nkomo Expressway to the RGM International Airport cargo gate while dodging ZRP highway roadblocks.",
+      "payout_usd": 240,
+      "bonus_payout_usd": 60,
+      "heat_risk": 0.6,
+      "heat_stars": 2,
+      "cooldown_seconds": 180.0,
+      "time_limit_seconds": 165.0,
+      "pickup": {
+        "label": "Airport Road Toll Approach",
+        "lat": -17.9055,
+        "lon": 31.084
+      },
+      "dropoff": {
+        "label": "RGM Airport Cargo Gate",
+        "lat": -17.9265,
+        "lon": 31.0965
+      },
+      "encounter_tags": [
+        "zrp_roadblock",
+        "expressway_sprint",
+        "cargo_handover"
+      ]
+    }
+  ]
+}

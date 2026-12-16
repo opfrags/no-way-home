@@ -1,0 +1,431 @@
+{
+  "schema_version": "1.0.0",
+  "system_id": "SYS-14",
+  "city": "Harare, Zimbabwe",
+  "roster": [
+    "munashe",
+    "tariro",
+    "gary"
+  ],
+  "profiles": {
+    "munashe": {
+      "id": "munashe",
+      "display_name": "Munashe Chikwanda",
+      "callsign": "Muna",
+      "role": "Getaway Driver & Street Navigator",
+      "home_district": "mbare",
+      "bio": "Former Fourth Street kombi wheelman who knows every back-alley cut from Mbare Musika to Westgate and can lose ZRP interceptors in peak-hour Harare traffic.",
+      "base_stats": {
+        "max_health": 100.0,
+        "max_armor": 50.0,
+        "max_stamina": 115.0,
+        "stamina_regen_per_sec": 18.0,
+        "sprint_drain_per_sec": 15.0,
+        "sprint_speed_multiplier": 1.42,
+        "walk_speed_mps": 4.6,
+        "carry_capacity_kg": 30.0
+      },
+      "skills": {
+        "driving": 92,
+        "hacking": 45,
+        "lockpicking": 58,
+        "negotiation": 68,
+        "muscle": 64,
+        "stealth": 70,
+        "marksmanship": 65
+      },
+      "perks": [
+        {
+          "id": "kombi_wheelman",
+          "name": "Kombi Wheelman",
+          "category": "driving",
+          "description": "Superior throttle control, sharper steering response, and tighter chassis handling in kombis, mushikashika sedans, and getaway vehicles.",
+          "modifiers": {
+            "engine_force_multiplier": 1.18,
+            "top_speed_multiplier": 1.12,
+            "steer_response_multiplier": 1.2,
+            "vehicle_damage_reduction": 0.2
+          }
+        },
+        {
+          "id": "mushikashika_shortcuts",
+          "name": "Mushikashika Shortcuts",
+          "category": "driving",
+          "description": "Faster ZRP pursuit cooldown when breaking line-of-sight and improved gravel/verge traction off main Harare arterials.",
+          "modifiers": {
+            "zrp_evasion_cooldown_multiplier": 0.85,
+            "offroad_grip_bonus": 0.25
+          }
+        },
+        {
+          "id": "street_runner",
+          "name": "Fourth Street Runner",
+          "category": "stamina",
+          "description": "Lower sprint stamina drain and faster recovery during foot chases through crowded ranks and alleys.",
+          "modifiers": {
+            "sprint_drain_multiplier": 0.85,
+            "stamina_regen_multiplier": 1.15
+          }
+        }
+      ],
+      "traits": [
+        "Harare Arterial Instinct",
+        "High-Speed Drift Recovery",
+        "Mbare Street Cred"
+      ],
+      "starting_gear": [
+        {
+          "id": "kombi_ignition_shim",
+          "name": "Kombi Ignition Shim",
+          "slot": "tool",
+          "quantity": 1
+        },
+        {
+          "id": "burner_econet_handset",
+          "name": "Burner Econet Handset",
+          "slot": "comms",
+          "quantity": 1
+        },
+        {
+          "id": "fourth_street_rank_token",
+          "name": "Fourth Street Rank Token",
+          "slot": "key_item",
+          "quantity": 1
+        },
+        {
+          "id": "compact_9mm_sidearm",
+          "name": "Compact 9mm Sidearm",
+          "slot": "weapon",
+          "quantity": 1
+        }
+      ],
+      "default_outfit_id": "fourth_street_hwindi",
+      "unlocked_outfits": [
+        "street_casual_cbd",
+        "fourth_street_hwindi",
+        "mbare_trader_apron"
+      ]
+    },
+    "tariro": {
+      "id": "tariro",
+      "display_name": "Tariro Moyo",
+      "callsign": "Tazi",
+      "role": "Tech Specialist & Infiltrator",
+      "home_district": "central_harare",
+      "bio": "Self-taught security systems engineer from Central Harare who bypasses Eastgate keycard terminals, cracks commercial locks, and slips past patrols undetected.",
+      "base_stats": {
+        "max_health": 95.0,
+        "max_armor": 45.0,
+        "max_stamina": 110.0,
+        "stamina_regen_per_sec": 19.0,
+        "sprint_drain_per_sec": 14.5,
+        "sprint_speed_multiplier": 1.45,
+        "walk_speed_mps": 4.7,
+        "carry_capacity_kg": 26.0
+      },
+      "skills": {
+        "driving": 62,
+        "hacking": 95,
+        "lockpicking": 90,
+        "negotiation": 64,
+        "muscle": 48,
+        "stealth": 88,
+        "marksmanship": 72
+      },
+      "perks": [
+        {
+          "id": "eastgate_circuit_breaker",
+          "name": "Eastgate Circuit Breaker",
+          "category": "hacking",
+          "description": "Accelerated terminal decryption, delayed silent-alarm triggers, and a chance to spoof keycard locks without consuming a pass.",
+          "modifiers": {
+            "hack_speed_multiplier": 1.45,
+            "alarm_delay_seconds": 4.0,
+            "keycard_bypass_chance": 0.35
+          }
+        },
+        {
+          "id": "silent_tumbler",
+          "name": "Silent Tumbler",
+          "category": "lockpicking",
+          "description": "Rapid, low-noise mechanical lockpicking and faster LockedDoorway silent breaches.",
+          "modifiers": {
+            "lockpick_speed_multiplier": 1.4,
+            "lockpick_noise_multiplier": 0.5,
+            "locked_doorway_breach_bonus": 0.3
+          }
+        },
+        {
+          "id": "ghost_step",
+          "name": "Ghost Step",
+          "category": "stealth",
+          "description": "Quieter crouched movement and slower disguise suspicion buildup around guards and ZRP patrols.",
+          "modifiers": {
+            "crouch_noise_multiplier": 0.65,
+            "disguise_suspicion_rate_multiplier": 0.8
+          }
+        }
+      ],
+      "traits": [
+        "RFID & Keypad Specialist",
+        "Silent Infiltrator",
+        "CBD Rooftop Scout"
+      ],
+      "starting_gear": [
+        {
+          "id": "rfid_cloner_rig",
+          "name": "Compact RFID Cloner Rig",
+          "slot": "tool",
+          "quantity": 1
+        },
+        {
+          "id": "precision_lockpick_roll",
+          "name": "Precision Lockpick Roll",
+          "slot": "tool",
+          "quantity": 1
+        },
+        {
+          "id": "eastgate_service_pass",
+          "name": "Eastgate Service Pass (Expired)",
+          "slot": "key_item",
+          "quantity": 1
+        },
+        {
+          "id": "suppressed_pistol",
+          "name": "Suppressed .380 Pistol",
+          "slot": "weapon",
+          "quantity": 1
+        }
+      ],
+      "default_outfit_id": "eastgate_maintenance",
+      "unlocked_outfits": [
+        "street_casual_cbd",
+        "eastgate_maintenance",
+        "mbare_trader_apron"
+      ]
+    },
+    "gary": {
+      "id": "gary",
+      "display_name": "Gary Sibanda",
+      "callsign": "G-Man",
+      "role": "Fixer, Negotiator & Heavy Muscle",
+      "home_district": "borrowdale",
+      "bio": "Smooth-talking Borrowdale fixer with old contacts around Sam Levy's Village and the frame to force a stubborn door or hold the line when a deal goes sideways.",
+      "base_stats": {
+        "max_health": 125.0,
+        "max_armor": 65.0,
+        "max_stamina": 105.0,
+        "stamina_regen_per_sec": 15.5,
+        "sprint_drain_per_sec": 16.5,
+        "sprint_speed_multiplier": 1.34,
+        "walk_speed_mps": 4.4,
+        "carry_capacity_kg": 45.0
+      },
+      "skills": {
+        "driving": 66,
+        "hacking": 40,
+        "lockpicking": 46,
+        "negotiation": 93,
+        "muscle": 91,
+        "stealth": 54,
+        "marksmanship": 82
+      },
+      "perks": [
+        {
+          "id": "sam_levy_fixer",
+          "name": "Sam Levy's Fixer",
+          "category": "negotiation",
+          "description": "Cheaper ZRP roadblock bribes, better black-market vendor pricing, and stronger persuasion checks across Harare.",
+          "modifiers": {
+            "bribe_cost_multiplier": 0.7,
+            "vendor_discount_multiplier": 0.8,
+            "dialogue_persuasion_bonus": 25.0
+          }
+        },
+        {
+          "id": "heavy_enforcer",
+          "name": "Heavy Enforcer",
+          "category": "muscle",
+          "description": "Harder melee strikes, faster forcible door breaches, extra carry capacity, and quicker co-op downed revives.",
+          "modifiers": {
+            "melee_damage_multiplier": 1.35,
+            "breach_force_multiplier": 1.4,
+            "carry_capacity_bonus_kg": 15.0,
+            "revive_speed_multiplier": 1.25
+          }
+        },
+        {
+          "id": "iron_lungs",
+          "name": "Iron Lungs",
+          "category": "stamina",
+          "description": "Expanded stamina pool and slight incoming damage resistance during prolonged firefights.",
+          "modifiers": {
+            "max_stamina_bonus": 20.0,
+            "damage_resistance": 0.12
+          }
+        }
+      ],
+      "traits": [
+        "Borrowdale High-Society Contacts",
+        "Intimidating Presence",
+        "Co-Op Anchor"
+      ],
+      "starting_gear": [
+        {
+          "id": "usd_bribe_roll",
+          "name": "USD Crisp Cash Roll",
+          "slot": "currency_item",
+          "quantity": 1
+        },
+        {
+          "id": "heavy_pry_bar",
+          "name": "Heavy Steel Pry Bar",
+          "slot": "tool",
+          "quantity": 1
+        },
+        {
+          "id": "sam_levy_club_pin",
+          "name": "Sam Levy's Lounge Lapel Pin",
+          "slot": "key_item",
+          "quantity": 1
+        },
+        {
+          "id": "tactical_shotgun",
+          "name": "Short-Barrel Pump Shotgun",
+          "slot": "weapon",
+          "quantity": 1
+        }
+      ],
+      "default_outfit_id": "borrowdale_executive",
+      "unlocked_outfits": [
+        "street_casual_cbd",
+        "borrowdale_executive"
+      ]
+    }
+  },
+  "outfits": {
+    "street_casual_cbd": {
+      "id": "street_casual_cbd",
+      "display_name": "Harare CBD Streetwear",
+      "district_origin": "central_harare",
+      "is_disguise": false,
+      "allowed_characters": [
+        "munashe",
+        "tariro",
+        "gary"
+      ],
+      "restricted_zones": [],
+      "detection_radius_multiplier": 1.0,
+      "heat_cooldown_multiplier": 1.0,
+      "sprint_speed_multiplier": 1.0,
+      "stamina_drain_multiplier": 1.0,
+      "compromised_heat_penalty": 0,
+      "description": "Everyday Harare street attire. No restricted access, no movement penalties."
+    },
+    "fourth_street_hwindi": {
+      "id": "fourth_street_hwindi",
+      "display_name": "Fourth Street Kombi Crew",
+      "district_origin": "central_harare",
+      "is_disguise": true,
+      "allowed_characters": [
+        "munashe",
+        "gary"
+      ],
+      "restricted_zones": [
+        "fourth_street_depot",
+        "mbare_musika_yard"
+      ],
+      "detection_radius_multiplier": 0.72,
+      "heat_cooldown_multiplier": 0.9,
+      "sprint_speed_multiplier": 1.03,
+      "stamina_drain_multiplier": 0.96,
+      "compromised_heat_penalty": 1,
+      "description": "Reflective rank vest, cap, and worn trainers that blend seamlessly into kombi depots and bus termini."
+    },
+    "eastgate_maintenance": {
+      "id": "eastgate_maintenance",
+      "display_name": "Eastgate Facilities Tech",
+      "district_origin": "central_harare",
+      "is_disguise": true,
+      "allowed_characters": [
+        "tariro",
+        "munashe"
+      ],
+      "restricted_zones": [
+        "eastgate_back_office",
+        "cbd_utility_rooms",
+        "westgate_service_corridor"
+      ],
+      "detection_radius_multiplier": 0.65,
+      "heat_cooldown_multiplier": 0.85,
+      "sprint_speed_multiplier": 0.98,
+      "stamina_drain_multiplier": 1.02,
+      "compromised_heat_penalty": 1,
+      "description": "Navy work coveralls with lanyard badge granting low-profile access to shopping centre service corridors and security closets."
+    },
+    "borrowdale_executive": {
+      "id": "borrowdale_executive",
+      "display_name": "Borrowdale Linen Blazer",
+      "district_origin": "borrowdale",
+      "is_disguise": true,
+      "allowed_characters": [
+        "gary",
+        "tariro"
+      ],
+      "restricted_zones": [
+        "sam_levy_vip",
+        "borrowdale_estates",
+        "ridgeway_club"
+      ],
+      "detection_radius_multiplier": 0.68,
+      "heat_cooldown_multiplier": 0.88,
+      "sprint_speed_multiplier": 0.95,
+      "stamina_drain_multiplier": 1.05,
+      "compromised_heat_penalty": 1,
+      "description": "Tailored linen jacket and polished loafers tailored for Sam Levy's Village courtyards and northern suburb compounds."
+    },
+    "mbare_trader_apron": {
+      "id": "mbare_trader_apron",
+      "display_name": "Mbare Musika Stall Trader",
+      "district_origin": "mbare",
+      "is_disguise": true,
+      "allowed_characters": [
+        "munashe",
+        "tariro",
+        "gary"
+      ],
+      "restricted_zones": [
+        "mbare_musika_market",
+        "mbare_warehouses"
+      ],
+      "detection_radius_multiplier": 0.6,
+      "heat_cooldown_multiplier": 0.82,
+      "sprint_speed_multiplier": 0.97,
+      "stamina_drain_multiplier": 1.0,
+      "compromised_heat_penalty": 1,
+      "description": "Canvas vendor apron and sun hat allowing the crew to vanish into Mbare Musika market stalls."
+    },
+    "zrp_traffic_vest": {
+      "id": "zrp_traffic_vest",
+      "display_name": "ZRP Roadblock Uniform",
+      "district_origin": "waterfalls_airport_road",
+      "is_disguise": true,
+      "allowed_characters": [
+        "munashe",
+        "tariro",
+        "gary"
+      ],
+      "restricted_zones": [
+        "zrp_checkpoint",
+        "airport_road_convoy",
+        "harare_central_yard"
+      ],
+      "detection_radius_multiplier": 0.55,
+      "heat_cooldown_multiplier": 0.75,
+      "sprint_speed_multiplier": 0.94,
+      "stamina_drain_multiplier": 1.12,
+      "compromised_heat_penalty": 2,
+      "description": "High-risk stolen ZRP traffic vest and peaked cap. Opens roadblocks and convoy staging zones, but blowing cover triggers immediate heat."
+    }
+  }
+}
