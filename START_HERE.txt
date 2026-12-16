@@ -1,0 +1,69 @@
+================================================================================
+              NO WAY HOME — FULL HARARE EDITION (V4 · GODOT 4.3)
+          33 DISTRICTS · 48 HERO PBR LANDMARKS · 8 ENTERABLE BUILDINGS
+                           QUICK LAPTOP LAUNCH GUIDE
+================================================================================
+
+HOW TO PLAY IN 3 STEPS
+----------------------
+1. EXTRACT THIS ARCHIVE
+   Unzip the entire folder to your Desktop or Documents first.
+   (Do not run project.godot from inside a compressed ZIP preview window.)
+
+2. OPEN IN GODOT 4.3
+   - Install Godot 4.3 Standard from: https://godotengine.org/download
+   - Open Godot 4.3 -> click "Import" -> pick "project.godot" in this folder.
+   - Click "Import & Edit" and wait ~15-45 seconds on first launch while
+     Godot finishes importing 3D models and PBR textures.
+
+3. PRESS F5 TO PLAY
+   Press F5 (or click the Play icon at top-right) to launch Full Harare.
+
+
+CONTROLS
+--------
+  W / A / S / D     Move character / Drive & steer vehicle
+  Mouse             Orbit camera / look around
+  Shift (hold)      Run / sprint
+  C or Ctrl         Slide (while running) / Crouch (standing or walking)
+  Space             Jump (on foot) / Handbrake (driving)
+  E                 Enter / Exit Enterable Public Buildings & interact
+  F                 Enter / Exit drivable vehicles
+  Q                 Open / toggle Full 33-District Harare Map (114+ POIs)
+  Esc               Close Map / Burner Phone (or release/recapture mouse)
+  P                 Open / toggle Burner Phone (Missions & Jobs)
+  T                 Cycle Time of Day (Dawn / Midday / Golden Hour / Night)
+  Tab               Switch Crew Member
+  F5 / F8           Start / Stop game in Godot Editor
+
+
+HUD READOUTS
+------------
+  TOP-LEFT:   Current District (all 33), Active Mission Objective, Crew Member,
+              Locomotion/Driving Badge, Speed (m/s or km/h), Compass, Time, FPS
+  TOP-RIGHT:  Cash (USD), ZRP Heat Stars (0-5), Contextual [E]/[F] Prompts
+  BOTTOM BAR: Full quick-reference control strip
+
+
+FULL 33-DISTRICT HARARE MAP (Q / ESC)
+-------------------------------------
+  - Press Q to open the map covering ALL 33 Greater Harare districts
+    (including Chitungwiza Corridor, Borrowdale Brooke, Greystone Park,
+    Sunningdale, Arcadia, Rugare, Kambuzuma, Mufakose, Bluff Hill, Gunhill,
+    and Mount Hampden), 48 Hero PBR Landmarks, 8 Enterable Public Buildings
+    ([E] emerald badges), NRZ Station, and RGM International Airport.
+  - Filter by Region, District, [E] Enterable, Hero PBR, or Search.
+  - Click "Teleport Here [Enter]" (or double-click a pin/row) for instant
+    ground-snapped fast travel. Press Esc or Q to close.
+
+
+TROUBLESHOOTING
+---------------
+  * Black screen / GPU warning on older laptops:
+    Switch the renderer at top-right of Godot from "Forward+" to "Compatibility"
+    and restart Godot, then press F5 again.
+  * Mouse stuck or can't click UI:
+    Press Esc to close overlays or toggle mouse capture.
+
+For full documentation and automated QA commands, open README_OPEN_FIRST.md.
+================================================================================
