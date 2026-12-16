@@ -29,7 +29,7 @@ extends Node3D
 ##      14. herald_house.glb
 ##      15. harvest_house.glb
 ##   - Freya character with V5AnimationDriver (full-joint articulation)
-##   - V5Mission01CBD ("Mission 01: Samora Machel Drop" playable 3-stage mission"½
+##   - V5Mission01CBD ("Mission 01: Samora Machel Drop" playable 3-stage mission)
 ## =============================================================================
 
 signal showcase_ready(summary: Dictionary)
@@ -56,7 +56,7 @@ const CBD_LANDMARKS: Array[Dictionary] = [
 		"name": "Eastgate Biomimetic Centre",
 		"glb": "eastgate_biomimetic_centre.glb",
 		"pos": Vector3(54.60, 0.0, 248.48),
-		"iaw_deg": 0.0,
+		"yaw_deg": 0.0,
 		"enterable_id": "eastgate_centre_atrium",
 	},
 	{
@@ -633,92 +633,178 @@ func _attach_exterior_collider(landmark_node: Node3D) -> void:
 # ---------------------------------------------------------------------------
 # Freya + V5AnimationDriver
 # ---------------------------------------------------------------------------
-	[˜ÈÜÙ]\Ùœ™^XWÝÚ]Ùš]™\Š
-HOˆÝš[™Î‚‚]˜\ˆš]™\—Ü]ˆÝš[™ÈHˆ‚‚Y›ÜˆØ[™ˆÝš[™È[ˆS’SWÑ’U‘T—ÐÐS‘QUTÎ‚‚BZYˆ™\ÛÝ\˜ÙSØY\‹™^\ÝÊØ[™
-HÜˆš[PXØÙ\ÜË™š[WÙ^\ÝÊØ[™
-N‚‚BB]˜\ˆØÜš\Ü™\Îˆ™\ÛÝ\˜ÙHHØY
-Ø[™
-B‚BBZYˆØÜš\Ü™\ÈOH[‚‚BBB]˜\ˆŽˆ›ÙHHÚ[œÝ[X]WÜ™\ÛÝ\˜ÙJØÜš\Ü™\ÊB‚BBBZYˆˆOH[‚‚BBBBY‹›˜[YHH•P[š[X][Û‘š]™\ˆ‚‚BBBBXXÝÜœ×Ü›ÛÝ˜YØÚ[
-ŠB‚BBBBX[š[X][Û—Ùš]™\ˆH‚‚BBBBYš]™\—Ü]HØ[™‚BBBBXœ™XZÂ‚‚]˜\ˆœ™^XWÜ]ˆÝš[™ÈHˆ‚‚Y›Üˆ˜Ø[™ˆÝš[™È[ˆ”‘VPWÑÓ—ÐÐS‘QUTÎ‚‚BZYˆ™\ÛÝ\˜ÙSØY\‹™^\ÝÊ˜Ø[™
-HÜˆš[PXØÙ\ÜË™š[WÙ^\ÝÊ˜Ø[™
-N‚‚BBYœ™^XWÜ]H˜Ø[™‚BBXœ™XZÂ‚‚ZYˆ\×Ú[œÝ[˜ÙWÝ˜[Y
-[š[X][Û—Ùš]™\ŠN‚‚BZYˆ[š[X][Û—Ùš]™\ˆ\È›ÙLÑ‚‚BB]˜\ˆÞNˆ›Ø]HÙ]ÙÜ›Ý[™ÚZYÚ
-œ™^XWÜÜ]Û—ÜÜËžœ™^XWÜÜ]Û—ÜÜËžŠB‚BBJ[š[X][Û—Ùš]™\ˆ\È›ÙLÑ
-KœÜÚ][ÛˆH™XÝÜŒÊœ™^XWÜÜ]Û—ÜÜËžÞKœ™^XWÜÜ]Û—ÜÜËžŠB‚BBYœ™^XWÛ›ÙHH[š[X][Û—Ùš]™\ˆ\È›ÙLÑ‚BZYˆ[š[X][Û—Ùš]™\‹š\×ÛY]Ù
-›ØYØÚ\˜XÝ\ˆŠN‚‚BBX[š[X][Û—Ùš]™\‹˜Ø[
-›ØYØÚ\˜XÝ\ˆ‹™œ™^XHŠB‚BY[Yˆ[š[X][Û—Ùš]™\‹š\×ÛY]Ù
-œÙ]ØÚ\˜XÝ\ˆŠN‚‚BBX[š[X][Û—Ùš]™\‹˜Ø[
-œÙ]ØÚ\˜XÝ\ˆ‹™œ™^XHŠB‚‚ZYˆÙš[™Ùš\œÝÜÚÙ[]ÛŠXÝÜœ×Ü›ÛÝ
-HOH[[™œ™^XWÜ]OHˆŽ‚‚B]˜\ˆ˜]×Ùœ™^XNˆ›ÙLÑHÛØYÙÛ—Û›ÙJœ™^XWÜ]
-B‚BZYˆ˜]×Ùœ™^XHOH[‚‚BB\˜]×Ùœ™^XK›˜[YHH‘œ™^XH‚‚BB]˜\ˆÞLŽˆ›Ø]HÙ]ÙÜ›Ý[™ÚZYÚ
-œ™^XWÜÜ]Û—ÜÜËžœ™^XWÜÜ]Û—ÜÜËžŠB‚BB\˜]×Ùœ™^XKœÜÚ][ÛˆH™XÝÜŒÊœ™^XWÜÜ]Û—ÜÜËžÞL‹œ™^XWÜÜ]Û—ÜÜËžŠB‚BBXXÝÜœ×Ü›ÛÝ˜YØÚ[
-˜]×Ùœ™^XJB‚BBYœ™^XWÛ›ÙHH˜]×Ùœ™^XB‚BBZYˆ\×Ú[œÝ[˜ÙWÝ˜[Y
-[š[X][Û—Ùš]™\ŠH[™[š[X][Û—Ùš]™\‹š\×ÛY]Ù
-˜š[™ØÚ\˜XÝ\ˆŠN‚‚BBBX[š[X][Û—Ùš]™\‹˜Ø[
-˜š[™ØÚ\˜XÝ\ˆ‹˜]×Ùœ™^XJB‚‚\™]\›ˆš]™\—Ü]Yˆš]™\—Ü]OHˆˆ[ÙHœ™^XWÜ]‚‚ˆÈKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKBˆÈ^XX›HZ\ÜÚ[ÛˆNˆ”Ø[[Ü˜HXXÚ[›Ü‚ˆÈKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKB‚™[˜ÈÜÙ]\ÛZ\ÜÚ[Û—ÌJ
-HOˆÝš[™Î‚‚Y›ÜˆØ[™ˆÝš[™È[ˆRTÔÒSÓ—ÌWÐÐS‘QUTÎ‚‚BZYˆ›Ý™\ÛÝ\˜ÙSØY\‹™^\ÝÊØ[™
-H[™›Ýš[PXØÙ\ÜË™š[WÙ^\ÝÊØ[™
-N‚‚BBXÛÛ[YB‚B]˜\ˆ™\Îˆ™\ÛÝ\˜ÙHHØY
-Ø[™
-B‚BZYˆ™\ÈOH[‚‚BBXÛÛ[YB‚B]˜\ˆ[œÝˆ›ÙHHÚ[œÝ[X]WÜ™\ÛÝ\˜ÙJ™\ÊB‚BZYˆ[œÝOH[‚‚BBXÛÛ[YB‚BZ[œÝ›˜[YHH•SZ\ÜÚ[ÛŒPÐ‘‚BZYˆ[œÝ™Ù]
-˜]]×ÜÝ\ŠHOH[‚‚BBZ[œÝœÙ]
-˜]]×ÜÝ\‹˜[ÙJB‚B[Z\ÜÚ[Û—Ü›ÛÝ˜YØÚ[
-[œÝ
-B‚B[Z\ÜÚ[Û—ÌWÛ›ÙHH[œÝ‚‚B]˜\ˆ[˜ÚÜœÎˆXÝ[Û˜\žHHÂ‚BBHœ˜ž—ÜÜ]ÛˆŽˆœ™^XWÜÜ]Û—ÜÜË‚BBHš›Ú[˜WÙ[˜[˜ÙHŽˆ™XÝÜŒÊMLMËŒÍËŒKŒ
-K‚BBHš›Ú[˜WØÛÛ˜ÛÝ\œÙHŽˆ™XÝÜŒÊMLMËŒÍËŒKËŒN
-K‚BBH™^˜XÝ[ÛˆŽˆ™XÝÜŒÊÌKÎKŒLŒ
-K‚B_B‚BZYˆ\×Ú[œÝ[˜ÙWÝ˜[Y
-[\˜X›\×Û›ÙJH[™[\˜X›\×Û›ÙKš\×ÛY]Ù
-™Ù]ØZ[[™×Ú[™›ÈŠN‚‚BB]˜\ˆš[™›ÎˆXÝ[Û˜\žHH[\˜X›\×Û›ÙK˜Ø[
-™Ù]ØZ[[™×Ú[™›È‹š›Ú[˜WØÚ]WÛX[ŠB‚BBZYˆ›Ýš[™›Ëš\×Ù[\J
-N‚‚BBBZYˆš[™›Ëš\ÊÛÜ›ÜÜÈŠH[™š[™›ÖÈÛÜ›ÜÜÈ—H\È™XÝÜŒÎ‚‚BBBBX[˜ÚÜœÖÈš›Ú[˜WØÛÛ˜ÛÝ\œÙH—HH
-š[™›ÖÈÛÜ›ÜÜÈ—H\È™XÝÜŒÊH
-È™XÝÜŒÊŒŒKŒ
-B‚BBBZYˆš[™›Ëš\Ê™ÛÜ—ÝÛÜ›ÜÜÈŠH[™š[™›ÖÈ™ÛÜ—ÝÛÜ›ÜÜÈ—H\È™XÝÜŒÎ‚‚BBBBX[˜ÚÜœÖÈš›Ú[˜WÙ[˜[˜ÙH—HHš[™›ÖÈ™ÛÜ—ÝÛÜ›ÜÜÈ—H\È™XÝÜŒÂ‚‚BZYˆ[œÝš\×ÛY]Ù
-œÙ]\ŠN‚‚BBZ[œÝ˜Ø[
-œÙ]\‹œ™^XWÛ›ÙKØ[X›JÙ[‹™Ù]ÙÜ›Ý[™ÚZYÚŠK[˜ÚÜœÊB‚B\™]\›ˆØ[™‚\™]\›ˆ››ÝÙ›Ý[™‚‚‚™[˜ÈÙš[™Ùš\œÝÜÚÙ[]ÛŠ›ÛÝÛ›ÙNˆ›ÙJHOˆÚÙ[]ÛŒÑ‚‚ZYˆ›ÛÝÛ›ÙHOH[‚‚B\™]\›ˆ[‚]˜\ˆÝXÚÎˆ\œ˜^VÓ›ÙWHHÜ›ÛÝÛ›ÙWB‚]Ú[H›ÝÝXÚËš\×Ù[\J
-N‚‚B]˜\ˆÝ\Žˆ›ÙHHÝXÚËœÜØ˜XÚÊ
-B‚BZYˆÝ\ˆ\ÈÚÙ[]ÛŒÑ‚‚BB\™]\›ˆÝ\ˆ\ÈÚÙ[]ÛŒÑ‚BY›ÜˆÚˆ›ÙH[ˆÝ\‹™Ù]ØÚ[™[Š
-N‚‚BB\ÝXÚË˜\[™
-Ú
-B‚\™]\›ˆ[‚‚ˆÈKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKBˆÈ˜[˜XÚÜÈ
-Û›H\ÙYYˆR\˜\™SYÚ[™ÈÜˆPÐ‘\˜˜[‘Ü›Ý[™\ÈXœÙ[
-BˆÈKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKB‚™[˜ÈÜÙ]\ÚYÚ™[ÛYÚ[™×Ù˜[˜XÚÊ
-HOˆ›ÚY‚‚ZYˆYÚ[™×Ü›ÛÝ™Ù]ØÚ[ØÛÝ[
 
-Hˆ‚‚B\™]\›‚‚]˜\ˆÝ[ˆH\™XÝ[Û˜[YÚÑ›™]Ê
-B‚\Ý[‹›˜[YHH’YÚ™[Ý[‘˜[˜XÚÈ‚‚\Ý[‹œ›Ý][Û—ÙYÜ™Y\ÈH™XÝÜŒÊM‹ŒMŒŒ
-B‚\Ý[‹›YÚÙ[™\™ÞHHKB‚\Ý[‹›YÚØÛÛÜˆHÛÛÜŠKŒŽMŽ
-B‚\Ý[‹œÚYÝ×Ù[˜X›YHYB‚[YÚ[™×Ü›ÛÝ˜YØÚ[
-Ý[ŠB‚‚]˜\ˆÚÞWÛX]H›ØÙY\˜[ÚÞSX]\šX[›™]Ê
-B‚\ÚÞWÛX]œÚÞWÝÜØÛÛÜˆHÛÛÜŠŒM‹‹Ž
-B‚\ÚÞWÛX]œÚÞWÚÜš^›Û—ØÛÛÜˆHÛÛÜŠÍ‹ŽËŽL
-B‚]˜\ˆÚÞHHÚÞK›™]Ê
-B‚\ÚÞKœÚÞWÛX]\šX[HÚÞWÛX]‚‚]˜\ˆ[ˆH[š\›Û›Y[›™]Ê
-B‚Y[‹˜˜XÚÙÜ›Ý[™Û[ÙHH[š\›Û›Y[‘×ÔÒÖB‚Y[‹œÚÞHHÚÞB‚Y[‹Û™[X\Û[ÙHH[š\›Û›Y[•Ó‘WÓPTT—ÐPÑTÂ‚Y[‹˜[XšY[ÛYÚÜÛÝ\˜ÙHH[š\›Û›Y[SP’QS•ÔÓÕTÑWÔÒÖB‚Y[‹œ™Y›XÝYÛYÚÜÛÝ\˜ÙHH[š\›Û›Y[”‘Q“PÕSÓ—ÔÓÕTÑWÔÒÖB‚Y[‹œÜØ[×Ù[˜X›YHYB‚Y[‹™›Ù×Ù[˜X›YHYB‚Y[‹™›Ù×Ù[œÚ]HHŒM‚‚‚]˜\ˆÙHHÛÜ›[š\›Û›Y[›™]Ê
-B‚]ÙK›˜[YHH’YÚ™[[š\›Û›Y[˜[˜XÚÈ‚‚]ÙK™[š\›Û›Y[H[‚‚[YÚ[™×Ü›ÛÝ˜YØÚ[
-ÙJB‚‚™[˜ÈØZ[Ý\˜˜[—ØÛÛ˜Ü™]WÙ˜[˜XÚÊ
-HOˆ›ÚY‚‚]˜\ˆ›ÙHHÝ]XÐ›ÙLÑ›™]Ê
-B‚X›ÙK›˜[YHHÐ‘ÛÛ˜Ü™]P˜\ÙH‚‚]˜\ˆZHHY\Ú[œÝ[˜ÙLÑ›™]Ê
-B‚]˜\ˆ[™HH[™SY\Ú›™]Ê
-B‚\[™KœÚ^™HH™XÝÜŒŠŒŒ
-B‚[ZK›Y\ÚH[™B‚[ZKœÜÚ][ÛˆH™XÝÜŒÊŒLŒ‹Œ
-B‚]˜\ˆX]HÝ[™\™X]\šX[Ñ›™]Ê
-B‚[X]˜[™Y×ØÛÛÜˆHÛÛÜŠŒŽŒŽKŒÌ
-B‚[X]œ›ÝYÚ™\ÜÈHŽL‚‚[ZK›X]\šX[ÛÝ™\œšYHHX]‚X›ÙK˜YØÚ[
-ZJB‚‚]˜\ˆÛÛHÛÛ\Ú[Û”Ú\LÑ›™]Ê
-B‚]˜\ˆÚ\HHÛÜ››Ý[™\žTÚ\LÑ›™]Ê
-B‚\Ú\Kœ[™HH[™J™XÝÜŒË•TŒ
-B‚XÛÛœÚ\HHÚ\B‚X›ÙK˜YØÚ[
-ÛÛ
-B‚YÜ›Ý[™Ü›ÛÝ˜YØÚ[
-›ÙJB‚‚™[˜ÈÚ[œÝ[X]WÜ™\ÛÝ\˜ÙJ™\Îˆ™\ÛÝ\˜ÙJHOˆ›ÙN‚‚ZYˆ™\È\ÈXÚÙYØÙ[™N‚‚B\™]\›ˆ
-™\È\ÈXÚÙYØÙ[™JKš[œÝ[X]J
-B‚ZYˆ™\È\ÈØÜš\‚‚B]˜\ˆØšŽˆ˜\šX[H
-™\È\ÈØÜš\
-K›™]Ê
-B‚BZYˆØšˆ\È›ÙN‚‚BB\™]\›ˆØšˆ\È›ÙB‚\™]\›ˆ[‚‚™[˜ÈÙÙ]ÛÜ—ØÜ™X]WÛ›ÙLÙ
-›ÙWÛ˜[YNˆÝš[™ÊHOˆ›ÙLÑ‚‚]˜\ˆ^\Ý[™Îˆ›ÙHHÙ]Û›ÙWÛÜ—Û[
-›ÙWÛ˜[YJB‚ZYˆ^\Ý[™È\È›ÙLÑ‚‚B\™]\›ˆ^\Ý[™È\È›ÙLÑ‚]˜\ˆˆH›ÙLÑ›™]Ê
-B‚[‹›˜[YHH›ÙWÛ˜[YB‚XYØÚ[
-ŠB‚\™]\›ˆ‚
+func _setup_freya_with_driver() -> String:
+	var driver_path: String = ""
+	for cand: String in ANIM_DRIVER_CANDIDATES:
+		if ResourceLoader.exists(cand) or FileAccess.file_exists(cand):
+			var script_res: Resource = load(cand)
+			if script_res != null:
+				var drv: Node = _instantiate_resource(script_res)
+				if drv != null:
+					drv.name = "V5AnimationDriver"
+					actors_root.add_child(drv)
+					animation_driver = drv
+					driver_path = cand
+					break
+
+	var freya_path: String = ""
+	for fcand: String in FREYA_GLB_CANDIDATES:
+		if ResourceLoader.exists(fcand) or FileAccess.file_exists(fcand):
+			freya_path = fcand
+			break
+
+	if is_instance_valid(animation_driver):
+		if animation_driver is Node3D:
+			var gy: float = get_ground_height(freya_spawn_pos.x, freya_spawn_pos.z)
+			(animation_driver as Node3D).position = Vector3(freya_spawn_pos.x, gy, freya_spawn_pos.z)
+			freya_node = animation_driver as Node3D
+		if animation_driver.has_method("load_character"):
+			animation_driver.call("load_character", "freya")
+		elif animation_driver.has_method("set_character"):
+			animation_driver.call("set_character", "freya")
+
+	if _find_first_skeleton(actors_root) == null and freya_path != "":
+		var raw_freya: Node3D = _load_glb_node(freya_path)
+		if raw_freya != null:
+			raw_freya.name = "Freya"
+			var gy2: float = get_ground_height(freya_spawn_pos.x, freya_spawn_pos.z)
+			raw_freya.position = Vector3(freya_spawn_pos.x, gy2, freya_spawn_pos.z)
+			actors_root.add_child(raw_freya)
+			freya_node = raw_freya
+			if is_instance_valid(animation_driver) and animation_driver.has_method("bind_character"):
+				animation_driver.call("bind_character", raw_freya)
+
+	return driver_path if driver_path != "" else freya_path
+
+
+# ---------------------------------------------------------------------------
+# Playable Mission 01: "Samora Machel Drop"
+# ---------------------------------------------------------------------------
+
+func _setup_mission_01() -> String:
+	for cand: String in MISSION_01_CANDIDATES:
+		if not ResourceLoader.exists(cand) and not FileAccess.file_exists(cand):
+			continue
+		var res: Resource = load(cand)
+		if res == null:
+			continue
+		var inst: Node = _instantiate_resource(res)
+		if inst == null:
+			continue
+		inst.name = "V5Mission01CBD"
+		if inst.get("auto_start") != null:
+			inst.set("auto_start", false)
+		mission_root.add_child(inst)
+		mission_01_node = inst
+
+		var anchors: Dictionary = {
+			"rbz_spawn": freya_spawn_pos,
+			"joina_entrance": Vector3(-517.37, 0.0, 245.0),
+			"joina_concourse": Vector3(-517.37, 0.25, 267.18),
+			"extraction": Vector3(31.79, 0.0, 10.0),
+		}
+		if is_instance_valid(enterables_node) and enterables_node.has_method("get_building_info"):
+			var jinfo: Dictionary = enterables_node.call("get_building_info", "joina_city_mall")
+			if not jinfo.is_empty():
+				if jinfo.has("world_pos") and jinfo["world_pos"] is Vector3:
+					anchors["joina_concourse"] = (jinfo["world_pos"] as Vector3) + Vector3(0.0, 0.25, 0.0)
+				if jinfo.has("door_world_pos") and jinfo["door_world_pos"] is Vector3:
+					anchors["joina_entrance"] = jinfo["door_world_pos"] as Vector3
+
+		if inst.has_method("setup"):
+			inst.call("setup", freya_node, Callable(self, "get_ground_height"), anchors)
+		return cand
+	return "not_found"
+
+
+func _find_first_skeleton(root_node: Node) -> Skeleton3D:
+	if root_node == null:
+		return null
+	var stack: Array[Node] = [root_node]
+	while not stack.is_empty():
+		var cur: Node = stack.pop_back()
+		if cur is Skeleton3D:
+			return cur as Skeleton3D
+		for ch: Node in cur.get_children():
+			stack.append(ch)
+	return null
+
+
+# ---------------------------------------------------------------------------
+# Fallbacks (only used if V5HarareLighting or V5CBDUrbanGround is absent)
+# ---------------------------------------------------------------------------
+
+func _setup_highveld_lighting_fallback() -> void:
+	if lighting_root.get_child_count() > 0:
+		return
+	var sun := DirectionalLight3D.new()
+	sun.name = "HighveldSunFallback"
+	sun.rotation_degrees = Vector3(-42.0, -48.0, 0.0)
+	sun.light_energy = 1.5
+	sun.light_color = Color(1.0, 0.94, 0.84)
+	sun.shadow_enabled = true
+	lighting_root.add_child(sun)
+
+	var sky_mat := ProceduralSkyMaterial.new()
+	sky_mat.sky_top_color = Color(0.16, 0.42, 0.80)
+	sky_mat.sky_horizon_color = Color(0.76, 0.83, 0.90)
+	var sky := Sky.new()
+	sky.sky_material = sky_mat
+
+	var env := Environment.new()
+	env.background_mode = Environment.BG_SKY
+	env.sky = sky
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	env.ssao_enabled = true
+	env.fog_enabled = true
+	env.fog_density = 0.00016
+
+	var we := WorldEnvironment.new()
+	we.name = "HighveldEnvironmentFallback"
+	we.environment = env
+	lighting_root.add_child(we)
+
+
+func _build_urban_concrete_fallback() -> void:
+	var body := StaticBody3D.new()
+	body.name = "CBDConcreteBase"
+	var mi := MeshInstance3D.new()
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(2400.0, 2400.0)
+	mi.mesh = plane
+	mi.position = Vector3(0.0, -0.02, 0.0)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.28, 0.29, 0.30)
+	mat.roughness = 0.92
+	mi.material_override = mat
+	body.add_child(mi)
+
+	var col := CollisionShape3D.new()
+	var shape := WorldBoundaryShape3D.new()
+	shape.plane = Plane(Vector3.UP, 0.0)
+	col.shape = shape
+	body.add_child(col)
+	ground_root.add_child(body)
+
+
+func _instantiate_resource(res: Resource) -> Node:
+	if res is PackedScene:
+		return (res as PackedScene).instantiate()
+	if res is Script:
+		var obj: Variant = (res as Script).new()
+		if obj is Node:
+			return obj as Node
+	return null
+
+
+func _get_or_create_node3d(node_name: String) -> Node3D:
+	var existing: Node = get_node_or_null(node_name)
+	if existing is Node3D:
+		return existing as Node3D
+	var n := Node3D.new()
+	n.name = node_name
+	add_child(n)
+	return n
