@@ -1,0 +1,25 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/game_bootstrap.gd" id="1_bootstrap"]
+[ext_resource type="PackedScene" path="res://scenes/ui/coop_hud.tscn" id="2_hud"]
+[ext_resource type="Script" path="res://scripts/ui/character_switcher.gd" id="3_switcher"]
+[ext_resource type="Script" path="res://scripts/missions/mission_manager.gd" id="4_mission"]
+[ext_resource type="Script" path="res://scripts/combat/zrp_heat_manager.gd" id="5_heat"]
+[ext_resource type="Script" path="res://scripts/vehicles/kombi_traffic_spawner.gd" id="6_traffic"]
+
+[node name="NoWayHomeMain" type="Node3D"]
+script = ExtResource("1_bootstrap")
+
+[node name="CoopHUD" parent="." instance=ExtResource("2_hud")]
+
+[node name="CharacterSwitcher" type="Node" parent="."]
+script = ExtResource("3_switcher")
+
+[node name="MissionManager" type="Node" parent="."]
+script = ExtResource("4_mission")
+
+[node name="ZRPHeatManager" type="Node" parent="."]
+script = ExtResource("5_heat")
+
+[node name="KombiTrafficSpawner" type="Node3D" parent="."]
+script = ExtResource("6_traffic")

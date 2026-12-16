@@ -1,0 +1,97 @@
+{
+  "catalog_version": 1,
+  "city": "Harare, Zimbabwe",
+  "currency": "USD",
+  "fence_hub": {
+    "name": "Mbare Musika Back-Alley Fence",
+    "district": "mbare",
+    "default_cut_ratio": 0.2
+  },
+  "items": [
+    {
+      "id": "eastgate_keycard",
+      "name": "Eastgate Keycard",
+      "category": "key",
+      "key_id": "eastgate_keycard",
+      "price_usd": 250,
+      "fence_value_usd": 140,
+      "vendor_district": "central_harare",
+      "mission_ref": "M02_EASTGATE_LEDGER",
+      "description": "Cloned night-security magnetic keycard granting silent access to the Eastgate Shopping Centre back-office LockedDoorway."
+    },
+    {
+      "id": "lockpick_kit",
+      "name": "Lockpick Kit",
+      "category": "key",
+      "key_id": "lockpick_kit",
+      "price_usd": 120,
+      "fence_value_usd": 75,
+      "vendor_district": "mbare",
+      "description": "Compact tension-wrench and rake set sourced in Mbare for bypassing commercial padlocks and back-alley service doors without triggering ZRP noise alerts."
+    },
+    {
+      "id": "suppressed_9mm",
+      "name": "Suppressed 9mm",
+      "category": "weapon",
+      "price_usd": 650,
+      "fence_value_usd": 420,
+      "vendor_district": "mbare",
+      "ammo_type": "9mm",
+      "mag_size": 15,
+      "damage": 24.0,
+      "suppressed": true,
+      "noise_radius": 12.0,
+      "description": "Compact 9mm sidearm fitted with a threaded baffle suppressor for low-signature Harare interior infiltrations."
+    },
+    {
+      "id": "tactical_vest",
+      "name": "Tactical Vest",
+      "category": "gear",
+      "price_usd": 400,
+      "fence_value_usd": 240,
+      "vendor_district": "borrowdale",
+      "armor_bonus": 50.0,
+      "description": "Concealable soft Kevlar vest worn beneath a street jacket to absorb small-arms fire during ZRP roadblock encounters."
+    },
+    {
+      "id": "first_aid_kit",
+      "name": "First-Aid Kit",
+      "category": "medkit",
+      "price_usd": 65,
+      "fence_value_usd": 35,
+      "vendor_district": "central_harare",
+      "heal_amount": 40.0,
+      "description": "Field trauma pouch with gauze, antiseptic, and hemostatic dressing stocked from a Harare CBD pharmacy."
+    },
+    {
+      "id": "mbare_burner_phone",
+      "name": "Mbare Burner Phone",
+      "category": "mission_item",
+      "price_usd": 45,
+      "fence_value_usd": 25,
+      "vendor_district": "mbare",
+      "description": "Unregistered keypad handset with a prepaid local SIM bought off a Mbare Musika stall for clean crew comms and fence drop-offs."
+    },
+    {
+      "id": "kombi_forged_plates",
+      "name": "Kombi Forged Plates",
+      "category": "mission_item",
+      "price_usd": 180,
+      "fence_value_usd": 110,
+      "vendor_district": "mbare",
+      "heat_reduction": 2,
+      "description": "Freshly stamped cloned Zimbabwean commuter omnibus number plates to swap onto a hot Harare kombi and cool down ZRP pursuit."
+    },
+    {
+      "id": "ammo_9mm_box",
+      "name": "9mm Subsonic Box",
+      "category": "ammo",
+      "price_usd": 55,
+      "fence_value_usd": 30,
+      "vendor_district": "mbare",
+      "ammo_type": "9mm",
+      "ammo_amount": 30,
+      "description": "Box of 30 subsonic 9mm rounds tuned to keep suppressed shots quiet inside Harare interiors."
+    }
+  ]
+}

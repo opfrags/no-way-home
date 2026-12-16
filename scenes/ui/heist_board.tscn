@@ -1,0 +1,128 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/heist/heist_planner.gd" id="1_planner"]
+
+[node name="HeistBoard" type="CanvasLayer"]
+
+[node name="HeistPlanner" type="Node" parent="."]
+script = ExtResource("1_planner")
+
+[node name="BoardPanel" type="PanelContainer" parent="."]
+offset_left = 48.0
+offset_top = 36.0
+offset_right = 1232.0
+offset_bottom = 684.0
+
+[node name="MarginContainer" type="MarginContainer" parent="BoardPanel"]
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="MainVBox" type="VBoxContainer" parent="BoardPanel/MarginContainer"]
+theme_override_constants/separation = 18
+
+[node name="HeaderBar" type="VBoxContainer" parent="BoardPanel/MarginContainer/MainVBox"]
+theme_override_constants/separation = 4
+
+[node name="TitleLabel" type="Label" parent="BoardPanel/MarginContainer/MainVBox/HeaderBar"]
+text = "SAFEHOUSE HUB — HEIST PLANNING BOARD"
+
+[node name="SubtitleLabel" type="Label" parent="BoardPanel/MarginContainer/MainVBox/HeaderBar"]
+text = "Choose approach, assign Munashe, Tariro, and Gary, and verify prep gear."
+
+[node name="ColumnsHBox" type="HBoxContainer" parent="BoardPanel/MarginContainer/MainVBox"]
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="ApproachColumn" type="VBoxContainer" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="ApproachHeader" type="Label" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox/ApproachColumn"]
+text = "1. HEIST APPROACH"
+
+[node name="StealthButton" type="Button" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox/ApproachColumn"]
+toggle_mode = true
+button_pressed = true
+text = "STEALTH"
+
+[node name="DisguiseButton" type="Button" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox/ApproachColumn"]
+toggle_mode = true
+text = "DISGUISE"
+
+[node name="LoudButton" type="Button" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox/ApproachColumn"]
+toggle_mode = true
+text = "LOUD"
+
+[node name="ApproachDescLabel" type="Label" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox/ApproachColumn"]
+autowrap_mode = 2
+text = "Silent entry after hours. Low ZRP response if alarms stay off."
+
+[node name="CrewColumn" type="VBoxContainer" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="CrewHeader" type="Label" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox/CrewColumn"]
+text = "2. CREW ROLES"
+
+[node name="MunasheRow" type="HBoxContainer" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox/CrewColumn"]
+theme_override_constants/separation = 12
+
+[node name="MunasheLabel" type="Label" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox/CrewColumn/MunasheRow"]
+size_flags_horizontal = 3
+text = "Munashe"
+
+[node name="MunasheRoleOption" type="OptionButton" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox/CrewColumn/MunasheRow"]
+size_flags_horizontal = 3
+
+[node name="TariroRow" type="HBoxContainer" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox/CrewColumn"]
+theme_override_constants/separation = 12
+
+[node name="TariroLabel" type="Label" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox/CrewColumn/TariroRow"]
+size_flags_horizontal = 3
+text = "Tariro"
+
+[node name="TariroRoleOption" type="OptionButton" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox/CrewColumn/TariroRow"]
+size_flags_horizontal = 3
+
+[node name="GaryRow" type="HBoxContainer" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox/CrewColumn"]
+theme_override_constants/separation = 12
+
+[node name="GaryLabel" type="Label" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox/CrewColumn/GaryRow"]
+size_flags_horizontal = 3
+text = "Gary"
+
+[node name="GaryRoleOption" type="OptionButton" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox/CrewColumn/GaryRow"]
+size_flags_horizontal = 3
+
+[node name="PrepColumn" type="VBoxContainer" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="PrepHeader" type="Label" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox/PrepColumn"]
+text = "3. REQUIRED PREP ITEMS"
+
+[node name="KeycardsCheck" type="CheckBox" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox/PrepColumn"]
+text = "Keycards [REQUIRED]"
+
+[node name="ForgedPlatesCheck" type="CheckBox" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox/PrepColumn"]
+text = "Forged Plates [OPTIONAL]"
+
+[node name="GetawayKombiCheck" type="CheckBox" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox/PrepColumn"]
+text = "Getaway Kombi [REQUIRED]"
+
+[node name="PrepSummaryLabel" type="Label" parent="BoardPanel/MarginContainer/MainVBox/ColumnsHBox/PrepColumn"]
+autowrap_mode = 2
+text = "Missing (STEALTH): Keycards, Getaway Kombi"
+
+[node name="FooterBar" type="HBoxContainer" parent="BoardPanel/MarginContainer/MainVBox"]
+theme_override_constants/separation = 16
+
+[node name="StatusLabel" type="Label" parent="BoardPanel/MarginContainer/MainVBox/FooterBar"]
+size_flags_horizontal = 3
+text = "STATUS: Acquire Keycards; Acquire Getaway Kombi"
+
+[node name="LaunchButton" type="Button" parent="BoardPanel/MarginContainer/MainVBox/FooterBar"]
+disabled = true
+text = "LAUNCH HEIST"

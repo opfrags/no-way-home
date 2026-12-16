@@ -1,0 +1,30 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/coop_hud.gd" id="1_hud"]
+
+[node name="CoopHUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="TopBar" type="VBoxContainer" parent="."]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 540.0
+offset_bottom = 120.0
+
+[node name="DistrictLabel" type="Label" parent="TopBar"]
+text = "CENTRAL HARARE CBD"
+
+[node name="ObjectiveLabel" type="Label" parent="TopBar"]
+text = "Meet Tariro at Fourth Street Rank"
+
+[node name="HeatLabel" type="Label" parent="TopBar"]
+text = "ZRP HEAT: CLEAR"
+
+[node name="BottomBar" type="HBoxContainer" parent="."]
+offset_left = 24.0
+offset_top = 650.0
+offset_right = 540.0
+offset_bottom = 696.0
+
+[node name="CrewLabel" type="Label" parent="BottomBar"]
+text = "ACTIVE: Munashe [TAB TO SWITCH]"

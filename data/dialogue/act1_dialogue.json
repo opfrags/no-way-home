@@ -1,0 +1,536 @@
+{
+  "act": 1,
+  "city": "Harare, Zimbabwe",
+  "locale_notes": "Natural Zimbabwean English woven with authentic Shona expressions; shona_gloss provides concise English subtitle translations for Shona phrases.",
+  "speakers": {
+    "munashe": {
+      "display_name": "Munashe",
+      "role": "Co-lead / Driver & Fixer",
+      "color": "#E6B84C"
+    },
+    "tariro": {
+      "display_name": "Tariro",
+      "role": "Co-lead / Recon & Breach",
+      "color": "#4CC9B0"
+    },
+    "gary": {
+      "display_name": "Gary",
+      "role": "Inside Contact / Logistics",
+      "color": "#7AA2F7"
+    },
+    "mbare_broker": {
+      "display_name": "Sekuru Chombo",
+      "role": "Mbare Musika Broker",
+      "color": "#D9825B"
+    },
+    "zrp_dispatch": {
+      "display_name": "ZRP Control",
+      "role": "Harare Central Radio",
+      "color": "#E05D5D"
+    }
+  },
+  "conversations": [
+    {
+      "id": "M01_S0_FOURTH_STREET_MEET",
+      "mission_id": "M01_FOURTH_STREET_PICKUP",
+      "stage_index": 0,
+      "category": "mission",
+      "participants": ["munashe", "tariro"],
+      "start_node": "m01_s0_01",
+      "nodes": [
+        {
+          "id": "m01_s0_01",
+          "speaker": "tariro",
+          "channel": "in_person",
+          "text": "Wakadini, Munashe? Took you long enough — the touts at Fourth Street are already clocking us.",
+          "shona_gloss": "Wakadini = How are you / You good?",
+          "duration": 4.2,
+          "auto_advance": true,
+          "next": "m01_s0_02"
+        },
+        {
+          "id": "m01_s0_02",
+          "speaker": "munashe",
+          "channel": "in_person",
+          "text": "Haa, rega zvako. Samora Machel was gridlocked past the flyover. You got the parcel?",
+          "shona_gloss": "Haa, rega zvako = Ah, leave it / don't stress it",
+          "duration": 4.0,
+          "auto_advance": true,
+          "next": "m01_s0_03"
+        },
+        {
+          "id": "m01_s0_03",
+          "speaker": "tariro",
+          "channel": "in_person",
+          "text": "Sealed in a maize-meal sack, just like Chombo asked. We grab a kombi from the rank and cut straight down to Mbare Musika. Your call on how we move.",
+          "shona_gloss": "",
+          "duration": 5.2,
+          "auto_advance": false,
+          "choices": [
+            {
+              "id": "m01_c_quiet",
+              "label": "Blend in with the Mbare commuter traffic.",
+              "set_flag": "m01_low_profile",
+              "next": "m01_s0_04a"
+            },
+            {
+              "id": "m01_c_fast",
+              "label": "Push hard down Seke Road before the roadblock sets up.",
+              "set_flag": "m01_fast_run",
+              "next": "m01_s0_04b"
+            }
+          ]
+        },
+        {
+          "id": "m01_s0_04a",
+          "speaker": "munashe",
+          "channel": "in_person",
+          "text": "Zvakanaka — keep it clean, no heroics. One white kombi looks like fifty others on Simon Mazorodze.",
+          "shona_gloss": "Zvakanaka = Alright / sounds good",
+          "duration": 4.4,
+          "auto_advance": true,
+          "next": "m01_s0_05"
+        },
+        {
+          "id": "m01_s0_04b",
+          "speaker": "munashe",
+          "channel": "in_person",
+          "text": "No time to crawl, shamwari. If mapurisa drop spikes near the flyover, we're boxed in. Let's move.",
+          "shona_gloss": "shamwari = friend; mapurisa = police",
+          "duration": 4.6,
+          "auto_advance": true,
+          "next": "m01_s0_05"
+        },
+        {
+          "id": "m01_s0_05",
+          "speaker": "tariro",
+          "channel": "in_person",
+          "text": "Ndazvinzwa. Keys are in the blue-stripe HiAce by the corner stall. Ngatiende.",
+          "shona_gloss": "Ndazvinzwa = Got it; Ngatiende = Let's go",
+          "duration": 3.8,
+          "auto_advance": true,
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "M01_BANTER_KOMBI_RUN",
+      "mission_id": "M01_FOURTH_STREET_PICKUP",
+      "stage_index": 1,
+      "category": "banter",
+      "participants": ["munashe", "tariro"],
+      "start_node": "m01_b_01",
+      "nodes": [
+        {
+          "id": "m01_b_01",
+          "speaker": "tariro",
+          "channel": "banter",
+          "text": "This clutch is hanging by a prayer, Munashe. Did you steal the only kombi in Harare with no second gear?",
+          "shona_gloss": "",
+          "duration": 4.4,
+          "auto_advance": true,
+          "next": "m01_b_02"
+        },
+        {
+          "id": "m01_b_02",
+          "speaker": "munashe",
+          "channel": "banter",
+          "text": "Hapana nyaya — she runs on diesel fumes and pure stubbornness. Watch the mushikashika cutting inside on the left.",
+          "shona_gloss": "Hapana nyaya = No problem / nothing to worry about",
+          "duration": 4.8,
+          "auto_advance": true,
+          "next": "m01_b_03"
+        },
+        {
+          "id": "m01_b_03",
+          "speaker": "tariro",
+          "channel": "banter",
+          "text": "Pakaipa out here today. Every vendor near Mbare is watching the main gate — pull in by the produce bays.",
+          "shona_gloss": "Pakaipa = It's tense / things are rough",
+          "duration": 4.6,
+          "auto_advance": true,
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "M01_S2_MBARE_DROP",
+      "mission_id": "M01_FOURTH_STREET_PICKUP",
+      "stage_index": 2,
+      "category": "mission",
+      "participants": ["munashe", "tariro", "mbare_broker"],
+      "start_node": "m01_s2_01",
+      "nodes": [
+        {
+          "id": "m01_s2_01",
+          "speaker": "mbare_broker",
+          "channel": "in_person",
+          "text": "Bho, mhofu? Put the sack behind the tomato crates before half the market starts asking prices.",
+          "shona_gloss": "Bho, mhofu? = All good, boss/brother?",
+          "duration": 4.2,
+          "auto_advance": true,
+          "next": "m01_s2_02"
+        },
+        {
+          "id": "m01_s2_02",
+          "speaker": "munashe",
+          "channel": "in_person",
+          "text": "Ndiripo, Sekuru. Tell your buyer the serial numbers are untouched — and tell him Eastgate's back office is next.",
+          "shona_gloss": "Ndiripo = I'm good / I'm here; Sekuru = Uncle / respected elder",
+          "duration": 4.8,
+          "auto_advance": true,
+          "next": "m01_s2_03"
+        },
+        {
+          "id": "m01_s2_03",
+          "speaker": "mbare_broker",
+          "channel": "in_person",
+          "text": "Careful at Eastgate after dark. The syndicate changed the night guards. Famba zvakanaka, you two.",
+          "shona_gloss": "Famba zvakanaka = Go well / stay safe",
+          "duration": 4.4,
+          "auto_advance": true,
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "M02_S0_EASTGATE_APPROACH",
+      "mission_id": "M02_EASTGATE_LEDGER",
+      "stage_index": 0,
+      "category": "mission",
+      "participants": ["munashe", "tariro", "gary"],
+      "start_node": "m02_s0_01",
+      "nodes": [
+        {
+          "id": "m02_s0_01",
+          "speaker": "gary",
+          "channel": "phone",
+          "text": "You two by Eastgate yet? The cooling chimneys cut off at eight, so the service corridor goes dead quiet.",
+          "shona_gloss": "",
+          "duration": 4.5,
+          "auto_advance": true,
+          "next": "m02_s0_02"
+        },
+        {
+          "id": "m02_s0_02",
+          "speaker": "tariro",
+          "channel": "phone",
+          "text": "We're off Robert Mugabe Road now, Gary. Tell me you got the back-office keycard code.",
+          "shona_gloss": "",
+          "duration": 3.8,
+          "auto_advance": true,
+          "next": "m02_s0_03"
+        },
+        {
+          "id": "m02_s0_03",
+          "speaker": "gary",
+          "channel": "phone",
+          "text": "Half of it. Night supervisor keeps the cloned card on his belt — otherwise you'll have to force the mag-lock together.",
+          "shona_gloss": "",
+          "duration": 4.8,
+          "auto_advance": true,
+          "next": "m02_s0_04"
+        },
+        {
+          "id": "m02_s0_04",
+          "speaker": "munashe",
+          "channel": "in_person",
+          "text": "Zvaoma, Tariro. We lifting the supervisor's card or cracking the door side by side?",
+          "shona_gloss": "Zvaoma = It's a tight spot / tough call",
+          "duration": 4.0,
+          "auto_advance": false,
+          "choices": [
+            {
+              "id": "m02_c_keycard",
+              "label": "Lift the supervisor's keycard quietly.",
+              "set_flag": "m02_plan_keycard",
+              "next": "m02_s0_05a"
+            },
+            {
+              "id": "m02_c_breach",
+              "label": "Run a fast co-op breach on the mag-lock.",
+              "set_flag": "m02_plan_breach",
+              "next": "m02_s0_05b"
+            }
+          ]
+        },
+        {
+          "id": "m02_s0_05a",
+          "speaker": "tariro",
+          "channel": "in_person",
+          "text": "Smart. Less noise, slower ZRP response. Stick close to the stairwell.",
+          "shona_gloss": "",
+          "duration": 3.6,
+          "auto_advance": true,
+          "next": ""
+        },
+        {
+          "id": "m02_s0_05b",
+          "speaker": "tariro",
+          "channel": "in_person",
+          "text": "Alright — on my count at the LockedDoorway, we pop the relay and grab the ledger before the alarm cycles.",
+          "shona_gloss": "",
+          "duration": 4.4,
+          "auto_advance": true,
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "M02_S2_EASTGATE_PURSUIT",
+      "mission_id": "M02_EASTGATE_LEDGER",
+      "stage_index": 2,
+      "category": "radio",
+      "participants": ["munashe", "tariro", "zrp_dispatch"],
+      "start_node": "m02_s2_01",
+      "nodes": [
+        {
+          "id": "m02_s2_01",
+          "speaker": "zrp_dispatch",
+          "channel": "radio",
+          "text": "All Harare Central units, silent alarm triggered at Eastgate commercial offices. Patrol vans converge on Second Street.",
+          "shona_gloss": "",
+          "duration": 4.8,
+          "auto_advance": true,
+          "next": "m02_s2_02"
+        },
+        {
+          "id": "m02_s2_02",
+          "speaker": "munashe",
+          "channel": "radio",
+          "text": "Chimbomira — I've got the ledger! Mapurisa are sealing Second Street. Cut north toward Africa Unity Square!",
+          "shona_gloss": "Chimbomira = Hold on; Mapurisa = Police",
+          "duration": 4.5,
+          "auto_advance": true,
+          "next": "m02_s2_03"
+        },
+        {
+          "id": "m02_s2_03",
+          "speaker": "tariro",
+          "channel": "radio",
+          "text": "Usaite zvekuvhunduka! Drop into the garden paths by the fountain and ditch line of sight!",
+          "shona_gloss": "Usaite zvekuvhunduka = Don't panic",
+          "duration": 4.0,
+          "auto_advance": true,
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "M03_S0_SAM_LEVYS_MEET",
+      "mission_id": "M03_BORROWDALE_ALIBI",
+      "stage_index": 0,
+      "category": "mission",
+      "participants": ["tariro", "gary"],
+      "start_node": "m03_s0_01",
+      "nodes": [
+        {
+          "id": "m03_s0_01",
+          "speaker": "gary",
+          "channel": "in_person",
+          "text": "Tariro — act like you're checking the coffee prices. Two unmarked sedans rolled past Sam Levy's Clock Tower five minutes ago.",
+          "shona_gloss": "",
+          "duration": 4.8,
+          "auto_advance": true,
+          "next": "m03_s0_02"
+        },
+        {
+          "id": "m03_s0_02",
+          "speaker": "tariro",
+          "channel": "in_person",
+          "text": "Bho zvekuti, Gary. Are they ZRP or syndicate?",
+          "shona_gloss": "Bho zvekuti = Completely fine / staying cool",
+          "duration": 3.0,
+          "auto_advance": true,
+          "next": "m03_s0_03"
+        },
+        {
+          "id": "m03_s0_03",
+          "speaker": "gary",
+          "channel": "in_person",
+          "text": "Hard to tell in Borrowdale — half the syndicate drinks at the same cafés as the inspectors. I've got our alibi receipts stamped, but we need to get them to Ridgeway North without a tail.",
+          "shona_gloss": "",
+          "duration": 5.8,
+          "auto_advance": false,
+          "choices": [
+            {
+              "id": "m03_c_backroads",
+              "label": "Take the jacaranda side lanes through Chisipite.",
+              "set_flag": "m03_route_backroads",
+              "next": "m03_s0_04a"
+            },
+            {
+              "id": "m03_c_split",
+              "label": "Split up and regroup at the Ridgeway North gate.",
+              "set_flag": "m03_route_split",
+              "next": "m03_s0_04b"
+            }
+          ]
+        },
+        {
+          "id": "m03_s0_04a",
+          "speaker": "gary",
+          "channel": "in_person",
+          "text": "Good call. Keep headlights low once we cross Borrowdale Road. Let's slip out the back courtyard.",
+          "shona_gloss": "",
+          "duration": 4.2,
+          "auto_advance": true,
+          "next": ""
+        },
+        {
+          "id": "m03_s0_04b",
+          "speaker": "tariro",
+          "channel": "in_person",
+          "text": "Kana zvanetsa, burn the receipts and ping Munashe on channel two. See you at Ridgeway.",
+          "shona_gloss": "Kana zvanetsa = If things get messy / if there's trouble",
+          "duration": 4.2,
+          "auto_advance": true,
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "M03_BANTER_RIDGEWAY_STEALTH",
+      "mission_id": "M03_BORROWDALE_ALIBI",
+      "stage_index": 1,
+      "category": "banter",
+      "participants": ["tariro", "gary"],
+      "start_node": "m03_b_01",
+      "nodes": [
+        {
+          "id": "m03_b_01",
+          "speaker": "gary",
+          "channel": "banter",
+          "text": "You ever notice how Borrowdale walls are twice as tall as downtown, yet everybody still knows your business?",
+          "shona_gloss": "",
+          "duration": 4.6,
+          "auto_advance": true,
+          "next": "m03_b_02"
+        },
+        {
+          "id": "m03_b_02",
+          "speaker": "tariro",
+          "channel": "banter",
+          "text": "Because the security guards talk faster than WhatsApp, shamwari. Keep your eyes on the mirrors.",
+          "shona_gloss": "shamwari = friend / mate",
+          "duration": 4.2,
+          "auto_advance": true,
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "M04_S0_AIRPORT_CONVOY_BRIEF",
+      "mission_id": "M04_AIRPORT_ROAD_INTERCEPTION",
+      "stage_index": 0,
+      "category": "mission",
+      "participants": ["munashe", "tariro", "gary"],
+      "start_node": "m04_s0_01",
+      "nodes": [
+        {
+          "id": "m04_s0_01",
+          "speaker": "gary",
+          "channel": "radio",
+          "text": "Convoy just cleared the RGM International cargo gate — two black SUVs and a white courier van heading north on Airport Road.",
+          "shona_gloss": "",
+          "duration": 5.0,
+          "auto_advance": true,
+          "next": "m04_s0_02"
+        },
+        {
+          "id": "m04_s0_02",
+          "speaker": "munashe",
+          "channel": "radio",
+          "text": "Tiri kufamba! We've got visual near Waterfalls. Tariro, you want me boxing the lead SUV or cutting the courier van off at the roundabout?",
+          "shona_gloss": "Tiri kufamba = We're moving / on the road",
+          "duration": 5.0,
+          "auto_advance": false,
+          "choices": [
+            {
+              "id": "m04_c_box_lead",
+              "label": "Pin the lead SUV so Tariro can board the van.",
+              "set_flag": "m04_tactic_pin_lead",
+              "next": "m04_s0_03a"
+            },
+            {
+              "id": "m04_c_cut_van",
+              "label": "Force the courier van onto the shoulder right away.",
+              "set_flag": "m04_tactic_cut_van",
+              "next": "m04_s0_03b"
+            }
+          ]
+        },
+        {
+          "id": "m04_s0_03a",
+          "speaker": "tariro",
+          "channel": "radio",
+          "text": "Pin the lead car — I'll hit the van's rear latch before their escort can swing around!",
+          "shona_gloss": "",
+          "duration": 4.0,
+          "auto_advance": true,
+          "next": "m04_s0_04"
+        },
+        {
+          "id": "m04_s0_03b",
+          "speaker": "tariro",
+          "channel": "radio",
+          "text": "Drive it onto the red dirt shoulder! Gary, jam their backup line as soon as we make contact!",
+          "shona_gloss": "",
+          "duration": 4.2,
+          "auto_advance": true,
+          "next": "m04_s0_04"
+        },
+        {
+          "id": "m04_s0_04",
+          "speaker": "gary",
+          "channel": "radio",
+          "text": "Copy that. Once you've got the case, break west — don't stop until Westgate Mall. ZRP response out of Hatfield is already rolling.",
+          "shona_gloss": "",
+          "duration": 5.2,
+          "auto_advance": true,
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "M04_BANTER_WESTGATE_ESCAPE",
+      "mission_id": "M04_AIRPORT_ROAD_INTERCEPTION",
+      "stage_index": 1,
+      "category": "banter",
+      "participants": ["munashe", "tariro", "gary"],
+      "start_node": "m04_b_01",
+      "nodes": [
+        {
+          "id": "m04_b_01",
+          "speaker": "munashe",
+          "channel": "radio",
+          "text": "Pakaipa, Gary! Three ZRP vans tried to pinch us off past Warren Park — we're cutting through Mabelreign toward Westgate.",
+          "shona_gloss": "Pakaipa = Things are heated / it's rough",
+          "duration": 4.8,
+          "auto_advance": true,
+          "next": "m04_b_02"
+        },
+        {
+          "id": "m04_b_02",
+          "speaker": "gary",
+          "channel": "radio",
+          "text": "I'm parked by the Westgate cinema side with clean plates. Don't bring the whole Harare Province precinct with you, alright?",
+          "shona_gloss": "",
+          "duration": 4.8,
+          "auto_advance": true,
+          "next": "m04_b_03"
+        },
+        {
+          "id": "m04_b_03",
+          "speaker": "tariro",
+          "channel": "radio",
+          "text": "Haa, rega zvako, Gary — we shake the sirens first, then you buy the sadza. Hold the bay open!",
+          "shona_gloss": "Haa, rega zvako = Ah, relax / leave it; sadza = staple Zimbabwean maize meal dish",
+          "duration": 4.6,
+          "auto_advance": true,
+          "next": ""
+        }
+      ]
+    }
+  ]
+}
