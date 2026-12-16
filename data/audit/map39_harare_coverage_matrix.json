@@ -1,0 +1,2804 @@
+{
+  "audit_metadata": {
+    "lane_id": "MAP-39",
+    "title": "Independent Real-Harare OSM Coverage & District Extent Audit",
+    "repository": "opfrags/no-way-home",
+    "base_branch": "main",
+    "base_commit_sha": "5ae9e12697d0c1d7a91c3de8caa86e1bc91e2a3d",
+    "audit_branch": "agent/gemini-gis/MAP-39",
+    "audit_date_utc": "2026-12-16",
+    "coordinate_contract": {
+      "world_origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "all_files_match_world_origin": true,
+      "projection": "HarareGeo.to_world(lat, lon)"
+    },
+    "privacy_and_safety_compliance": {
+      "sensitive_or_private_entrances_published": false,
+      "scope": "District-level bounding boxes, aggregate feature counts, public municipal centroids, and public OSM relation/way reference IDs only."
+    }
+  },
+  "summary_metrics": {
+    "total_district_files": 22,
+    "osm_overpass_extract_files": 8,
+    "synthetic_stub_files": 14,
+    "total_roads": 1571,
+    "overpass_roads": 1485,
+    "stub_roads": 86,
+    "total_buildings": 7128,
+    "overpass_buildings": 7043,
+    "stub_buildings": 85,
+    "gross_declared_area_km2": 578.64,
+    "net_declared_union_area_km2": 522.15,
+    "gross_overpass_declared_area_km2": 18.48,
+    "net_overpass_declared_union_area_km2": 17.29,
+    "gross_stub_declared_area_km2": 560.15,
+    "net_stub_declared_union_area_km2": 515.05,
+    "union_declared_bbox": {
+      "min_lat": -17.942,
+      "max_lat": -17.715,
+      "min_lon": 30.915,
+      "max_lon": 31.215,
+      "width_km": 31.792,
+      "height_km": 25.27,
+      "envelope_area_km2": 803.378
+    },
+    "union_overpass_declared_bbox": {
+      "min_lat": -17.866,
+      "max_lat": -17.753,
+      "min_lon": 30.964,
+      "max_lon": 31.109,
+      "width_km": 15.368,
+      "height_km": 12.579,
+      "envelope_area_km2": 193.315
+    },
+    "union_geometry_bbox": {
+      "min_lat": -17.9328,
+      "max_lat": -17.670152,
+      "min_lon": 30.830137,
+      "max_lon": 31.212,
+      "width_km": 40.474,
+      "height_km": 29.238,
+      "envelope_area_km2": 1183.37
+    },
+    "files_with_persisted_osm_ids": 0,
+    "files_with_geometry_bleed": 8,
+    "declared_bbox_overlap_pairs": 28,
+    "complete_containment_pairs": 6,
+    "suburb_audit_totals": {
+      "total_audited": 56,
+      "primary_suburbs_total": 35,
+      "primary_osm_overpass_covered": 6,
+      "primary_synthetic_stub_only": 29,
+      "primary_uncovered_gap": 0,
+      "additional_suburbs_total": 21,
+      "additional_osm_overpass_covered": 0,
+      "additional_synthetic_stub_only": 10,
+      "additional_uncovered_gap": 11
+    }
+  },
+  "districts": [
+    {
+      "zone": "avondale_mount_pleasant",
+      "file": "data/osm/avondale_mount_pleasant.json",
+      "size_bytes": 5012,
+      "data_provenance": "synthetic_stub",
+      "source": null,
+      "fetched": null,
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.808,
+        "max_lat": -17.778,
+        "min_lon": 31.03,
+        "max_lon": 31.056
+      },
+      "declared_size_km": {
+        "width_km": 2.756,
+        "height_km": 3.34,
+        "area_km2": 9.204
+      },
+      "geometry_bbox": {
+        "min_lat": -17.8065,
+        "max_lat": -17.7795,
+        "min_lon": 31.0315,
+        "max_lon": 31.0548
+      },
+      "geometry_size_km": {
+        "width_km": 2.47,
+        "height_km": 3.006,
+        "area_km2": 7.423
+      },
+      "geometry_bleed_km": {
+        "south_km": 0.0,
+        "north_km": 0.0,
+        "west_km": 0.0,
+        "east_km": 0.0
+      },
+      "has_geometry_bleed": false,
+      "road_count": 7,
+      "named_road_count": 7,
+      "road_vertices": 27,
+      "road_density_per_km2": 0.76,
+      "road_kinds": {
+        "primary": 3,
+        "secondary": 3,
+        "residential": 1
+      },
+      "building_count": 7,
+      "named_building_count": 7,
+      "building_vertices": 28,
+      "building_density_per_km2": 0.76,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": [
+        "way/398932121",
+        "way/374691296"
+      ]
+    },
+    {
+      "zone": "belvedere_warren_park",
+      "file": "data/osm/belvedere_warren_park.json",
+      "size_bytes": 4587,
+      "data_provenance": "synthetic_stub",
+      "source": null,
+      "fetched": null,
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.848,
+        "max_lat": -17.812,
+        "min_lon": 30.985,
+        "max_lon": 31.036
+      },
+      "declared_size_km": {
+        "width_km": 5.405,
+        "height_km": 4.008,
+        "area_km2": 21.659
+      },
+      "geometry_bbox": {
+        "min_lat": -17.8455,
+        "max_lat": -17.8135,
+        "min_lon": 30.986,
+        "max_lon": 31.0355
+      },
+      "geometry_size_km": {
+        "width_km": 5.246,
+        "height_km": 3.562,
+        "area_km2": 18.686
+      },
+      "geometry_bleed_km": {
+        "south_km": 0.0,
+        "north_km": 0.0,
+        "west_km": 0.0,
+        "east_km": 0.0
+      },
+      "has_geometry_bleed": false,
+      "road_count": 6,
+      "named_road_count": 6,
+      "road_vertices": 27,
+      "road_density_per_km2": 0.28,
+      "road_kinds": {
+        "primary": 3,
+        "secondary": 2,
+        "residential": 1
+      },
+      "building_count": 6,
+      "named_building_count": 6,
+      "building_vertices": 24,
+      "building_density_per_km2": 0.28,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": [
+        "way/25446818"
+      ]
+    },
+    {
+      "zone": "borrowdale",
+      "file": "data/osm/borrowdale.json",
+      "size_bytes": 72864,
+      "data_provenance": "osm_overpass",
+      "source": "OpenStreetMap (ODbL) via Overpass",
+      "fetched": "2026-12-15",
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.766,
+        "max_lat": -17.753,
+        "min_lon": 31.084,
+        "max_lon": 31.097
+      },
+      "declared_size_km": {
+        "width_km": 1.378,
+        "height_km": 1.447,
+        "area_km2": 1.994
+      },
+      "geometry_bbox": {
+        "min_lat": -17.769521,
+        "max_lat": -17.670152,
+        "min_lon": 31.078846,
+        "max_lon": 31.128861
+      },
+      "geometry_size_km": {
+        "width_km": 5.304,
+        "height_km": 11.062,
+        "area_km2": 58.666
+      },
+      "geometry_bleed_km": {
+        "south_km": 0.392,
+        "north_km": 9.223,
+        "west_km": 0.546,
+        "east_km": 3.377
+      },
+      "has_geometry_bleed": true,
+      "road_count": 152,
+      "named_road_count": 46,
+      "road_vertices": 1271,
+      "road_density_per_km2": 76.23,
+      "road_kinds": {
+        "tertiary": 2,
+        "residential": 38,
+        "pedestrian": 7,
+        "service": 98,
+        "secondary": 3,
+        "track": 2,
+        "secondary_link": 2
+      },
+      "building_count": 112,
+      "named_building_count": 0,
+      "building_vertices": 879,
+      "building_density_per_km2": 56.17,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": [
+        "way/398932121"
+      ]
+    },
+    {
+      "zone": "budiriro_glen_view",
+      "file": "data/osm/budiriro_glen_view.json",
+      "size_bytes": 4459,
+      "data_provenance": "synthetic_stub",
+      "source": null,
+      "fetched": null,
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.935,
+        "max_lat": -17.875,
+        "min_lon": 30.915,
+        "max_lon": 30.978
+      },
+      "declared_size_km": {
+        "width_km": 6.673,
+        "height_km": 6.679,
+        "area_km2": 44.574
+      },
+      "geometry_bbox": {
+        "min_lat": -17.9245,
+        "max_lat": -17.8775,
+        "min_lon": 30.9225,
+        "max_lon": 30.9745
+      },
+      "geometry_size_km": {
+        "width_km": 5.508,
+        "height_km": 5.232,
+        "area_km2": 28.82
+      },
+      "geometry_bleed_km": {
+        "south_km": 0.0,
+        "north_km": 0.0,
+        "west_km": 0.0,
+        "east_km": 0.0
+      },
+      "has_geometry_bleed": false,
+      "road_count": 6,
+      "named_road_count": 6,
+      "road_vertices": 25,
+      "road_density_per_km2": 0.13,
+      "road_kinds": {
+        "primary": 3,
+        "secondary": 3
+      },
+      "building_count": 6,
+      "named_building_count": 6,
+      "building_vertices": 24,
+      "building_density_per_km2": 0.13,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": []
+    },
+    {
+      "zone": "cbd_core",
+      "file": "data/osm/cbd_core.json",
+      "size_bytes": 345596,
+      "data_provenance": "osm_overpass",
+      "source": "OpenStreetMap (ODbL) via Overpass",
+      "fetched": "2026-12-15",
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.834,
+        "max_lat": -17.822,
+        "min_lon": 31.045,
+        "max_lon": 31.058
+      },
+      "declared_size_km": {
+        "width_km": 1.378,
+        "height_km": 1.336,
+        "area_km2": 1.84
+      },
+      "geometry_bbox": {
+        "min_lat": -17.836418,
+        "max_lat": -17.806642,
+        "min_lon": 31.032494,
+        "max_lon": 31.063854
+      },
+      "geometry_size_km": {
+        "width_km": 3.323,
+        "height_km": 3.315,
+        "area_km2": 11.016
+      },
+      "geometry_bleed_km": {
+        "south_km": 0.269,
+        "north_km": 1.71,
+        "west_km": 1.326,
+        "east_km": 0.62
+      },
+      "has_geometry_bleed": true,
+      "road_count": 314,
+      "named_road_count": 120,
+      "road_vertices": 1926,
+      "road_density_per_km2": 170.65,
+      "road_kinds": {
+        "secondary": 14,
+        "residential": 52,
+        "tertiary": 18,
+        "trunk_link": 3,
+        "service": 157,
+        "pedestrian": 4,
+        "primary": 13,
+        "trunk": 23,
+        "footway": 24,
+        "path": 5,
+        "track": 1
+      },
+      "building_count": 1078,
+      "named_building_count": 189,
+      "building_vertices": 7926,
+      "building_density_per_km2": 585.87,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": [
+        "relation/1840647",
+        "way/25446818"
+      ]
+    },
+    {
+      "zone": "cbd_frontages",
+      "file": "data/osm/cbd_frontages.json",
+      "size_bytes": 282099,
+      "data_provenance": "osm_overpass",
+      "source": "OpenStreetMap (ODbL) via Overpass",
+      "fetched": "2026-12-15",
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.826,
+        "max_lat": -17.815,
+        "min_lon": 31.045,
+        "max_lon": 31.06
+      },
+      "declared_size_km": {
+        "width_km": 1.59,
+        "height_km": 1.225,
+        "area_km2": 1.947
+      },
+      "geometry_bbox": {
+        "min_lat": -17.832647,
+        "max_lat": -17.806189,
+        "min_lon": 31.032494,
+        "max_lon": 31.0668
+      },
+      "geometry_size_km": {
+        "width_km": 3.636,
+        "height_km": 2.945,
+        "area_km2": 10.708
+      },
+      "geometry_bleed_km": {
+        "south_km": 0.74,
+        "north_km": 0.981,
+        "west_km": 1.326,
+        "east_km": 0.721
+      },
+      "has_geometry_bleed": true,
+      "road_count": 191,
+      "named_road_count": 63,
+      "road_vertices": 1344,
+      "road_density_per_km2": 98.1,
+      "road_kinds": {
+        "residential": 38,
+        "secondary": 12,
+        "secondary_link": 2,
+        "service": 95,
+        "tertiary": 4,
+        "primary": 3,
+        "trunk": 15,
+        "footway": 19,
+        "path": 3
+      },
+      "building_count": 926,
+      "named_building_count": 89,
+      "building_vertices": 6809,
+      "building_density_per_km2": 475.6,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": [
+        "relation/1840647"
+      ]
+    },
+    {
+      "zone": "chisipite_glen_lorne",
+      "file": "data/osm/chisipite_glen_lorne.json",
+      "size_bytes": 4588,
+      "data_provenance": "synthetic_stub",
+      "source": null,
+      "fetched": null,
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.805,
+        "max_lat": -17.752,
+        "min_lon": 31.095,
+        "max_lon": 31.168
+      },
+      "declared_size_km": {
+        "width_km": 7.738,
+        "height_km": 5.9,
+        "area_km2": 45.656
+      },
+      "geometry_bbox": {
+        "min_lat": -17.802,
+        "max_lat": -17.7545,
+        "min_lon": 31.0985,
+        "max_lon": 31.1628
+      },
+      "geometry_size_km": {
+        "width_km": 6.816,
+        "height_km": 5.288,
+        "area_km2": 36.041
+      },
+      "geometry_bleed_km": {
+        "south_km": 0.0,
+        "north_km": 0.0,
+        "west_km": 0.0,
+        "east_km": 0.0
+      },
+      "has_geometry_bleed": false,
+      "road_count": 6,
+      "named_road_count": 6,
+      "road_vertices": 27,
+      "road_density_per_km2": 0.13,
+      "road_kinds": {
+        "primary": 2,
+        "secondary": 3,
+        "residential": 1
+      },
+      "building_count": 6,
+      "named_building_count": 6,
+      "building_vertices": 24,
+      "building_density_per_km2": 0.13,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": [
+        "way/217679616"
+      ]
+    },
+    {
+      "zone": "eastgate_fourth",
+      "file": "data/osm/eastgate_fourth.json",
+      "size_bytes": 125621,
+      "data_provenance": "osm_overpass",
+      "source": "OpenStreetMap (ODbL) via Overpass",
+      "fetched": "2026-12-15",
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.83,
+        "max_lat": -17.823,
+        "min_lon": 31.051,
+        "max_lon": 31.058
+      },
+      "declared_size_km": {
+        "width_km": 0.742,
+        "height_km": 0.779,
+        "area_km2": 0.578
+      },
+      "geometry_bbox": {
+        "min_lat": -17.834464,
+        "max_lat": -17.814455,
+        "min_lon": 31.045195,
+        "max_lon": 31.061658
+      },
+      "geometry_size_km": {
+        "width_km": 1.745,
+        "height_km": 2.227,
+        "area_km2": 3.886
+      },
+      "geometry_bleed_km": {
+        "south_km": 0.497,
+        "north_km": 0.951,
+        "west_km": 0.615,
+        "east_km": 0.388
+      },
+      "has_geometry_bleed": true,
+      "road_count": 128,
+      "named_road_count": 43,
+      "road_vertices": 771,
+      "road_density_per_km2": 221.45,
+      "road_kinds": {
+        "secondary": 5,
+        "residential": 20,
+        "tertiary": 7,
+        "service": 77,
+        "footway": 7,
+        "trunk": 9,
+        "path": 3
+      },
+      "building_count": 388,
+      "named_building_count": 76,
+      "building_vertices": 2768,
+      "building_density_per_km2": 671.28,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": []
+    },
+    {
+      "zone": "eastlea_milton_park",
+      "file": "data/osm/eastlea_milton_park.json",
+      "size_bytes": 4900,
+      "data_provenance": "synthetic_stub",
+      "source": null,
+      "fetched": null,
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.835,
+        "max_lat": -17.802,
+        "min_lon": 31.028,
+        "max_lon": 31.088
+      },
+      "declared_size_km": {
+        "width_km": 6.359,
+        "height_km": 3.674,
+        "area_km2": 23.359
+      },
+      "geometry_bbox": {
+        "min_lat": -17.833,
+        "max_lat": -17.8045,
+        "min_lon": 31.0315,
+        "max_lon": 31.0855
+      },
+      "geometry_size_km": {
+        "width_km": 5.723,
+        "height_km": 3.173,
+        "area_km2": 18.157
+      },
+      "geometry_bleed_km": {
+        "south_km": 0.0,
+        "north_km": 0.0,
+        "west_km": 0.0,
+        "east_km": 0.0
+      },
+      "has_geometry_bleed": false,
+      "road_count": 6,
+      "named_road_count": 6,
+      "road_vertices": 32,
+      "road_density_per_km2": 0.26,
+      "road_kinds": {
+        "primary": 3,
+        "secondary": 3
+      },
+      "building_count": 6,
+      "named_building_count": 6,
+      "building_vertices": 24,
+      "building_density_per_km2": 0.26,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": [
+        "way/25820614",
+        "way/217679616"
+      ]
+    },
+    {
+      "zone": "greendale_msasa",
+      "file": "data/osm/greendale_msasa.json",
+      "size_bytes": 4398,
+      "data_provenance": "synthetic_stub",
+      "source": null,
+      "fetched": null,
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.844,
+        "max_lat": -17.804,
+        "min_lon": 31.09,
+        "max_lon": 31.145
+      },
+      "declared_size_km": {
+        "width_km": 5.829,
+        "height_km": 4.453,
+        "area_km2": 25.954
+      },
+      "geometry_bbox": {
+        "min_lat": -17.8392,
+        "max_lat": -17.811,
+        "min_lon": 31.092,
+        "max_lon": 31.143
+      },
+      "geometry_size_km": {
+        "width_km": 5.405,
+        "height_km": 3.139,
+        "area_km2": 16.967
+      },
+      "geometry_bleed_km": {
+        "south_km": 0.0,
+        "north_km": 0.0,
+        "west_km": 0.0,
+        "east_km": 0.0
+      },
+      "has_geometry_bleed": false,
+      "road_count": 6,
+      "named_road_count": 6,
+      "road_vertices": 24,
+      "road_density_per_km2": 0.23,
+      "road_kinds": {
+        "primary": 2,
+        "secondary": 3,
+        "residential": 1
+      },
+      "building_count": 6,
+      "named_building_count": 6,
+      "building_vertices": 24,
+      "building_density_per_km2": 0.23,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": [
+        "relation/9101317",
+        "way/25820614"
+      ]
+    },
+    {
+      "zone": "hatfield_cranborne",
+      "file": "data/osm/hatfield_cranborne.json",
+      "size_bytes": 4386,
+      "data_provenance": "synthetic_stub",
+      "source": null,
+      "fetched": null,
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.896,
+        "max_lat": -17.838,
+        "min_lon": 31.058,
+        "max_lon": 31.112
+      },
+      "declared_size_km": {
+        "width_km": 5.721,
+        "height_km": 6.457,
+        "area_km2": 36.94
+      },
+      "geometry_bbox": {
+        "min_lat": -17.895,
+        "max_lat": -17.84,
+        "min_lon": 31.061,
+        "max_lon": 31.108
+      },
+      "geometry_size_km": {
+        "width_km": 4.98,
+        "height_km": 6.123,
+        "area_km2": 30.489
+      },
+      "geometry_bleed_km": {
+        "south_km": 0.0,
+        "north_km": 0.0,
+        "west_km": 0.0,
+        "east_km": 0.0
+      },
+      "has_geometry_bleed": false,
+      "road_count": 6,
+      "named_road_count": 6,
+      "road_vertices": 24,
+      "road_density_per_km2": 0.16,
+      "road_kinds": {
+        "primary": 3,
+        "secondary": 2,
+        "residential": 1
+      },
+      "building_count": 6,
+      "named_building_count": 6,
+      "building_vertices": 24,
+      "building_density_per_km2": 0.16,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": [
+        "relation/9101317",
+        "way/26333133",
+        "way/674216601"
+      ]
+    },
+    {
+      "zone": "highfield_glen_norah",
+      "file": "data/osm/highfield_glen_norah.json",
+      "size_bytes": 4686,
+      "data_provenance": "synthetic_stub",
+      "source": null,
+      "fetched": null,
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.928,
+        "max_lat": -17.872,
+        "min_lon": 30.972,
+        "max_lon": 31.022
+      },
+      "declared_size_km": {
+        "width_km": 5.297,
+        "height_km": 6.234,
+        "area_km2": 33.018
+      },
+      "geometry_bbox": {
+        "min_lat": -17.9255,
+        "max_lat": -17.8745,
+        "min_lon": 30.9755,
+        "max_lon": 31.0195
+      },
+      "geometry_size_km": {
+        "width_km": 4.661,
+        "height_km": 5.677,
+        "area_km2": 26.462
+      },
+      "geometry_bleed_km": {
+        "south_km": 0.0,
+        "north_km": 0.0,
+        "west_km": 0.0,
+        "east_km": 0.0
+      },
+      "has_geometry_bleed": false,
+      "road_count": 6,
+      "named_road_count": 6,
+      "road_vertices": 29,
+      "road_density_per_km2": 0.18,
+      "road_kinds": {
+        "primary": 2,
+        "secondary": 3,
+        "residential": 1
+      },
+      "building_count": 6,
+      "named_building_count": 6,
+      "building_vertices": 24,
+      "building_density_per_km2": 0.18,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": [
+        "way/1346724996",
+        "way/1346724987"
+      ]
+    },
+    {
+      "zone": "highlands_park",
+      "file": "data/osm/highlands_park.json",
+      "size_bytes": 162437,
+      "data_provenance": "osm_overpass",
+      "source": "OpenStreetMap (ODbL) via Overpass",
+      "fetched": "2026-12-15",
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.808,
+        "max_lat": -17.79,
+        "min_lon": 31.08,
+        "max_lon": 31.1
+      },
+      "declared_size_km": {
+        "width_km": 2.12,
+        "height_km": 2.004,
+        "area_km2": 4.248
+      },
+      "geometry_bbox": {
+        "min_lat": -17.823898,
+        "max_lat": -17.782167,
+        "min_lon": 31.067053,
+        "max_lon": 31.123355
+      },
+      "geometry_size_km": {
+        "width_km": 5.967,
+        "height_km": 4.645,
+        "area_km2": 27.722
+      },
+      "geometry_bleed_km": {
+        "south_km": 1.77,
+        "north_km": 0.872,
+        "west_km": 1.372,
+        "east_km": 2.475
+      },
+      "has_geometry_bleed": true,
+      "road_count": 187,
+      "named_road_count": 59,
+      "road_vertices": 1794,
+      "road_density_per_km2": 44.02,
+      "road_kinds": {
+        "trunk": 11,
+        "tertiary": 6,
+        "trunk_link": 5,
+        "residential": 62,
+        "secondary": 4,
+        "track": 3,
+        "service": 79,
+        "path": 1,
+        "cycleway": 12,
+        "living_street": 1,
+        "construction": 1,
+        "secondary_link": 2
+      },
+      "building_count": 378,
+      "named_building_count": 13,
+      "building_vertices": 3095,
+      "building_density_per_km2": 88.98,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": [
+        "way/217679616"
+      ]
+    },
+    {
+      "zone": "kuwadzana_dzivarasekwa",
+      "file": "data/osm/kuwadzana_dzivarasekwa.json",
+      "size_bytes": 4916,
+      "data_provenance": "synthetic_stub",
+      "source": null,
+      "fetched": null,
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.855,
+        "max_lat": -17.788,
+        "min_lon": 30.915,
+        "max_lon": 30.982
+      },
+      "declared_size_km": {
+        "width_km": 7.101,
+        "height_km": 7.458,
+        "area_km2": 52.959
+      },
+      "geometry_bbox": {
+        "min_lat": -17.8505,
+        "max_lat": -17.7945,
+        "min_lon": 30.9165,
+        "max_lon": 30.981
+      },
+      "geometry_size_km": {
+        "width_km": 6.836,
+        "height_km": 6.234,
+        "area_km2": 42.612
+      },
+      "geometry_bleed_km": {
+        "south_km": 0.0,
+        "north_km": 0.0,
+        "west_km": 0.0,
+        "east_km": 0.0
+      },
+      "has_geometry_bleed": false,
+      "road_count": 6,
+      "named_road_count": 6,
+      "road_vertices": 32,
+      "road_density_per_km2": 0.11,
+      "road_kinds": {
+        "primary": 2,
+        "secondary": 3,
+        "tertiary": 1
+      },
+      "building_count": 6,
+      "named_building_count": 6,
+      "building_vertices": 24,
+      "building_density_per_km2": 0.11,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": []
+    },
+    {
+      "zone": "mabelreign_marlborough",
+      "file": "data/osm/mabelreign_marlborough.json",
+      "size_bytes": 5129,
+      "data_provenance": "synthetic_stub",
+      "source": null,
+      "fetched": null,
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.805,
+        "max_lat": -17.752,
+        "min_lon": 30.985,
+        "max_lon": 31.032
+      },
+      "declared_size_km": {
+        "width_km": 4.982,
+        "height_km": 5.9,
+        "area_km2": 29.395
+      },
+      "geometry_bbox": {
+        "min_lat": -17.8038,
+        "max_lat": -17.754,
+        "min_lon": 30.9885,
+        "max_lon": 31.0305
+      },
+      "geometry_size_km": {
+        "width_km": 4.452,
+        "height_km": 5.544,
+        "area_km2": 24.682
+      },
+      "geometry_bleed_km": {
+        "south_km": 0.0,
+        "north_km": 0.0,
+        "west_km": 0.0,
+        "east_km": 0.0
+      },
+      "has_geometry_bleed": false,
+      "road_count": 7,
+      "named_road_count": 7,
+      "road_vertices": 34,
+      "road_density_per_km2": 0.24,
+      "road_kinds": {
+        "primary": 3,
+        "secondary": 3,
+        "residential": 1
+      },
+      "building_count": 6,
+      "named_building_count": 6,
+      "building_vertices": 24,
+      "building_density_per_km2": 0.2,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": [
+        "way/374691296"
+      ]
+    },
+    {
+      "zone": "mabvuku_tafara_epworth",
+      "file": "data/osm/mabvuku_tafara_epworth.json",
+      "size_bytes": 4994,
+      "data_provenance": "synthetic_stub",
+      "source": null,
+      "fetched": null,
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.912,
+        "max_lat": -17.825,
+        "min_lon": 31.135,
+        "max_lon": 31.215
+      },
+      "declared_size_km": {
+        "width_km": 8.476,
+        "height_km": 9.685,
+        "area_km2": 82.089
+      },
+      "geometry_bbox": {
+        "min_lat": -17.9085,
+        "max_lat": -17.8325,
+        "min_lon": 31.138,
+        "max_lon": 31.212
+      },
+      "geometry_size_km": {
+        "width_km": 7.84,
+        "height_km": 8.46,
+        "area_km2": 66.331
+      },
+      "geometry_bleed_km": {
+        "south_km": 0.0,
+        "north_km": 0.0,
+        "west_km": 0.0,
+        "east_km": 0.0
+      },
+      "has_geometry_bleed": false,
+      "road_count": 6,
+      "named_road_count": 6,
+      "road_vertices": 34,
+      "road_density_per_km2": 0.07,
+      "road_kinds": {
+        "primary": 2,
+        "secondary": 4
+      },
+      "building_count": 6,
+      "named_building_count": 6,
+      "building_vertices": 24,
+      "building_density_per_km2": 0.07,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": [
+        "relation/5130399",
+        "relation/5129308",
+        "relation/5129309"
+      ]
+    },
+    {
+      "zone": "mbare",
+      "file": "data/osm/mbare.json",
+      "size_bytes": 775530,
+      "data_provenance": "osm_overpass",
+      "source": "OpenStreetMap (ODbL) via Overpass",
+      "fetched": "2026-12-15",
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.866,
+        "max_lat": -17.852,
+        "min_lon": 31.03,
+        "max_lon": 31.045
+      },
+      "declared_size_km": {
+        "width_km": 1.589,
+        "height_km": 1.558,
+        "area_km2": 2.477
+      },
+      "geometry_bbox": {
+        "min_lat": -17.874397,
+        "max_lat": -17.846868,
+        "min_lon": 31.019258,
+        "max_lon": 31.046586
+      },
+      "geometry_size_km": {
+        "width_km": 2.896,
+        "height_km": 3.065,
+        "area_km2": 8.873
+      },
+      "geometry_bleed_km": {
+        "south_km": 0.935,
+        "north_km": 0.571,
+        "west_km": 1.139,
+        "east_km": 0.168
+      },
+      "has_geometry_bleed": true,
+      "road_count": 235,
+      "named_road_count": 93,
+      "road_vertices": 1773,
+      "road_density_per_km2": 94.87,
+      "road_kinds": {
+        "primary": 11,
+        "residential": 90,
+        "unclassified": 4,
+        "trunk_link": 3,
+        "secondary": 7,
+        "path": 13,
+        "primary_link": 2,
+        "trunk": 3,
+        "service": 102
+      },
+      "building_count": 3581,
+      "named_building_count": 46,
+      "building_vertices": 19658,
+      "building_density_per_km2": 1445.7,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": [
+        "way/405498337"
+      ]
+    },
+    {
+      "zone": "ridgeway",
+      "file": "data/osm/ridgeway.json",
+      "size_bytes": 32980,
+      "data_provenance": "osm_overpass",
+      "source": "OpenStreetMap (ODbL) via Overpass",
+      "fetched": "2026-12-15",
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.8044,
+        "max_lat": -17.7939,
+        "min_lon": 31.1035,
+        "max_lon": 31.109
+      },
+      "declared_size_km": {
+        "width_km": 0.583,
+        "height_km": 1.169,
+        "area_km2": 0.681
+      },
+      "geometry_bbox": {
+        "min_lat": -17.823008,
+        "max_lat": -17.774049,
+        "min_lon": 31.091437,
+        "max_lon": 31.123355
+      },
+      "geometry_size_km": {
+        "width_km": 3.383,
+        "height_km": 5.45,
+        "area_km2": 18.438
+      },
+      "geometry_bleed_km": {
+        "south_km": 2.071,
+        "north_km": 2.21,
+        "west_km": 1.279,
+        "east_km": 1.522
+      },
+      "has_geometry_bleed": true,
+      "road_count": 29,
+      "named_road_count": 15,
+      "road_vertices": 414,
+      "road_density_per_km2": 42.58,
+      "road_kinds": {
+        "tertiary": 3,
+        "residential": 10,
+        "trunk": 1,
+        "secondary": 1,
+        "service": 12,
+        "path": 2
+      },
+      "building_count": 61,
+      "named_building_count": 1,
+      "building_vertices": 622,
+      "building_density_per_km2": 89.57,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": []
+    },
+    {
+      "zone": "southerton_workington",
+      "file": "data/osm/southerton_workington.json",
+      "size_bytes": 4968,
+      "data_provenance": "synthetic_stub",
+      "source": null,
+      "fetched": null,
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.885,
+        "max_lat": -17.838,
+        "min_lon": 31.0,
+        "max_lon": 31.045
+      },
+      "declared_size_km": {
+        "width_km": 4.768,
+        "height_km": 5.232,
+        "area_km2": 24.946
+      },
+      "geometry_bbox": {
+        "min_lat": -17.883,
+        "max_lat": -17.8395,
+        "min_lon": 31.003,
+        "max_lon": 31.043
+      },
+      "geometry_size_km": {
+        "width_km": 4.238,
+        "height_km": 4.842,
+        "area_km2": 20.523
+      },
+      "geometry_bleed_km": {
+        "south_km": 0.0,
+        "north_km": 0.0,
+        "west_km": 0.0,
+        "east_km": 0.0
+      },
+      "has_geometry_bleed": false,
+      "road_count": 6,
+      "named_road_count": 6,
+      "road_vertices": 33,
+      "road_density_per_km2": 0.24,
+      "road_kinds": {
+        "primary": 3,
+        "secondary": 3
+      },
+      "building_count": 6,
+      "named_building_count": 6,
+      "building_vertices": 24,
+      "building_density_per_km2": 0.24,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": [
+        "way/1346724996"
+      ]
+    },
+    {
+      "zone": "vainona_pomona",
+      "file": "data/osm/vainona_pomona.json",
+      "size_bytes": 4857,
+      "data_provenance": "synthetic_stub",
+      "source": null,
+      "fetched": null,
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.775,
+        "max_lat": -17.715,
+        "min_lon": 31.028,
+        "max_lon": 31.095
+      },
+      "declared_size_km": {
+        "width_km": 7.104,
+        "height_km": 6.679,
+        "area_km2": 47.446
+      },
+      "geometry_bbox": {
+        "min_lat": -17.773,
+        "max_lat": -17.7172,
+        "min_lon": 31.0296,
+        "max_lon": 31.0928
+      },
+      "geometry_size_km": {
+        "width_km": 6.701,
+        "height_km": 6.212,
+        "area_km2": 41.622
+      },
+      "geometry_bleed_km": {
+        "south_km": 0.0,
+        "north_km": 0.0,
+        "west_km": 0.0,
+        "east_km": 0.0
+      },
+      "has_geometry_bleed": false,
+      "road_count": 6,
+      "named_road_count": 6,
+      "road_vertices": 32,
+      "road_density_per_km2": 0.13,
+      "road_kinds": {
+        "primary": 3,
+        "secondary": 3
+      },
+      "building_count": 6,
+      "named_building_count": 6,
+      "building_vertices": 24,
+      "building_density_per_km2": 0.13,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": [
+        "way/398932121"
+      ]
+    },
+    {
+      "zone": "waterfalls_airport_road",
+      "file": "data/osm/waterfalls_airport_road.json",
+      "size_bytes": 4404,
+      "data_provenance": "synthetic_stub",
+      "source": null,
+      "fetched": null,
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.942,
+        "max_lat": -17.875,
+        "min_lon": 31.01,
+        "max_lon": 31.115
+      },
+      "declared_size_km": {
+        "width_km": 11.122,
+        "height_km": 7.458,
+        "area_km2": 82.955
+      },
+      "geometry_bbox": {
+        "min_lat": -17.9328,
+        "max_lat": -17.876,
+        "min_lon": 31.018,
+        "max_lon": 31.102
+      },
+      "geometry_size_km": {
+        "width_km": 8.898,
+        "height_km": 6.323,
+        "area_km2": 56.262
+      },
+      "geometry_bleed_km": {
+        "south_km": 0.0,
+        "north_km": 0.0,
+        "west_km": 0.0,
+        "east_km": 0.0
+      },
+      "has_geometry_bleed": false,
+      "road_count": 6,
+      "named_road_count": 6,
+      "road_vertices": 23,
+      "road_density_per_km2": 0.07,
+      "road_kinds": {
+        "primary": 3,
+        "secondary": 2,
+        "residential": 1
+      },
+      "building_count": 6,
+      "named_building_count": 6,
+      "building_vertices": 24,
+      "building_density_per_km2": 0.07,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": [
+        "relation/5936565",
+        "way/674216601",
+        "way/1346724996",
+        "way/1346724987"
+      ]
+    },
+    {
+      "zone": "westgate",
+      "file": "data/osm/westgate.json",
+      "size_bytes": 221453,
+      "data_provenance": "osm_overpass",
+      "source": "OpenStreetMap (ODbL) via Overpass",
+      "fetched": "2026-12-15",
+      "origin_lat_lon": [
+        -17.8292,
+        31.0522
+      ],
+      "declared_bbox": {
+        "min_lat": -17.776,
+        "max_lat": -17.756,
+        "min_lon": 30.964,
+        "max_lon": 30.984
+      },
+      "declared_size_km": {
+        "width_km": 2.12,
+        "height_km": 2.226,
+        "area_km2": 4.72
+      },
+      "geometry_bbox": {
+        "min_lat": -17.782251,
+        "max_lat": -17.68237,
+        "min_lon": 30.830137,
+        "max_lon": 30.998658
+      },
+      "geometry_size_km": {
+        "width_km": 17.868,
+        "height_km": 11.119,
+        "area_km2": 198.675
+      },
+      "geometry_bleed_km": {
+        "south_km": 0.696,
+        "north_km": 8.196,
+        "west_km": 14.188,
+        "east_km": 1.554
+      },
+      "has_geometry_bleed": true,
+      "road_count": 249,
+      "named_road_count": 17,
+      "road_vertices": 2193,
+      "road_density_per_km2": 52.75,
+      "road_kinds": {
+        "trunk": 11,
+        "residential": 107,
+        "tertiary": 5,
+        "secondary": 1,
+        "secondary_link": 2,
+        "service": 113,
+        "unclassified": 1,
+        "track": 4,
+        "trunk_link": 4,
+        "path": 1
+      },
+      "building_count": 519,
+      "named_building_count": 0,
+      "building_vertices": 4523,
+      "building_density_per_km2": 109.96,
+      "osm_ids_persisted_in_json": false,
+      "public_osm_reference_ids": [
+        "way/374691296"
+      ]
+    }
+  ],
+  "overlap_pairs": [
+    {
+      "zone_a": "hatfield_cranborne",
+      "zone_b": "waterfalls_airport_road",
+      "provenance_pair": "synthetic_stub vs synthetic_stub",
+      "overlap_area_km2": 13.374,
+      "pct_of_smaller_zone": 36.2,
+      "smaller_zone": "hatfield_cranborne",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.896,
+        "max_lat": -17.875,
+        "min_lon": 31.058,
+        "max_lon": 31.112
+      }
+    },
+    {
+      "zone_a": "highfield_glen_norah",
+      "zone_b": "waterfalls_airport_road",
+      "provenance_pair": "synthetic_stub vs synthetic_stub",
+      "overlap_area_km2": 7.5,
+      "pct_of_smaller_zone": 22.7,
+      "smaller_zone": "highfield_glen_norah",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.928,
+        "max_lat": -17.875,
+        "min_lon": 31.01,
+        "max_lon": 31.022
+      }
+    },
+    {
+      "zone_a": "belvedere_warren_park",
+      "zone_b": "southerton_workington",
+      "provenance_pair": "synthetic_stub vs synthetic_stub",
+      "overlap_area_km2": 4.247,
+      "pct_of_smaller_zone": 19.6,
+      "smaller_zone": "belvedere_warren_park",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.848,
+        "max_lat": -17.838,
+        "min_lon": 31.0,
+        "max_lon": 31.036
+      }
+    },
+    {
+      "zone_a": "southerton_workington",
+      "zone_b": "waterfalls_airport_road",
+      "provenance_pair": "synthetic_stub vs synthetic_stub",
+      "overlap_area_km2": 4.128,
+      "pct_of_smaller_zone": 16.5,
+      "smaller_zone": "southerton_workington",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.885,
+        "max_lat": -17.875,
+        "min_lon": 31.01,
+        "max_lon": 31.045
+      }
+    },
+    {
+      "zone_a": "budiriro_glen_view",
+      "zone_b": "highfield_glen_norah",
+      "provenance_pair": "synthetic_stub vs synthetic_stub",
+      "overlap_area_km2": 3.75,
+      "pct_of_smaller_zone": 11.4,
+      "smaller_zone": "highfield_glen_norah",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.928,
+        "max_lat": -17.875,
+        "min_lon": 30.972,
+        "max_lon": 30.978
+      }
+    },
+    {
+      "zone_a": "highfield_glen_norah",
+      "zone_b": "southerton_workington",
+      "provenance_pair": "synthetic_stub vs synthetic_stub",
+      "overlap_area_km2": 3.373,
+      "pct_of_smaller_zone": 13.5,
+      "smaller_zone": "southerton_workington",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.885,
+        "max_lat": -17.872,
+        "min_lon": 31.0,
+        "max_lon": 31.022
+      }
+    },
+    {
+      "zone_a": "mbare",
+      "zone_b": "southerton_workington",
+      "provenance_pair": "osm_overpass vs synthetic_stub",
+      "overlap_area_km2": 2.477,
+      "pct_of_smaller_zone": 100.0,
+      "smaller_zone": "mbare",
+      "complete_containment": true,
+      "overlap_bbox": {
+        "min_lat": -17.866,
+        "max_lat": -17.852,
+        "min_lon": 31.03,
+        "max_lon": 31.045
+      }
+    },
+    {
+      "zone_a": "greendale_msasa",
+      "zone_b": "mabvuku_tafara_epworth",
+      "provenance_pair": "synthetic_stub vs synthetic_stub",
+      "overlap_area_km2": 2.241,
+      "pct_of_smaller_zone": 8.6,
+      "smaller_zone": "greendale_msasa",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.844,
+        "max_lat": -17.825,
+        "min_lon": 31.135,
+        "max_lon": 31.145
+      }
+    },
+    {
+      "zone_a": "belvedere_warren_park",
+      "zone_b": "eastlea_milton_park",
+      "provenance_pair": "synthetic_stub vs synthetic_stub",
+      "overlap_area_km2": 2.171,
+      "pct_of_smaller_zone": 10.0,
+      "smaller_zone": "belvedere_warren_park",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.835,
+        "max_lat": -17.812,
+        "min_lon": 31.028,
+        "max_lon": 31.036
+      }
+    },
+    {
+      "zone_a": "cbd_frontages",
+      "zone_b": "eastlea_milton_park",
+      "provenance_pair": "osm_overpass vs synthetic_stub",
+      "overlap_area_km2": 1.947,
+      "pct_of_smaller_zone": 100.0,
+      "smaller_zone": "cbd_frontages",
+      "complete_containment": true,
+      "overlap_bbox": {
+        "min_lat": -17.826,
+        "max_lat": -17.815,
+        "min_lon": 31.045,
+        "max_lon": 31.06
+      }
+    },
+    {
+      "zone_a": "avondale_mount_pleasant",
+      "zone_b": "eastlea_milton_park",
+      "provenance_pair": "synthetic_stub vs synthetic_stub",
+      "overlap_area_km2": 1.841,
+      "pct_of_smaller_zone": 20.0,
+      "smaller_zone": "avondale_mount_pleasant",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.808,
+        "max_lat": -17.802,
+        "min_lon": 31.03,
+        "max_lon": 31.056
+      }
+    },
+    {
+      "zone_a": "cbd_core",
+      "zone_b": "eastlea_milton_park",
+      "provenance_pair": "osm_overpass vs synthetic_stub",
+      "overlap_area_km2": 1.84,
+      "pct_of_smaller_zone": 100.0,
+      "smaller_zone": "cbd_core",
+      "complete_containment": true,
+      "overlap_bbox": {
+        "min_lat": -17.834,
+        "max_lat": -17.822,
+        "min_lon": 31.045,
+        "max_lon": 31.058
+      }
+    },
+    {
+      "zone_a": "borrowdale",
+      "zone_b": "vainona_pomona",
+      "provenance_pair": "osm_overpass vs synthetic_stub",
+      "overlap_area_km2": 1.688,
+      "pct_of_smaller_zone": 84.7,
+      "smaller_zone": "borrowdale",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.766,
+        "max_lat": -17.753,
+        "min_lon": 31.084,
+        "max_lon": 31.095
+      }
+    },
+    {
+      "zone_a": "greendale_msasa",
+      "zone_b": "hatfield_cranborne",
+      "provenance_pair": "synthetic_stub vs synthetic_stub",
+      "overlap_area_km2": 1.557,
+      "pct_of_smaller_zone": 6.0,
+      "smaller_zone": "greendale_msasa",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.844,
+        "max_lat": -17.838,
+        "min_lon": 31.09,
+        "max_lon": 31.112
+      }
+    },
+    {
+      "zone_a": "mabelreign_marlborough",
+      "zone_b": "vainona_pomona",
+      "provenance_pair": "synthetic_stub vs synthetic_stub",
+      "overlap_area_km2": 1.086,
+      "pct_of_smaller_zone": 3.7,
+      "smaller_zone": "mabelreign_marlborough",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.775,
+        "max_lat": -17.752,
+        "min_lon": 31.028,
+        "max_lon": 31.032
+      }
+    },
+    {
+      "zone_a": "chisipite_glen_lorne",
+      "zone_b": "highlands_park",
+      "provenance_pair": "synthetic_stub vs osm_overpass",
+      "overlap_area_km2": 0.885,
+      "pct_of_smaller_zone": 20.8,
+      "smaller_zone": "highlands_park",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.805,
+        "max_lat": -17.79,
+        "min_lon": 31.095,
+        "max_lon": 31.1
+      }
+    },
+    {
+      "zone_a": "chisipite_glen_lorne",
+      "zone_b": "ridgeway",
+      "provenance_pair": "synthetic_stub vs osm_overpass",
+      "overlap_area_km2": 0.681,
+      "pct_of_smaller_zone": 100.0,
+      "smaller_zone": "ridgeway",
+      "complete_containment": true,
+      "overlap_bbox": {
+        "min_lat": -17.8044,
+        "max_lat": -17.7939,
+        "min_lon": 31.1035,
+        "max_lon": 31.109
+      }
+    },
+    {
+      "zone_a": "avondale_mount_pleasant",
+      "zone_b": "mabelreign_marlborough",
+      "provenance_pair": "synthetic_stub vs synthetic_stub",
+      "overlap_area_km2": 0.637,
+      "pct_of_smaller_zone": 6.9,
+      "smaller_zone": "avondale_mount_pleasant",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.805,
+        "max_lat": -17.778,
+        "min_lon": 31.03,
+        "max_lon": 31.032
+      }
+    },
+    {
+      "zone_a": "cbd_core",
+      "zone_b": "cbd_frontages",
+      "provenance_pair": "osm_overpass vs osm_overpass",
+      "overlap_area_km2": 0.613,
+      "pct_of_smaller_zone": 33.3,
+      "smaller_zone": "cbd_core",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.826,
+        "max_lat": -17.822,
+        "min_lon": 31.045,
+        "max_lon": 31.058
+      }
+    },
+    {
+      "zone_a": "chisipite_glen_lorne",
+      "zone_b": "greendale_msasa",
+      "provenance_pair": "synthetic_stub vs synthetic_stub",
+      "overlap_area_km2": 0.59,
+      "pct_of_smaller_zone": 2.3,
+      "smaller_zone": "greendale_msasa",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.805,
+        "max_lat": -17.804,
+        "min_lon": 31.095,
+        "max_lon": 31.145
+      }
+    },
+    {
+      "zone_a": "cbd_core",
+      "zone_b": "eastgate_fourth",
+      "provenance_pair": "osm_overpass vs osm_overpass",
+      "overlap_area_km2": 0.578,
+      "pct_of_smaller_zone": 100.0,
+      "smaller_zone": "eastgate_fourth",
+      "complete_containment": true,
+      "overlap_bbox": {
+        "min_lat": -17.83,
+        "max_lat": -17.823,
+        "min_lon": 31.051,
+        "max_lon": 31.058
+      }
+    },
+    {
+      "zone_a": "eastgate_fourth",
+      "zone_b": "eastlea_milton_park",
+      "provenance_pair": "osm_overpass vs synthetic_stub",
+      "overlap_area_km2": 0.578,
+      "pct_of_smaller_zone": 100.0,
+      "smaller_zone": "eastgate_fourth",
+      "complete_containment": true,
+      "overlap_bbox": {
+        "min_lat": -17.83,
+        "max_lat": -17.823,
+        "min_lon": 31.051,
+        "max_lon": 31.058
+      }
+    },
+    {
+      "zone_a": "eastlea_milton_park",
+      "zone_b": "highlands_park",
+      "provenance_pair": "synthetic_stub vs osm_overpass",
+      "overlap_area_km2": 0.566,
+      "pct_of_smaller_zone": 13.3,
+      "smaller_zone": "highlands_park",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.808,
+        "max_lat": -17.802,
+        "min_lon": 31.08,
+        "max_lon": 31.088
+      }
+    },
+    {
+      "zone_a": "greendale_msasa",
+      "zone_b": "highlands_park",
+      "provenance_pair": "synthetic_stub vs osm_overpass",
+      "overlap_area_km2": 0.472,
+      "pct_of_smaller_zone": 11.1,
+      "smaller_zone": "highlands_park",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.808,
+        "max_lat": -17.804,
+        "min_lon": 31.09,
+        "max_lon": 31.1
+      }
+    },
+    {
+      "zone_a": "borrowdale",
+      "zone_b": "chisipite_glen_lorne",
+      "provenance_pair": "osm_overpass vs synthetic_stub",
+      "overlap_area_km2": 0.307,
+      "pct_of_smaller_zone": 15.4,
+      "smaller_zone": "borrowdale",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.766,
+        "max_lat": -17.753,
+        "min_lon": 31.095,
+        "max_lon": 31.097
+      }
+    },
+    {
+      "zone_a": "cbd_frontages",
+      "zone_b": "eastgate_fourth",
+      "provenance_pair": "osm_overpass vs osm_overpass",
+      "overlap_area_km2": 0.248,
+      "pct_of_smaller_zone": 42.9,
+      "smaller_zone": "eastgate_fourth",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.826,
+        "max_lat": -17.823,
+        "min_lon": 31.051,
+        "max_lon": 31.058
+      }
+    },
+    {
+      "zone_a": "eastlea_milton_park",
+      "zone_b": "mabelreign_marlborough",
+      "provenance_pair": "synthetic_stub vs synthetic_stub",
+      "overlap_area_km2": 0.142,
+      "pct_of_smaller_zone": 0.6,
+      "smaller_zone": "eastlea_milton_park",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.805,
+        "max_lat": -17.802,
+        "min_lon": 31.028,
+        "max_lon": 31.032
+      }
+    },
+    {
+      "zone_a": "greendale_msasa",
+      "zone_b": "ridgeway",
+      "provenance_pair": "synthetic_stub vs osm_overpass",
+      "overlap_area_km2": 0.026,
+      "pct_of_smaller_zone": 3.8,
+      "smaller_zone": "ridgeway",
+      "complete_containment": false,
+      "overlap_bbox": {
+        "min_lat": -17.8044,
+        "max_lat": -17.804,
+        "min_lon": 31.1035,
+        "max_lon": 31.109
+      }
+    }
+  ],
+  "suburb_corridor_coverage": [
+    {
+      "name": "CBD",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.8292,
+        "lon": 31.0522
+      },
+      "coverage_status": "osm_overpass_covered",
+      "covering_overpass_zones": [
+        "cbd_core",
+        "eastgate_fourth"
+      ],
+      "covering_stub_zones": [
+        "eastlea_milton_park"
+      ],
+      "notes": "Central Business District (world origin Samora Machel x Julius Nyerere)"
+    },
+    {
+      "name": "Avondale",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.801,
+        "lon": 31.037
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "avondale_mount_pleasant"
+      ],
+      "notes": "Inner-north commercial/residential suburb along King George & Nemakonde Way"
+    },
+    {
+      "name": "Mount Pleasant",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.783,
+        "lon": 31.05
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "avondale_mount_pleasant"
+      ],
+      "notes": "Northern suburb including University of Zimbabwe & Arundel"
+    },
+    {
+      "name": "Borrowdale",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.76,
+        "lon": 31.089
+      },
+      "coverage_status": "osm_overpass_covered",
+      "covering_overpass_zones": [
+        "borrowdale"
+      ],
+      "covering_stub_zones": [
+        "vainona_pomona"
+      ],
+      "notes": "Northern suburb anchored by Sam Levy's Village & Liberation Legacy Way"
+    },
+    {
+      "name": "Highlands",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.8,
+        "lon": 31.091
+      },
+      "coverage_status": "osm_overpass_covered",
+      "covering_overpass_zones": [
+        "highlands_park"
+      ],
+      "covering_stub_zones": [],
+      "notes": "Northeastern suburb along Enterprise Road & Highlands Park"
+    },
+    {
+      "name": "Ridgeway",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.799,
+        "lon": 31.106
+      },
+      "coverage_status": "osm_overpass_covered",
+      "covering_overpass_zones": [
+        "ridgeway"
+      ],
+      "covering_stub_zones": [
+        "chisipite_glen_lorne"
+      ],
+      "notes": "Northeastern residential belt east of Highlands"
+    },
+    {
+      "name": "Greendale",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.816,
+        "lon": 31.12
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "greendale_msasa"
+      ],
+      "notes": "Eastern suburb anchored by Kamfinsa & Athlone"
+    },
+    {
+      "name": "Msasa",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.835,
+        "lon": 31.118
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "greendale_msasa"
+      ],
+      "notes": "Eastern industrial corridor along Mutare Road"
+    },
+    {
+      "name": "Eastlea",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.823,
+        "lon": 31.076
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "eastlea_milton_park"
+      ],
+      "notes": "Inner-east suburb flanking Samora Machel Ave East"
+    },
+    {
+      "name": "Milton Park",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.82,
+        "lon": 31.033
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "belvedere_warren_park",
+        "eastlea_milton_park"
+      ],
+      "notes": "Inner-west suburb between CBD and Belvedere"
+    },
+    {
+      "name": "Belvedere",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.83,
+        "lon": 31.015
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "belvedere_warren_park"
+      ],
+      "notes": "Inner-west suburb south of Samora Machel Ave West"
+    },
+    {
+      "name": "Warren Park",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.835,
+        "lon": 30.992
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "belvedere_warren_park"
+      ],
+      "notes": "Western high-density suburb along Bulawayo Road"
+    },
+    {
+      "name": "Mabelreign",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.787,
+        "lon": 31.003
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "mabelreign_marlborough"
+      ],
+      "notes": "Northwestern suburb around Stortford Parade"
+    },
+    {
+      "name": "Marlborough",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.763,
+        "lon": 31.009
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "mabelreign_marlborough"
+      ],
+      "notes": "Northwestern suburb north of Harare Drive"
+    },
+    {
+      "name": "Westgate",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.768,
+        "lon": 30.973
+      },
+      "coverage_status": "osm_overpass_covered",
+      "covering_overpass_zones": [
+        "westgate"
+      ],
+      "covering_stub_zones": [],
+      "notes": "Northwestern commercial hub along Nemakonde Way (Lomagundi Rd)"
+    },
+    {
+      "name": "Mbare",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.859,
+        "lon": 31.039
+      },
+      "coverage_status": "osm_overpass_covered",
+      "covering_overpass_zones": [
+        "mbare"
+      ],
+      "covering_stub_zones": [
+        "southerton_workington"
+      ],
+      "notes": "High-density southern inner suburb & Mbare Musika terminus"
+    },
+    {
+      "name": "Southerton",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.868,
+        "lon": 31.015
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "southerton_workington"
+      ],
+      "notes": "Southern industrial & residential zone"
+    },
+    {
+      "name": "Workington",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.848,
+        "lon": 31.028
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "belvedere_warren_park",
+        "southerton_workington"
+      ],
+      "notes": "Inner-southwest heavy industrial zone"
+    },
+    {
+      "name": "Highfield",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.893,
+        "lon": 31.0
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "highfield_glen_norah"
+      ],
+      "notes": "Historic southwestern high-density suburb (Machipisa)"
+    },
+    {
+      "name": "Glen Norah",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.916,
+        "lon": 30.988
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "highfield_glen_norah"
+      ],
+      "notes": "Southwestern high-density suburb"
+    },
+    {
+      "name": "Budiriro",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.895,
+        "lon": 30.935
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "budiriro_glen_view"
+      ],
+      "notes": "Far southwestern high-density suburb"
+    },
+    {
+      "name": "Glen View",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.908,
+        "lon": 30.955
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "budiriro_glen_view"
+      ],
+      "notes": "Southwestern high-density suburb east of Budiriro"
+    },
+    {
+      "name": "Kuwadzana",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.826,
+        "lon": 30.938
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "kuwadzana_dzivarasekwa"
+      ],
+      "notes": "Far western high-density suburb along Bulawayo Road"
+    },
+    {
+      "name": "Dzivarasekwa",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.798,
+        "lon": 30.945
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "kuwadzana_dzivarasekwa"
+      ],
+      "notes": "Northwestern high-density suburb south of Westgate"
+    },
+    {
+      "name": "Hatfield",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.878,
+        "lon": 31.078
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "hatfield_cranborne",
+        "waterfalls_airport_road"
+      ],
+      "notes": "Southeastern suburb along Seke & Airport Roads"
+    },
+    {
+      "name": "Cranborne",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.851,
+        "lon": 31.074
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "hatfield_cranborne"
+      ],
+      "notes": "Inner-southeast suburb north of Hatfield"
+    },
+    {
+      "name": "Waterfalls",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.902,
+        "lon": 31.038
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "waterfalls_airport_road"
+      ],
+      "notes": "Southern suburb along Simon Mazorodze & Parktown"
+    },
+    {
+      "name": "Airport Road",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.918,
+        "lon": 31.088
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "waterfalls_airport_road"
+      ],
+      "notes": "Joshua Mqabuko Nkomo Expressway corridor to RGM Intl Airport"
+    },
+    {
+      "name": "Chisipite",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.785,
+        "lon": 31.118
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "chisipite_glen_lorne"
+      ],
+      "notes": "Northeastern suburb along Enterprise Road"
+    },
+    {
+      "name": "Glen Lorne",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.768,
+        "lon": 31.148
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "chisipite_glen_lorne"
+      ],
+      "notes": "Far northeastern hillside suburb"
+    },
+    {
+      "name": "Vainona",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.756,
+        "lon": 31.069
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "vainona_pomona"
+      ],
+      "notes": "Northern suburb west of Borrowdale"
+    },
+    {
+      "name": "Pomona",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.742,
+        "lon": 31.066
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "vainona_pomona"
+      ],
+      "notes": "Northern suburb north of Vainona"
+    },
+    {
+      "name": "Mabvuku",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.838,
+        "lon": 31.192
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "mabvuku_tafara_epworth"
+      ],
+      "notes": "Far eastern high-density suburb"
+    },
+    {
+      "name": "Tafara",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.848,
+        "lon": 31.202
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "mabvuku_tafara_epworth"
+      ],
+      "notes": "Far eastern high-density suburb adjoining Mabvuku"
+    },
+    {
+      "name": "Epworth",
+      "group": "primary",
+      "approx_centroid": {
+        "lat": -17.8977,
+        "lon": 31.1559
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "mabvuku_tafara_epworth"
+      ],
+      "notes": "Southeastern urban local board (OSM relation/5130399)"
+    },
+    {
+      "name": "Chitungwiza Corridor",
+      "group": "additional",
+      "approx_centroid": {
+        "lat": -18.0098,
+        "lon": 31.0803
+      },
+      "coverage_status": "uncovered_gap",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [],
+      "notes": "Major satellite municipality south of Harare along Seke Road (~22 km S of CBD)"
+    },
+    {
+      "name": "Borrowdale Brooke",
+      "group": "additional",
+      "approx_centroid": {
+        "lat": -17.721,
+        "lon": 31.124
+      },
+      "coverage_status": "uncovered_gap",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [],
+      "notes": "Far northern residential/golf estate northeast of Borrowdale"
+    },
+    {
+      "name": "Greystone Park",
+      "group": "additional",
+      "approx_centroid": {
+        "lat": -17.742,
+        "lon": 31.114
+      },
+      "coverage_status": "uncovered_gap",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [],
+      "notes": "Northern suburb between Borrowdale and Glen Lorne"
+    },
+    {
+      "name": "Sunningdale",
+      "group": "additional",
+      "approx_centroid": {
+        "lat": -17.865,
+        "lon": 31.055
+      },
+      "coverage_status": "uncovered_gap",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [],
+      "notes": "Inner-south suburb between Mbare and Hatfield along Seke Rd"
+    },
+    {
+      "name": "Arcadia",
+      "group": "additional",
+      "approx_centroid": {
+        "lat": -17.845,
+        "lon": 31.052
+      },
+      "coverage_status": "uncovered_gap",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [],
+      "notes": "Inner-southeast suburb along Seke Road south of CBD"
+    },
+    {
+      "name": "Braeside",
+      "group": "additional",
+      "approx_centroid": {
+        "lat": -17.845,
+        "lon": 31.063
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "hatfield_cranborne"
+      ],
+      "notes": "Inner-southeast suburb between Arcadia and Cranborne"
+    },
+    {
+      "name": "Parktown",
+      "group": "additional",
+      "approx_centroid": {
+        "lat": -17.898,
+        "lon": 31.028
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "waterfalls_airport_road"
+      ],
+      "notes": "Southern commercial/residential node in Waterfalls"
+    },
+    {
+      "name": "Lochinvar",
+      "group": "additional",
+      "approx_centroid": {
+        "lat": -17.878,
+        "lon": 31.005
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "highfield_glen_norah",
+        "southerton_workington"
+      ],
+      "notes": "Southwestern rail/industrial & residential suburb (Lochnivar)"
+    },
+    {
+      "name": "Rugare",
+      "group": "additional",
+      "approx_centroid": {
+        "lat": -17.863,
+        "lon": 30.996
+      },
+      "coverage_status": "uncovered_gap",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [],
+      "notes": "Southwestern rail suburb west of Southerton"
+    },
+    {
+      "name": "Kambuzuma",
+      "group": "additional",
+      "approx_centroid": {
+        "lat": -17.856,
+        "lon": 30.976
+      },
+      "coverage_status": "uncovered_gap",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [],
+      "notes": "Western high-density suburb between Warren Park and Mufakose"
+    },
+    {
+      "name": "Mufakose",
+      "group": "additional",
+      "approx_centroid": {
+        "lat": -17.863,
+        "lon": 30.946
+      },
+      "coverage_status": "uncovered_gap",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [],
+      "notes": "Western high-density suburb north of Budiriro"
+    },
+    {
+      "name": "Marimba",
+      "group": "additional",
+      "approx_centroid": {
+        "lat": -17.852,
+        "lon": 30.962
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "kuwadzana_dzivarasekwa"
+      ],
+      "notes": "Western residential suburb between Kambuzuma and Mufakose"
+    },
+    {
+      "name": "Tynwald",
+      "group": "additional",
+      "approx_centroid": {
+        "lat": -17.805,
+        "lon": 30.968
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "kuwadzana_dzivarasekwa"
+      ],
+      "notes": "Western suburb between Dzivarasekwa and Mabelreign"
+    },
+    {
+      "name": "Bluff Hill",
+      "group": "additional",
+      "approx_centroid": {
+        "lat": -17.779,
+        "lon": 30.979
+      },
+      "coverage_status": "uncovered_gap",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [],
+      "notes": "Northwestern suburb immediately south of Westgate"
+    },
+    {
+      "name": "Westlea",
+      "group": "additional",
+      "approx_centroid": {
+        "lat": -17.812,
+        "lon": 30.985
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "belvedere_warren_park"
+      ],
+      "notes": "Western suburb between Warren Park and Mabelreign"
+    },
+    {
+      "name": "Emerald Hill",
+      "group": "additional",
+      "approx_centroid": {
+        "lat": -17.789,
+        "lon": 31.025
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "mabelreign_marlborough"
+      ],
+      "notes": "Northwestern inner suburb west of Avondale"
+    },
+    {
+      "name": "Strathaven",
+      "group": "additional",
+      "approx_centroid": {
+        "lat": -17.798,
+        "lon": 31.024
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "mabelreign_marlborough"
+      ],
+      "notes": "Inner-northwest suburb west of Avondale along Nemakonde Way"
+    },
+    {
+      "name": "Alexandra Park",
+      "group": "additional",
+      "approx_centroid": {
+        "lat": -17.798,
+        "lon": 31.055
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "avondale_mount_pleasant"
+      ],
+      "notes": "Inner-north suburb east of Avondale / south of Mount Pleasant"
+    },
+    {
+      "name": "Gunhill",
+      "group": "additional",
+      "approx_centroid": {
+        "lat": -17.794,
+        "lon": 31.066
+      },
+      "coverage_status": "uncovered_gap",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [],
+      "notes": "Inner-north suburb west of Highlands / east of Alexandra Park"
+    },
+    {
+      "name": "Groombridge",
+      "group": "additional",
+      "approx_centroid": {
+        "lat": -17.772,
+        "lon": 31.062
+      },
+      "coverage_status": "synthetic_stub_only",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [
+        "vainona_pomona"
+      ],
+      "notes": "Northern suburb between Mount Pleasant and Vainona"
+    },
+    {
+      "name": "Mount Hampden",
+      "group": "additional",
+      "approx_centroid": {
+        "lat": -17.742,
+        "lon": 30.945
+      },
+      "coverage_status": "uncovered_gap",
+      "covering_overpass_zones": [],
+      "covering_stub_zones": [],
+      "notes": "Far northwestern New Parliament & cyber-city growth corridor"
+    }
+  ],
+  "public_osm_references": [
+    {
+      "osm_type": "relation",
+      "osm_id": 195272,
+      "name": "Zimbabwe (National Boundary)",
+      "category": "admin_boundary",
+      "url": "https://www.openstreetmap.org/relation/195272",
+      "applies_to": [
+        "all"
+      ]
+    },
+    {
+      "osm_type": "relation",
+      "osm_id": 5130399,
+      "name": "Epworth (admin_level=8, 30.91 km2)",
+      "category": "admin_boundary",
+      "url": "https://www.openstreetmap.org/relation/5130399",
+      "applies_to": [
+        "mabvuku_tafara_epworth"
+      ]
+    },
+    {
+      "osm_type": "relation",
+      "osm_id": 5129308,
+      "name": "Epworth Ward 4 (admin_level=10)",
+      "category": "admin_boundary",
+      "url": "https://www.openstreetmap.org/relation/5129308",
+      "applies_to": [
+        "mabvuku_tafara_epworth"
+      ]
+    },
+    {
+      "osm_type": "relation",
+      "osm_id": 5129309,
+      "name": "Epworth Ward 5 (admin_level=10)",
+      "category": "admin_boundary",
+      "url": "https://www.openstreetmap.org/relation/5129309",
+      "applies_to": [
+        "mabvuku_tafara_epworth"
+      ]
+    },
+    {
+      "osm_type": "relation",
+      "osm_id": 9101317,
+      "name": "Msasa Park (neighbourhood polygon, 1.75 km2)",
+      "category": "neighbourhood",
+      "url": "https://www.openstreetmap.org/relation/9101317",
+      "applies_to": [
+        "greendale_msasa",
+        "hatfield_cranborne"
+      ]
+    },
+    {
+      "osm_type": "relation",
+      "osm_id": 1840647,
+      "name": "Harare Town House (public municipal townhall, Julius Nyerere Way)",
+      "category": "public_civic",
+      "url": "https://www.openstreetmap.org/relation/1840647",
+      "applies_to": [
+        "cbd_core",
+        "cbd_frontages"
+      ]
+    },
+    {
+      "osm_type": "relation",
+      "osm_id": 5936565,
+      "name": "Robert Gabriel Mugabe International Airport (public aerodrome)",
+      "category": "public_transport",
+      "url": "https://www.openstreetmap.org/relation/5936565",
+      "applies_to": [
+        "waterfalls_airport_road"
+      ]
+    },
+    {
+      "osm_type": "relation",
+      "osm_id": 6778527,
+      "name": "Chitungwiza Town Center (public commercial centre)",
+      "category": "public_commercial",
+      "url": "https://www.openstreetmap.org/relation/6778527",
+      "applies_to": [
+        "uncovered_chitungwiza_corridor"
+      ]
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 25820614,
+      "name": "Samora Machel Road / R5 (old ref A3, trunk, Eastlea corridor)",
+      "category": "arterial_road",
+      "url": "https://www.openstreetmap.org/way/25820614",
+      "applies_to": [
+        "eastlea_milton_park",
+        "greendale_msasa"
+      ]
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 25446818,
+      "name": "Samora Machel Avenue / R2 (old ref A5, trunk, Belvedere West corridor)",
+      "category": "arterial_road",
+      "url": "https://www.openstreetmap.org/way/25446818",
+      "applies_to": [
+        "belvedere_warren_park",
+        "cbd_core"
+      ]
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 398932121,
+      "name": "Liberation Legacy Way (old_name: Borrowdale Road, secondary, north corridor)",
+      "category": "arterial_road",
+      "url": "https://www.openstreetmap.org/way/398932121",
+      "applies_to": [
+        "borrowdale",
+        "vainona_pomona",
+        "avondale_mount_pleasant"
+      ]
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 374691296,
+      "name": "Nemakonde Way (old_name: Lomagundi Road, trunk, NW corridor)",
+      "category": "arterial_road",
+      "url": "https://www.openstreetmap.org/way/374691296",
+      "applies_to": [
+        "avondale_mount_pleasant",
+        "westgate",
+        "mabelreign_marlborough"
+      ]
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 26333133,
+      "name": "Seke Road (primary, Arcadia / Graniteside corridor)",
+      "category": "arterial_road",
+      "url": "https://www.openstreetmap.org/way/26333133",
+      "applies_to": [
+        "uncovered_arcadia_sunningdale",
+        "hatfield_cranborne"
+      ]
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 405498337,
+      "name": "Seke Road (primary, Graniteside corridor)",
+      "category": "arterial_road",
+      "url": "https://www.openstreetmap.org/way/405498337",
+      "applies_to": [
+        "uncovered_arcadia_sunningdale",
+        "mbare"
+      ]
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 674216601,
+      "name": "Seke Road (primary, Logan Park / Hatfield / Chitungwiza corridor)",
+      "category": "arterial_road",
+      "url": "https://www.openstreetmap.org/way/674216601",
+      "applies_to": [
+        "hatfield_cranborne",
+        "waterfalls_airport_road",
+        "uncovered_chitungwiza_corridor"
+      ]
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 217679616,
+      "name": "Enterprise Road (Newlands / Highlands corridor)",
+      "category": "arterial_road",
+      "url": "https://www.openstreetmap.org/way/217679616",
+      "applies_to": [
+        "highlands_park",
+        "chisipite_glen_lorne",
+        "eastlea_milton_park"
+      ]
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 1346724996,
+      "name": "Simon Mazorodze Road / A4 (trunk, Mbudzi / Waterfalls south corridor)",
+      "category": "arterial_road",
+      "url": "https://www.openstreetmap.org/way/1346724996",
+      "applies_to": [
+        "waterfalls_airport_road",
+        "highfield_glen_norah",
+        "southerton_workington"
+      ]
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 1346724987,
+      "name": "Simon Mazorodze Road / A4 (trunk, Mbudzi interchange segment)",
+      "category": "arterial_road",
+      "url": "https://www.openstreetmap.org/way/1346724987",
+      "applies_to": [
+        "waterfalls_airport_road",
+        "highfield_glen_norah"
+      ]
+    }
+  ]
+}
