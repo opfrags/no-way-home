@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/v3/v3_harare_world.gd" id="1_world"]
+[ext_resource type="Script" path="res://scripts/v3/v3_terrain_grounder.gd" id="2_terrain"]
+
+[node name="V3HarareWorld" type="Node3D"]
+script = ExtResource("1_world")
+auto_boot_on_ready = true
+default_spawn_id = "africa_unity_square"
+player_spawn_clearance_y = 0.35
+build_arterial_roads = true
+enable_legacy_zone_fallback = true
+
+[node name="TerrainGrounder" type="Node3D" parent="."]
+script = ExtResource("2_terrain")
+auto_build_on_ready = false
+terrain_collision_mask = 1
+fallback_ground_y = 0.0
+enable_safety_catch_floor = true
+
+[node name="EnvironmentRoot" type="Node3D" parent="."]
+
+[node name="RoadsRoot" type="Node3D" parent="."]
+
+[node name="CBDEastgateMbareRoot" type="Node3D" parent="."]
+
+[node name="NorthWestSuburbsRoot" type="Node3D" parent="."]
+
+[node name="TrafficNPCRoot" type="Node3D" parent="."]
+
+[node name="PlayerRoot" type="Node3D" parent="."]
+
+[node name="UIRoot" type="Node" parent="."]

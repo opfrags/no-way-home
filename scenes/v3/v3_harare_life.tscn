@@ -1,0 +1,37 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/v3/v3_harare_life.gd" id="1_life"]
+
+[node name="V3HarareLife" type="Node3D"]
+script = ExtResource("1_life")
+spawn_on_ready = true
+max_active_vehicles = 18
+max_active_npcs = 24
+enable_nrz_train = true
+enable_street_details = true
+active_sim_radius_m = 420.0
+headlight_light_radius_m = 160.0
+vehicle_visibility_end_m = 380.0
+npc_visibility_end_m = 180.0
+train_visibility_end_m = 520.0
+street_detail_visibility_end_m = 220.0
+npc_cast_shadows = false
+vehicle_cast_shadows = true
+enable_ground_snap = true
+ground_snap_radius_m = 180.0
+ground_snap_interval_s = 0.15
+enable_vehicle_slope_pitch = true
+npc_min_roughness = 0.78
+vehicle_paint_roughness = 0.4
+train_speed_mps = 14.5
+train_headlight_radius_m = 240.0
+
+[node name="CruisingTraffic" type="Node3D" parent="."]
+
+[node name="ParkedVehicles" type="Node3D" parent="."]
+
+[node name="AmbientNPCs" type="Node3D" parent="."]
+
+[node name="NRZTrain" type="Node3D" parent="."]
+
+[node name="HarareStreetLife" type="Node3D" parent="."]
