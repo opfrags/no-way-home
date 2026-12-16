@@ -79,3 +79,7 @@ Label the result **reference-derived** until registration and dimensions are che
 - **Final city accounting:** MAP-40 assigns an owner to every scoped cell even if a named neighborhood did not appear in the audit. New cells not covered by the 33 named zones need additional tracked task IDs before final sign-off, not a map hole. MAP-77 cannot pass on a partial buffer, demonstration scene, or selectively cropped map.
 
 - [ ] `MAP-77` **Prove full map coverage and submit Phase 1 for sign-off.** Test the assembled city against the complete MAP-40 cell ledger, not a list of showcases. Require zero unassigned in-scope cells, zero duplicate feature/ground ownership, connected mapped routes, complete zone handoffs, approved visuals, and all outstanding public entrance and traversal acceptance. Report unknowns explicitly and keep Phase 2 locked until owner sign-off.
+
+## Playable Godot assembly
+
+- [/] `MAP-78` **Assemble the whole terrain map inside the playable Godot game** (Toji). Start with measured Central, Highlands Park and Ridgeway in an opt-in playable scene; keep the default game untouched while review is underway. MAP-42 owns shared streaming and seam rules, MAP-78 consumes those results. The final build must load every cleared zone, with measurable terrain continuity and no cloned or flattened ground. A pilot is not the whole map.

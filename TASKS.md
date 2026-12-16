@@ -122,6 +122,8 @@ Claim one OPEN lane in this board and the lock file before pushing. Use a branch
 - [ ] `MAP-76` Build **Mount Hampden**. Add missing district/corridor.
 - [ ] `MAP-77` Verify the complete assembled map and seek Phase 1 sign-off.
 
+- [/] `MAP-78` **Toji claimed** (`agent/toji/MAP-78`) — Assemble the whole map in a playable Godot scene; start with verified terrain. MAP-42 owns shared streaming/seams; MAP-78 owns playable scene assembly.
+
 ## PHASE 2 (LOCKED — WAIT FOR PHASE 1 VERIFICATION AND OWNER SIGN-OFF)
 - [ ] `SYS-01` **Player Movement, Camera & Character Switching** (solo + 2-player co-op: Munashe/Jeremy & Tariro)
 - [ ] `SYS-02` **Zimbabwe Vehicle Fleet** (`assets/vehicles/` — user-approved `.glb` cars + enter/exit car logic)

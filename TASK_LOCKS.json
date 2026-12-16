@@ -405,7 +405,7 @@
       "branch": "agent/gemini-borrowdale/MAP-44",
       "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Vainona, Greystone Park and Borrowdale Brooke. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
       "updated_utc": "2026-12-16T09:32:30Z",
-      "title": "Build Borrowdale / Sam Levy\u2019s Village",
+      "title": "Build Borrowdale / Sam Levy’s Village",
       "depends_on": [
         "MAP-40",
         "MAP-41",
@@ -948,9 +948,25 @@
         "MAP-73",
         "MAP-74",
         "MAP-75",
-        "MAP-76"
+        "MAP-76",
+        "MAP-78"
       ],
       "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md"
+    },
+    "MAP-78": {
+      "status": "CLAIMED",
+      "owner": "toji",
+      "branch": "agent/toji/MAP-78",
+      "scope": "Assemble one opt-in playable Godot world scene using the existing player, HUD, manifest, and measured terrain. Own only the assembly entry point and preview wiring. Start with Central, Highlands Park and Ridgeway; integrate the remaining finished zones and genuine terrain as evidence arrives. Do not change default launch, claim district art, substitute artificial connections or duplicate MAP-42 shared seam/streaming implementation.",
+      "updated_utc": "2026-12-16T09:36:12Z",
+      "title": "Assemble the whole terrain map inside the playable Godot game",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-42"
+      ],
+      "handoff": "docs/MAP78_PLAYABLE_MAP_ASSEMBLY.md",
+      "note": "Owner requested start immediately. The opt-in pilot can be tested now; global release remains blocked by coverage and verification."
     }
   },
   "runtime_audit": {
