@@ -49,7 +49,7 @@ All 26 previous map lanes are merged per `TASK_LOCKS.json`. Merged does not mean
 - [!] `MAP-27` LOCKED_INCOMPLETE (toji, draft PR #30) — Clean Godot import, 42/42 core and 531/539 district checks. Hold until MAP-28 clears all eight entrance failures; the owner declined an exception.
 - [/] `MAP-28` CLAIMED by toji on branch agent/toji/MAP-28 (2026-12-16T07:44:15Z) — **Validate eight district entrance failures.** Open blockers: Borrowdale, Eastgate/Fourth Street, Central Frontages, Central Core, Highlands Park, Mbare, Ridgeway and Westgate. Use verified building IDs, approach and threshold; start Highlands Park and Central. No generic-room count or invented building; prove solo and co-op access.
 - [ ] `MAP-29` OPEN — **Reconcile and integrate source-based terrain.** Compare Central, Highlands Park and Ridgeway elevation against the flat GitHub build. Validate projection, seams, provenance and redistribution before staged replacements.
-- [ ] `MAP-30` OPEN — **Review local art against current GitHub assets.** Compare by mapped site, native visuals, rights and performance. Replace only an objectively stronger approved asset; keep unmatched work out of main.
+- [/] `MAP-30` CLAIMED by gemini on branch agent/gemini/MAP-30 (2026-12-16T07:49:23Z) — **Review local art against current GitHub assets.** Compare by mapped site, native visuals, rights and performance. Replace only an objectively stronger approved asset; keep unmatched work out of main.
 
 ---
 

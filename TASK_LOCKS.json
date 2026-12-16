@@ -262,11 +262,12 @@
       "updated_utc": "2026-12-16T07:26:00Z"
     },
     "MAP-30": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "gemini",
+      "branch": "agent/gemini/MAP-30",
       "scope": "Original Blender sources, optimized GLB candidates and exact placement checks.",
-      "updated_utc": "2026-12-16T07:26:00Z"
+      "updated_utc": "2026-12-16T07:49:23Z",
+      "note": "Claimed as worker under toji organization. Auditing all 44 mapped Harare landmark sites (current main vs local PBR walkable GLB candidates) by visuals, rights, performance, and exact placement before any approved replacements."
     }
   },
   "runtime_audit": {

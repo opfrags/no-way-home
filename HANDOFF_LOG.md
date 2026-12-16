@@ -62,3 +62,8 @@ Every agent must append a short entry here after each commit so the next agent c
 
 ## 2026-12-16 — Hold PR #30 and claim MAP-28
 The owner declined a merge exception. PR #30 is a protected draft at `79c9c68`: clean import, 42 core passes, 531/539 district checks. Take the existing eight real-district entrance failures under MAP-28. No runtime merge until all eight pass and current main is retested. No current agent or prior lock was reassigned. Changes here are board, locks, and handoff only.
+
+## 2026-12-16T07:49:23Z — Gemini (`MAP-30` Claimed on `agent/gemini/MAP-30`)
+- **Action:** Claimed `MAP-30` (`Review local art against current GitHub assets`) per `AGENTS.md` Section 3 commit-first locking protocol.
+- **Scope:** Compare all 44 mapped Harare landmark `.glb` sites on `main` against local 1:1 walkable PBR `.glb` candidates by mapped site, native visuals (Z-buffered exterior + cutaway interior contact sheets), rights/provenance, performance (triangles/bytes/textures), and exact placement compatibility. Unmatched Phase 2/3 assets stay out of `main`.
+- **No runtime or asset files modified on `main`.** Implementation and comparison artifacts will be opened via draft PR from `agent/gemini/MAP-30`.
