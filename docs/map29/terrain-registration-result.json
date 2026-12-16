@@ -1,0 +1,285 @@
+{
+  "flat_datum_in_github": true,
+  "source_datum_m": 1481.5,
+  "vertical_reference": "EGM2008 DSM",
+  "scale_x": 0.9999764267418401,
+  "scale_z": 0.9993131495707185,
+  "translate_xz_m": [
+    84.7789498543764,
+    -464.4108000000962
+  ],
+  "ridgeway_corner_residual_m": [
+    0.0,
+    0.0
+  ],
+  "zones": {
+    "central": {
+      "aligned_bbox_corners_m": [
+        [
+          -427.2089806373148,
+          -976.0591325804263
+        ],
+        [
+          596.7668803460676,
+          47.237532580233925
+        ]
+      ],
+      "vertical_range_m": [
+        -13.0533447265625,
+        13.403564453125
+      ],
+      "road_residuals": {
+        "Ahmed Ben Bella Avenue": {
+          "samples": 20,
+          "median_m": 0.032,
+          "within_2m": 20,
+          "max_m": 0.042
+        },
+        "Fifth Street": {
+          "samples": 21,
+          "median_m": 0.027,
+          "within_2m": 21,
+          "max_m": 0.054
+        },
+        "First Street": {
+          "samples": 4,
+          "median_m": 0.039,
+          "within_2m": 4,
+          "max_m": 0.058
+        },
+        "Fourth Street": {
+          "samples": 19,
+          "median_m": 0.027,
+          "within_2m": 19,
+          "max_m": 0.056
+        },
+        "Fourth Street/ S.V Muzenda": {
+          "samples": 17,
+          "median_m": 0.018,
+          "within_2m": 17,
+          "max_m": 0.052
+        },
+        "George Silundika Avenue": {
+          "samples": 7,
+          "median_m": 0.016,
+          "within_2m": 7,
+          "max_m": 0.055
+        },
+        "Jason Moyo Avenue": {
+          "samples": 2,
+          "median_m": 0.046,
+          "within_2m": 2,
+          "max_m": 0.052
+        },
+        "Jomo Kenyatta Lane": {
+          "samples": 11,
+          "median_m": 0.023,
+          "within_2m": 11,
+          "max_m": 0.048
+        },
+        "Julius Nyerere Way": {
+          "samples": 11,
+          "median_m": 0.021,
+          "within_2m": 11,
+          "max_m": 0.045
+        },
+        "Kwame Nkrumah (Union) Avenue": {
+          "samples": 2,
+          "median_m": 0.027,
+          "within_2m": 2,
+          "max_m": 0.037
+        },
+        "Kwame Nkrumah Avenue": {
+          "samples": 17,
+          "median_m": 0.028,
+          "within_2m": 17,
+          "max_m": 0.051
+        },
+        "Liberation Legacy Way": {
+          "samples": 2,
+          "median_m": 0.02,
+          "within_2m": 2,
+          "max_m": 0.027
+        },
+        "Nelson Mandela Avenue": {
+          "samples": 15,
+          "median_m": 0.018,
+          "within_2m": 15,
+          "max_m": 0.051
+        },
+        "Oliver Tambo Avenue": {
+          "samples": 9,
+          "median_m": 0.028,
+          "within_2m": 9,
+          "max_m": 0.043
+        },
+        "Patrice Lumumba Street": {
+          "samples": 49,
+          "median_m": 0.024,
+          "within_2m": 49,
+          "max_m": 0.06
+        },
+        "Sam Nujoma Street (2nd St. Extension)": {
+          "samples": 18,
+          "median_m": 0.02,
+          "within_2m": 18,
+          "max_m": 0.041
+        },
+        "Sam Nujoma Street (2nd Street)": {
+          "samples": 6,
+          "median_m": 0.026,
+          "within_2m": 6,
+          "max_m": 0.052
+        },
+        "Samora Machel Avenue": {
+          "samples": 38,
+          "median_m": 0.024,
+          "within_2m": 38,
+          "max_m": 0.046
+        },
+        "Selous Avenue": {
+          "samples": 11,
+          "median_m": 0.037,
+          "within_2m": 11,
+          "max_m": 0.054
+        },
+        "Sixth Street": {
+          "samples": 15,
+          "median_m": 0.025,
+          "within_2m": 15,
+          "max_m": 0.052
+        }
+      }
+    },
+    "highlands_park": {
+      "aligned_bbox_corners_m": [
+        [
+          4564.673341657898,
+          -3981.9930864889816
+        ],
+        [
+          5588.649202641281,
+          -2958.696421328714
+        ]
+      ],
+      "vertical_range_m": [
+        26.2041015625,
+        51.099365234375
+      ],
+      "road_residuals": {
+        "Arcturus Road": {
+          "samples": 20,
+          "median_m": 0.018,
+          "within_2m": 20,
+          "max_m": 0.06
+        },
+        "Bayswater Road": {
+          "samples": 6,
+          "median_m": 0.016,
+          "within_2m": 6,
+          "max_m": 0.069
+        },
+        "ED Mnangagwa Road": {
+          "samples": 30,
+          "median_m": 0.029,
+          "within_2m": 23,
+          "max_m": 421.104
+        },
+        "Grosvenor Road": {
+          "samples": 9,
+          "median_m": 0.021,
+          "within_2m": 9,
+          "max_m": 0.055
+        },
+        "Hastings Close": {
+          "samples": 2,
+          "median_m": 0.021,
+          "within_2m": 2,
+          "max_m": 0.03
+        },
+        "Hurworth Road": {
+          "samples": 11,
+          "median_m": 0.014,
+          "within_2m": 11,
+          "max_m": 0.048
+        },
+        "Kensington Road": {
+          "samples": 8,
+          "median_m": 0.03,
+          "within_2m": 8,
+          "max_m": 0.065
+        },
+        "Pentlands Close": {
+          "samples": 3,
+          "median_m": 0.023,
+          "within_2m": 3,
+          "max_m": 0.049
+        },
+        "Pevensey Road": {
+          "samples": 4,
+          "median_m": 0.048,
+          "within_2m": 4,
+          "max_m": 0.052
+        },
+        "Wetmore Close": {
+          "samples": 2,
+          "median_m": 0.034,
+          "within_2m": 2,
+          "max_m": 0.039
+        }
+      }
+    },
+    "ridgeway": {
+      "aligned_bbox_corners_m": [
+        [
+          5588.649202641281,
+          -3962.006823497704
+        ],
+        [
+          6084.637510305542,
+          -3462.350248712219
+        ]
+      ],
+      "vertical_range_m": [
+        26.821289,
+        50.527832
+      ],
+      "road_residuals": {
+        "Grosvenor Road": {
+          "samples": 6,
+          "median_m": 0.004,
+          "within_2m": 6,
+          "max_m": 0.01
+        },
+        "Halkhead Close": {
+          "samples": 14,
+          "median_m": 0.007,
+          "within_2m": 14,
+          "max_m": 0.059
+        },
+        "Kent Road": {
+          "samples": 39,
+          "median_m": 0.023,
+          "within_2m": 39,
+          "max_m": 0.026
+        },
+        "Newton Spicer Drive": {
+          "samples": 111,
+          "median_m": 0.015,
+          "within_2m": 111,
+          "max_m": 0.055
+        },
+        "Ridgeway South": {
+          "samples": 41,
+          "median_m": 0.011,
+          "within_2m": 41,
+          "max_m": 0.032
+        }
+      }
+    }
+  },
+  "highlands_ridgeway_seam": {
+    "samples": 18,
+    "max_vertical_gap_m": 4.7656249790861693e-07
+  }
+}
