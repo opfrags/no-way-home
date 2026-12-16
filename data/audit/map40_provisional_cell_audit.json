@@ -1,0 +1,42 @@
+{
+  "scope_status": "HOLD_BOUNDARY_NOT_VERIFIED",
+  "scope_explanation": "Existing district bounding-box envelope only; neither a city boundary nor measured geometry or approved assignments.",
+  "grid_cell_m": 200,
+  "audit_envelope_grid_cells": 20320,
+  "zone_count": 22,
+  "audit_envelope_area_km2": 797.991,
+  "seed_box_union_km2": 518.647,
+  "osm_source_zone_box_union_km2": 17.176,
+  "counts": {
+    "no_seed_box": 6761,
+    "partly_in_seed_boxes": 950,
+    "fully_in_seed_boxes": 12609,
+    "multiple_seed_box_candidates": 1686
+  },
+  "candidate_owner_cells_not_final": {
+    "avondale_mount_pleasant": 234,
+    "belvedere_warren_park": 546,
+    "borrowdale": 72,
+    "budiriro_glen_view": 1069,
+    "cbd_core": 36,
+    "cbd_frontages": 49,
+    "chisipite_glen_lorne": 1095,
+    "eastgate_fourth": 10,
+    "eastlea_milton_park": 412,
+    "greendale_msasa": 635,
+    "hatfield_cranborne": 863,
+    "highfield_glen_norah": 723,
+    "highlands_park": 132,
+    "kuwadzana_dzivarasekwa": 1368,
+    "mabelreign_marlborough": 746,
+    "mabvuku_tafara_epworth": 2089,
+    "mbare": 81,
+    "ridgeway": 28,
+    "southerton_workington": 443,
+    "vainona_pomona": 1169,
+    "waterfalls_airport_road": 1627,
+    "westgate": 132
+  },
+  "named_gap_count": 11,
+  "production_ready_cells_claimed": 0
+}
