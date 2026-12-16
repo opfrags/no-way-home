@@ -10,3 +10,6 @@ To retest, import with `godot --headless --path . --import`, then use `godot --h
 
 ## Belvedere street clearance
 The default sample on Bulawayo Road was 0.35 m from the Longcheng Plaza footprint, effectively against the capsule radius. The fix picks the nearest mapped road sample with a 3 m clear start area, keeping collision, controls, road geometry and assertions unchanged. Repeat native probe: approximately 6.2 m of grounded walking instead of 0.1 m. Full Godot 4.3 rerun: **531/539** district checks, **38/38** core, no GDScript exceptions; eight remaining failures are all entrance matching. The evidence is not confirmation of actual public entrances or complete layouts.
+
+## Synced branch; fixed cold import
+Synced with `main` at `43c9a21`; no merge conflicts and no changes to main. Fresh Godot 4.3 import exposed a duplicate inherited `is_locked` property in `LockedDoorway`. The subclass now supplies its default through initialization, not a conflicting declaration. Regression verifies construction and lock/unlock/relock. **Clean import, 42/42 core checks, 531/539 district checks**. The eight separate real-building entry checks remain a Phase 1 merge gate.

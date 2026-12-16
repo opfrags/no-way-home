@@ -9,9 +9,13 @@ class_name LockedDoorway
 
 signal unlock_attempted(actor: Node, unlocked: bool)
 
-@export var is_locked: bool = true
 @export var required_key_id: String = ""
 @export var allow_coop_breach: bool = false
+
+func _init() -> void:
+	# Reuse the inherited export. This supplies the subclass default while
+	# allowing authored scenes to override the same property after construction.
+	is_locked = true
 
 func can_interact(actor: Node) -> bool:
 	if not is_locked:
