@@ -442,7 +442,7 @@ func _audit_zero_cbd_grass(root_node: Node) -> PackedStringArray:
 				or lname.contains("window")
 				or lname.contains("vehicle")
 				or lname.contains("kombi")
-				or lname.contains("kar")
+				or lname.contains("car")
 				or lname.contains("sedan")
 				or lname.contains("ped")
 				or lname.contains("npc")
