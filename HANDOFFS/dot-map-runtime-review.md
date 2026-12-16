@@ -7,3 +7,6 @@ Official Godot 4.3 headless: core test **38 checks, zero failures** before and a
 Remaining: Belvedere/Warren Park movement; enterable matching in Borrowdale, Eastgate/Fourth Street, Central Harare Frontages, Highlands Park, Mbare, Ridgeway and Westgate. Do not change tests or invent addresses to clear failures.
 
 To retest, import with `godot --headless --path . --import`, then use `godot --headless --fixed-fps 60 --path . res://tests/core_tests.tscn` and `godot --headless --fixed-fps 60 --path . res://tests/zone_smoke_tests.tscn`. The GitHub city stays the base. Compare the real elevation datum, collision and verified entrances before replacing a district.
+
+## Belvedere street clearance
+The default sample on Bulawayo Road was 0.35 m from the Longcheng Plaza footprint, effectively against the capsule radius. The fix picks the nearest mapped road sample with a 3 m clear start area, keeping collision, controls, road geometry and assertions unchanged. Repeat native probe: approximately 6.2 m of grounded walking instead of 0.1 m. Full Godot 4.3 rerun: **531/539** district checks, **38/38** core, no GDScript exceptions; eight remaining failures are all entrance matching. The evidence is not confirmation of actual public entrances or complete layouts.

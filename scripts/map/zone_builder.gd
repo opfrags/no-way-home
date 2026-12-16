@@ -249,20 +249,35 @@ static func _make_door(parent: Node3D, door_name: String, pos: Vector3, dest: No
 	return door
 
 
-## Closest sampled carriageway point to `near_local` (zone-local metres).
-## Guarantees spawns land on tarmac, never inside an extruded footprint.
+## Choose the nearest mapped carriageway sample with clearance around the pawn.
+## OSM road widths and footprints can overlap; the nearest sample may spawn
+## against a wall. Preserve the geometry and choose another real road sample.
 static func street_spawn(root: Node3D, near_local: Vector3 = Vector3.ZERO) -> Vector3:
 	var pts: Array = root.get_meta("road_points", [])
-	var best: Vector3 = near_local
-	var best_d: float = INF
-	for v: Variant in pts:
-		var p: Vector3 = v as Vector3
-		var d: float = p.distance_squared_to(near_local)
-		if d < best_d:
-			best_d = d
-			best = p
+	var buildings: Array = root.get_meta("building_index", [])
+	var candidates: Array = pts.duplicate()
+	candidates.sort_custom(func(a: Vector3, b: Vector3) -> bool:
+		return a.distance_squared_to(near_local) < b.distance_squared_to(near_local))
+	var best: Vector3 = near_local if candidates.is_empty() else candidates[0]
+	for point: Vector3 in candidates:
+		if _clears_footprints(Vector2(point.x, point.z), buildings, 3.0):
+			best = point
+			break
 	best.y = 0.2
 	return best
+
+
+static func _clears_footprints(point: Vector2, buildings: Array, clearance: float) -> bool:
+	var clearance_sq := clearance * clearance
+	for entry: Dictionary in buildings:
+		var poly: PackedVector2Array = entry["poly"]
+		if Geometry2D.is_point_in_polygon(point, poly):
+			return false
+		for i in range(poly.size()):
+			var closest := Geometry2D.get_closest_point_to_segment(point, poly[i], poly[(i + 1) % poly.size()])
+			if point.distance_squared_to(closest) < clearance_sq:
+				return false
+	return true
 
 
 static func _key(p: Vector3, chunk: float) -> Vector2i:
