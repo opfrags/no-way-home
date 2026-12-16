@@ -1,0 +1,36 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/v4/v4_player_controller.gd" id="1_controller"]
+[ext_resource type="Script" path="res://scripts/v4/v4_animation_driver.gd" id="2_driver"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v4player"]
+radius = 0.35
+height = 1.8
+
+[node name="V4Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 5
+floor_stop_on_slope = true
+floor_constant_speed = true
+floor_max_angle = 0.837758
+floor_snap_length = 0.35
+script = ExtResource("1_controller")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_v4player")
+
+[node name="AnimationDriver" type="Node3D" parent="."]
+script = ExtResource("2_driver")
+
+[node name="CameraRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraRig"]
+collision_mask = 1
+spring_length = 4.5
+margin = 0.25
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/SpringArm3D"]
+fov = 72.0
+current = true

@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3 uid="uid://v4_harare_world_master"]
+
+[ext_resource type="Script" path="res://scripts/v4/v4_harare_world.gd" id="1_world"]
+[ext_resource type="Script" path="res://scripts/v4/v4_city_streamer.gd" id="2_streamer"]
+
+[node name="V4HarareWorld" type="Node3D"]
+script = ExtResource("1_world")
+auto_build_on_ready = true
+start_district_id = "cbd_core"
+
+[node name="TerrainRoot" type="Node3D" parent="."]
+
+[node name="V4CityStreamer" type="Node3D" parent="."]
+script = ExtResource("2_streamer")
+load_radius_m = 2600.0
+unload_radius_m = 3500.0
+max_loaded_districts = 7
+stream_check_interval_s = 0.45
+max_districts_per_tick = 1
+build_road_colliders = false
+enable_procedural_fallback_buildings = true
+
+[node name="LandmarksRoot" type="Node3D" parent="."]
+
+[node name="InteriorsRoot" type="Node3D" parent="."]
+
+[node name="LightingRoot" type="Node3D" parent="."]
+
+[node name="TrafficRoot" type="Node3D" parent="."]
+
+[node name="VehiclesRoot" type="Node3D" parent="."]
+
+[node name="ActorsRoot" type="Node3D" parent="."]
+
+[node name="GameplayRoot" type="Node3D" parent="."]
+
+[node name="UIRoot" type="Node" parent="."]
