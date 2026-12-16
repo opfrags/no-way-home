@@ -386,32 +386,34 @@
       "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md"
     },
     "MAP-43": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "gemini-art",
+      "branch": "agent/gemini-art/MAP-43",
       "scope": "Publish a reusable real-reference/native-render checklist and a scene-ready material/LOD convention. Review street-level realism, public interiors where evidence permits, and use MAP-28/#41 for the eight existing entrance blockers rather than duplicating them. Keep private/restricted details out; do not claim guessed interiors or unapproved assets.",
-      "updated_utc": "2026-12-16T09:16:00Z",
+      "updated_utc": "2026-12-16T09:32:30Z",
       "title": "Set the zone-wide Blender and public-building acceptance pack",
       "depends_on": [
         "MAP-30",
         "MAP-28"
       ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md"
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "note": "Parallel whole-map build wave. Isolated zone worktree; no shared runtime edits; author-side Godot 4.3 look-alike review required before submission."
     },
     "MAP-44": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "gemini-borrowdale",
+      "branch": "agent/gemini-borrowdale/MAP-44",
       "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Vainona, Greystone Park and Borrowdale Brooke. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
-      "title": "Build Borrowdale / Sam Levy’s Village",
+      "updated_utc": "2026-12-16T09:32:30Z",
+      "title": "Build Borrowdale / Sam Levy\u2019s Village",
       "depends_on": [
         "MAP-40",
         "MAP-41",
         "MAP-43"
       ],
       "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "borrowdale"
+      "zone_slug": "borrowdale",
+      "note": "Parallel whole-map build wave. Isolated zone worktree; no shared runtime edits; author-side Godot 4.3 look-alike review required before submission."
     },
     "MAP-45": {
       "status": "CLAIMED",
@@ -430,11 +432,11 @@
       "note": "Owner-assigned first build wave. Keep local authoring in an isolated zone worktree; do not edit shared files or publish production placement before cell ownership is approved."
     },
     "MAP-46": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "gemini-cbd-frontages",
+      "branch": "agent/gemini-cbd-frontages/MAP-46",
       "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with First Street, CBD Core and Eastlea/Milton Park. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
+      "updated_utc": "2026-12-16T09:32:30Z",
       "title": "Build Central Harare / First Street Frontages",
       "depends_on": [
         "MAP-40",
@@ -442,14 +444,15 @@
         "MAP-43"
       ],
       "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "cbd_frontages"
+      "zone_slug": "cbd_frontages",
+      "note": "Parallel whole-map build wave. Isolated zone worktree; no shared runtime edits; author-side Godot 4.3 look-alike review required before submission."
     },
     "MAP-47": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "gemini-eastgate",
+      "branch": "agent/gemini-eastgate/MAP-47",
       "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with CBD Core, Eastlea and Mbare. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
+      "updated_utc": "2026-12-16T09:32:30Z",
       "title": "Build Eastgate / Fourth Street",
       "depends_on": [
         "MAP-40",
@@ -457,7 +460,8 @@
         "MAP-43"
       ],
       "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "eastgate_fourth"
+      "zone_slug": "eastgate_fourth",
+      "note": "Parallel whole-map build wave. Isolated zone worktree; no shared runtime edits; author-side Godot 4.3 look-alike review required before submission."
     },
     "MAP-48": {
       "status": "CLAIMED",
@@ -492,11 +496,11 @@
       "note": "Owner-assigned first build wave. Keep local authoring in an isolated zone worktree; do not edit shared files or publish production placement before cell ownership is approved."
     },
     "MAP-50": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "gemini-ridgeway",
+      "branch": "agent/gemini-ridgeway/MAP-50",
       "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Highlands Park and Chisipite/Glen Lorne. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
+      "updated_utc": "2026-12-16T09:32:30Z",
       "title": "Build Ridgeway",
       "depends_on": [
         "MAP-40",
@@ -504,7 +508,8 @@
         "MAP-43"
       ],
       "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "ridgeway"
+      "zone_slug": "ridgeway",
+      "note": "Parallel whole-map build wave. Isolated zone worktree; no shared runtime edits; author-side Godot 4.3 look-alike review required before submission."
     },
     "MAP-51": {
       "status": "CLAIMED",
@@ -523,11 +528,11 @@
       "note": "Owner-assigned first build wave. Keep local authoring in an isolated zone worktree; do not edit shared files or publish production placement before cell ownership is approved."
     },
     "MAP-52": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "gemini-avondale",
+      "branch": "agent/gemini-avondale/MAP-52",
       "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with CBD fringe, Marlborough and Vainona. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
+      "updated_utc": "2026-12-16T09:32:30Z",
       "title": "Build Avondale / Mount Pleasant / Alexandra Park",
       "depends_on": [
         "MAP-40",
@@ -535,7 +540,8 @@
         "MAP-43"
       ],
       "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "avondale_mount_pleasant"
+      "zone_slug": "avondale_mount_pleasant",
+      "note": "Parallel whole-map build wave. Isolated zone worktree; no shared runtime edits; author-side Godot 4.3 look-alike review required before submission."
     },
     "MAP-53": {
       "status": "OPEN",

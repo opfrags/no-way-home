@@ -86,16 +86,16 @@ Claim one OPEN lane in this board and the lock file before pushing. Use a branch
 - [/] `MAP-40` **toji claimed** (`agent/toji/MAP-40`) — Freeze the whole-map boundary and publish cell ownership.
 - [ ] `MAP-41` Build the source-based terrain, road and footprint intake.
 - [ ] `MAP-42` Stitch and verify the city stream and shared boundaries.
-- [ ] `MAP-43` Define zone-wide art and public building acceptance.
-- [ ] `MAP-44` Build **Borrowdale / Sam Levy’s Village**. Existing OSM extract; partial, unchecked.
+- [/] `MAP-43` **gemini-art claimed** (`agent/gemini-art/MAP-43`) — Define zone-wide art and public building acceptance.
+- [/] `MAP-44` **gemini-borrowdale claimed** (`agent/gemini-borrowdale/MAP-44`) — Build **Borrowdale / Sam Levy’s Village**. Existing OSM extract; partial, unchecked.
 - [/] `MAP-45` **map_buildings claimed** (`agent/map_buildings/MAP-45`) — Build **Central Harare CBD Core**. Existing OSM extract; partial, unchecked.
-- [ ] `MAP-46` Build **Central Harare / First Street Frontages**. Existing OSM extract; partial, unchecked.
-- [ ] `MAP-47` Build **Eastgate / Fourth Street**. Existing OSM extract; partial, unchecked.
+- [/] `MAP-46` **gemini-cbd-frontages claimed** (`agent/gemini-cbd-frontages/MAP-46`) — Build **Central Harare / First Street Frontages**. Existing OSM extract; partial, unchecked.
+- [/] `MAP-47` **gemini-eastgate claimed** (`agent/gemini-eastgate/MAP-47`) — Build **Eastgate / Fourth Street**. Existing OSM extract; partial, unchecked.
 - [/] `MAP-48` **entry_east claimed** (`agent/entry_east/MAP-48`) — Build **Highlands Park**. Existing OSM extract; partial, unchecked.
 - [/] `MAP-49` **entry_central claimed** (`agent/entry_central/MAP-49`) — Build **Mbare / Musika**. Existing OSM extract; partial, unchecked.
-- [ ] `MAP-50` Build **Ridgeway**. Existing OSM extract; partial, unchecked.
+- [/] `MAP-50` **gemini-ridgeway claimed** (`agent/gemini-ridgeway/MAP-50`) — Build **Ridgeway**. Existing OSM extract; partial, unchecked.
 - [/] `MAP-51` **entry_west claimed** (`agent/entry_west/MAP-51`) — Build **Westgate**. Existing OSM extract; partial, unchecked.
-- [ ] `MAP-52` Build **Avondale / Mount Pleasant / Alexandra Park**. Replace synthetic stub entirely.
+- [/] `MAP-52` **gemini-avondale claimed** (`agent/gemini-avondale/MAP-52`) — Build **Avondale / Mount Pleasant / Alexandra Park**. Replace synthetic stub entirely.
 - [ ] `MAP-53` Build **Belvedere / Warren Park / Westlea**. Replace synthetic stub entirely.
 - [ ] `MAP-54` Build **Budiriro / Glen View**. Replace synthetic stub entirely.
 - [ ] `MAP-55` Build **Chisipite / Glen Lorne**. Replace synthetic stub entirely.
