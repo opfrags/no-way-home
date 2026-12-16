@@ -4,7 +4,8 @@
     "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT",
     "one_agent_per_task": true,
     "allow_auto_claim_locked_incomplete": false,
-    "branch_pattern": "agent/<agent-name>/<task-id>"
+    "branch_pattern": "agent/<agent-name>/<task-id>",
+    "phase_1_signoff": "BLOCKED_PENDING_VERIFICATION"
   },
   "tasks": {
     "MAP-01": {
@@ -234,6 +235,61 @@
       "scope": "assets/blender/avondale_mount_pleasant/, assets/blender/greendale_msasa/, scenes/zones/avondale_mount_pleasant/avondale_mount_pleasant_dressing.gd, scenes/zones/greendale_msasa/greendale_msasa_dressing.gd, scripts/world/environment/harare_full_map_manifest.gd, docs/HARARE_MAP_COMPLETION_INDEX.md, HANDOFFS/gemini_map26.md",
       "updated_utc": "2026-12-15T21:21:30Z",
       "pr": 18
+    },
+    "MAP-27": {
+      "status": "CLAIMED",
+      "owner": "toji",
+      "branch": "agent/toji/MAP-RUNTIME-REVIEW",
+      "scope": "scripts/map/ and district runtime; tests stay intact.",
+      "updated_utc": "2026-12-16T07:26:00Z",
+      "pr": "https://github.com/opfrags/no-way-home/pull/30"
+    },
+    "MAP-28": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "District-owned entrance evidence and scenes; use the existing doorway contract.",
+      "updated_utc": "2026-12-16T07:26:00Z"
+    },
+    "MAP-29": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Source registry, coordinate/height compatibility, isolated terrain integration.",
+      "updated_utc": "2026-12-16T07:26:00Z"
+    },
+    "MAP-30": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Original Blender sources, optimized GLB candidates and exact placement checks.",
+      "updated_utc": "2026-12-16T07:26:00Z"
     }
+  },
+  "runtime_audit": {
+    "godot": "4.3 stable",
+    "baseline": "0075f95e2442e0bfaf0862281bbe04504bb1d798",
+    "baseline_core": {
+      "checks": 38,
+      "failures": 0
+    },
+    "baseline_district": {
+      "checks": 135,
+      "failures": 63
+    },
+    "candidate_district": {
+      "checks": 539,
+      "passed": 531,
+      "failures": 8,
+      "gdscript_exceptions": 0
+    },
+    "candidate": "https://github.com/opfrags/no-way-home/pull/30",
+    "incomplete_prior_candidate": {
+      "checks": 163,
+      "reported_failures": 8,
+      "aborted_entrance_checks": 15
+    },
+    "candidate_commit": "1bd2cac8882fb5693e8ee2bf56c3aedf7c1aed54",
+    "remaining_gate": "Eight real-district entrance matches; no verified replacement or final Phase 1 sign-off."
   }
 }

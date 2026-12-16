@@ -46,3 +46,16 @@ Every agent must append a short entry here after each commit so the next agent c
 - **Systems & World Assembly:** Enterable interior archetype registry, prop builder, and `LockedDoorway` (`MAP-10` — PR `#27`), plus master `scenes/world/harare_overworld.tscn` & live 20-district `HarareFullMapManifest` activation (`MAP-01` — PR `#28`).
 - **Totals on `main`:** 26/26 Phase 1 map lanes `MERGED`, 20 streamable Harare district scenes, 22 OSM district data files, 44 validated binary glTF 2.0 `.glb` hero landmark silhouettes, 22 headless Blender `bpy` generator scripts, and 0 open PRs.
 - **Asset Quality Note:** Current `.glb` hero landmarks are Phase 1 low/mid-poly procedural silhouettes with flat PBR materials ready for Godot 4.3 playtesting and iterative AAA sculpting in Blender.
+
+## 2026-12-16 — Repository integration handoff
+- GitHub is the shared base. Synchronized the board with the 26 already-merged lock records; those records are not gameplay sign-off.
+- Claimed `MAP-27` (runtime) and opened separate `MAP-28`–`MAP-30` entrance, terrain and art lanes. The diagnostic candidate is draft [#30](https://github.com/opfrags/no-way-home/pull/30). No previous lock was reassigned.
+- Changed only `TASKS.md`, `TASK_LOCKS.json`, and this handoff. No deletions, asset uploads, or runtime changes on `main`.
+- Verification: Godot 4.3 core 38/38. Current main: 63/135 district checks failed. Draft: eight of 163 failed. Next test movement, street-to-room traversal, exterior data alignment, and provenance before replacing anything.
+
+- Follow-up: fixed the smoke test's stale InteriorZone API on the draft branch without weakening assertions. The complete run is 530/539 (nine failures) and no GDScript exceptions, replacing the incomplete eight-failure figure. No source or data changed on `main`.
+
+## 2026-12-16 — MAP-27 movement fix; guarded release
+- [Draft PR #30](https://github.com/opfrags/no-way-home/pull/30), head `1bd2cac`: the Bulawayo Road spawn is now a mapped road sample clear of building walls. The paired replay walked 6.2 m grounded instead of 0.1 m. Did not remove any collision geometry or lower acceptance thresholds.
+- Godot 4.3: 38/38 core, 531/539 district, zero GDScript exceptions. Remaining failures are eight location entry matches (MAP-28), not the walking fix. No runtime changes merged into `main`.
+- Updated the work rules, board, and lock evidence. Next: verify real thresholds by building ID and sources; test approach, enter, and return in solo and co-op. No mass replace, guessed building names, or invented floor layouts.
