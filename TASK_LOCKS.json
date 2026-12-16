@@ -269,6 +269,30 @@
       "branch": null,
       "scope": "Original Blender sources, optimized GLB candidates and exact placement checks.",
       "updated_utc": "2026-12-16T07:26:00Z"
+    },
+    "MAP-31": {
+      "status": "CLAIMED",
+      "owner": "map_terrain",
+      "branch": "agent/map_terrain/MAP-31",
+      "scope": "terrain only; use the documented alignment and EGM2008 elevations. Stage single coherent Central/Highlands/Ridgeway intake with a safe default and no doubled ground colliders. Prove seams and fallback.",
+      "updated_utc": "2026-12-16T07:53:59Z",
+      "depends_on": "MAP-29 alignment; integrate in a common candidate without touching main"
+    },
+    "MAP-32": {
+      "status": "CLAIMED",
+      "owner": "map_roads",
+      "branch": "agent/map_roads/MAP-32",
+      "scope": "road sample paths only; identify the seven Highlands outliers without inventing connector geometry. Produce reversible grade-following road data and explicit bridge/width holds.",
+      "updated_utc": "2026-12-16T07:53:59Z",
+      "depends_on": "MAP-29 alignment; integrate in a common candidate without touching main"
+    },
+    "MAP-33": {
+      "status": "CLAIMED",
+      "owner": "map_buildings",
+      "branch": "agent/map_buildings/MAP-33",
+      "scope": "building-site placement only; match stable public source IDs with exact evidence, preserve footprints, and stage elevation-ready replacements or holds. No unverified real interiors.",
+      "updated_utc": "2026-12-16T07:53:59Z",
+      "depends_on": "MAP-29 alignment; integrate in a common candidate without touching main"
     }
   },
   "runtime_audit": {

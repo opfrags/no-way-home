@@ -53,6 +53,16 @@ All 26 previous map lanes are merged per `TASK_LOCKS.json`. Merged does not mean
 
 ---
 
+### One-to-one alignment integration lanes
+
+One common map, independently authored branches. Toji integrates and tests before release. All eight entrance fixes remain a merge gate.
+
+- [/] `MAP-31` CLAIMED by map_terrain on branch agent/map_terrain/MAP-31 (2026-12-16T07:53:59Z) — **Terrain preview integration.** terrain only; use the documented alignment and EGM2008 elevations. Stage single coherent Central/Highlands/Ridgeway intake with a safe default and no doubled ground colliders. Prove seams and fallback.
+- [/] `MAP-32` CLAIMED by map_roads on branch agent/map_roads/MAP-32 (2026-12-16T07:53:59Z) — **Registered road geometry and terrain handoff.** road sample paths only; identify the seven Highlands outliers without inventing connector geometry. Produce reversible grade-following road data and explicit bridge/width holds.
+- [/] `MAP-33` CLAIMED by map_buildings on branch agent/map_buildings/MAP-33 (2026-12-16T07:53:59Z) — **Registered building footprint and elevation handoff.** building-site placement only; match stable public source IDs with exact evidence, preserve footprints, and stage elevation-ready replacements or holds. No unverified real interiors.
+
+---
+
 ## PHASE 2 (LOCKED — WAIT FOR PHASE 1 VERIFICATION AND OWNER SIGN-OFF)
 - [ ] `SYS-01` **Player Movement, Camera & Character Switching** (solo + 2-player co-op: Munashe/Jeremy & Tariro)
 - [ ] `SYS-02` **Zimbabwe Vehicle Fleet** (`assets/vehicles/` — user-approved `.glb` cars + enter/exit car logic)

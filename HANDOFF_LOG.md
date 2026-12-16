@@ -65,3 +65,6 @@ The owner declined a merge exception. PR #30 is a protected draft at `79c9c68`: 
 
 ## Terrain registration lane
 Owner directed alignment before integration. Claimed MAP-29 and checkpointed MAP-28 without allowing a merge exception. Leave PR #30 in draft until the eight entrance failures pass. No runtime assets changed on main.
+
+## Three-agent integration handoff
+Owner requested three parallel lanes on a common real-scale map. Claimed MAP-31 terrain, MAP-32 roads, and MAP-33 building registration; Toji owns integration. Baseline alignment checkpoint `1d725fe`; PR #30 stays in draft pending all eight entrance checks. No runtime data or assets changed in this board update.
