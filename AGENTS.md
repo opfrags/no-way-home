@@ -41,3 +41,9 @@ No two agents may ever work on the same task or overwrite each other's files. Ev
 
 ## 7. Enterable Building Standard
 A building only counts as **done** when it is placed accurately on the Harare road/terrain grid in Godot 4 and both solo and local co-op players can walk in and back out cleanly with working collision and lighting.
+
+## 8. Release gates and evidence
+- GitHub `main` is the shared baseline. Compare improvements on an owned branch; preserve GitHub's broader world, existing work and current locks. Replace one zone or asset only after a matched comparison proves it is better, accurate, compatible, and cleared to publish. Keep private sheets, rights-restricted media, and detached studies out of this public repository.
+- A merged lane is not a gameplay pass or a Phase 1 sign-off. A draft can be shared before approval, but no Phase 1 runtime PR merges while the core or district suite is failing or a script exception stops checks. An exit code and a partial count are not enough: check logs and record both counts and skipped or aborted checks. Do not lower acceptance thresholds, rename guessed footprints, or hide missing entrances to turn the board green.
+- Source-backed entrances require a known site, matching building and entry evidence, and an in-engine approach, inside movement and exit in solo and two-player co-op. Generic rooms can test the system but never count as a completed real building. If public evidence is insufficient, mark the precise dependency as blocked and keep it out of the finished count.
+- Keep one owner per lane. For every handoff, include exact commit and PR, what changed, evidence links and limits, test commands and results, remaining blockers, and the next owner or pickup step. Board and lock file must agree. Integrator merges only the verified reviewed scope; retain a reversible baseline and never force-push main.

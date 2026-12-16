@@ -279,8 +279,8 @@
     },
     "candidate_district": {
       "checks": 539,
-      "passed": 530,
-      "failures": 9,
+      "passed": 531,
+      "failures": 8,
       "gdscript_exceptions": 0
     },
     "candidate": "https://github.com/opfrags/no-way-home/pull/30",
@@ -289,6 +289,7 @@
       "reported_failures": 8,
       "aborted_entrance_checks": 15
     },
-    "candidate_commit": "fb05766bb05fad1b66d448a4365356b45d33ed1c"
+    "candidate_commit": "1bd2cac8882fb5693e8ee2bf56c3aedf7c1aed54",
+    "remaining_gate": "Eight real-district entrance matches; no verified replacement or final Phase 1 sign-off."
   }
 }

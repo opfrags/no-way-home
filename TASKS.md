@@ -44,10 +44,10 @@
 
 ## PHASE 1 VERIFICATION (ACTIVE)
 
-All 26 previous map lanes are merged per `TASK_LOCKS.json`. Merged does not mean playable, visually accepted, or ready for Phase 2. Godot 4.3: core 38/38; main district suite 63 failures. [Draft PR #30](https://github.com/opfrags/no-way-home/pull/30) now runs the full suite: 530 of 539 checks pass, with nine failures and no GDScript exceptions. No map replacement has been approved from that test alone.
+All 26 previous map lanes are merged per `TASK_LOCKS.json`. Merged does not mean playable, visually accepted, or ready for Phase 2. Godot 4.3: core 38/38; main district suite 63 failures. [Draft PR #30](https://github.com/opfrags/no-way-home/pull/30) now runs the full suite: 531 of 539 checks pass, with eight entrance failures and no GDScript exceptions. No map replacement has been approved from that test alone.
 
-- [/] `MAP-27` CLAIMED by toji on branch agent/toji/MAP-RUNTIME-REVIEW (2026-12-16T07:26:00Z) — **District runtime and street traversal.** Core checks pass. Draft PR #30 fixes district loading; stabilize Belvedere movement and keep every check. Re-run Godot 4.3 scene and core suites.
-- [ ] `MAP-28` OPEN — **Validate eight district entrance failures.** Use verified building IDs, approach and threshold. Start Highlands Park and Central. No generic-room count or invented building; prove solo and co-op access.
+- [/] `MAP-27` CLAIMED by toji on branch agent/toji/MAP-RUNTIME-REVIEW (2026-12-16T07:26:00Z) — **District runtime and street traversal.** Core checks pass. Draft PR #30 fixes district loading, stale test calls, and Belvedere movement. 38/38 core and 531/539 district checks; await MAP-28 before merging so the full acceptance gate can pass.
+- [ ] `MAP-28` OPEN — **Validate eight district entrance failures.** Open blockers: Borrowdale, Eastgate/Fourth Street, Central Frontages, Central Core, Highlands Park, Mbare, Ridgeway and Westgate. Use verified building IDs, approach and threshold; start Highlands Park and Central. No generic-room count or invented building; prove solo and co-op access.
 - [ ] `MAP-29` OPEN — **Reconcile and integrate source-based terrain.** Compare Central, Highlands Park and Ridgeway elevation against the flat GitHub build. Validate projection, seams, provenance and redistribution before staged replacements.
 - [ ] `MAP-30` OPEN — **Review local art against current GitHub assets.** Compare by mapped site, native visuals, rights and performance. Replace only an objectively stronger approved asset; keep unmatched work out of main.
 

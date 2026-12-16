@@ -54,3 +54,8 @@ Every agent must append a short entry here after each commit so the next agent c
 - Verification: Godot 4.3 core 38/38. Current main: 63/135 district checks failed. Draft: eight of 163 failed. Next test movement, street-to-room traversal, exterior data alignment, and provenance before replacing anything.
 
 - Follow-up: fixed the smoke test's stale InteriorZone API on the draft branch without weakening assertions. The complete run is 530/539 (nine failures) and no GDScript exceptions, replacing the incomplete eight-failure figure. No source or data changed on `main`.
+
+## 2026-12-16 — MAP-27 movement fix; guarded release
+- [Draft PR #30](https://github.com/opfrags/no-way-home/pull/30), head `1bd2cac`: the Bulawayo Road spawn is now a mapped road sample clear of building walls. The paired replay walked 6.2 m grounded instead of 0.1 m. Did not remove any collision geometry or lower acceptance thresholds.
+- Godot 4.3: 38/38 core, 531/539 district, zero GDScript exceptions. Remaining failures are eight location entry matches (MAP-28), not the walking fix. No runtime changes merged into `main`.
+- Updated the work rules, board, and lock evidence. Next: verify real thresholds by building ID and sources; test approach, enter, and return in solo and co-op. No mass replace, guessed building names, or invented floor layouts.
