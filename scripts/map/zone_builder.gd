@@ -66,7 +66,7 @@ static func build_into(root: Node3D, data: Dictionary, opts: Dictionary = {}) ->
 		var world_pts: PackedVector3Array = HarareGeo.path_to_world(road.get("pts", []))
 		if world_pts.size() < 2:
 			continue
-		var width: float = RoadBuilder.width_for(String(road.get("kind", "")), String(road.get("lanes", "")))
+		var width: float = RoadBuilder.width_for(str(road.get("kind", "")), str(road.get("lanes", "")))
 		road_count += 1
 		# Split per segment so a long avenue like Samora Machel crosses cells.
 		for i: int in world_pts.size() - 1:
@@ -78,7 +78,7 @@ static func build_into(root: Node3D, data: Dictionary, opts: Dictionary = {}) ->
 			RoadBuilder.add_road(st, seg, width)
 			# Sample the carriageway every ~10 m: zone agents spawn players,
 			# kombi ranks and props on real streets instead of inside masses.
-			if RoadBuilder.is_vehicular(String(road.get("kind", ""))):
+			if RoadBuilder.is_vehicular(str(road.get("kind", ""))):
 				var steps: int = maxi(1, int(a.distance_to(b) / 10.0))
 				for s_i: int in steps + 1:
 					road_points.append(a.lerp(b, float(s_i) / float(steps)))
@@ -94,14 +94,14 @@ static func build_into(root: Node3D, data: Dictionary, opts: Dictionary = {}) ->
 			poly.append(Vector2(v.x - center.x, v.y - center.z))
 		if absf(HarareGeo.signed_area_xz(poly)) < 4.0:
 			continue        # ignore OSM slivers smaller than a doorway
-		var height: float = BuildingMass.height_for(String(bd.get("kind", "")), String(bd.get("levels", "")))
+		var height: float = BuildingMass.height_for(str(bd.get("kind", "")), str(bd.get("levels", "")))
 		var cen: Vector2 = HarareGeo.centroid_xz(poly)
 		var st2: SurfaceTool = _surface(cells, _key(Vector3(cen.x, 0.0, cen.y), chunk), "build")
 		BuildingMass.add_building(st2, poly, height)
 		build_count += 1
 		index.append({
-			"name": String(bd.get("name", "")),
-			"kind": String(bd.get("kind", "")),
+			"name": str(bd.get("name", "")),
+			"kind": str(bd.get("kind", "")),
 			"height": height,
 			"centroid": Vector3(cen.x, 0.0, cen.y),
 			"poly": poly,
@@ -175,7 +175,7 @@ static func attach_doorways(root: Node3D, wanted: PackedStringArray, interior_sc
 	var index: Array = root.get_meta("building_index", [])
 	for entry: Variant in index:
 		var bd: Dictionary = entry as Dictionary
-		var bname: String = String(bd.get("name", ""))
+		var bname: String = str(bd.get("name", ""))
 		if bname == "":
 			continue
 		var matched: bool = false
