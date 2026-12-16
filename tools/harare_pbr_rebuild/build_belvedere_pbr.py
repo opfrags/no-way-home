@@ -12,7 +12,8 @@ from harare_pbr_kit import (
     png_bytes,
 )
 
-OUT_DIR = "/working_dir/c_3751b31ea6c1fd78/rebuild_staging/assets/blender/belvedere_warren_park"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+OUT_DIR = os.path.join(SCRIPT_DIR, "assets", "blender", "belvedere_warren_park")
 STADIUM_GLB = os.path.join(OUT_DIR, "national_sports_stadium_bowl.glb")
 LONGCHENG_GLB = os.path.join(OUT_DIR, "longcheng_plaza_arch.glb")
 

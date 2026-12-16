@@ -14,7 +14,8 @@ from harare_pbr_kit import (
     png_bytes,
 )
 
-BASE_OUT = "/working_dir/c_3751b31ea6c1fd78/rebuild_staging/assets/blender"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_OUT = os.path.join(SCRIPT_DIR, "assets", "blender")
 BUDIRIRO_GLB = os.path.join(BASE_OUT, "budiriro_glen_view", "budiriro_civic_hall.glb")
 GLEN_VIEW_GLB = os.path.join(BASE_OUT, "budiriro_glen_view", "glen_view_complex_hall.glb")
 DZIVARASEKWA_GLB = os.path.join(BASE_OUT, "kuwadzana_dzivarasekwa", "dzivarasekwa_clock_plaza.glb")

@@ -15,8 +15,9 @@ from harare_pbr_kit import (
     png_bytes,
 )
 
-BASE_OUT = "/working_dir/c_3751b31ea6c1fd78/rebuild_staging/assets/blender"
-PREVIEW_DIR = "/working_dir/c_3751b31ea6c1fd78/rebuild_staging/previews_north_suburbs"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_OUT = os.path.join(SCRIPT_DIR, "assets", "blender")
+PREVIEW_DIR = os.path.join(SCRIPT_DIR, "previews_north_suburbs")
 os.makedirs(PREVIEW_DIR, exist_ok=True)
 
 OUT_CHISIPITE = os.path.join(BASE_OUT, "chisipite_glen_lorne", "chisipite_courtyard_pavilion.glb")

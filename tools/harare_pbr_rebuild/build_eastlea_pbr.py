@@ -1,8 +1,8 @@
 """Reference-locked, 1:1 meter-scale, walkable-interior PBR builder for Eastlea & Milton Park landmarks.
 
 Exports (STRICTLY LOCAL):
-1. /working_dir/c_3751b31ea6c1fd78/rebuild_staging/assets/blender/eastlea_milton_park/harare_sports_club_pavilion.glb
-2. /working_dir/c_3751b31ea6c1fd78/rebuild_staging/assets/blender/eastlea_milton_park/parirenyatwa_canopy.glb
+1. assets/blender/eastlea_milton_park/harare_sports_club_pavilion.glb
+2. assets/blender/eastlea_milton_park/parirenyatwa_canopy.glb
 
 Also renders exterior + cutaway interior preview PNGs for visual inspection.
 """
@@ -24,8 +24,9 @@ from harare_pbr_kit import (
     png_bytes,
 )
 
-OUT_DIR = "/working_dir/c_3751b31ea6c1fd78/rebuild_staging/assets/blender/eastlea_milton_park"
-PREVIEW_DIR = "/working_dir/c_3751b31ea6c1fd78/rebuild_staging/previews"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+OUT_DIR = os.path.join(SCRIPT_DIR, "assets", "blender", "eastlea_milton_park")
+PREVIEW_DIR = os.path.join(SCRIPT_DIR, "previews")
 PAVILION_GLB = os.path.join(OUT_DIR, "harare_sports_club_pavilion.glb")
 PARIRENYATWA_GLB = os.path.join(OUT_DIR, "parirenyatwa_canopy.glb")
 

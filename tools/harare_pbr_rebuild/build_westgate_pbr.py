@@ -15,8 +15,9 @@ from harare_pbr_kit import (
     png_bytes,
 )
 
-OUT_DIR = "/working_dir/c_3751b31ea6c1fd78/rebuild_staging/assets/blender/westgate"
-PREVIEW_DIR = "/working_dir/c_3751b31ea6c1fd78/rebuild_staging/previews/westgate"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+OUT_DIR = os.path.join(SCRIPT_DIR, "assets", "blender", "westgate")
+PREVIEW_DIR = os.path.join(SCRIPT_DIR, "previews", "westgate")
 MALL_GLB = os.path.join(OUT_DIR, "westgate_mall_fountain_court.glb")
 MONUMENT_GLB = os.path.join(OUT_DIR, "westgate_traffic_circle_monument.glb")
 

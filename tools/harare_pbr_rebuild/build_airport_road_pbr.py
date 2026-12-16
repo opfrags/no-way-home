@@ -14,7 +14,8 @@ from harare_pbr_kit import (
     png_bytes,
 )
 
-OUT_DIR = "/working_dir/c_3751b31ea6c1fd78/rebuild_staging/assets/blender/waterfalls_airport_road"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+OUT_DIR = os.path.join(SCRIPT_DIR, "assets", "blender", "waterfalls_airport_road")
 TOWER_GLB = os.path.join(OUT_DIR, "rgm_airport_control_tower.glb")
 ARCH_GLB = os.path.join(OUT_DIR, "airport_road_welcome_arch.glb")
 

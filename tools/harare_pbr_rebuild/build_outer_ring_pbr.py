@@ -27,13 +27,14 @@ from harare_pbr_kit import (
     png_bytes,
 )
 
-BASE_OUT = "/working_dir/c_3751b31ea6c1fd78/rebuild_staging/assets/blender"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_OUT = os.path.join(SCRIPT_DIR, "assets", "blender")
 OUT_CHIREMBA = os.path.join(BASE_OUT, "mabvuku_tafara_epworth", "chiremba_balancing_rocks.glb")
 OUT_STORTFORD = os.path.join(BASE_OUT, "mabelreign_marlborough", "stortford_parade_arcade.glb")
 OUT_MABVUKU = os.path.join(BASE_OUT, "mabvuku_tafara_epworth", "mabvuku_community_hall.glb")
 OUT_WATER_TOWER = os.path.join(BASE_OUT, "mabelreign_marlborough", "marlborough_water_tower.glb")
 
-PREVIEW_DIR = "/working_dir/c_3751b31ea6c1fd78/rebuild_staging/previews_outer_ring"
+PREVIEW_DIR = os.path.join(SCRIPT_DIR, "previews_outer_ring")
 FONT_DIR = "/usr/share/fonts/truetype/remy-style-packs"
 
 

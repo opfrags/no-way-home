@@ -29,7 +29,7 @@ Exact real-world Joina City Harare silhouette + true 1:1 walkable hollow interio
 
 All cylindrical & ring geometry uses strictly verified outward-facing normals.
 Exports strictly locally to:
-  /working_dir/c_3751b31ea6c1fd78/rebuild_staging/assets/blender/central_harare/joina_city_tower.glb
+  assets/blender/central_harare/joina_city_tower.glb (relative to script directory)
 """
 
 import math
@@ -38,9 +38,9 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-STAGING_DIR = "/working_dir/c_3751b31ea6c1fd78/rebuild_staging"
-if STAGING_DIR not in sys.path:
-    sys.path.insert(0, STAGING_DIR)
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
 
 from harare_pbr_kit import (
     ArchitecturalBuilder,
@@ -51,7 +51,7 @@ from harare_pbr_kit import (
 )
 
 OUT_GLB = os.path.join(
-    STAGING_DIR, "assets", "blender", "central_harare", "joina_city_tower.glb"
+    SCRIPT_DIR, "assets", "blender", "central_harare", "joina_city_tower.glb"
 )
 FONT_BOLD = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
 
