@@ -952,7 +952,7 @@ func _release_all_inputs() -> void:
 	_press_move_forward(false)
 	_press_sprint(false)
 	_press_crouch_slide(false)
-	_press_jump(Îalse)
+	_press_jump(false)
 
 
 func _send_key_tap(key: Key, actions: Array[String]) -> void:

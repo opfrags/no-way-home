@@ -519,7 +519,7 @@ func _is_glass_or_chrome_hint(hint_text: String, mat: Material) -> bool:
 func _classify_surface_pbr_key(hint_text: String) -> String:
 	if hint_text.contains("asphalt") or hint_text.contains("tarmac") or hint_text.contains("road") or hint_text.contains("pave") or hint_text.contains("apron"):
 		return "asphalt"
-	if hint_text.contains("brick") or hint_text.contains("terracotta") or hint_text.contains("clay") or hint_text.contains,"tile"):
+	if hint_text.contains("brick") or hint_text.contains("terracotta") or hint_text.contains("clay") or hint_text.contains("tile"):
 		return "brick"
 	if hint_text.contains("plaster") or hint_text.contains("stucco") or hint_text.contains("facade") or hint_text.contains("wall") or hint_text.contains("fascia"):
 		return "plaster"
