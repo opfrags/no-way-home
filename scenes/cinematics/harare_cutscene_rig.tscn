@@ -1,0 +1,85 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/cinematics/cutscene_director.gd" id="1_cutscene_dir"]
+
+[sub_resource type="Curve3D" id="Curve3D_harare_rail"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 4.5, 18, 0, 0, 0, 0, 0, 0, 6, 3.8, 9, 0, 0, 0, 0, 0, 0, 0, 2.4, 2),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[node name="HarareCutsceneRig" type="Node3D"]
+
+[node name="CutsceneDirector" type="Node" parent="." node_paths=PackedStringArray("cutscene_camera", "default_rail", "letterbox_layer", "top_bar", "bottom_bar", "skip_prompt_label", "subtitle_label")]
+script = ExtResource("1_cutscene_dir")
+cutscene_camera = NodePath("../CutsceneCamera")
+default_rail = NodePath("../CameraRail")
+letterbox_layer = NodePath("../LetterboxLayer")
+top_bar = NodePath("../LetterboxLayer/TopBar")
+bottom_bar = NodePath("../LetterboxLayer/BottomBar")
+skip_prompt_label = NodePath("../LetterboxLayer/SkipPromptLabel")
+subtitle_label = NodePath("../LetterboxLayer/SubtitleLabel")
+
+[node name="CutsceneCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.984808, 0.173648, 0, -0.173648, 0.984808, 0, 4.5, 18)
+fov = 55.0
+near = 0.1
+far = 1500.0
+
+[node name="CameraRail" type="Path3D" parent="."]
+curve = SubResource("Curve3D_harare_rail")
+
+[node name="LetterboxLayer" type="CanvasLayer" parent="."]
+layer = 20
+visible = false
+
+[node name="TopBar" type="ColorRect" parent="LetterboxLayer"]
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BottomBar" type="ColorRect" parent="LetterboxLayer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SubtitleLabel" type="Label" parent="LetterboxLayer"]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -96.0
+offset_right = -48.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="SkipPromptLabel" type="Label" parent="LetterboxLayer"]
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -48.0
+offset_right = -24.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Hold [ESC] to Skip"
+horizontal_alignment = 2
+vertical_alignment = 1
