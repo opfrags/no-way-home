@@ -345,6 +345,599 @@
       "scope": "Compare official public source coverage against GitHub district extents, record missing spans and map source IDs without publishing positions of sensitive or private entrances. No overlapping runtime or site geometry edits.",
       "updated_utc": "2026-12-16T08:08:17Z",
       "note": "Independent real-Harare coverage audit comparing official public OSM/district extents against all 20 GitHub district JSONs; no sensitive/private entrance coordinates or runtime edits."
+    },
+    "MAP-40": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Audit the entire Greater Harare envelope against authoritative municipal/metro references, including all named gaps and fringe connectors. Pin source/date and rasterize a 200 m inclusion grid at the existing Harare origin. Assign every intersecting cell exactly one owner, including parks, water, industrial land and gaps with no named suburb. Record edge polygons and unresolved boundary discrepancies; leave no in-scope unassigned or silently excluded cell.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Freeze the whole-map boundary and publish the cell ownership ledger",
+      "depends_on": [
+        "MAP-39"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md"
+    },
+    "MAP-41": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Extend existing MAP-29/MAP-31/MAP-32/MAP-33 work in one intake pipeline; consume MAP-38/39 provenance work. Use the existing coordinate and elevation contract, stable feature type/ID/version, valid clipping, source permissions and metrics. Keep water/park topology and source gaps visible. Never turn a synthetic stub into a source-backed claim.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build reproducible source-based terrain, road and footprint intake",
+      "depends_on": [
+        "MAP-38",
+        "MAP-40"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md"
+    },
+    "MAP-42": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Implement only shared streaming/ownership; district owners stay out of shared files. Use stable cell/feature ownership, eliminate doubled collision and geometry at intersections, coordinate both directions of every actual boundary crossing, verify no holes or jumps, and prove native solo plus two-player traversal.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Integrate city streaming, seams and shared feature ownership",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md"
+    },
+    "MAP-43": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Publish a reusable real-reference/native-render checklist and a scene-ready material/LOD convention. Review street-level realism, public interiors where evidence permits, and use MAP-28/#41 for the eight existing entrance blockers rather than duplicating them. Keep private/restricted details out; do not claim guessed interiors or unapproved assets.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Set the zone-wide Blender and public-building acceptance pack",
+      "depends_on": [
+        "MAP-30",
+        "MAP-28"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md"
+    },
+    "MAP-44": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Vainona, Greystone Park and Borrowdale Brooke. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Borrowdale / Sam Levy’s Village",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "borrowdale"
+    },
+    "MAP-45": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Central Core/Frontages/Eastgate, Mbare and Eastlea. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Central Harare CBD Core",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "cbd_core"
+    },
+    "MAP-46": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with First Street, CBD Core and Eastlea/Milton Park. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Central Harare / First Street Frontages",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "cbd_frontages"
+    },
+    "MAP-47": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with CBD Core, Eastlea and Mbare. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Eastgate / Fourth Street",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "eastgate_fourth"
+    },
+    "MAP-48": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Ridgeway, Eastlea and Chisipite. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Highlands Park",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "highlands_park"
+    },
+    "MAP-49": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with CBD, Southerton and Sunningdale. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Mbare / Musika",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "mbare"
+    },
+    "MAP-50": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Highlands Park and Chisipite/Glen Lorne. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Ridgeway",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "ridgeway"
+    },
+    "MAP-51": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Bluff Hill, Mount Hampden and Mabelreign. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Westgate",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "westgate"
+    },
+    "MAP-52": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with CBD fringe, Marlborough and Vainona. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Avondale / Mount Pleasant / Alexandra Park",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "avondale_mount_pleasant"
+    },
+    "MAP-53": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Eastlea/Milton Park, Westlea and Kambuzuma. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Belvedere / Warren Park / Westlea",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "belvedere_warren_park"
+    },
+    "MAP-54": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Mufakose and Highfield/Glen Norah. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Budiriro / Glen View",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "budiriro_glen_view"
+    },
+    "MAP-55": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Ridgeway, Highlands and Greystone Park. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Chisipite / Glen Lorne",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "chisipite_glen_lorne"
+    },
+    "MAP-56": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Central Core, Belvedere and Highlands. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Eastlea / Milton Park",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "eastlea_milton_park"
+    },
+    "MAP-57": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Eastlea, Highlands and Mabvuku. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Greendale / Msasa",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "greendale_msasa"
+    },
+    "MAP-58": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Arcadia, Sunningdale and Waterfalls. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Hatfield / Cranborne / Braeside",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "hatfield_cranborne"
+    },
+    "MAP-59": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Mbare, Southerton and Glen View. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Highfield / Glen Norah",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "highfield_glen_norah"
+    },
+    "MAP-60": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Mufakose, Warren Park and Westgate. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Kuwadzana / Dzivarasekwa / Marimba",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "kuwadzana_dzivarasekwa"
+    },
+    "MAP-61": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Avondale, Westgate and Bluff Hill. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Mabelreign / Marlborough / Emerald Hill",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "mabelreign_marlborough"
+    },
+    "MAP-62": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Msasa, Highlands fringe and Airport Road. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Mabvuku / Tafara / Epworth",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "mabvuku_tafara_epworth"
+    },
+    "MAP-63": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Mbare, Rugare and Highfield. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Southerton / Workington / Lochinvar",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "southerton_workington"
+    },
+    "MAP-64": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Mount Pleasant, Borrowdale and Greystone Park. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Vainona / Pomona / Groombridge",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "vainona_pomona"
+    },
+    "MAP-65": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Hatfield, Highfield and the Chitungwiza corridor. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Waterfalls / Airport Road / Parktown",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "waterfalls_airport_road"
+    },
+    "MAP-66": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Waterfalls, Hatfield and the documented outer metro boundary. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Chitungwiza Corridor",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "chitungwiza_corridor"
+    },
+    "MAP-67": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Borrowdale, Greystone Park and northeastern edge. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Borrowdale Brooke",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "borrowdale_brooke"
+    },
+    "MAP-68": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Borrowdale, Borrowdale Brooke and Glen Lorne. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Greystone Park",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "greystone_park"
+    },
+    "MAP-69": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Mbare, Hatfield and Arcadia. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Sunningdale",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "sunningdale"
+    },
+    "MAP-70": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with CBD fringe, Sunningdale and Braeside. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Arcadia",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "arcadia"
+    },
+    "MAP-71": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Southerton, Workington and Kambuzuma. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Rugare",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "rugare"
+    },
+    "MAP-72": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Warren Park, Rugare and Mufakose. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Kambuzuma",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "kambuzuma"
+    },
+    "MAP-73": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Kambuzuma, Kuwadzana and Budiriro. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Mufakose",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "mufakose"
+    },
+    "MAP-74": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Westgate, Mabelreign and Mount Hampden corridor. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Bluff Hill",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "bluff_hill"
+    },
+    "MAP-75": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Highlands fringe and northern inner-city approaches. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Gunhill",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "gunhill"
+    },
+    "MAP-76": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Westgate, Bluff Hill and confirmed metropolitan edge. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Build Mount Hampden",
+      "depends_on": [
+        "MAP-40",
+        "MAP-41",
+        "MAP-43"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "zone_slug": "mount_hampden"
+    },
+    "MAP-77": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Test the assembled city against the complete MAP-40 cell ledger, not a list of showcases. Require zero unassigned in-scope cells, zero duplicate feature/ground ownership, connected mapped routes, complete zone handoffs, approved visuals, and all outstanding public entrance and traversal acceptance. Report unknowns explicitly and keep Phase 2 locked until owner sign-off.",
+      "updated_utc": "2026-12-16T09:16:00Z",
+      "title": "Prove full map coverage and submit Phase 1 for sign-off",
+      "depends_on": [
+        "MAP-28",
+        "MAP-42",
+        "MAP-43",
+        "MAP-44",
+        "MAP-45",
+        "MAP-46",
+        "MAP-47",
+        "MAP-48",
+        "MAP-49",
+        "MAP-50",
+        "MAP-51",
+        "MAP-52",
+        "MAP-53",
+        "MAP-54",
+        "MAP-55",
+        "MAP-56",
+        "MAP-57",
+        "MAP-58",
+        "MAP-59",
+        "MAP-60",
+        "MAP-61",
+        "MAP-62",
+        "MAP-63",
+        "MAP-64",
+        "MAP-65",
+        "MAP-66",
+        "MAP-67",
+        "MAP-68",
+        "MAP-69",
+        "MAP-70",
+        "MAP-71",
+        "MAP-72",
+        "MAP-73",
+        "MAP-74",
+        "MAP-75",
+        "MAP-76"
+      ],
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md"
     }
   },
   "runtime_audit": {
