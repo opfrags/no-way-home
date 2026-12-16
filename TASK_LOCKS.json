@@ -246,28 +246,29 @@
       "note": "Protected draft PR #30 waits for MAP-28. User explicitly declined an exception."
     },
     "MAP-28": {
-      "status": "CLAIMED",
+      "status": "LOCKED_INCOMPLETE",
       "owner": "toji",
       "branch": "agent/toji/MAP-28",
       "scope": "District-owned entrance evidence and scenes; use the existing doorway contract.",
-      "updated_utc": "2026-12-16T07:44:15Z",
+      "updated_utc": "2026-12-16T07:51:30Z",
       "depends_on": "Draft PR #30 runtime candidate",
-      "merge_gate": "All eight failing districts independently verified; no merge exception."
+      "merge_gate": "All eight failing districts independently verified; no merge exception.",
+      "checkpoint": "f1f73471fb94589ad2b30a763db3a6cda98b9679",
+      "note": "Evidence preserved. Integrator has explicit owner direction to line up terrain next; MAP-28 remains the required merge gate."
     },
     "MAP-29": {
+      "status": "CLAIMED",
+      "owner": "toji",
+      "branch": "agent/toji/MAP-29",
+      "scope": "Source registry, coordinate/height compatibility, isolated terrain integration.",
+      "updated_utc": "2026-12-16T07:51:30Z"
+    },
+    "MAP-30": {
       "status": "OPEN",
       "owner": null,
       "branch": null,
-      "scope": "Source registry, coordinate/height compatibility, isolated terrain integration.",
-      "updated_utc": "2026-12-16T07:26:00Z"
-    },
-    "MAP-30": {
-      "status": "CLAIMED",
-      "owner": "gemini",
-      "branch": "agent/gemini/MAP-30",
       "scope": "Original Blender sources, optimized GLB candidates and exact placement checks.",
-      "updated_utc": "2026-12-16T07:49:23Z",
-      "note": "Claimed as worker under toji organization. Auditing all 44 mapped Harare landmark sites (current main vs local PBR walkable GLB candidates) by visuals, rights, performance, and exact placement before any approved replacements."
+      "updated_utc": "2026-12-16T07:26:00Z"
     }
   },
   "runtime_audit": {
