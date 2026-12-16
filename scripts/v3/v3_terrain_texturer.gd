@@ -175,7 +175,7 @@ void fragment() {
 
 	// Tangent-free world-space normal micro-perturbation for crisp highveld surface relief
 	float eps = 0.35;
-	float h_c = triplanar_fbm(v_world_pos, tri_w, triplanar_scale) * 1.0;
+	float h_c = triplanar_fbm(v_world_pos, tri_w, triplanar_scale * 2.4);
 	float h_x = triplanar_fbm(v_world_pos + vec3(eps, 0.0, 0.0), tri_w, triplanar_scale * 2.4);
 	float h_z = triplanar_fbm(v_world_pos + vec3(0.0, 0.0, eps), tri_w, triplanar_scale * 2.4);
 	vec3 grad_w = vec3(h_c - h_x, 0.0, h_c - h_z) * (micro_detail_strength * mix(0.7, 1.45, rock_mask));
