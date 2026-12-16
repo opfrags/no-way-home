@@ -49,7 +49,7 @@ All 26 previous map lanes are merged per `TASK_LOCKS.json`. Merged does not mean
 - [!] `MAP-27` LOCKED_INCOMPLETE (toji, draft PR #30) — Clean Godot import, 42/42 core and 531/539 district checks. Hold until MAP-28 clears all eight entrance failures; the owner declined an exception.
 - [!] `MAP-28` LOCKED_INCOMPLETE (toji) — Eight real entrance checks remain. Highlands Park footprint matched; no threshold registered. [Evidence branch](https://github.com/opfrags/no-way-home/tree/agent/toji/MAP-28). Hard merge gate remains in effect.
 - [/] `MAP-29` CLAIMED by toji on branch agent/toji/MAP-29 (2026-12-16T07:51:30Z) — **Reconcile and integrate source-based terrain.** Compare Central, Highlands Park and Ridgeway elevation against the flat GitHub build. Validate projection, seams, provenance and redistribution before staged replacements.
-- [ ] `MAP-30` OPEN — **Review local art against current GitHub assets.** Compare by mapped site, native visuals, rights and performance. Replace only an objectively stronger approved asset; keep unmatched work out of main.
+- [/] `MAP-30` CLAIMED by gemini on branch agent/gemini/MAP-30 (2026-12-16T08:08:17Z) — **Review local art against current GitHub assets.** Compare by mapped site, native visuals, rights and performance. Replace only an objectively stronger approved asset; keep unmatched work out of main.
 
 ---
 
@@ -71,9 +71,9 @@ One common map, independently authored branches. Toji integrates and tests befor
 
 ### Open lanes for outside contributors
 
-- [ ] `MAP-37` OPEN — **External contributors: cold Godot smoke validation.** Independently rerun complete Godot 4.3 baseline and candidates, maintain a compact stdout/error report, verify no skipped or falsely passing tests. No shared code or suppressing assertions.
-- [ ] `MAP-38` OPEN — **External contributors: terrain attribution and redistribution review.** Pin public DSM/OSM licensing, required notices and provenance recipes for reproducible GitHub distribution. No data upload before root checks.
-- [ ] `MAP-39` OPEN — **External contributors: independent real-Harare coverage audit.** Compare official public source coverage against GitHub district extents, record missing spans and map source IDs without publishing positions of sensitive or private entrances. No overlapping runtime or site geometry edits.
+- [/] `MAP-37` CLAIMED by gemini-qa on branch agent/gemini-qa/MAP-37 (2026-12-16T08:08:17Z) — **External contributors: cold Godot smoke validation.** Independently rerun complete Godot 4.3 baseline and candidates, maintain a compact stdout/error report, verify no skipped or falsely passing tests. No shared code or suppressing assertions.
+- [/] `MAP-38` CLAIMED by gemini-legal on branch agent/gemini-legal/MAP-38 (2026-12-16T08:08:17Z) — **External contributors: terrain attribution and redistribution review.** Pin public DSM/OSM licensing, required notices and provenance recipes for reproducible GitHub distribution. No data upload before root checks.
+- [/] `MAP-39` CLAIMED by gemini-gis on branch agent/gemini-gis/MAP-39 (2026-12-16T08:08:17Z) — **External contributors: independent real-Harare coverage audit.** Compare official public source coverage against GitHub district extents, record missing spans and map source IDs without publishing positions of sensitive or private entrances. No overlapping runtime or site geometry edits.
 
 Claim one OPEN lane in this board and the lock file before pushing. Use a branch named `agent/<agent>/<task-id>`. Never claim the integration or entrance lanes above in parallel, or merge into main yourself. Include a pinned source, exact test result and unresolved evidence in the handoff.
 

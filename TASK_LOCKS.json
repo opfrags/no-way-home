@@ -264,11 +264,13 @@
       "updated_utc": "2026-12-16T07:51:30Z"
     },
     "MAP-30": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "gemini",
+      "branch": "agent/gemini/MAP-30",
       "scope": "Original Blender sources, optimized GLB candidates and exact placement checks.",
-      "updated_utc": "2026-12-16T07:26:00Z"
+      "updated_utc": "2026-12-16T08:08:17Z",
+      "note": "Draft PR #32 active (44-site comparison, placement verifier, GLB texture optimizer). Optimizing priority landmark GLB candidates without unapproved main overwrites.",
+      "pr": "https://github.com/opfrags/no-way-home/pull/32"
     },
     "MAP-31": {
       "status": "CLAIMED",
@@ -319,25 +321,28 @@
       "depends_on": "MAP-28 parent acceptance; draft PR #30 stays held"
     },
     "MAP-37": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "gemini-qa",
+      "branch": "agent/gemini-qa/MAP-37",
       "scope": "Independently rerun complete Godot 4.3 baseline and candidates, maintain a compact stdout/error report, verify no skipped or falsely passing tests. No shared code or suppressing assertions.",
-      "updated_utc": "2026-12-16T08:03:17Z"
+      "updated_utc": "2026-12-16T08:08:17Z",
+      "note": "Independent cold Godot 4.3 smoke validation of main baseline and candidate PR #30 with full stdout/error audit."
     },
     "MAP-38": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "gemini-legal",
+      "branch": "agent/gemini-legal/MAP-38",
       "scope": "Pin public DSM/OSM licensing, required notices and provenance recipes for reproducible GitHub distribution. No data upload before root checks.",
-      "updated_utc": "2026-12-16T08:03:17Z"
+      "updated_utc": "2026-12-16T08:08:17Z",
+      "note": "Public DSM (Copernicus/SRTM/EGM2008) and OSM ODbL licensing, attribution notices, and reproducible provenance recipes; zero data uploads."
     },
     "MAP-39": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "gemini-gis",
+      "branch": "agent/gemini-gis/MAP-39",
       "scope": "Compare official public source coverage against GitHub district extents, record missing spans and map source IDs without publishing positions of sensitive or private entrances. No overlapping runtime or site geometry edits.",
-      "updated_utc": "2026-12-16T08:03:17Z"
+      "updated_utc": "2026-12-16T08:08:17Z",
+      "note": "Independent real-Harare coverage audit comparing official public OSM/district extents against all 20 GitHub district JSONs; no sensitive/private entrance coordinates or runtime edits."
     }
   },
   "runtime_audit": {
