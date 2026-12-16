@@ -122,13 +122,13 @@ func _test_zone(path: String) -> void:
 		_check(door_out.can_interact(player), label + ": usable from the street")
 		door_out.interact(player)
 		await _frames(5)
-		_check(iz.has_instance(), label + ": interior streamed in")
+		_check(iz.is_loaded(), label + ": interior streamed in")
 		_check(player.global_position.distance_to(iz.global_position) < 12.0, label + ": player is inside")
-		_check(iz.count() == 1, label + ": occupant counted")
+		_check(iz.occupants.size() == 1, label + ": occupant counted")
 		if door_in != null and door_in.destination != null:
 			door_in.interact(player)
 			await _frames(5)
-			_check(not iz.has_instance(), label + ": interior released on exit")
+			_check(not iz.is_loaded(), label + ": interior released on exit")
 
 	_check(zr.doorways.size() >= zr.enterable_names.size() or zr.enterable_names.is_empty(),
 		tag + ": enterables matched OSM names")

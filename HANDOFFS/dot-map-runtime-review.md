@@ -2,7 +2,7 @@
 
 Baseline `0075f95`. These narrow type conversions keep valid numeric OSM lane/level tags and the existing streetlight coordinates. No asset imports, data changes, mapped placements, deletions, or claims on existing map lanes. The release integrator should register a separate validation lane before further cross-zone implementation or merge.
 
-Official Godot 4.3 headless: core test **38 checks, zero failures** before and after. The district suite originally ran **135 checks, 63 failures**; after the patch it ran **163 checks, 8 failures**, because additional districts could run their tests. It is not all green.
+Official Godot 4.3 headless: core test **38 checks, zero failures** before and after. The district suite originally ran **135 checks, 63 failures**; after the patch it ran **163 checks, 8 failures**, because additional districts could run their tests. That first result was incomplete: the test called a removed InteriorZone method and aborted 15 entry checks. With the existing `is_loaded()` and `occupants.size()` API, the same assertions now run without GDScript exceptions: **539 checks, 530 pass, 9 fail**. The core suite remains 38/38.
 
 Remaining: Belvedere/Warren Park movement; enterable matching in Borrowdale, Eastgate/Fourth Street, Central Harare Frontages, Highlands Park, Mbare, Ridgeway and Westgate. Do not change tests or invent addresses to clear failures.
 
