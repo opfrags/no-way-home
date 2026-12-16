@@ -1,0 +1,249 @@
+{
+  "act": 3,
+  "act_title": "Act 3: Harare Finale & RBZ/Airport Climax",
+  "city": "Harare, Zimbabwe",
+  "version": "1.0.0",
+  "crew_roster": [
+    "munashe",
+    "tariro",
+    "gary"
+  ],
+  "missions": [
+    {
+      "id": "M09_SAMORA_BLACKOUT",
+      "title": "Samora Machel Blackout",
+      "phase": "STAGING",
+      "lead_characters": [
+        "munashe",
+        "tariro",
+        "gary"
+      ],
+      "zrp_heat_floor": 1,
+      "reward_usd": 15000,
+      "summary": "Stage the crew along Samora Machel Avenue, blind the RBZ CCTV grid, and position the getaway kombi before shift change.",
+      "stages": [
+        {
+          "id": "M09_S01",
+          "objective": "Meet Tariro and Gary at the Causeway rooftop staging garage off Samora Machel Ave",
+          "district": "central_harare",
+          "lat": -17.8278,
+          "lon": 31.0468,
+          "type": "reach",
+          "lead_character": "munashe",
+          "heist_phase": "STAGING"
+        },
+        {
+          "id": "M09_S02",
+          "objective": "Switch to Tariro and splice the CBD ZESA substation relay to loop RBZ perimeter cameras",
+          "district": "central_harare",
+          "lat": -17.8254,
+          "lon": 31.0496,
+          "type": "hack",
+          "lead_character": "tariro",
+          "heist_phase": "GRID_SABOTAGE"
+        },
+        {
+          "id": "M09_S03",
+          "objective": "Switch to Gary and stage the armored getaway kombi near Fourth Street while drawing ZRP patrols south",
+          "district": "central_harare",
+          "lat": -17.829,
+          "lon": 31.0558,
+          "type": "vehicle_reach",
+          "lead_character": "gary",
+          "heist_phase": "GRID_SABOTAGE"
+        },
+        {
+          "id": "M09_S04",
+          "objective": "Regroup at the Reserve Bank service tunnel entrance before the night guard rotation",
+          "district": "central_harare",
+          "lat": -17.8266,
+          "lon": 31.0485,
+          "type": "stealth_reach",
+          "lead_character": "munashe",
+          "heist_phase": "INFILTRATION"
+        }
+      ]
+    },
+    {
+      "id": "M10_RBZ_VAULT_LEDGER",
+      "title": "The RBZ Ledger",
+      "phase": "VAULT_BREACH",
+      "lead_characters": [
+        "munashe",
+        "tariro",
+        "gary"
+      ],
+      "zrp_heat_floor": 3,
+      "reward_usd": 120000,
+      "supports_heist_approaches": [
+        "STEALTH",
+        "DISGUISE",
+        "LOUD"
+      ],
+      "summary": "Execute the multi-crew CBD vault extraction inside the Reserve Bank of Zimbabwe Tower, secure the offshore bearer ledger, and break out to Samora Machel Avenue.",
+      "stages": [
+        {
+          "id": "M10_S01",
+          "objective": "Infiltrate the RBZ Tower sub-basement via the service lift or courier checkpoint",
+          "district": "central_harare",
+          "lat": -17.8266,
+          "lon": 31.0485,
+          "type": "interior_interact",
+          "lead_character": "munashe",
+          "heist_phase": "INFILTRATION"
+        },
+        {
+          "id": "M10_S02",
+          "objective": "Switch to Tariro to decrypt the dual-key RBZ vault terminal and disable the seismic lock",
+          "district": "central_harare",
+          "lat": -17.8266,
+          "lon": 31.0485,
+          "type": "hack",
+          "lead_character": "tariro",
+          "heist_phase": "VAULT_BREACH"
+        },
+        {
+          "id": "M10_S03",
+          "objective": "Switch to Munashe to extract the bearer ledger and encrypted drives while holding the vault foyer",
+          "district": "central_harare",
+          "lat": -17.8266,
+          "lon": 31.0485,
+          "type": "breach",
+          "lead_character": "munashe",
+          "heist_phase": "LEDGER_EXTRACTION"
+        },
+        {
+          "id": "M10_S04",
+          "objective": "Switch to Gary to smash the Samora Machel Ave perimeter gate and pick up Munashe and Tariro",
+          "district": "central_harare",
+          "lat": -17.8285,
+          "lon": 31.0482,
+          "type": "vehicle_reach",
+          "lead_character": "gary",
+          "heist_phase": "CBD_EXTRACTION"
+        }
+      ]
+    },
+    {
+      "id": "M11_RGM_AIRPORT_RUN",
+      "title": "No Way Home: RGM Airport Run",
+      "phase": "AIRPORT_ESCAPE",
+      "lead_characters": [
+        "gary",
+        "munashe",
+        "tariro"
+      ],
+      "zrp_heat_floor": 5,
+      "escape_timer_seconds": 240.0,
+      "reward_usd": 250000,
+      "summary": "Outrun a 5-star ZRP lockdown down Seke Road and RGM Airport Road before the charter window closes, then choose the fate of the ledger and the crew.",
+      "stages": [
+        {
+          "id": "M11_S01",
+          "objective": "Break out of Central Harare onto Seke Road toward Hatfield before the ZRP cordon seals",
+          "district": "hatfield",
+          "lat": -17.854,
+          "lon": 31.062,
+          "type": "vehicle_reach",
+          "lead_character": "gary",
+          "heist_phase": "AIRPORT_ESCAPE",
+          "starts_escape_timer": true
+        },
+        {
+          "id": "M11_S02",
+          "objective": "Breach the ZRP armored roadblock on RGM Airport Road while Munashe and Tariro lay down cover",
+          "district": "waterfalls_airport_road",
+          "lat": -17.912,
+          "lon": 31.0928,
+          "type": "vehicle_intercept",
+          "lead_character": "munashe",
+          "heist_phase": "AIRPORT_ESCAPE",
+          "time_bonus_seconds": 20.0
+        },
+        {
+          "id": "M11_S03",
+          "objective": "Reach the RGM International Airport cargo apron before the charter takeoff window expires",
+          "district": "rgm_airport",
+          "lat": -17.9318,
+          "lon": 31.0928,
+          "type": "vehicle_reach",
+          "lead_character": "gary",
+          "heist_phase": "AIRPORT_ESCAPE"
+        },
+        {
+          "id": "M11_S04",
+          "objective": "Decide the fate of the RBZ ledger on the tarmac: board the charter, broadcast the files, or hand them to the syndicate",
+          "district": "rgm_airport",
+          "lat": -17.9318,
+          "lon": 31.0928,
+          "type": "choice_finale",
+          "lead_character": "tariro",
+          "heist_phase": "ENDING_DECISION"
+        }
+      ]
+    }
+  ],
+  "ending_branches": {
+    "CLEAN_EXILE": {
+      "id": "CLEAN_EXILE",
+      "title": "Wheels Up Over Harare",
+      "description": "Munashe, Tariro, and Gary board the night charter from RGM International Airport with the encrypted ledger intact, vanishing before the ZRP armored column breaches the apron.",
+      "requires_ledger": true,
+      "requires_all_crew_alive": true,
+      "requires_escape_timer_remaining": true,
+      "payout_multiplier": 1.25,
+      "faction_deltas": {
+        "mbare_syndicate": 10,
+        "cbd_fixers": 15,
+        "borrowdale_brokers": -10,
+        "zrp_internal": -25
+      }
+    },
+    "TRUTH_BROADCAST": {
+      "id": "TRUTH_BROADCAST",
+      "title": "Signal Across the Highveld",
+      "description": "Tariro uploads the unredacted RBZ bearer ledger across Harare's civic and press relays from the airport comms tower. The crew forfeits the syndicate bounty and goes to ground in Ridgeway.",
+      "requires_ledger": true,
+      "requires_character_alive": "tariro",
+      "requires_escape_timer_remaining": true,
+      "payout_multiplier": 0.5,
+      "faction_deltas": {
+        "mbare_syndicate": -15,
+        "cbd_fixers": 25,
+        "borrowdale_brokers": -40,
+        "zrp_internal": 15
+      }
+    },
+    "SYNDICATE_CROWN": {
+      "id": "SYNDICATE_CROWN",
+      "title": "Kings of Mbare & CBD",
+      "description": "Instead of fleeing Zimbabwe, the crew trades the RBZ ledger to the Mbare Syndicate and CBD Fixers at the tarmac perimeter, locking in control over Harare's underground routes.",
+      "requires_ledger": true,
+      "requires_escape_timer_remaining": true,
+      "min_faction_reputation": {
+        "mbare_syndicate": 20
+      },
+      "payout_multiplier": 1.6,
+      "faction_deltas": {
+        "mbare_syndicate": 40,
+        "cbd_fixers": 30,
+        "borrowdale_brokers": 10,
+        "zrp_internal": -35
+      }
+    },
+    "CAPTURED_ON_TARMAC": {
+      "id": "CAPTURED_ON_TARMAC",
+      "title": "Grounded on Airport Road",
+      "description": "The charter window closes or the crew falls before reaching the apron. ZRP Tactical Response seals RGM Airport Road and seizes the ledger.",
+      "requires_ledger": false,
+      "requires_escape_timer_remaining": false,
+      "payout_multiplier": 0.0,
+      "faction_deltas": {
+        "mbare_syndicate": -20,
+        "cbd_fixers": -20,
+        "borrowdale_brokers": -15,
+        "zrp_internal": -40
+      }
+    }
+  }
+}

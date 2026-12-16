@@ -1,0 +1,93 @@
+[gd_scene load_steps=4 format=3]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_harare_highveld"]
+sky_top_color = Color(0.14, 0.36, 0.72, 1)
+sky_horizon_color = Color(0.78, 0.81, 0.83, 1)
+sky_curve = 0.14
+sky_energy_multiplier = 1.15
+ground_bottom_color = Color(0.19, 0.14, 0.1, 1)
+ground_horizon_color = Color(0.69, 0.65, 0.58, 1)
+ground_curve = 0.04
+sun_angle_max = 24.0
+sun_curve = 0.12
+
+[sub_resource type="Sky" id="Sky_harare_highveld"]
+sky_material = SubResource("ProceduralSkyMaterial_harare_highveld")
+radiance_size = 3
+
+[sub_resource type="Environment" id="Environment_harare_aaa"]
+background_mode = 2
+sky = SubResource("Sky_harare_highveld")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.85
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_exposure = 1.05
+tonemap_white = 6.0
+ssr_enabled = true
+ssr_max_steps = 64
+ssr_fade_in = 0.15
+ssr_fade_out = 2.0
+ssr_depth_tolerance = 0.2
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_intensity = 1.6
+ssao_power = 1.5
+ssao_detail = 0.5
+ssao_horizon = 0.06
+ssao_sharpness = 0.98
+ssil_enabled = true
+ssil_radius = 5.0
+ssil_intensity = 1.0
+ssil_sharpness = 0.98
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_read_sky_light = true
+sdfgi_bounce_feedback = 0.55
+sdfgi_cascades = 4
+sdfgi_min_cell_size = 0.2
+sdfgi_y_scale = 1
+sdfgi_energy = 1.0
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 0.55
+glow_strength = 0.9
+glow_bloom = 0.08
+glow_blend_mode = 1
+glow_hdr_threshold = 1.15
+fog_enabled = true
+fog_mode = 0
+fog_light_color = Color(0.84, 0.82, 0.76, 1)
+fog_light_energy = 1.0
+fog_sun_scatter = 0.22
+fog_density = 0.0008
+fog_aerial_perspective = 0.55
+fog_sky_affect = 0.25
+adjustment_enabled = true
+adjustment_brightness = 1.0
+adjustment_contrast = 1.04
+adjustment_saturation = 1.06
+
+[node name="HarareAAAEnvironment" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_harare_aaa")
+
+[node name="HarareHighveldSun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, -0.383798, 0.426250, 0.000000, 0.743145, 0.669131, -0.573576, -0.548120, 0.608749, 0, 48, 0)
+light_color = Color(1, 0.955, 0.875, 1)
+light_energy = 1.45
+light_indirect_energy = 1.15
+light_angular_distance = 0.53
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 1.5
+shadow_blur = 1.6
+directional_shadow_mode = 2
+directional_shadow_split_1 = 0.08
+directional_shadow_split_2 = 0.22
+directional_shadow_split_3 = 0.52
+directional_shadow_blend_splits = true
+directional_shadow_fade_start = 0.85
+directional_shadow_max_distance = 320.0
+sky_mode = 0
