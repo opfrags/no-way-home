@@ -14,9 +14,11 @@ var current_area := "cbd_core"
 var valid := false
 var district_manifest: Array = []
 var test_mode := false
+var material_review := false
 
 func _ready() -> void:
 	test_mode = "--smoke" in OS.get_cmdline_user_args()
+	material_review = "--materials-review" in OS.get_cmdline_user_args()
 	call_deferred("boot")
 
 func boot() -> void:
@@ -46,12 +48,19 @@ func boot() -> void:
 		var zone := Node3D.new()
 		zone.name = area
 		add_child(zone)
-		var opts := {"flat_ground_fragments":terrain.uncovered_rects}
+		var opts := {"flat_ground_fragments":terrain.uncovered_rects,"provisional_facade_materials":material_review}
 		var stats := ZoneBuilder.build_into(zone,data,opts)
 		if int(stats.get("cells",0))<=0 or not zone.find_children("Ground","MeshInstance3D",true,false).is_empty():
 			hold("Some "+area+" cells have no registered terrain.")
 			return
 		district_roots[area] = zone
+		if material_review:
+			var textured_nodes := 0
+			for n: MeshInstance3D in zone.find_children("Buildings_*","MeshInstance3D",true,false):
+				var mat := n.material_override as StandardMaterial3D
+				if mat != null and mat.albedo_texture != null and mat.normal_texture != null and mat.roughness_texture != null:
+					textured_nodes += 1
+			print("MAP78_FACADES area=",area," textured_batches=",textured_nodes)
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	add_child(Hud.instantiate())
@@ -112,7 +121,7 @@ func transfer(area: String) -> bool:
 	for i in range(players.size()):
 		players[i].teleport_to(places[i])
 	current_area = area
-	note.text = "MAP ASSEMBLY PREVIEW   |   "+area.replace("_"," ").to_upper()+"\nF7 CBD / F8 Highlands Park / F9 Ridgeway (debug travel)\nFive district scenes on measured terrain. City connections and entrances are not certified."
+	note.text = "MAP ASSEMBLY PREVIEW   |   "+area.replace("_"," ").to_upper()+"\nF7 CBD / F8 Highlands Park / F9 Ridgeway (debug travel)\nFive district scenes on measured terrain. City connections and entrances are not certified."+("\nGeneric PBR blockout materials are provisional." if material_review else "")
 	return true
 
 func _unhandled_key_input(event: InputEvent) -> void:

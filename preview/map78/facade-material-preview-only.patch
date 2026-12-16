@@ -1,0 +1,68 @@
+--- a/scripts/map/zone_builder.gd
++++ b/scripts/map/zone_builder.gd
+@@ -55,6 +55,8 @@
+ 	var ground_mat: StandardMaterial3D = _mat(Color(0.36, 0.33, 0.26))
+ 	var road_mat: StandardMaterial3D = _mat(Color(0.13, 0.13, 0.14))
+ 	var build_mat: StandardMaterial3D = _mat(Color(0.62, 0.58, 0.50))
++	var material_review: bool = bool(opts.get("provisional_facade_materials",false))
++	var profiles: Dictionary = {}
+ 
+ 	var cells: Dictionary = {}
+ 	var index: Array = []
+@@ -98,7 +100,16 @@
+ 			continue        # ignore OSM slivers smaller than a doorway
+ 		var height: float = BuildingMass.height_for(str(bd.get("kind", "")), str(bd.get("levels", "")))
+ 		var cen: Vector2 = HarareGeo.centroid_xz(poly)
+-		var st2: SurfaceTool = _surface(cells, _key(Vector3(cen.x, 0.0, cen.y), chunk), "build")
++		var build_layer := "build"
++		var kind := str(bd.get("kind","")).strip_edges().to_lower()
++		# Unclassified or conflicting footprint types stay neutral. A style is not a surveyed façade.
++		const REVIEW_KNOWN := ["office","commercial","hotel","retail","shop","supermarket","residential","apartments","house","detached","industrial","warehouse","factory","garage"]
++		if material_review and kind in REVIEW_KNOWN:
++			var profile := BuildingMass.facade_style_for(kind)
++			build_layer = "build_"+profile
++			if not profiles.has(profile):
++				profiles[profile] = BuildingMass.create_pbr_facade_material(profile, true)
++		var st2: SurfaceTool = _surface(cells, _key(Vector3(cen.x, 0.0, cen.y), chunk), build_layer)
+ 		BuildingMass.add_building(st2, poly, height)
+ 		build_count += 1
+ 		index.append({
+@@ -144,7 +155,14 @@
+ 			faces.append_array(ground.get_faces())
+ 
+ 		var bag: Dictionary = cells[k]
+-		for layer: String in ["road", "build"]:
++		var layer_keys: Array = ["road","build"]
++		if material_review:
++			var keys := bag.keys()
++			keys.sort()
++			for key_name: String in keys:
++				if key_name.begins_with("build_"):
++					layer_keys.append(key_name)
++		for layer: String in layer_keys:
+ 			if not bag.has(layer):
+ 				continue
+ 			var st3: SurfaceTool = bag[layer] as SurfaceTool
+@@ -153,7 +171,12 @@
+ 			if mesh == null or mesh.get_surface_count() == 0:
+ 				continue
+ 			var label: String = "Roads" if layer == "road" else "Buildings"
+-			_add_mesh(cell_node, label, mesh, road_mat if layer == "road" else build_mat, stream_distance)
++			var material := road_mat if layer == "road" else build_mat
++			if layer.begins_with("build_"):
++				var kind_key := layer.trim_prefix("build_")
++				material = profiles[kind_key]
++				label = "Buildings_"+kind_key
++			_add_mesh(cell_node, label, mesh, material, stream_distance)
+ 			faces.append_array(mesh.get_faces())
+ 
+ 		if faces.is_empty():
+@@ -317,7 +340,7 @@
+ 	mi.material_override = mat
+ 	mi.visibility_range_end = stream_distance
+ 	mi.visibility_range_end_margin = 80.0
+-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if mesh_name == "Buildings" else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
++	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if mesh_name.begins_with("Buildings") else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ 	parent.add_child(mi)
+ 
+ 
