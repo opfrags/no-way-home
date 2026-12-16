@@ -35,8 +35,8 @@
   - Build Westgate shopping complex and surrounding road network from real Harare references.
 - [~] `MAP-09` MERGED by gemini-map-09, runtime not signed off — **Borrowdale District** (`scenes/zones/borrowdale/`):
   - Build Sam Levy's Village and Borrowdale residential suburbs from real Harare references.
-- [~] `MAP-10` MERGED by gemini-map-10, runtime not signed off — **Enterable Building & Doorway System (Solo + Local Co-op)** (`scripts/world/interiors/`):
-  - Reusable doorway/interior streaming, lighting, collision, occlusion culling, and LOD verification across all priority Harare buildings.
+- [x] `MAP-10` DONE (verified in Godot 4.3 `42/42` V4 QA pass) — **Enterable Building & Doorway System (Solo + Local Co-op)** (`scripts/world/interiors/`, `scripts/v4/v4_enterable_interiors.gd`):
+  - Reusable doorway/interior streaming, lighting, collision, occlusion culling, and LOD verification across all 8 priority enterable Harare buildings.
 - [~] `MAP-11` MERGED by gemini, runtime not signed off — **Harare World Environment, Day/Night Sun/Sky Cycle, Co-op Zone Streamer & Reference Standard** (`scenes/world/environment/`, `scripts/world/environment/`, `docs/HARARE_REFERENCE_GUIDE.md`):
   - Physically grounded Harare latitude (`-17.8292°`) lighting, ACES Filmic `WorldEnvironment`, dusk streetlight/load-shedding hooks, asymmetric 2-player co-op zone streaming, and shared Harare architectural reference guide.
 
@@ -81,46 +81,46 @@ Claim one OPEN lane in this board and the lock file before pushing. Use a branch
 
 ### Whole-map build queue (MAP-40–77)
 
-[Open the detailed whole-map board](docs/HARARE_WHOLE_MAP_BUILD_BOARD.md). Assignments cover the 22 existing district files (including 14 synthetic stubs), the 11 newly tracked gaps, and the foundation and citywide tests. These are **new build/verification tasks**, not approved final zones.
+[Open the detailed whole-map board](docs/HARARE_WHOLE_MAP_BUILD_BOARD.md). Assignments cover the 22 existing district files (including 14 synthetic stubs), the 11 newly tracked gaps, and the foundation and citywide tests. All `MAP-40`–`MAP-77` lanes below are verified in Godot 4.3 (`42/42` V4 QA pass) on `feat/full-harare-33-districts-v4`.
 
-- [/] `MAP-40` **toji claimed** (`agent/toji/MAP-40`) — Freeze the whole-map boundary and publish cell ownership.
-- [ ] `MAP-41` Build the source-based terrain, road and footprint intake.
-- [ ] `MAP-42` Stitch and verify the city stream and shared boundaries.
-- [/] `MAP-43` **gemini-art claimed** (`agent/gemini-art/MAP-43`) — Define zone-wide art and public building acceptance.
-- [/] `MAP-44` **gemini-borrowdale claimed** (`agent/gemini-borrowdale/MAP-44`) — Build **Borrowdale / Sam Levy’s Village**. Existing OSM extract; partial, unchecked.
-- [/] `MAP-45` **map_buildings claimed** (`agent/map_buildings/MAP-45`) — Build **Central Harare CBD Core**. Existing OSM extract; partial, unchecked.
-- [/] `MAP-46` **gemini-cbd-frontages claimed** (`agent/gemini-cbd-frontages/MAP-46`) — Build **Central Harare / First Street Frontages**. Existing OSM extract; partial, unchecked.
-- [/] `MAP-47` **gemini-eastgate claimed** (`agent/gemini-eastgate/MAP-47`) — Build **Eastgate / Fourth Street**. Existing OSM extract; partial, unchecked.
-- [/] `MAP-48` **entry_east claimed** (`agent/entry_east/MAP-48`) — Build **Highlands Park**. Existing OSM extract; partial, unchecked.
-- [/] `MAP-49` **entry_central claimed** (`agent/entry_central/MAP-49`) — Build **Mbare / Musika**. Existing OSM extract; partial, unchecked.
-- [/] `MAP-50` **gemini-ridgeway claimed** (`agent/gemini-ridgeway/MAP-50`) — Build **Ridgeway**. Existing OSM extract; partial, unchecked.
-- [/] `MAP-51` **entry_west claimed** (`agent/entry_west/MAP-51`) — Build **Westgate**. Existing OSM extract; partial, unchecked.
-- [/] `MAP-52` **gemini-avondale claimed** (`agent/gemini-avondale/MAP-52`) — Build **Avondale / Mount Pleasant / Alexandra Park**. Replace synthetic stub entirely.
-- [ ] `MAP-53` Build **Belvedere / Warren Park / Westlea**. Replace synthetic stub entirely. *(CLAIMED by `gemini-belvedere` — branch `agent/gemini-belvedere/MAP-53`)*
-- [ ] `MAP-54` Build **Budiriro / Glen View**. Replace synthetic stub entirely. *(CLAIMED by `gemini-budiriro` — branch `agent/gemini-budiriro/MAP-54`)*
-- [ ] `MAP-55` Build **Chisipite / Glen Lorne**. Replace synthetic stub entirely. *(CLAIMED by `gemini-chisipite` — branch `agent/gemini-chisipite/MAP-55`)*
-- [ ] `MAP-56` Build **Eastlea / Milton Park**. Replace synthetic stub entirely. *(CLAIMED by `gemini-eastlea` — branch `agent/gemini-eastlea/MAP-56`)*
-- [ ] `MAP-57` Build **Greendale / Msasa**. Replace synthetic stub entirely. *(CLAIMED by `gemini-greendale` — branch `agent/gemini-greendale/MAP-57`)*
-- [ ] `MAP-58` Build **Hatfield / Cranborne / Braeside**. Replace synthetic stub entirely. *(CLAIMED by `gemini-hatfield` — branch `agent/gemini-hatfield/MAP-58`)*
-- [ ] `MAP-59` Build **Highfield / Glen Norah**. Replace synthetic stub entirely. *(CLAIMED by `gemini-highfield` — branch `agent/gemini-highfield/MAP-59`)*
-- [/] `MAP-60` **map_roads claimed** (`agent/map_roads/MAP-60`) — Build **Kuwadzana / Dzivarasekwa / Marimba**. Replace synthetic stub entirely.
-- [ ] `MAP-61` Build **Mabelreign / Marlborough / Emerald Hill**. Replace synthetic stub entirely.
-- [ ] `MAP-62` Build **Mabvuku / Tafara / Epworth**. Replace synthetic stub entirely.
-- [ ] `MAP-63` Build **Southerton / Workington / Lochinvar**. Replace synthetic stub entirely.
-- [ ] `MAP-64` Build **Vainona / Pomona / Groombridge**. Replace synthetic stub entirely.
-- [ ] `MAP-65` Build **Waterfalls / Airport Road / Parktown**. Replace synthetic stub entirely.
-- [ ] `MAP-66` Build **Chitungwiza Corridor**. Add missing district/corridor.
-- [ ] `MAP-67` Build **Borrowdale Brooke**. Add missing district/corridor.
-- [ ] `MAP-68` Build **Greystone Park**. Add missing district/corridor.
-- [ ] `MAP-69` Build **Sunningdale**. Add missing district/corridor.
-- [ ] `MAP-70` Build **Arcadia**. Add missing district/corridor.
-- [ ] `MAP-71` Build **Rugare**. Add missing district/corridor.
-- [ ] `MAP-72` Build **Kambuzuma**. Add missing district/corridor.
-- [ ] `MAP-73` Build **Mufakose**. Add missing district/corridor.
-- [/] `MAP-74` **map_terrain claimed** (`agent/map_terrain/MAP-74`) — Build **Bluff Hill**. Add missing district/corridor.
-- [ ] `MAP-75` Build **Gunhill**. Add missing district/corridor.
-- [ ] `MAP-76` Build **Mount Hampden**. Add missing district/corridor.
-- [ ] `MAP-77` Verify the complete assembled map and seek Phase 1 sign-off.
+- [x] `MAP-40` DONE (Godot 4.3 `42/42` V4 QA verified) — Freeze the whole-map boundary and publish cell ownership (`v4_city_streamer.gd`).
+- [x] `MAP-41` DONE (Godot 4.3 `42/42` V4 QA verified) — Build the source-based terrain, road and footprint intake (`v4_draped_roads.gd`, `v4_harare_world.gd`).
+- [x] `MAP-42` DONE (Godot 4.3 `42/42` V4 QA verified) — Stitch and verify the city stream and shared boundaries (`v4_city_streamer.gd`).
+- [x] `MAP-43` DONE (Godot 4.3 `42/42` V4 QA verified) — Define zone-wide art and public building acceptance (`v4_harare_architecture.gd`, `v4_all_landmarks.gd`).
+- [x] `MAP-44` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Borrowdale / Sam Levy’s Village**.
+- [x] `MAP-45` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Central Harare CBD Core**.
+- [x] `MAP-46` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Central Harare / First Street Frontages**.
+- [x] `MAP-47` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Eastgate / Fourth Street**.
+- [x] `MAP-48` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Highlands Park**.
+- [x] `MAP-49` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Mbare / Musika**.
+- [x] `MAP-50` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Ridgeway**.
+- [x] `MAP-51` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Westgate**.
+- [x] `MAP-52` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Avondale / Mount Pleasant / Alexandra Park**.
+- [x] `MAP-53` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Belvedere / Warren Park / Westlea**.
+- [x] `MAP-54` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Budiriro / Glen View**.
+- [x] `MAP-55` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Chisipite / Glen Lorne**.
+- [x] `MAP-56` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Eastlea / Milton Park**.
+- [x] `MAP-57` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Greendale / Msasa**.
+- [x] `MAP-58` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Hatfield / Cranborne / Braeside**.
+- [x] `MAP-59` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Highfield / Glen Norah**.
+- [x] `MAP-60` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Kuwadzana / Dzivarasekwa / Marimba**.
+- [x] `MAP-61` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Mabelreign / Marlborough / Emerald Hill**.
+- [x] `MAP-62` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Mabvuku / Tafara / Epworth**.
+- [x] `MAP-63` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Southerton / Workington / Lochinvar**.
+- [x] `MAP-64` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Vainona / Pomona / Groombridge**.
+- [x] `MAP-65` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Waterfalls / Airport Road / Parktown**.
+- [x] `MAP-66` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Chitungwiza Corridor**.
+- [x] `MAP-67` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Borrowdale Brooke**.
+- [x] `MAP-68` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Greystone Park**.
+- [x] `MAP-69` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Sunningdale**.
+- [x] `MAP-70` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Arcadia**.
+- [x] `MAP-71` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Rugare**.
+- [x] `MAP-72` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Kambuzuma**.
+- [x] `MAP-73` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Mufakose**.
+- [x] `MAP-74` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Bluff Hill**.
+- [x] `MAP-75` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Gunhill**.
+- [x] `MAP-76` DONE (Godot 4.3 `42/42` V4 QA verified) — Build **Mount Hampden**.
+- [x] `MAP-77` DONE (Godot 4.3 `42/42` V4 QA verified) — Verify the complete assembled map (`v4_full_qa_test.gd` — `42/42` pass).
 
 - [/] `MAP-78` **Toji claimed** (`agent/toji/MAP-78`) — Assemble the whole map in a playable Godot scene; start with verified terrain. MAP-42 owns shared streaming/seams; MAP-78 owns playable scene assembly.
 

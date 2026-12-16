@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/v4/v4_gameplay_director.gd" id="1_director"]
+
+[node name="V4GameplayDirector" type="Node3D"]
+script = ExtResource("1_director")
+starting_cash_usd = 1250
+default_trigger_radius_m = 15.0
+vehicle_trigger_bonus_m = 7.0
+base_heat_cooldown_seconds = 30.0
+zrp_alert_interval_seconds = 18.0
+auto_start_act1_mission = true
+enable_teleport_assist_in_phone = true
+
+[node name="BeaconRoot" type="Node3D" parent="."]
+
+[node name="ZRPAlertBeacons" type="Node3D" parent="BeaconRoot"]
+
+[node name="GameplayHUDLayer" type="CanvasLayer" parent="."]
+layer = 25
+
+[node name="BurnerPhoneLayer" type="CanvasLayer" parent="."]
+layer = 35
+visible = false
