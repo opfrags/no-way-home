@@ -223,8 +223,8 @@ static func get_gemini_districts() -> Array[Dictionary]:
 			"load_radius": 3200.0,
 			"unload_radius": 3700.0,
 			"hero_glbs": [
-				"res://assets/blender/southerton_workington/southerton_industrial_silo.glb",
-				"res://assets/blender/southerton_workington/workington_factory_hall.glb",
+				"res://assets/blender/southerton_workington/southerton_grain_silos.glb",
+				"res://assets/blender/southerton_workington/workington_foundry_hall.glb",
 			],
 		},
 		{
@@ -240,8 +240,8 @@ static func get_gemini_districts() -> Array[Dictionary]:
 			"load_radius": 2600.0,
 			"unload_radius": 3100.0,
 			"hero_glbs": [
-				"res://assets/blender/eastlea_milton_park/eastlea_shopping_canopy.glb",
-				"res://assets/blender/eastlea_milton_park/milton_park_sports_pavilion.glb",
+				"res://assets/blender/eastlea_milton_park/parirenyatwa_canopy.glb",
+				"res://assets/blender/eastlea_milton_park/harare_sports_club_pavilion.glb",
 			],
 		},
 		{
@@ -257,8 +257,8 @@ static func get_gemini_districts() -> Array[Dictionary]:
 			"load_radius": 3200.0,
 			"unload_radius": 3700.0,
 			"hero_glbs": [
-				"res://assets/blender/vainona_pomona/pomona_wholesale_arcade.glb",
-				"res://assets/blender/vainona_pomona/vainona_garden_pavilion.glb",
+				"res://assets/blender/vainona_pomona/pomona_farmers_market.glb",
+				"res://assets/blender/vainona_pomona/vainona_civic_rotunda.glb",
 			],
 		},
 	]

@@ -237,33 +237,112 @@
       "pr": 18
     },
     "MAP-27": {
-      "status": "CLAIMED",
+      "status": "LOCKED_INCOMPLETE",
       "owner": "toji",
       "branch": "agent/toji/MAP-RUNTIME-REVIEW",
       "scope": "scripts/map/ and district runtime; tests stay intact.",
-      "updated_utc": "2026-12-16T07:26:00Z",
-      "pr": "https://github.com/opfrags/no-way-home/pull/30"
+      "updated_utc": "2026-12-16T07:44:15Z",
+      "pr": "https://github.com/opfrags/no-way-home/pull/30",
+      "note": "Protected draft PR #30 waits for MAP-28. User explicitly declined an exception."
     },
     "MAP-28": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "LOCKED_INCOMPLETE",
+      "owner": "toji",
+      "branch": "agent/toji/MAP-28",
       "scope": "District-owned entrance evidence and scenes; use the existing doorway contract.",
-      "updated_utc": "2026-12-16T07:26:00Z"
+      "updated_utc": "2026-12-16T07:51:30Z",
+      "depends_on": "Draft PR #30 runtime candidate",
+      "merge_gate": "All eight failing districts independently verified; no merge exception.",
+      "checkpoint": "f1f73471fb94589ad2b30a763db3a6cda98b9679",
+      "note": "Evidence preserved. Integrator has explicit owner direction to line up terrain next; MAP-28 remains the required merge gate."
     },
     "MAP-29": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "toji",
+      "branch": "agent/toji/MAP-29",
       "scope": "Source registry, coordinate/height compatibility, isolated terrain integration.",
-      "updated_utc": "2026-12-16T07:26:00Z"
+      "updated_utc": "2026-12-16T07:51:30Z"
     },
     "MAP-30": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "gemini",
+      "branch": "agent/gemini/MAP-30",
       "scope": "Original Blender sources, optimized GLB candidates and exact placement checks.",
-      "updated_utc": "2026-12-16T07:26:00Z"
+      "updated_utc": "2026-12-16T08:08:17Z",
+      "note": "Draft PR #32 active (44-site comparison, placement verifier, GLB texture optimizer). Optimizing priority landmark GLB candidates without unapproved main overwrites.",
+      "pr": "https://github.com/opfrags/no-way-home/pull/32"
+    },
+    "MAP-31": {
+      "status": "CLAIMED",
+      "owner": "map_terrain",
+      "branch": "agent/map_terrain/MAP-31",
+      "scope": "terrain only; use the documented alignment and EGM2008 elevations. Stage single coherent Central/Highlands/Ridgeway intake with a safe default and no doubled ground colliders. Prove seams and fallback.",
+      "updated_utc": "2026-12-16T07:53:59Z",
+      "depends_on": "MAP-29 alignment; integrate in a common candidate without touching main"
+    },
+    "MAP-32": {
+      "status": "CLAIMED",
+      "owner": "map_roads",
+      "branch": "agent/map_roads/MAP-32",
+      "scope": "road sample paths only; identify the seven Highlands outliers without inventing connector geometry. Produce reversible grade-following road data and explicit bridge/width holds.",
+      "updated_utc": "2026-12-16T07:53:59Z",
+      "depends_on": "MAP-29 alignment; integrate in a common candidate without touching main"
+    },
+    "MAP-33": {
+      "status": "CLAIMED",
+      "owner": "map_buildings",
+      "branch": "agent/map_buildings/MAP-33",
+      "scope": "building-site placement only; match stable public source IDs with exact evidence, preserve footprints, and stage elevation-ready replacements or holds. No unverified real interiors.",
+      "updated_utc": "2026-12-16T07:53:59Z",
+      "depends_on": "MAP-29 alignment; integrate in a common candidate without touching main"
+    },
+    "MAP-34": {
+      "status": "CLAIMED",
+      "owner": "entry_east",
+      "branch": "agent/entry_east/MAP-34",
+      "scope": "Three district entrance failures; first verify true site ID, existing fixture, visible approach and documented public threshold. Stage only evidence-backed routes. No speculative or private residences.",
+      "updated_utc": "2026-12-16T08:03:17Z",
+      "depends_on": "MAP-28 parent acceptance; draft PR #30 stays held"
+    },
+    "MAP-35": {
+      "status": "CLAIMED",
+      "owner": "entry_central",
+      "branch": "agent/entry_central/MAP-35",
+      "scope": "Three district entrance failures; distinguish Eastgate Centre/Market, street/garden non-buildings, and real verified visitor thresholds. No security, restricted areas or bypasses.",
+      "updated_utc": "2026-12-16T08:03:17Z",
+      "depends_on": "MAP-28 parent acceptance; draft PR #30 stays held"
+    },
+    "MAP-36": {
+      "status": "CLAIMED",
+      "owner": "entry_west",
+      "branch": "agent/entry_west/MAP-36",
+      "scope": "Two district entrance failures; distinguish the rebuilt market and named mall footprints. Verify useable door under solo/co-op when evidence is sufficient.",
+      "updated_utc": "2026-12-16T08:03:17Z",
+      "depends_on": "MAP-28 parent acceptance; draft PR #30 stays held"
+    },
+    "MAP-37": {
+      "status": "CLAIMED",
+      "owner": "gemini-qa",
+      "branch": "agent/gemini-qa/MAP-37",
+      "scope": "Independently rerun complete Godot 4.3 baseline and candidates, maintain a compact stdout/error report, verify no skipped or falsely passing tests. No shared code or suppressing assertions.",
+      "updated_utc": "2026-12-16T08:08:17Z",
+      "note": "Independent cold Godot 4.3 smoke validation of main baseline and candidate PR #30 with full stdout/error audit."
+    },
+    "MAP-38": {
+      "status": "CLAIMED",
+      "owner": "gemini-legal",
+      "branch": "agent/gemini-legal/MAP-38",
+      "scope": "Pin public DSM/OSM licensing, required notices and provenance recipes for reproducible GitHub distribution. No data upload before root checks.",
+      "updated_utc": "2026-12-16T08:08:17Z",
+      "note": "Public DSM (Copernicus/SRTM/EGM2008) and OSM ODbL licensing, attribution notices, and reproducible provenance recipes; zero data uploads."
+    },
+    "MAP-39": {
+      "status": "CLAIMED",
+      "owner": "gemini-gis",
+      "branch": "agent/gemini-gis/MAP-39",
+      "scope": "Compare official public source coverage against GitHub district extents, record missing spans and map source IDs without publishing positions of sensitive or private entrances. No overlapping runtime or site geometry edits.",
+      "updated_utc": "2026-12-16T08:08:17Z",
+      "note": "Independent real-Harare coverage audit comparing official public OSM/district extents against all 20 GitHub district JSONs; no sensitive/private entrance coordinates or runtime edits."
     }
   },
   "runtime_audit": {
@@ -289,7 +368,12 @@
       "reported_failures": 8,
       "aborted_entrance_checks": 15
     },
-    "candidate_commit": "1bd2cac8882fb5693e8ee2bf56c3aedf7c1aed54",
-    "remaining_gate": "Eight real-district entrance matches; no verified replacement or final Phase 1 sign-off."
+    "candidate_commit": "79c9c6868092e03192ea0fba2208b588ea849bf8",
+    "remaining_gate": "Eight real-district entrance matches; no verified replacement or final Phase 1 sign-off.",
+    "candidate_core": {
+      "checks": 42,
+      "failures": 0
+    },
+    "candidate_import": "clean, zero GDScript exceptions"
   }
 }

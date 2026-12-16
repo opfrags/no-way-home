@@ -46,10 +46,36 @@
 
 All 26 previous map lanes are merged per `TASK_LOCKS.json`. Merged does not mean playable, visually accepted, or ready for Phase 2. Godot 4.3: core 38/38; main district suite 63 failures. [Draft PR #30](https://github.com/opfrags/no-way-home/pull/30) now runs the full suite: 531 of 539 checks pass, with eight entrance failures and no GDScript exceptions. No map replacement has been approved from that test alone.
 
-- [/] `MAP-27` CLAIMED by toji on branch agent/toji/MAP-RUNTIME-REVIEW (2026-12-16T07:26:00Z) — **District runtime and street traversal.** Core checks pass. Draft PR #30 fixes district loading, stale test calls, and Belvedere movement. 38/38 core and 531/539 district checks; await MAP-28 before merging so the full acceptance gate can pass.
-- [ ] `MAP-28` OPEN — **Validate eight district entrance failures.** Open blockers: Borrowdale, Eastgate/Fourth Street, Central Frontages, Central Core, Highlands Park, Mbare, Ridgeway and Westgate. Use verified building IDs, approach and threshold; start Highlands Park and Central. No generic-room count or invented building; prove solo and co-op access.
-- [ ] `MAP-29` OPEN — **Reconcile and integrate source-based terrain.** Compare Central, Highlands Park and Ridgeway elevation against the flat GitHub build. Validate projection, seams, provenance and redistribution before staged replacements.
-- [ ] `MAP-30` OPEN — **Review local art against current GitHub assets.** Compare by mapped site, native visuals, rights and performance. Replace only an objectively stronger approved asset; keep unmatched work out of main.
+- [!] `MAP-27` LOCKED_INCOMPLETE (toji, draft PR #30) — Clean Godot import, 42/42 core and 531/539 district checks. Hold until MAP-28 clears all eight entrance failures; the owner declined an exception.
+- [!] `MAP-28` LOCKED_INCOMPLETE (toji) — Eight real entrance checks remain. Highlands Park footprint matched; no threshold registered. [Evidence branch](https://github.com/opfrags/no-way-home/tree/agent/toji/MAP-28). Hard merge gate remains in effect.
+- [/] `MAP-29` CLAIMED by toji on branch agent/toji/MAP-29 (2026-12-16T07:51:30Z) — **Reconcile and integrate source-based terrain.** Compare Central, Highlands Park and Ridgeway elevation against the flat GitHub build. Validate projection, seams, provenance and redistribution before staged replacements.
+- [/] `MAP-30` CLAIMED by gemini on branch agent/gemini/MAP-30 (2026-12-16T08:08:17Z) — **Review local art against current GitHub assets.** Compare by mapped site, native visuals, rights and performance. Replace only an objectively stronger approved asset; keep unmatched work out of main.
+
+---
+
+### One-to-one alignment integration lanes
+
+One common map, independently authored branches. Toji integrates and tests before release. All eight entrance fixes remain a merge gate.
+
+- [/] `MAP-31` CLAIMED by map_terrain on branch agent/map_terrain/MAP-31 (2026-12-16T07:53:59Z) — **Terrain preview integration.** terrain only; use the documented alignment and EGM2008 elevations. Stage single coherent Central/Highlands/Ridgeway intake with a safe default and no doubled ground colliders. Prove seams and fallback.
+- [/] `MAP-32` CLAIMED by map_roads on branch agent/map_roads/MAP-32 (2026-12-16T07:53:59Z) — **Registered road geometry and terrain handoff.** road sample paths only; identify the seven Highlands outliers without inventing connector geometry. Produce reversible grade-following road data and explicit bridge/width holds.
+- [/] `MAP-33` CLAIMED by map_buildings on branch agent/map_buildings/MAP-33 (2026-12-16T07:53:59Z) — **Registered building footprint and elevation handoff.** building-site placement only; match stable public source IDs with exact evidence, preserve footprints, and stage elevation-ready replacements or holds. No unverified real interiors.
+
+---
+
+### Eight entrance checks (MAP-28 work split)
+
+- [/] `MAP-34` CLAIMED by entry_east on branch agent/entry_east/MAP-34 (2026-12-16T08:03:17Z) — **Highlands Park, Ridgeway and Borrowdale public entrances.** Three district entrance failures; first verify true site ID, existing fixture, visible approach and documented public threshold. Stage only evidence-backed routes. No speculative or private residences.
+- [/] `MAP-35` CLAIMED by entry_central on branch agent/entry_central/MAP-35 (2026-12-16T08:03:17Z) — **Central Core, First Street and Eastgate public entrances.** Three district entrance failures; distinguish Eastgate Centre/Market, street/garden non-buildings, and real verified visitor thresholds. No security, restricted areas or bypasses.
+- [/] `MAP-36` CLAIMED by entry_west on branch agent/entry_west/MAP-36 (2026-12-16T08:03:17Z) — **Westgate and Mbare public entrances.** Two district entrance failures; distinguish the rebuilt market and named mall footprints. Verify useable door under solo/co-op when evidence is sufficient.
+
+### Open lanes for outside contributors
+
+- [/] `MAP-37` CLAIMED by gemini-qa on branch agent/gemini-qa/MAP-37 (2026-12-16T08:08:17Z) — **External contributors: cold Godot smoke validation.** Independently rerun complete Godot 4.3 baseline and candidates, maintain a compact stdout/error report, verify no skipped or falsely passing tests. No shared code or suppressing assertions.
+- [/] `MAP-38` CLAIMED by gemini-legal on branch agent/gemini-legal/MAP-38 (2026-12-16T08:08:17Z) — **External contributors: terrain attribution and redistribution review.** Pin public DSM/OSM licensing, required notices and provenance recipes for reproducible GitHub distribution. No data upload before root checks.
+- [/] `MAP-39` CLAIMED by gemini-gis on branch agent/gemini-gis/MAP-39 (2026-12-16T08:08:17Z) — **External contributors: independent real-Harare coverage audit.** Compare official public source coverage against GitHub district extents, record missing spans and map source IDs without publishing positions of sensitive or private entrances. No overlapping runtime or site geometry edits.
+
+Claim one OPEN lane in this board and the lock file before pushing. Use a branch named `agent/<agent>/<task-id>`. Never claim the integration or entrance lanes above in parallel, or merge into main yourself. Include a pinned source, exact test result and unresolved evidence in the handoff.
 
 ---
 

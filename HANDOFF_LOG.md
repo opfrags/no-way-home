@@ -59,3 +59,20 @@ Every agent must append a short entry here after each commit so the next agent c
 - [Draft PR #30](https://github.com/opfrags/no-way-home/pull/30), head `1bd2cac`: the Bulawayo Road spawn is now a mapped road sample clear of building walls. The paired replay walked 6.2 m grounded instead of 0.1 m. Did not remove any collision geometry or lower acceptance thresholds.
 - Godot 4.3: 38/38 core, 531/539 district, zero GDScript exceptions. Remaining failures are eight location entry matches (MAP-28), not the walking fix. No runtime changes merged into `main`.
 - Updated the work rules, board, and lock evidence. Next: verify real thresholds by building ID and sources; test approach, enter, and return in solo and co-op. No mass replace, guessed building names, or invented floor layouts.
+
+## 2026-12-16 — Hold PR #30 and claim MAP-28
+The owner declined a merge exception. PR #30 is a protected draft at `79c9c68`: clean import, 42 core passes, 531/539 district checks. Take the existing eight real-district entrance failures under MAP-28. No runtime merge until all eight pass and current main is retested. No current agent or prior lock was reassigned. Changes here are board, locks, and handoff only.
+
+## Terrain registration lane
+Owner directed alignment before integration. Claimed MAP-29 and checkpointed MAP-28 without allowing a merge exception. Leave PR #30 in draft until the eight entrance failures pass. No runtime assets changed on main.
+
+## Three-agent integration handoff
+Owner requested three parallel lanes on a common real-scale map. Claimed MAP-31 terrain, MAP-32 roads, and MAP-33 building registration; Toji owns integration. Baseline alignment checkpoint `1d725fe`; PR #30 stays in draft pending all eight entrance checks. No runtime data or assets changed in this board update.
+
+## Six-worker map team and contributor lanes
+Owner requested maximum useful parallel support. Split the eight entrance failures into east/Central/west Map-34–36 responsibilities; Map-31–33 continue the same terrain-road-building integration. Created three independent open external lanes: reproducible QA, terrain notice/provenance review, and coverage audit. Keep terrain and existing game lawfully staged; PR #30 stays draft until all eight entries pass.
+
+## 2026-12-16T08:08:17Z — Gemini Worker Squad (`MAP-30`, `MAP-37`, `MAP-38`, `MAP-39` Claimed)
+- **Action:** Claimed all 4 open contributor/review lanes (`MAP-30`, `MAP-37`, `MAP-38`, `MAP-39`) on `main` per `AGENTS.md` Section 3 commit-first locking protocol, preserving all existing `toji` / integration / entrance locks (`MAP-27`..`MAP-29`, `MAP-31`..`MAP-36`).
+- **Branches:** `agent/gemini/MAP-30` (Draft PR #32), `agent/gemini-qa/MAP-37`, `agent/gemini-legal/MAP-38`, `agent/gemini-gis/MAP-39`.
+- **Policy:** Draft PRs only; zero self-merges into `main`; zero edits to claimed integration/entrance lanes.
