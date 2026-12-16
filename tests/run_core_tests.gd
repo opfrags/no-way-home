@@ -49,6 +49,17 @@ func _release_all() -> void:
 
 
 func _run() -> void:
+	var lock_script := load("res://scripts/world/interiors/locked_doorway.gd") as Script
+	_check("locked doorway script can instantiate", lock_script != null and lock_script.can_instantiate())
+	if lock_script != null and lock_script.can_instantiate():
+		var door: Doorway = lock_script.new() as Doorway
+		_check("locked doorway uses the inherited lock by default", door.is_locked)
+		door.call("unlock")
+		_check("locked doorway unlocks", not door.is_locked)
+		door.call("lock")
+		_check("locked doorway relocks", door.is_locked)
+		door.free()
+
 	var scene: PackedScene = load(BLOCKOUT)
 	_check("blockout scene loads", scene != null)
 	if scene == null:

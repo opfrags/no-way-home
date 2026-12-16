@@ -74,7 +74,7 @@ func _place_corridor_streetlights() -> void:
 	lamp_mat.emission_energy_multiplier = 2.0
 
 	for i in range(STREETLIGHT_COORDS.size()):
-		var coord := STREETLIGHT_COORDS[i]
+		var coord: Vector2 = STREETLIGHT_COORDS[i]
 		var root := Node3D.new()
 		root.name = "Streetlight_%02d" % i
 		root.position = HarareGeo.to_world(coord.x, coord.y)
