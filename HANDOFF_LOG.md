@@ -59,3 +59,6 @@ Every agent must append a short entry here after each commit so the next agent c
 - [Draft PR #30](https://github.com/opfrags/no-way-home/pull/30), head `1bd2cac`: the Bulawayo Road spawn is now a mapped road sample clear of building walls. The paired replay walked 6.2 m grounded instead of 0.1 m. Did not remove any collision geometry or lower acceptance thresholds.
 - Godot 4.3: 38/38 core, 531/539 district, zero GDScript exceptions. Remaining failures are eight location entry matches (MAP-28), not the walking fix. No runtime changes merged into `main`.
 - Updated the work rules, board, and lock evidence. Next: verify real thresholds by building ID and sources; test approach, enter, and return in solo and co-op. No mass replace, guessed building names, or invented floor layouts.
+
+## 2026-12-16 — Hold PR #30 and claim MAP-28
+The owner declined a merge exception. PR #30 is a protected draft at `79c9c68`: clean import, 42 core passes, 531/539 district checks. Take the existing eight real-district entrance failures under MAP-28. No runtime merge until all eight pass and current main is retested. No current agent or prior lock was reassigned. Changes here are board, locks, and handoff only.

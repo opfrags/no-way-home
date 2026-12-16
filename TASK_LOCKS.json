@@ -237,19 +237,22 @@
       "pr": 18
     },
     "MAP-27": {
-      "status": "CLAIMED",
+      "status": "LOCKED_INCOMPLETE",
       "owner": "toji",
       "branch": "agent/toji/MAP-RUNTIME-REVIEW",
       "scope": "scripts/map/ and district runtime; tests stay intact.",
-      "updated_utc": "2026-12-16T07:26:00Z",
-      "pr": "https://github.com/opfrags/no-way-home/pull/30"
+      "updated_utc": "2026-12-16T07:44:15Z",
+      "pr": "https://github.com/opfrags/no-way-home/pull/30",
+      "note": "Protected draft PR #30 waits for MAP-28. User explicitly declined an exception."
     },
     "MAP-28": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "toji",
+      "branch": "agent/toji/MAP-28",
       "scope": "District-owned entrance evidence and scenes; use the existing doorway contract.",
-      "updated_utc": "2026-12-16T07:26:00Z"
+      "updated_utc": "2026-12-16T07:44:15Z",
+      "depends_on": "Draft PR #30 runtime candidate",
+      "merge_gate": "All eight failing districts independently verified; no merge exception."
     },
     "MAP-29": {
       "status": "OPEN",
@@ -289,7 +292,12 @@
       "reported_failures": 8,
       "aborted_entrance_checks": 15
     },
-    "candidate_commit": "1bd2cac8882fb5693e8ee2bf56c3aedf7c1aed54",
-    "remaining_gate": "Eight real-district entrance matches; no verified replacement or final Phase 1 sign-off."
+    "candidate_commit": "79c9c6868092e03192ea0fba2208b588ea849bf8",
+    "remaining_gate": "Eight real-district entrance matches; no verified replacement or final Phase 1 sign-off.",
+    "candidate_core": {
+      "checks": 42,
+      "failures": 0
+    },
+    "candidate_import": "clean, zero GDScript exceptions"
   }
 }
