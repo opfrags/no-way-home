@@ -57,6 +57,12 @@ Do not put a whole zone on hold just because a map, floor plan, or footprint is 
 
 Label the result **reference-derived** until registration and dimensions are checked. Keep building the rest of the zone while unresolved parts remain on **HOLD**. Do not invent streets, façades, or doorway locations hidden from the reference. Never claim surveyed accuracy from a visual estimate. Approvals and the same final Godot/realism checks still apply.
 
+## Final-product gate: AAA realism, no gaps
+
+- **Art acceptance is at player eye level in Godot.** Finished zones need proportionally accurate silhouettes and believable façade, roof, street, storefront and interior detail where sourced. Check close-ups in daylight and low light against matched Harare references; inspect materials, texture sharpness, real thickness and joints, normal/shadow artifacts, and the transition to neighboring streets. Repeated generic cladding, obviously simplified vehicles or trees, blurry signage, and blocky rooms fail. Keep optimization artifacts out of the player’s view; LODs are allowed only if they preserve the look from gameplay distances. No polygon-count substitute for visual review.
+- **Temporary geometry is not a deliverable.** A private planning blockout, document, imported GLB, or passing smoke test may help the team build, but no low-poly-looking placeholders count as part of the finished map. Hand in a coherent, fully reviewed zone, not one hero asset surrounded by unfinished blocks.
+- **100% coverage accounting.** The denominator is every intersecting 200 m cell in the finalized Greater Harare boundary, not the 33 known zone labels. The final report must show total in-scope cells, verified production-ready cells, unresolved cells, and duplicate or unassigned cells. Phase 1 cannot receive final sign-off while any in-scope cell is unassigned, unresolved, or covered only by placeholders. Parks, industrial land, water, outer approach routes and narrow seams are mapped features, not blank space to omit. Where no map is usable, build from the approved references described above; mark the exact feature still unverified if the references don’t resolve it.
+
 ## What a complete zone delivers
 
 - **Coverage:** One compact manifest for every assigned cell with measured/source-backed relief, real road and water/park extents, mapped footprints, usable terrain boundaries, source IDs and version/credit. No rectangular voids, synthetic filler, or hidden unlabeled gaps. If evidence is missing, mark the cell or feature HOLD and state what evidence is missing.
