@@ -293,6 +293,51 @@
       "scope": "building-site placement only; match stable public source IDs with exact evidence, preserve footprints, and stage elevation-ready replacements or holds. No unverified real interiors.",
       "updated_utc": "2026-12-16T07:53:59Z",
       "depends_on": "MAP-29 alignment; integrate in a common candidate without touching main"
+    },
+    "MAP-34": {
+      "status": "CLAIMED",
+      "owner": "entry_east",
+      "branch": "agent/entry_east/MAP-34",
+      "scope": "Three district entrance failures; first verify true site ID, existing fixture, visible approach and documented public threshold. Stage only evidence-backed routes. No speculative or private residences.",
+      "updated_utc": "2026-12-16T08:03:17Z",
+      "depends_on": "MAP-28 parent acceptance; draft PR #30 stays held"
+    },
+    "MAP-35": {
+      "status": "CLAIMED",
+      "owner": "entry_central",
+      "branch": "agent/entry_central/MAP-35",
+      "scope": "Three district entrance failures; distinguish Eastgate Centre/Market, street/garden non-buildings, and real verified visitor thresholds. No security, restricted areas or bypasses.",
+      "updated_utc": "2026-12-16T08:03:17Z",
+      "depends_on": "MAP-28 parent acceptance; draft PR #30 stays held"
+    },
+    "MAP-36": {
+      "status": "CLAIMED",
+      "owner": "entry_west",
+      "branch": "agent/entry_west/MAP-36",
+      "scope": "Two district entrance failures; distinguish the rebuilt market and named mall footprints. Verify useable door under solo/co-op when evidence is sufficient.",
+      "updated_utc": "2026-12-16T08:03:17Z",
+      "depends_on": "MAP-28 parent acceptance; draft PR #30 stays held"
+    },
+    "MAP-37": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Independently rerun complete Godot 4.3 baseline and candidates, maintain a compact stdout/error report, verify no skipped or falsely passing tests. No shared code or suppressing assertions.",
+      "updated_utc": "2026-12-16T08:03:17Z"
+    },
+    "MAP-38": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Pin public DSM/OSM licensing, required notices and provenance recipes for reproducible GitHub distribution. No data upload before root checks.",
+      "updated_utc": "2026-12-16T08:03:17Z"
+    },
+    "MAP-39": {
+      "status": "OPEN",
+      "owner": null,
+      "branch": null,
+      "scope": "Compare official public source coverage against GitHub district extents, record missing spans and map source IDs without publishing positions of sensitive or private entrances. No overlapping runtime or site geometry edits.",
+      "updated_utc": "2026-12-16T08:03:17Z"
     }
   },
   "runtime_audit": {

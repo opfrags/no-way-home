@@ -63,6 +63,22 @@ One common map, independently authored branches. Toji integrates and tests befor
 
 ---
 
+### Eight entrance checks (MAP-28 work split)
+
+- [/] `MAP-34` CLAIMED by entry_east on branch agent/entry_east/MAP-34 (2026-12-16T08:03:17Z) — **Highlands Park, Ridgeway and Borrowdale public entrances.** Three district entrance failures; first verify true site ID, existing fixture, visible approach and documented public threshold. Stage only evidence-backed routes. No speculative or private residences.
+- [/] `MAP-35` CLAIMED by entry_central on branch agent/entry_central/MAP-35 (2026-12-16T08:03:17Z) — **Central Core, First Street and Eastgate public entrances.** Three district entrance failures; distinguish Eastgate Centre/Market, street/garden non-buildings, and real verified visitor thresholds. No security, restricted areas or bypasses.
+- [/] `MAP-36` CLAIMED by entry_west on branch agent/entry_west/MAP-36 (2026-12-16T08:03:17Z) — **Westgate and Mbare public entrances.** Two district entrance failures; distinguish the rebuilt market and named mall footprints. Verify useable door under solo/co-op when evidence is sufficient.
+
+### Open lanes for outside contributors
+
+- [ ] `MAP-37` OPEN — **External contributors: cold Godot smoke validation.** Independently rerun complete Godot 4.3 baseline and candidates, maintain a compact stdout/error report, verify no skipped or falsely passing tests. No shared code or suppressing assertions.
+- [ ] `MAP-38` OPEN — **External contributors: terrain attribution and redistribution review.** Pin public DSM/OSM licensing, required notices and provenance recipes for reproducible GitHub distribution. No data upload before root checks.
+- [ ] `MAP-39` OPEN — **External contributors: independent real-Harare coverage audit.** Compare official public source coverage against GitHub district extents, record missing spans and map source IDs without publishing positions of sensitive or private entrances. No overlapping runtime or site geometry edits.
+
+Claim one OPEN lane in this board and the lock file before pushing. Use a branch named `agent/<agent>/<task-id>`. Never claim the integration or entrance lanes above in parallel, or merge into main yourself. Include a pinned source, exact test result and unresolved evidence in the handoff.
+
+---
+
 ## PHASE 2 (LOCKED — WAIT FOR PHASE 1 VERIFICATION AND OWNER SIGN-OFF)
 - [ ] `SYS-01` **Player Movement, Camera & Character Switching** (solo + 2-player co-op: Munashe/Jeremy & Tariro)
 - [ ] `SYS-02` **Zimbabwe Vehicle Fleet** (`assets/vehicles/` — user-approved `.glb` cars + enter/exit car logic)

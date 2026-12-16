@@ -68,3 +68,6 @@ Owner directed alignment before integration. Claimed MAP-29 and checkpointed MAP
 
 ## Three-agent integration handoff
 Owner requested three parallel lanes on a common real-scale map. Claimed MAP-31 terrain, MAP-32 roads, and MAP-33 building registration; Toji owns integration. Baseline alignment checkpoint `1d725fe`; PR #30 stays in draft pending all eight entrance checks. No runtime data or assets changed in this board update.
+
+## Six-worker map team and contributor lanes
+Owner requested maximum useful parallel support. Split the eight entrance failures into east/Central/west Map-34–36 responsibilities; Map-31–33 continue the same terrain-road-building integration. Created three independent open external lanes: reproducible QA, terrain notice/provenance review, and coverage audit. Keep terrain and existing game lawfully staged; PR #30 stays draft until all eight entries pass.
