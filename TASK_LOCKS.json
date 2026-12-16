@@ -347,16 +347,17 @@
       "note": "Independent real-Harare coverage audit comparing official public OSM/district extents against all 20 GitHub district JSONs; no sensitive/private entrance coordinates or runtime edits."
     },
     "MAP-40": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "toji",
+      "branch": "agent/toji/MAP-40",
       "scope": "Audit the entire Greater Harare envelope against authoritative municipal/metro references, including all named gaps and fringe connectors. Pin source/date and rasterize a 200 m inclusion grid at the existing Harare origin. Assign every intersecting cell exactly one owner, including parks, water, industrial land and gaps with no named suburb. Record edge polygons and unresolved boundary discrepancies; leave no in-scope unassigned or silently excluded cell.",
-      "updated_utc": "2026-12-16T09:16:00Z",
+      "updated_utc": "2026-12-16T09:20:12Z",
       "title": "Freeze the whole-map boundary and publish the cell ownership ledger",
       "depends_on": [
         "MAP-39"
       ],
-      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md"
+      "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
+      "note": "Owner-assigned first build wave. Keep local authoring in an isolated zone worktree; do not edit shared files or publish production placement before cell ownership is approved."
     },
     "MAP-41": {
       "status": "OPEN",
@@ -413,11 +414,11 @@
       "zone_slug": "borrowdale"
     },
     "MAP-45": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "map_buildings",
+      "branch": "agent/map_buildings/MAP-45",
       "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Central Core/Frontages/Eastgate, Mbare and Eastlea. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
+      "updated_utc": "2026-12-16T09:20:12Z",
       "title": "Build Central Harare CBD Core",
       "depends_on": [
         "MAP-40",
@@ -425,7 +426,8 @@
         "MAP-43"
       ],
       "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "cbd_core"
+      "zone_slug": "cbd_core",
+      "note": "Owner-assigned first build wave. Keep local authoring in an isolated zone worktree; do not edit shared files or publish production placement before cell ownership is approved."
     },
     "MAP-46": {
       "status": "OPEN",
@@ -458,11 +460,11 @@
       "zone_slug": "eastgate_fourth"
     },
     "MAP-48": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "entry_east",
+      "branch": "agent/entry_east/MAP-48",
       "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Ridgeway, Eastlea and Chisipite. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
+      "updated_utc": "2026-12-16T09:20:12Z",
       "title": "Build Highlands Park",
       "depends_on": [
         "MAP-40",
@@ -470,14 +472,15 @@
         "MAP-43"
       ],
       "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "highlands_park"
+      "zone_slug": "highlands_park",
+      "note": "Owner-assigned first build wave. Keep local authoring in an isolated zone worktree; do not edit shared files or publish production placement before cell ownership is approved."
     },
     "MAP-49": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "entry_central",
+      "branch": "agent/entry_central/MAP-49",
       "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with CBD, Southerton and Sunningdale. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
+      "updated_utc": "2026-12-16T09:20:12Z",
       "title": "Build Mbare / Musika",
       "depends_on": [
         "MAP-40",
@@ -485,7 +488,8 @@
         "MAP-43"
       ],
       "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "mbare"
+      "zone_slug": "mbare",
+      "note": "Owner-assigned first build wave. Keep local authoring in an isolated zone worktree; do not edit shared files or publish production placement before cell ownership is approved."
     },
     "MAP-50": {
       "status": "OPEN",
@@ -503,11 +507,11 @@
       "zone_slug": "ridgeway"
     },
     "MAP-51": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "entry_west",
+      "branch": "agent/entry_west/MAP-51",
       "scope": "Verify and expand the incomplete OSM extract. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Bluff Hill, Mount Hampden and Mabelreign. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
+      "updated_utc": "2026-12-16T09:20:12Z",
       "title": "Build Westgate",
       "depends_on": [
         "MAP-40",
@@ -515,7 +519,8 @@
         "MAP-43"
       ],
       "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "westgate"
+      "zone_slug": "westgate",
+      "note": "Owner-assigned first build wave. Keep local authoring in an isolated zone worktree; do not edit shared files or publish production placement before cell ownership is approved."
     },
     "MAP-52": {
       "status": "OPEN",
@@ -638,11 +643,11 @@
       "zone_slug": "highfield_glen_norah"
     },
     "MAP-60": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "map_roads",
+      "branch": "agent/map_roads/MAP-60",
       "scope": "Replace the synthetic stub completely. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Mufakose, Warren Park and Westgate. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
+      "updated_utc": "2026-12-16T09:20:12Z",
       "title": "Build Kuwadzana / Dzivarasekwa / Marimba",
       "depends_on": [
         "MAP-40",
@@ -650,7 +655,8 @@
         "MAP-43"
       ],
       "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "kuwadzana_dzivarasekwa"
+      "zone_slug": "kuwadzana_dzivarasekwa",
+      "note": "Owner-assigned first build wave. Keep local authoring in an isolated zone worktree; do not edit shared files or publish production placement before cell ownership is approved."
     },
     "MAP-61": {
       "status": "OPEN",
@@ -848,11 +854,11 @@
       "zone_slug": "mufakose"
     },
     "MAP-74": {
-      "status": "OPEN",
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "owner": "map_terrain",
+      "branch": "agent/map_terrain/MAP-74",
       "scope": "Create new source-backed district coverage. Zone-owned terrain, roads, buildings, public landmarks, material/lighting polish and playable approaches. Coordinate seams with Westgate, Mabelreign and Mount Hampden corridor. Explicitly account for every assigned cell; no shared runtime edits. Keep past entrance claims with MAP-28.",
-      "updated_utc": "2026-12-16T09:16:00Z",
+      "updated_utc": "2026-12-16T09:20:12Z",
       "title": "Build Bluff Hill",
       "depends_on": [
         "MAP-40",
@@ -860,7 +866,8 @@
         "MAP-43"
       ],
       "handoff": "docs/HARARE_WHOLE_MAP_BUILD_BOARD.md",
-      "zone_slug": "bluff_hill"
+      "zone_slug": "bluff_hill",
+      "note": "Owner-assigned first build wave. Keep local authoring in an isolated zone worktree; do not edit shared files or publish production placement before cell ownership is approved."
     },
     "MAP-75": {
       "status": "OPEN",

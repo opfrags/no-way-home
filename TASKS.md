@@ -83,18 +83,18 @@ Claim one OPEN lane in this board and the lock file before pushing. Use a branch
 
 [Open the detailed whole-map board](docs/HARARE_WHOLE_MAP_BUILD_BOARD.md). Assignments cover the 22 existing district files (including 14 synthetic stubs), the 11 newly tracked gaps, and the foundation and citywide tests. These are **new build/verification tasks**, not approved final zones.
 
-- [ ] `MAP-40` Freeze the whole-map boundary and publish cell ownership.
+- [/] `MAP-40` **toji claimed** (`agent/toji/MAP-40`) — Freeze the whole-map boundary and publish cell ownership.
 - [ ] `MAP-41` Build the source-based terrain, road and footprint intake.
 - [ ] `MAP-42` Stitch and verify the city stream and shared boundaries.
 - [ ] `MAP-43` Define zone-wide art and public building acceptance.
 - [ ] `MAP-44` Build **Borrowdale / Sam Levy’s Village**. Existing OSM extract; partial, unchecked.
-- [ ] `MAP-45` Build **Central Harare CBD Core**. Existing OSM extract; partial, unchecked.
+- [/] `MAP-45` **map_buildings claimed** (`agent/map_buildings/MAP-45`) — Build **Central Harare CBD Core**. Existing OSM extract; partial, unchecked.
 - [ ] `MAP-46` Build **Central Harare / First Street Frontages**. Existing OSM extract; partial, unchecked.
 - [ ] `MAP-47` Build **Eastgate / Fourth Street**. Existing OSM extract; partial, unchecked.
-- [ ] `MAP-48` Build **Highlands Park**. Existing OSM extract; partial, unchecked.
-- [ ] `MAP-49` Build **Mbare / Musika**. Existing OSM extract; partial, unchecked.
+- [/] `MAP-48` **entry_east claimed** (`agent/entry_east/MAP-48`) — Build **Highlands Park**. Existing OSM extract; partial, unchecked.
+- [/] `MAP-49` **entry_central claimed** (`agent/entry_central/MAP-49`) — Build **Mbare / Musika**. Existing OSM extract; partial, unchecked.
 - [ ] `MAP-50` Build **Ridgeway**. Existing OSM extract; partial, unchecked.
-- [ ] `MAP-51` Build **Westgate**. Existing OSM extract; partial, unchecked.
+- [/] `MAP-51` **entry_west claimed** (`agent/entry_west/MAP-51`) — Build **Westgate**. Existing OSM extract; partial, unchecked.
 - [ ] `MAP-52` Build **Avondale / Mount Pleasant / Alexandra Park**. Replace synthetic stub entirely.
 - [ ] `MAP-53` Build **Belvedere / Warren Park / Westlea**. Replace synthetic stub entirely.
 - [ ] `MAP-54` Build **Budiriro / Glen View**. Replace synthetic stub entirely.
@@ -103,7 +103,7 @@ Claim one OPEN lane in this board and the lock file before pushing. Use a branch
 - [ ] `MAP-57` Build **Greendale / Msasa**. Replace synthetic stub entirely.
 - [ ] `MAP-58` Build **Hatfield / Cranborne / Braeside**. Replace synthetic stub entirely.
 - [ ] `MAP-59` Build **Highfield / Glen Norah**. Replace synthetic stub entirely.
-- [ ] `MAP-60` Build **Kuwadzana / Dzivarasekwa / Marimba**. Replace synthetic stub entirely.
+- [/] `MAP-60` **map_roads claimed** (`agent/map_roads/MAP-60`) — Build **Kuwadzana / Dzivarasekwa / Marimba**. Replace synthetic stub entirely.
 - [ ] `MAP-61` Build **Mabelreign / Marlborough / Emerald Hill**. Replace synthetic stub entirely.
 - [ ] `MAP-62` Build **Mabvuku / Tafara / Epworth**. Replace synthetic stub entirely.
 - [ ] `MAP-63` Build **Southerton / Workington / Lochinvar**. Replace synthetic stub entirely.
@@ -117,7 +117,7 @@ Claim one OPEN lane in this board and the lock file before pushing. Use a branch
 - [ ] `MAP-71` Build **Rugare**. Add missing district/corridor.
 - [ ] `MAP-72` Build **Kambuzuma**. Add missing district/corridor.
 - [ ] `MAP-73` Build **Mufakose**. Add missing district/corridor.
-- [ ] `MAP-74` Build **Bluff Hill**. Add missing district/corridor.
+- [/] `MAP-74` **map_terrain claimed** (`agent/map_terrain/MAP-74`) — Build **Bluff Hill**. Add missing district/corridor.
 - [ ] `MAP-75` Build **Gunhill**. Add missing district/corridor.
 - [ ] `MAP-76` Build **Mount Hampden**. Add missing district/corridor.
 - [ ] `MAP-77` Verify the complete assembled map and seek Phase 1 sign-off.
