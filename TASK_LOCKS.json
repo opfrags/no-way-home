@@ -278,9 +278,17 @@
       "failures": 63
     },
     "candidate_district": {
-      "checks": 163,
-      "failures": 8
+      "checks": 539,
+      "passed": 530,
+      "failures": 9,
+      "gdscript_exceptions": 0
     },
-    "candidate": "https://github.com/opfrags/no-way-home/pull/30"
+    "candidate": "https://github.com/opfrags/no-way-home/pull/30",
+    "incomplete_prior_candidate": {
+      "checks": 163,
+      "reported_failures": 8,
+      "aborted_entrance_checks": 15
+    },
+    "candidate_commit": "fb05766bb05fad1b66d448a4365356b45d33ed1c"
   }
 }

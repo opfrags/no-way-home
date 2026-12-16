@@ -52,3 +52,5 @@ Every agent must append a short entry here after each commit so the next agent c
 - Claimed `MAP-27` (runtime) and opened separate `MAP-28`–`MAP-30` entrance, terrain and art lanes. The diagnostic candidate is draft [#30](https://github.com/opfrags/no-way-home/pull/30). No previous lock was reassigned.
 - Changed only `TASKS.md`, `TASK_LOCKS.json`, and this handoff. No deletions, asset uploads, or runtime changes on `main`.
 - Verification: Godot 4.3 core 38/38. Current main: 63/135 district checks failed. Draft: eight of 163 failed. Next test movement, street-to-room traversal, exterior data alignment, and provenance before replacing anything.
+
+- Follow-up: fixed the smoke test's stale InteriorZone API on the draft branch without weakening assertions. The complete run is 530/539 (nine failures) and no GDScript exceptions, replacing the incomplete eight-failure figure. No source or data changed on `main`.
