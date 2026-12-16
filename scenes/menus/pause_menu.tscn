@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/menus/pause_menu.gd" id="1_pause"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+visible = false
+process_mode = 3
+script = ExtResource("1_pause")
+
+[node name="Panel" type="PanelContainer" parent="."]
+offset_left = 420.0
+offset_top = 180.0
+offset_right = 860.0
+offset_bottom = 520.0
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+
+[node name="Title" type="Label" parent="Panel/VBox"]
+text = "NO WAY HOME — PAUSED"

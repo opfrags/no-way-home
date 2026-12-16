@@ -1,0 +1,48 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/harare_soundscape_manager.gd" id="1_soundscape"]
+[ext_resource type="Script" path="res://scripts/audio/car_radio_system.gd" id="2_radio"]
+
+[node name="HarareAudioRig" type="Node"]
+
+[node name="HarareSoundscapeManager" type="Node" parent="."]
+script = ExtResource("1_soundscape")
+
+[node name="AmbientBuses" type="Node" parent="HarareSoundscapeManager"]
+
+[node name="CBDTrafficPlayer" type="AudioStreamPlayer" parent="HarareSoundscapeManager/AmbientBuses"]
+volume_db = -80.0
+bus = &"Ambient"
+
+[node name="MbareMarketPlayer" type="AudioStreamPlayer" parent="HarareSoundscapeManager/AmbientBuses"]
+volume_db = -80.0
+bus = &"Ambient"
+
+[node name="BorrowdaleSuburbPlayer" type="AudioStreamPlayer" parent="HarareSoundscapeManager/AmbientBuses"]
+volume_db = -80.0
+bus = &"Ambient"
+
+[node name="NightCricketsPlayer" type="AudioStreamPlayer" parent="HarareSoundscapeManager/AmbientBuses"]
+volume_db = -80.0
+bus = &"Ambient"
+
+[node name="ZRPSirenPlayer" type="AudioStreamPlayer" parent="HarareSoundscapeManager/AmbientBuses"]
+volume_db = -80.0
+bus = &"SFX"
+
+[node name="CarRadioSystem" type="Node" parent="."]
+script = ExtResource("2_radio")
+
+[node name="RadioBuses" type="Node" parent="CarRadioSystem"]
+
+[node name="RadioMusicPlayer" type="AudioStreamPlayer" parent="CarRadioSystem/RadioBuses"]
+volume_db = -80.0
+bus = &"Radio"
+
+[node name="NewsBulletinPlayer" type="AudioStreamPlayer" parent="CarRadioSystem/RadioBuses"]
+volume_db = -2.0
+bus = &"Radio"
+
+[node name="RadioStaticPlayer" type="AudioStreamPlayer" parent="CarRadioSystem/RadioBuses"]
+volume_db = -12.0
+bus = &"Radio"

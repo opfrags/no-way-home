@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/harare_vehicle.gd" id="1_veh"]
+[ext_resource type="PackedScene" path="res://assets/blender/vehicles/zrp_patrol_van.glb" id="2_mesh"]
+
+[sub_resource type="BoxShape3D" id="chassis_col"]
+size = Vector3(1.9, 1.5, 4.6)
+
+[node name="ZrpPatrolVan" type="VehicleBody3D"]
+script = ExtResource("1_veh")
+vehicle_display_name = "ZRP Patrol Van"
+top_speed_kmh = 130.0
+
+[node name="ChassisCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("chassis_col")
+
+[node name="VisualMesh" parent="." instance=ExtResource("2_mesh")]
