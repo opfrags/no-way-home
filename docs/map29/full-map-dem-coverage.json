@@ -1,0 +1,366 @@
+{
+  "extent": [
+    30.81974004750877,
+    -18.0203547220967,
+    31.240362848570626,
+    -17.649600090375056
+  ],
+  "datum": "EGM2008",
+  "grid_spacing_m": 32,
+  "source_product": "Copernicus GLO-30 (local resampled DSM study)",
+  "interpretation": "Ordinal roof/street row sample coverage only. No grade, surveyed road, measured terrain resolution improvement, physics, or place completeness implied. Duplicate map vertices counted separately as input coverage.",
+  "datasets": {
+    "avondale_mount_pleasant.json": {
+      "roads": {
+        "total": 27,
+        "inside_dem": 27,
+        "outside_dem": 0,
+        "min_m": 1476.9884,
+        "max_m": 1523.14
+      },
+      "buildings": {
+        "total": 28,
+        "inside_dem": 28,
+        "outside_dem": 0,
+        "min_m": 1477.6952,
+        "max_m": 1510.8251
+      }
+    },
+    "belvedere_warren_park.json": {
+      "roads": {
+        "total": 27,
+        "inside_dem": 27,
+        "outside_dem": 0,
+        "min_m": 1438.0275,
+        "max_m": 1487.15
+      },
+      "buildings": {
+        "total": 24,
+        "inside_dem": 24,
+        "outside_dem": 0,
+        "min_m": 1438.6322,
+        "max_m": 1483.22
+      }
+    },
+    "borrowdale.json": {
+      "roads": {
+        "total": 1271,
+        "inside_dem": 1271,
+        "outside_dem": 0,
+        "min_m": 1484.0716,
+        "max_m": 1575.7136
+      },
+      "buildings": {
+        "total": 879,
+        "inside_dem": 879,
+        "outside_dem": 0,
+        "min_m": 1530.8227,
+        "max_m": 1539.762
+      }
+    },
+    "budiriro_glen_view.json": {
+      "roads": {
+        "total": 25,
+        "inside_dem": 25,
+        "outside_dem": 0,
+        "min_m": 1403.6714,
+        "max_m": 1440.8816
+      },
+      "buildings": {
+        "total": 24,
+        "inside_dem": 24,
+        "outside_dem": 0,
+        "min_m": 1410.9001,
+        "max_m": 1422.7926
+      }
+    },
+    "cbd_core.json": {
+      "roads": {
+        "total": 1926,
+        "inside_dem": 1926,
+        "outside_dem": 0,
+        "min_m": 1463.7592,
+        "max_m": 1502.6829
+      },
+      "buildings": {
+        "total": 7926,
+        "inside_dem": 7926,
+        "outside_dem": 0,
+        "min_m": 1467.5225,
+        "max_m": 1492.4865
+      }
+    },
+    "cbd_frontages.json": {
+      "roads": {
+        "total": 1344,
+        "inside_dem": 1344,
+        "outside_dem": 0,
+        "min_m": 1469.9257,
+        "max_m": 1506.8986
+      },
+      "buildings": {
+        "total": 6809,
+        "inside_dem": 6809,
+        "outside_dem": 0,
+        "min_m": 1477.4181,
+        "max_m": 1504.1837
+      }
+    },
+    "chisipite_glen_lorne.json": {
+      "roads": {
+        "total": 27,
+        "inside_dem": 27,
+        "outside_dem": 0,
+        "min_m": 1475.3989,
+        "max_m": 1561.3507
+      },
+      "buildings": {
+        "total": 24,
+        "inside_dem": 24,
+        "outside_dem": 0,
+        "min_m": 1478.8378,
+        "max_m": 1525.8012
+      }
+    },
+    "eastgate_fourth.json": {
+      "roads": {
+        "total": 771,
+        "inside_dem": 771,
+        "outside_dem": 0,
+        "min_m": 1469.7106,
+        "max_m": 1502.6829
+      },
+      "buildings": {
+        "total": 2768,
+        "inside_dem": 2768,
+        "outside_dem": 0,
+        "min_m": 1475.3483,
+        "max_m": 1490.2548
+      }
+    },
+    "eastlea_milton_park.json": {
+      "roads": {
+        "total": 32,
+        "inside_dem": 32,
+        "outside_dem": 0,
+        "min_m": 1470.9254,
+        "max_m": 1530.6864
+      },
+      "buildings": {
+        "total": 24,
+        "inside_dem": 24,
+        "outside_dem": 0,
+        "min_m": 1471.1862,
+        "max_m": 1507.3793
+      }
+    },
+    "greendale_msasa.json": {
+      "roads": {
+        "total": 24,
+        "inside_dem": 24,
+        "outside_dem": 0,
+        "min_m": 1493.1189,
+        "max_m": 1560.5478
+      },
+      "buildings": {
+        "total": 24,
+        "inside_dem": 24,
+        "outside_dem": 0,
+        "min_m": 1509.5875,
+        "max_m": 1561.6507
+      }
+    },
+    "hatfield_cranborne.json": {
+      "roads": {
+        "total": 24,
+        "inside_dem": 24,
+        "outside_dem": 0,
+        "min_m": 1465.4422,
+        "max_m": 1523.3173
+      },
+      "buildings": {
+        "total": 24,
+        "inside_dem": 24,
+        "outside_dem": 0,
+        "min_m": 1471.8933,
+        "max_m": 1505.6754
+      }
+    },
+    "highfield_glen_norah.json": {
+      "roads": {
+        "total": 29,
+        "inside_dem": 29,
+        "outside_dem": 0,
+        "min_m": 1413.5952,
+        "max_m": 1453.7825
+      },
+      "buildings": {
+        "total": 24,
+        "inside_dem": 24,
+        "outside_dem": 0,
+        "min_m": 1406.039,
+        "max_m": 1433.7456
+      }
+    },
+    "highlands_park.json": {
+      "roads": {
+        "total": 1794,
+        "inside_dem": 1794,
+        "outside_dem": 0,
+        "min_m": 1487.1712,
+        "max_m": 1580.8753
+      },
+      "buildings": {
+        "total": 3095,
+        "inside_dem": 3095,
+        "outside_dem": 0,
+        "min_m": 1506.6812,
+        "max_m": 1571.2516
+      }
+    },
+    "kuwadzana_dzivarasekwa.json": {
+      "roads": {
+        "total": 32,
+        "inside_dem": 32,
+        "outside_dem": 0,
+        "min_m": 1415.7263,
+        "max_m": 1480.1139
+      },
+      "buildings": {
+        "total": 24,
+        "inside_dem": 24,
+        "outside_dem": 0,
+        "min_m": 1420.3721,
+        "max_m": 1488.6341
+      }
+    },
+    "mabelreign_marlborough.json": {
+      "roads": {
+        "total": 34,
+        "inside_dem": 34,
+        "outside_dem": 0,
+        "min_m": 1468.7493,
+        "max_m": 1523.522
+      },
+      "buildings": {
+        "total": 24,
+        "inside_dem": 24,
+        "outside_dem": 0,
+        "min_m": 1479.5779,
+        "max_m": 1499.9841
+      }
+    },
+    "mabvuku_tafara_epworth.json": {
+      "roads": {
+        "total": 34,
+        "inside_dem": 34,
+        "outside_dem": 0,
+        "min_m": 1486.6666,
+        "max_m": 1573.7064
+      },
+      "buildings": {
+        "total": 24,
+        "inside_dem": 24,
+        "outside_dem": 0,
+        "min_m": 1502.5821,
+        "max_m": 1565.185
+      }
+    },
+    "mbare.json": {
+      "roads": {
+        "total": 1773,
+        "inside_dem": 1773,
+        "outside_dem": 0,
+        "min_m": 1445.1683,
+        "max_m": 1474.5292
+      },
+      "buildings": {
+        "total": 19658,
+        "inside_dem": 19658,
+        "outside_dem": 0,
+        "min_m": 1447.6044,
+        "max_m": 1471.4685
+      }
+    },
+    "ridgeway.json": {
+      "roads": {
+        "total": 414,
+        "inside_dem": 414,
+        "outside_dem": 0,
+        "min_m": 1490.0153,
+        "max_m": 1581.6516
+      },
+      "buildings": {
+        "total": 622,
+        "inside_dem": 622,
+        "outside_dem": 0,
+        "min_m": 1522.1573,
+        "max_m": 1536.2943
+      }
+    },
+    "southerton_workington.json": {
+      "roads": {
+        "total": 33,
+        "inside_dem": 33,
+        "outside_dem": 0,
+        "min_m": 1430.6383,
+        "max_m": 1511.1435
+      },
+      "buildings": {
+        "total": 24,
+        "inside_dem": 24,
+        "outside_dem": 0,
+        "min_m": 1440.0769,
+        "max_m": 1468.8686
+      }
+    },
+    "vainona_pomona.json": {
+      "roads": {
+        "total": 32,
+        "inside_dem": 32,
+        "outside_dem": 0,
+        "min_m": 1485.5083,
+        "max_m": 1533.1613
+      },
+      "buildings": {
+        "total": 24,
+        "inside_dem": 24,
+        "outside_dem": 0,
+        "min_m": 1491.9569,
+        "max_m": 1534.0594
+      }
+    },
+    "waterfalls_airport_road.json": {
+      "roads": {
+        "total": 23,
+        "inside_dem": 23,
+        "outside_dem": 0,
+        "min_m": 1447.9109,
+        "max_m": 1498.9101
+      },
+      "buildings": {
+        "total": 24,
+        "inside_dem": 24,
+        "outside_dem": 0,
+        "min_m": 1448.2945,
+        "max_m": 1492.3789
+      }
+    },
+    "westgate.json": {
+      "roads": {
+        "total": 2193,
+        "inside_dem": 2193,
+        "outside_dem": 0,
+        "min_m": 1444.1872,
+        "max_m": 1502.3503
+      },
+      "buildings": {
+        "total": 4523,
+        "inside_dem": 4523,
+        "outside_dem": 0,
+        "min_m": 1466.5558,
+        "max_m": 1499.9308
+      }
+    }
+  }
+}
