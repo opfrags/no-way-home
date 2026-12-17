@@ -1,6 +1,6 @@
 {
   "schema_version": "v5_full_city_harare_taskboard",
-  "updated_at": "2026-12-16T21:50:00Z",
+  "updated_at": "2026-12-17T21:27:00Z",
   "policy": {
     "active_phase": "V5_FULL_CITY_HARARE_AND_GAMEPLAY",
     "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT_4_3_OPENGL3",
@@ -10,7 +10,14 @@
     "pbr_texture_root": "assets/textures/pbr_cc0/",
     "animation_driver": "V5AnimationDriver",
     "hdri_lighting": "harare_highveld_sky_1k.hdr (ACES Filmic)",
-    "forbid_private_content_and_rokoko_tres": true
+    "forbid_private_content_and_rokoko_tres": true,
+    "strict_claim_before_work": true,
+    "priority_order": [
+      "1. V11 Active Realism Sprint (V11-01..V11-10 \u2014 CLAIMED, HANDS OFF)",
+      "2. City-Wide Building Lookalikes & Walkable Interiors from Real Harare References (BLDG-01..BLDG-08 + ZONE-00D..ZONE-22)",
+      "3. Characters & Non-Robotic Animations (CHAR-01..CHAR-04)",
+      "4. Core Gameplay & Missions (GAME-01..GAME-04)"
+    ]
   },
   "non_negotiables": [
     "True Harare Lookalike (Reference-First): Fetch real photos/Google Street View/reference images of every landmark and street before building; compare Godot 4.3 OpenGL3 renders side-by-side against references before submitting.",
@@ -21,6 +28,277 @@
     "Strict Public/Private Boundary: Never commit private_content/ or Rokoko .tres clips to public GitHub."
   ],
   "tasks": {
+    "V11-01": {
+      "status": "CLAIMED",
+      "ready_to_claim": false,
+      "owner": "gemini-v11-protagonist",
+      "branch": "agent/gemini-v11-protagonist/V11-01",
+      "priority": "P0_ACTIVE_SPRINT",
+      "title": "Protagonist V5 Fitted Streetwear Jersey Fix (Zero Shoulder Bunching)",
+      "scope": "assets/characters/protagonist_streetwear.glb",
+      "locked_files": [
+        "assets/characters/protagonist_streetwear.glb"
+      ],
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
+    "V11-02": {
+      "status": "CLAIMED",
+      "ready_to_claim": false,
+      "owner": "gemini-v11-animator",
+      "branch": "agent/gemini-v11-animator/V11-02",
+      "priority": "P0_ACTIVE_SPRINT",
+      "title": "Biomechanical Non-Robotic Walk Cycle & Zero-Gliding Stride Sync",
+      "scope": "scripts/v5/v5_arp_character_animator.gd",
+      "locked_files": [
+        "scripts/v5/v5_arp_character_animator.gd"
+      ],
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
+    "V11-03": {
+      "status": "CLAIMED",
+      "ready_to_claim": false,
+      "owner": "gemini-v11-crowd",
+      "branch": "agent/gemini-v11-crowd/V11-03",
+      "priority": "P0_ACTIVE_SPRINT",
+      "title": "Harare Crowd Realism, Grounded Contact Shadows & Authentic Citizen Shader",
+      "scope": "scripts/v5/v5_npc_crowd_manager.gd, assets/shaders/npc_variant_pbr.gdshader",
+      "locked_files": [
+        "scripts/v5/v5_npc_crowd_manager.gd",
+        "assets/shaders/npc_variant_pbr.gdshader"
+      ],
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
+    "V11-04": {
+      "status": "CLAIMED",
+      "ready_to_claim": false,
+      "owner": "gemini-v11-joina-interior",
+      "branch": "agent/gemini-v11-joina-interior/V11-04",
+      "priority": "P0_ACTIVE_SPRINT",
+      "title": "Real Joina City Harare Interior Atrium & Escalator Core Lookalike",
+      "scope": "assets/joina_city/joina_city_ground_arcade.glb, assets/joina_city/joina_city_vertical_core.glb",
+      "locked_files": [
+        "assets/joina_city/joina_city_ground_arcade.glb",
+        "assets/joina_city/joina_city_vertical_core.glb"
+      ],
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
+    "V11-05": {
+      "status": "CLAIMED",
+      "ready_to_claim": false,
+      "owner": "gemini-v11-joina-exterior",
+      "branch": "agent/gemini-v11-joina-exterior/V11-05",
+      "priority": "P0_ACTIVE_SPRINT",
+      "title": "Real Joina City Harare Exterior Tower, Halo Crown & Glass Entrances Lookalike",
+      "scope": "assets/joina_city/joina_city_exterior_shell.glb",
+      "locked_files": [
+        "assets/joina_city/joina_city_exterior_shell.glb"
+      ],
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
+    "V11-06": {
+      "status": "CLAIMED",
+      "ready_to_claim": false,
+      "owner": "gemini-v11-streetscape",
+      "branch": "agent/gemini-v11-streetscape/V11-06",
+      "priority": "P0_ACTIVE_SPRINT",
+      "title": "Julius Nyerere Way & Jason Moyo Ave Real Harare Streetscape (Royal Palms, Pavers, Benches)",
+      "scope": "assets/joina_city/joina_city_block_roads.glb, assets/joina_city/joina_city_footbridge.glb",
+      "locked_files": [
+        "assets/joina_city/joina_city_block_roads.glb",
+        "assets/joina_city/joina_city_footbridge.glb"
+      ],
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
+    "V11-07": {
+      "status": "CLAIMED",
+      "ready_to_claim": false,
+      "owner": "gemini-v11-cbd-buildings",
+      "branch": "agent/gemini-v11-cbd-buildings/V11-07",
+      "priority": "P0_ACTIVE_SPRINT",
+      "title": "Surrounding Harare CBD Buildings Lookalikes (Post Office, Jason Moyo Arcade, Julius Nyerere Colonnade, Old Mutual)",
+      "scope": "assets/landmarks/harare_main_post_office.glb, assets/landmarks/jason_moyo_verandah_arcade.glb, assets/landmarks/julius_nyerere_commercial_block.glb, assets/landmarks/old_mutual_centre.glb",
+      "locked_files": [
+        "assets/landmarks/harare_main_post_office.glb",
+        "assets/landmarks/jason_moyo_verandah_arcade.glb",
+        "assets/landmarks/julius_nyerere_commercial_block.glb",
+        "assets/landmarks/old_mutual_centre.glb"
+      ],
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
+    "V11-08": {
+      "status": "CLAIMED",
+      "ready_to_claim": false,
+      "owner": "gemini-v11-lighting",
+      "branch": "agent/gemini-v11-lighting/V11-08",
+      "priority": "P0_ACTIVE_SPRINT",
+      "title": "Harare Highveld Atmosphere, Balanced ACES Exposure & Anti-Overexposure Lighting",
+      "scope": "scripts/v5/v5_harare_lighting.gd, scripts/v5/v5_day_night_cycle.gd",
+      "locked_files": [
+        "scripts/v5/v5_harare_lighting.gd",
+        "scripts/v5/v5_day_night_cycle.gd"
+      ],
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
+    "V11-09": {
+      "status": "CLAIMED",
+      "ready_to_claim": false,
+      "owner": "gemini-v11-econet",
+      "branch": "agent/gemini-v11-econet/V11-09",
+      "priority": "P0_ACTIVE_SPRINT",
+      "title": "Joina City Econet Tech Shop Interior Realism & Warm Shopfront Lighting",
+      "scope": "assets/joina_city/joina_econet_tech_shop.glb, scripts/v5/v5_joina_econet_shop.gd",
+      "locked_files": [
+        "assets/joina_city/joina_econet_tech_shop.glb",
+        "scripts/v5/v5_joina_econet_shop.gd"
+      ],
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
+    "V11-10": {
+      "status": "CLAIMED",
+      "ready_to_claim": false,
+      "owner": "gemini-v11-cutscene",
+      "branch": "agent/gemini-v11-cutscene/V11-10",
+      "priority": "P0_ACTIVE_SPRINT",
+      "title": "V11 Mission 1 Cutscene & In-Game Showcase Renderer Upgrade",
+      "scope": "tools/render_mission1_cutscene_lite.gd, scripts/v5/v5_mission1_cutscene.gd",
+      "locked_files": [
+        "tools/render_mission1_cutscene_lite.gd",
+        "scripts/v5/v5_mission1_cutscene.gd"
+      ],
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
+    "BLDG-01": {
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "owner": null,
+      "branch": null,
+      "priority": "P1_BUILDINGS_AND_INTERIORS",
+      "title": "Eastgate Centre Biomimetic Facade & Walkable Glass Atrium Interior Lookalike",
+      "scope": "assets/landmarks/eastgate_centre/, scenes/zones/central_harare/eastgate_fourth_st/",
+      "reference_requirements": "Real photos of Eastgate Centre Harare (terracotta concrete chimneys, deep-set stone/brick bays, central glass-roofed pedestrian atrium, steel walkways, ground retail).",
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
+    "BLDG-02": {
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "owner": null,
+      "branch": null,
+      "priority": "P1_BUILDINGS_AND_INTERIORS",
+      "title": "Reserve Bank of Zimbabwe (RBZ) Tower & Samora Machel Public Plaza Lookalike",
+      "scope": "assets/landmarks/rbz_tower/, scenes/zones/central_harare/cbd_core/",
+      "reference_requirements": "Real photos of RBZ Tower on Samora Machel Ave (stepped tapered granite/reflective-glass monolith, public entrance plaza, flags, colonnade).",
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
+    "BLDG-03": {
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "owner": null,
+      "branch": null,
+      "priority": "P1_BUILDINGS_AND_INTERIORS",
+      "title": "ZB Life Towers, Karigamombe Centre & Fidelity Life Tower Lookalikes + Ground Lobbies",
+      "scope": "assets/landmarks/cbd_towers/, scenes/zones/central_harare/cbd_core/",
+      "reference_requirements": "Real Harare CBD tower facades on Jason Moyo / Samora Machel / Julius Nyerere with walkable ground-floor lobbies and street retail.",
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
+    "BLDG-04": {
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "owner": null,
+      "branch": null,
+      "priority": "P1_BUILDINGS_AND_INTERIORS",
+      "title": "First Street Mall & Angwa City Shopping Arcade Lookalikes + Walkable Shops",
+      "scope": "assets/landmarks/first_street_mall/, scenes/zones/central_harare/eastgate_fourth_st/",
+      "reference_requirements": "Real photos of First Street pedestrian mall (Meikles/Barbour's/Edgars/OK frontages, Angwa City arcade interior, tiled pedestrian concourse, planters, street lighting).",
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
+    "BLDG-05": {
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "owner": null,
+      "branch": null,
+      "priority": "P1_BUILDINGS_AND_INTERIORS",
+      "title": "Africa Unity Square Civic Block Lookalikes + Public Foyers (Meikles Hotel, Old Parliament, Anglican Cathedral, Herald House)",
+      "scope": "assets/landmarks/civic_square/, scenes/zones/central_harare/civic_square/",
+      "reference_requirements": "Real photos of Meikles Hotel lobby & twin towers, Old Parliament brick facade, Anglican Cathedral stone gothic arches & nave, Herald House.",
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
+    "BLDG-06": {
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "owner": null,
+      "branch": null,
+      "priority": "P1_BUILDINGS_AND_INTERIORS",
+      "title": "Rainbow Towers / HICC & National Gallery of Zimbabwe Lookalikes + Walkable Interiors",
+      "scope": "assets/landmarks/rainbow_hicc_gallery/, scenes/zones/central_harare/cbd_west_kopje/",
+      "reference_requirements": "Real photos of Rainbow Towers golden reflective facade, HICC curved auditorium foyer, and National Gallery of Zimbabwe courtyard & exhibition hall.",
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
+    "BLDG-07": {
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "owner": null,
+      "branch": null,
+      "priority": "P1_BUILDINGS_AND_INTERIORS",
+      "title": "Mbare Musika Covered Market Hall, Magaba & Rufaro Stadium Lookalikes + Walkable Interiors",
+      "scope": "assets/suburbs/mbare/, scenes/zones/mbare/",
+      "reference_requirements": "Real photos of Mbare Musika fresh produce stalls, corrugated steel market roofs, bus bays, Magaba informal workshops, and Rufaro Stadium gatehouse.",
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
+    "BLDG-08": {
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "owner": null,
+      "branch": null,
+      "priority": "P1_BUILDINGS_AND_INTERIORS",
+      "title": "Suburban Mall & Landmark Lookalikes + Walkable Interiors (Sam Levy's Village, Westgate, Avondale, Highlands Park, New Parliament)",
+      "scope": "assets/suburbs/malls_and_landmarks/",
+      "reference_requirements": "Real photos of Sam Levy's Village Tudor courtyards & clock tower, Westgate Fountain Court mall interior, Avondale Shopping Centre, Highlands Park Pick n Pay, New Parliament Mount Hampden.",
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
+    "CHAR-01": {
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "owner": null,
+      "branch": null,
+      "priority": "P2_CHARACTERS_AND_ANIMATIONS",
+      "title": "Protagonist Full Locomotion & Action Animation Pack (Zero Gliding, Natural Weight)",
+      "scope": "assets/characters/animations/protagonist/, scripts/v5/v5_player_controller.gd",
+      "reference_requirements": "Full baked + procedural blendtree animations: idle variations, walk, jog, sprint, turn-in-place, jump/land, crouch, phone check, shop interact, enter/exit car.",
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
+    "CHAR-02": {
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "owner": null,
+      "branch": null,
+      "priority": "P2_CHARACTERS_AND_ANIMATIONS",
+      "title": "Hero Story NPC Cast & Expressive Dialogue/Cutscene Animations (Aria, Tariro, Gary, Vendors)",
+      "scope": "assets/characters/heroes/, assets/characters/animations/heroes/",
+      "reference_requirements": "Natural facial/head-turn, hand gestures, talking loops, shopkeeper counter gestures, and realistic Zimbabwean streetwear/attire.",
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
+    "CHAR-03": {
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "owner": null,
+      "branch": null,
+      "priority": "P2_CHARACTERS_AND_ANIMATIONS",
+      "title": "25+ Authentic Zimbabwean Harare Citizen Archetypes & Baked Animation Library",
+      "scope": "assets/characters/npcs/, assets/characters/animations/npcs/",
+      "reference_requirements": "Diverse Black Zimbabwean Harare citizens (commuters, office workers, vendors, kombi hwindi, students, elders) with varied natural walks, carrying bags/phones, seated/leaning idles.",
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
+    "CHAR-04": {
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "owner": null,
+      "branch": null,
+      "priority": "P2_CHARACTERS_AND_ANIMATIONS",
+      "title": "Interactive Crowd, Foot-IK Grounding & Kombi-Boarding Behavior System",
+      "scope": "scripts/v5/v5_npc_behaviors/",
+      "reference_requirements": "Zero floor gliding, terrain/stair foot grounding, pedestrian obstacle avoidance, crosswalk waiting, shop browsing, and kombi boarding/alighting.",
+      "updated_utc": "2026-12-17T21:27:00Z"
+    },
     "ZONE-00A": {
       "status": "V5_CORE_DONE",
       "ready_to_claim": false,
@@ -29,8 +307,17 @@
       "owner": "v5-core-merged",
       "branch": "main",
       "title": "CBD Core (RBZ Tower, Joina City, Karigamombe, Samora Machel Ave, Julius Nyerere Way)",
-      "districts": ["Harare CBD Core"],
-      "landmarks": ["Reserve Bank of Zimbabwe Tower", "Joina City", "Karigamombe Centre", "Fidelity Life Tower", "Samora Machel Ave", "Julius Nyerere Way"],
+      "districts": [
+        "Harare CBD Core"
+      ],
+      "landmarks": [
+        "Reserve Bank of Zimbabwe Tower",
+        "Joina City",
+        "Karigamombe Centre",
+        "Fidelity Life Tower",
+        "Samora Machel Ave",
+        "Julius Nyerere Way"
+      ],
       "scope": "scenes/zones/central_harare/cbd_core/",
       "notes": "V5 Core Done; polish & Mission 01 ready.",
       "updated_utc": "2026-12-16T21:50:00Z"
@@ -43,8 +330,19 @@
       "owner": "v5-core-merged",
       "branch": "main",
       "title": "Civic & Square Core (Africa Unity Square, Old Parliament, Anglican Cathedral, Meikles Hotel, Old Mutual, ZB Life, Herald House, Harvest House)",
-      "districts": ["Harare CBD Civic Core"],
-      "landmarks": ["Africa Unity Square", "Old Parliament of Zimbabwe", "Anglican Cathedral", "Meikles Hotel", "Old Mutual Centre", "ZB Life Towers", "Herald House", "Harvest House"],
+      "districts": [
+        "Harare CBD Civic Core"
+      ],
+      "landmarks": [
+        "Africa Unity Square",
+        "Old Parliament of Zimbabwe",
+        "Anglican Cathedral",
+        "Meikles Hotel",
+        "Old Mutual Centre",
+        "ZB Life Towers",
+        "Herald House",
+        "Harvest House"
+      ],
       "scope": "scenes/zones/central_harare/civic_square/",
       "notes": "V5 Core Done.",
       "updated_utc": "2026-12-16T21:50:00Z"
@@ -57,8 +355,15 @@
       "owner": "v5-core-merged",
       "branch": "main",
       "title": "First Street Mall, Eastgate Centre & Fourth Street Kombi Rank",
-      "districts": ["Harare CBD East / First Street"],
-      "landmarks": ["First Street Mall", "Eastgate Centre", "Eastgate Market", "Fourth Street Kombi Rank"],
+      "districts": [
+        "Harare CBD East / First Street"
+      ],
+      "landmarks": [
+        "First Street Mall",
+        "Eastgate Centre",
+        "Eastgate Market",
+        "Fourth Street Kombi Rank"
+      ],
       "scope": "scenes/zones/central_harare/eastgate_fourth_st/",
       "notes": "V5 Core Done.",
       "updated_utc": "2026-12-16T21:50:00Z"
@@ -71,10 +376,24 @@
       "owner": null,
       "branch": null,
       "title": "CBD West / Kopje / Market Square / Speke Ave & Chinhoyi St",
-      "districts": ["CBD West", "Kopje", "Market Square"],
-      "landmarks": ["Harare Kopje", "Market Square Bus Terminus", "Speke Avenue", "Chinhoyi Street", "Kaguvi Street", "Rotten Row / Magistrates Court"],
+      "districts": [
+        "CBD West",
+        "Kopje",
+        "Market Square"
+      ],
+      "landmarks": [
+        "Harare Kopje",
+        "Market Square Bus Terminus",
+        "Speke Avenue",
+        "Chinhoyi Street",
+        "Kaguvi Street",
+        "Rotten Row / Magistrates Court"
+      ],
       "scope": "scenes/zones/central_harare/cbd_west_kopje/",
-      "enterable_targets": ["Chinhoyi Street commercial/hardware shop", "Market Square covered pavilion"],
+      "enterable_targets": [
+        "Chinhoyi Street commercial/hardware shop",
+        "Market Square covered pavilion"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-01": {
@@ -85,10 +404,21 @@
       "owner": null,
       "branch": null,
       "title": "The Avenues",
-      "districts": ["The Avenues"],
-      "landmarks": ["Baines Avenue", "Josiah Chinamano Avenue", "Parirenyatwa Hospital", "Fife Avenue Shopping Centre", "Avenues Apartments"],
+      "districts": [
+        "The Avenues"
+      ],
+      "landmarks": [
+        "Baines Avenue",
+        "Josiah Chinamano Avenue",
+        "Parirenyatwa Hospital",
+        "Fife Avenue Shopping Centre",
+        "Avenues Apartments"
+      ],
       "scope": "scenes/zones/the_avenues/",
-      "enterable_targets": ["Fife Avenue Shopping Centre supermarket/arcade", "Parirenyatwa Hospital main reception lobby"],
+      "enterable_targets": [
+        "Fife Avenue Shopping Centre supermarket/arcade",
+        "Parirenyatwa Hospital main reception lobby"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-02": {
@@ -99,10 +429,21 @@
       "owner": null,
       "branch": null,
       "title": "Milton Park & Belvedere",
-      "districts": ["Milton Park", "Belvedere"],
-      "landmarks": ["National Sports Stadium corridor", "Belvedere Technical Teachers College", "Bishop Gaul Avenue", "Belvedere Shops"],
+      "districts": [
+        "Milton Park",
+        "Belvedere"
+      ],
+      "landmarks": [
+        "National Sports Stadium corridor",
+        "Belvedere Technical Teachers College",
+        "Bishop Gaul Avenue",
+        "Belvedere Shops"
+      ],
       "scope": "scenes/zones/milton_park_belvedere/",
-      "enterable_targets": ["Belvedere shopping parade store", "National Sports Stadium concourse hall"],
+      "enterable_targets": [
+        "Belvedere shopping parade store",
+        "National Sports Stadium concourse hall"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-03": {
@@ -113,10 +454,21 @@
       "owner": null,
       "branch": null,
       "title": "Eastlea & Braeside",
-      "districts": ["Eastlea", "Braeside"],
-      "landmarks": ["Samora Machel Ave East", "Robert Mugabe Road East", "Chapman Golf Club", "Braeside Shopping Centre"],
+      "districts": [
+        "Eastlea",
+        "Braeside"
+      ],
+      "landmarks": [
+        "Samora Machel Ave East",
+        "Robert Mugabe Road East",
+        "Chapman Golf Club",
+        "Braeside Shopping Centre"
+      ],
       "scope": "scenes/zones/eastlea_braeside/",
-      "enterable_targets": ["Braeside Shopping Centre retail hall", "Chapman Golf Club clubhouse lobby"],
+      "enterable_targets": [
+        "Braeside Shopping Centre retail hall",
+        "Chapman Golf Club clubhouse lobby"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-04": {
@@ -127,10 +479,21 @@
       "owner": null,
       "branch": null,
       "title": "Mbare (Full Non-Filler Overhaul)",
-      "districts": ["Mbare"],
-      "landmarks": ["Mbare Musika", "Rufaro Stadium", "Matapi Flats", "Magaba Market"],
+      "districts": [
+        "Mbare"
+      ],
+      "landmarks": [
+        "Mbare Musika",
+        "Rufaro Stadium",
+        "Matapi Flats",
+        "Magaba Market"
+      ],
       "scope": "scenes/zones/mbare/",
-      "enterable_targets": ["Mbare Musika covered market hall", "Magaba Market trader warehouse", "Rufaro Stadium gatehouse"],
+      "enterable_targets": [
+        "Mbare Musika covered market hall",
+        "Magaba Market trader warehouse",
+        "Rufaro Stadium gatehouse"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-05": {
@@ -141,10 +504,22 @@
       "owner": null,
       "branch": null,
       "title": "Southerton, Workington & Graniteside",
-      "districts": ["Southerton", "Workington", "Graniteside"],
-      "landmarks": ["Industrial Warehouses", "NRZ Rail Yards", "Simon Mazorodze Road", "Seke Road"],
+      "districts": [
+        "Southerton",
+        "Workington",
+        "Graniteside"
+      ],
+      "landmarks": [
+        "Industrial Warehouses",
+        "NRZ Rail Yards",
+        "Simon Mazorodze Road",
+        "Seke Road"
+      ],
       "scope": "scenes/zones/southerton_workington_graniteside/",
-      "enterable_targets": ["Workington logistics warehouse", "Graniteside hardware/auto depot"],
+      "enterable_targets": [
+        "Workington logistics warehouse",
+        "Graniteside hardware/auto depot"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-06": {
@@ -155,10 +530,21 @@
       "owner": null,
       "branch": null,
       "title": "Avondale & Strathaven",
-      "districts": ["Avondale", "Strathaven"],
-      "landmarks": ["Avondale Shopping Centre", "Reps Theatre", "King George Road", "Strathaven Shopping Centre"],
+      "districts": [
+        "Avondale",
+        "Strathaven"
+      ],
+      "landmarks": [
+        "Avondale Shopping Centre",
+        "Reps Theatre",
+        "King George Road",
+        "Strathaven Shopping Centre"
+      ],
       "scope": "scenes/zones/avondale_strathaven/",
-      "enterable_targets": ["Avondale Shopping Centre retail hall", "Reps Theatre foyer"],
+      "enterable_targets": [
+        "Avondale Shopping Centre retail hall",
+        "Reps Theatre foyer"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-07": {
@@ -169,10 +555,22 @@
       "owner": null,
       "branch": null,
       "title": "Mount Pleasant, Alexandra Park & Gunhill",
-      "districts": ["Mount Pleasant", "Alexandra Park", "Gunhill"],
-      "landmarks": ["University of Zimbabwe Campus", "Arundel Village", "Borrowdale Road", "Bond Street Shops"],
+      "districts": [
+        "Mount Pleasant",
+        "Alexandra Park",
+        "Gunhill"
+      ],
+      "landmarks": [
+        "University of Zimbabwe Campus",
+        "Arundel Village",
+        "Borrowdale Road",
+        "Bond Street Shops"
+      ],
       "scope": "scenes/zones/mount_pleasant_alex_gunhill/",
-      "enterable_targets": ["Arundel Village market/cafe hall", "UZ Great Hall / Library foyer"],
+      "enterable_targets": [
+        "Arundel Village market/cafe hall",
+        "UZ Great Hall / Library foyer"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-08": {
@@ -183,10 +581,22 @@
       "owner": null,
       "branch": null,
       "title": "Newlands, Highlands & Ridgeway",
-      "districts": ["Newlands", "Highlands", "Ridgeway"],
-      "landmarks": ["Newlands Shopping Centre", "Enterprise Road", "Highlands Park Mall", "Ridgeway Residential Compounds"],
+      "districts": [
+        "Newlands",
+        "Highlands",
+        "Ridgeway"
+      ],
+      "landmarks": [
+        "Newlands Shopping Centre",
+        "Enterprise Road",
+        "Highlands Park Mall",
+        "Ridgeway Residential Compounds"
+      ],
       "scope": "scenes/zones/newlands_highlands_ridgeway/",
-      "enterable_targets": ["Highlands Park Pick n Pay / retail gallery", "Newlands Shopping Centre anchor store"],
+      "enterable_targets": [
+        "Highlands Park Pick n Pay / retail gallery",
+        "Newlands Shopping Centre anchor store"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-09": {
@@ -197,10 +607,20 @@
       "owner": null,
       "branch": null,
       "title": "Greendale & Msasa",
-      "districts": ["Greendale", "Msasa"],
-      "landmarks": ["Kamfinsa Shopping Centre", "Msasa Industrial Park", "Mutare Road"],
+      "districts": [
+        "Greendale",
+        "Msasa"
+      ],
+      "landmarks": [
+        "Kamfinsa Shopping Centre",
+        "Msasa Industrial Park",
+        "Mutare Road"
+      ],
       "scope": "scenes/zones/greendale_msasa/",
-      "enterable_targets": ["Kamfinsa Shopping Centre retail store", "Msasa industrial showroom/warehouse"],
+      "enterable_targets": [
+        "Kamfinsa Shopping Centre retail store",
+        "Msasa industrial showroom/warehouse"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-10": {
@@ -211,10 +631,22 @@
       "owner": null,
       "branch": null,
       "title": "Cranborne, Hatfield & Airport Road",
-      "districts": ["Cranborne", "Hatfield", "Airport Road"],
-      "landmarks": ["Seke Road", "Joshua Nkomo Expressway", "RGM International Airport Approach", "Hatfield Shopping Centre"],
+      "districts": [
+        "Cranborne",
+        "Hatfield",
+        "Airport Road"
+      ],
+      "landmarks": [
+        "Seke Road",
+        "Joshua Nkomo Expressway",
+        "RGM International Airport Approach",
+        "Hatfield Shopping Centre"
+      ],
       "scope": "scenes/zones/cranborne_hatfield_airport/",
-      "enterable_targets": ["Hatfield Shopping Centre supermarket", "Airport Road service station shop"],
+      "enterable_targets": [
+        "Hatfield Shopping Centre supermarket",
+        "Airport Road service station shop"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-11": {
@@ -225,10 +657,21 @@
       "owner": null,
       "branch": null,
       "title": "Arcadia, Sunningdale & Waterfalls",
-      "districts": ["Arcadia", "Sunningdale", "Waterfalls"],
-      "landmarks": ["Simon Mazorodze Road South", "Parktown Shopping Centre", "Mukuvisi Woodlands"],
+      "districts": [
+        "Arcadia",
+        "Sunningdale",
+        "Waterfalls"
+      ],
+      "landmarks": [
+        "Simon Mazorodze Road South",
+        "Parktown Shopping Centre",
+        "Mukuvisi Woodlands"
+      ],
       "scope": "scenes/zones/arcadia_sunningdale_waterfalls/",
-      "enterable_targets": ["Parktown Shopping Centre anchor store", "Mukuvisi Woodlands visitor centre"],
+      "enterable_targets": [
+        "Parktown Shopping Centre anchor store",
+        "Mukuvisi Woodlands visitor centre"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-12": {
@@ -239,10 +682,21 @@
       "owner": null,
       "branch": null,
       "title": "Highfield & Glen Norah",
-      "districts": ["Highfield", "Glen Norah"],
-      "landmarks": ["Machipisa Shopping Centre", "Gwanzura Stadium", "Highfield Historic Blocks", "Glen Norah Commercial Nodes"],
+      "districts": [
+        "Highfield",
+        "Glen Norah"
+      ],
+      "landmarks": [
+        "Machipisa Shopping Centre",
+        "Gwanzura Stadium",
+        "Highfield Historic Blocks",
+        "Glen Norah Commercial Nodes"
+      ],
       "scope": "scenes/zones/highfield_glen_norah/",
-      "enterable_targets": ["Machipisa Shopping Centre retail arcade", "Highfield general dealer interior"],
+      "enterable_targets": [
+        "Machipisa Shopping Centre retail arcade",
+        "Highfield general dealer interior"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-13": {
@@ -253,10 +707,19 @@
       "owner": null,
       "branch": null,
       "title": "Borrowdale & Sam Levy's Village",
-      "districts": ["Borrowdale"],
-      "landmarks": ["Sam Levy's Village Clock Tower", "Borrowdale Racecourse", "Borrowdale Road"],
+      "districts": [
+        "Borrowdale"
+      ],
+      "landmarks": [
+        "Sam Levy's Village Clock Tower",
+        "Borrowdale Racecourse",
+        "Borrowdale Road"
+      ],
       "scope": "scenes/zones/borrowdale_sam_levys/",
-      "enterable_targets": ["Sam Levy's Village anchor store/cafe", "Borrowdale Racecourse grandstand foyer"],
+      "enterable_targets": [
+        "Sam Levy's Village anchor store/cafe",
+        "Borrowdale Racecourse grandstand foyer"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-14": {
@@ -267,10 +730,21 @@
       "owner": null,
       "branch": null,
       "title": "Borrowdale Brooke, Vainona & Pomona",
-      "districts": ["Borrowdale Brooke", "Vainona", "Pomona"],
-      "landmarks": ["Pomona Barracks & Market", "Borrowdale Brooke Golf Estate", "Vainona Shops"],
+      "districts": [
+        "Borrowdale Brooke",
+        "Vainona",
+        "Pomona"
+      ],
+      "landmarks": [
+        "Pomona Barracks & Market",
+        "Borrowdale Brooke Golf Estate",
+        "Vainona Shops"
+      ],
       "scope": "scenes/zones/borrowdale_brooke_vainona_pomona/",
-      "enterable_targets": ["Pomona Market retail warehouse", "Borrowdale Brooke clubhouse/gatehouse shop"],
+      "enterable_targets": [
+        "Pomona Market retail warehouse",
+        "Borrowdale Brooke clubhouse/gatehouse shop"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-15": {
@@ -281,10 +755,21 @@
       "owner": null,
       "branch": null,
       "title": "Chisipite & Glen Lorne",
-      "districts": ["Chisipite", "Glen Lorne", "Greystone Park"],
-      "landmarks": ["Chisipite Shopping Centre", "Enterprise Road Hills", "Glen Lorne Hillside Estates"],
+      "districts": [
+        "Chisipite",
+        "Glen Lorne",
+        "Greystone Park"
+      ],
+      "landmarks": [
+        "Chisipite Shopping Centre",
+        "Enterprise Road Hills",
+        "Glen Lorne Hillside Estates"
+      ],
       "scope": "scenes/zones/chisipite_glen_lorne/",
-      "enterable_targets": ["Chisipite Shopping Centre supermarket", "Chisipite boutique cafe"],
+      "enterable_targets": [
+        "Chisipite Shopping Centre supermarket",
+        "Chisipite boutique cafe"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-16": {
@@ -295,10 +780,21 @@
       "owner": null,
       "branch": null,
       "title": "Mabelreign, Marlborough & Bluff Hill",
-      "districts": ["Mabelreign", "Marlborough", "Bluff Hill"],
-      "landmarks": ["Mabelreign Shopping Centre (Stortford Parade)", "Marlborough Civic Centre", "Westgate Approach"],
+      "districts": [
+        "Mabelreign",
+        "Marlborough",
+        "Bluff Hill"
+      ],
+      "landmarks": [
+        "Mabelreign Shopping Centre (Stortford Parade)",
+        "Marlborough Civic Centre",
+        "Westgate Approach"
+      ],
       "scope": "scenes/zones/mabelreign_marlborough_bluff_hill/",
-      "enterable_targets": ["Mabelreign Stortford Parade retail shop", "Bluff Hill commercial showroom"],
+      "enterable_targets": [
+        "Mabelreign Stortford Parade retail shop",
+        "Bluff Hill commercial showroom"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-17": {
@@ -309,10 +805,20 @@
       "owner": null,
       "branch": null,
       "title": "Westgate & Mount Hampden",
-      "districts": ["Westgate", "Mount Hampden"],
-      "landmarks": ["Westgate Mall Fountain Court", "New Parliament of Zimbabwe at Mount Hampden", "Lomagundi Road"],
+      "districts": [
+        "Westgate",
+        "Mount Hampden"
+      ],
+      "landmarks": [
+        "Westgate Mall Fountain Court",
+        "New Parliament of Zimbabwe at Mount Hampden",
+        "Lomagundi Road"
+      ],
       "scope": "scenes/zones/westgate_mount_hampden/",
-      "enterable_targets": ["Westgate Mall Fountain Court atrium & anchor shop", "New Parliament visitor pavilion"],
+      "enterable_targets": [
+        "Westgate Mall Fountain Court atrium & anchor shop",
+        "New Parliament visitor pavilion"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-18": {
@@ -323,10 +829,23 @@
       "owner": null,
       "branch": null,
       "title": "Warren Park, Kambuzuma & Rugare",
-      "districts": ["Warren Park", "Kambuzuma", "Rugare", "Westlea"],
-      "landmarks": ["Bulawayo Road", "Kirkman Road", "Warren Park 1 Shopping Centre", "Kambuzuma Sections"],
+      "districts": [
+        "Warren Park",
+        "Kambuzuma",
+        "Rugare",
+        "Westlea"
+      ],
+      "landmarks": [
+        "Bulawayo Road",
+        "Kirkman Road",
+        "Warren Park 1 Shopping Centre",
+        "Kambuzuma Sections"
+      ],
       "scope": "scenes/zones/warren_park_kambuzuma_rugare/",
-      "enterable_targets": ["Warren Park 1 Shopping Centre supermarket", "Kambuzuma community retail shop"],
+      "enterable_targets": [
+        "Warren Park 1 Shopping Centre supermarket",
+        "Kambuzuma community retail shop"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-19": {
@@ -337,10 +856,22 @@
       "owner": null,
       "branch": null,
       "title": "Kuwadzana & Dzivarasekwa",
-      "districts": ["Kuwadzana", "Dzivarasekwa", "Marimba"],
-      "landmarks": ["Bulawayo Road West", "Kuwadzana 2 Shopping Centre", "Kuwadzana 4 Shopping Centre", "Dzivarasekwa Commercial Strip"],
+      "districts": [
+        "Kuwadzana",
+        "Dzivarasekwa",
+        "Marimba"
+      ],
+      "landmarks": [
+        "Bulawayo Road West",
+        "Kuwadzana 2 Shopping Centre",
+        "Kuwadzana 4 Shopping Centre",
+        "Dzivarasekwa Commercial Strip"
+      ],
       "scope": "scenes/zones/kuwadzana_dzivarasekwa/",
-      "enterable_targets": ["Kuwadzana 2 Shopping Centre retail store", "Bulawayo Road service station shop"],
+      "enterable_targets": [
+        "Kuwadzana 2 Shopping Centre retail store",
+        "Bulawayo Road service station shop"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-20": {
@@ -351,10 +882,22 @@
       "owner": null,
       "branch": null,
       "title": "Budiriro, Glen View & Mufakose",
-      "districts": ["Budiriro", "Glen View", "Mufakose"],
-      "landmarks": ["Patrenda Way", "Glen View 8 Furniture Complex", "Willowvale Road", "Budiriro & Mufakose Centres"],
+      "districts": [
+        "Budiriro",
+        "Glen View",
+        "Mufakose"
+      ],
+      "landmarks": [
+        "Patrenda Way",
+        "Glen View 8 Furniture Complex",
+        "Willowvale Road",
+        "Budiriro & Mufakose Centres"
+      ],
       "scope": "scenes/zones/budiriro_glen_view_mufakose/",
-      "enterable_targets": ["Glen View 8 furniture showroom/workshop", "Budiriro 1 main supermarket"],
+      "enterable_targets": [
+        "Glen View 8 furniture showroom/workshop",
+        "Budiriro 1 main supermarket"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-21": {
@@ -365,10 +908,21 @@
       "owner": null,
       "branch": null,
       "title": "Mabvuku, Tafara & Epworth",
-      "districts": ["Mabvuku", "Tafara", "Epworth"],
-      "landmarks": ["Mutare Road East", "Balancing Rocks Epworth", "Mabvuku & Tafara Shopping Centres"],
+      "districts": [
+        "Mabvuku",
+        "Tafara",
+        "Epworth"
+      ],
+      "landmarks": [
+        "Mutare Road East",
+        "Balancing Rocks Epworth",
+        "Mabvuku & Tafara Shopping Centres"
+      ],
       "scope": "scenes/zones/mabvuku_tafara_epworth/",
-      "enterable_targets": ["Mabvuku Shopping Centre general dealer", "Epworth Balancing Rocks visitor kiosk"],
+      "enterable_targets": [
+        "Mabvuku Shopping Centre general dealer",
+        "Epworth Balancing Rocks visitor kiosk"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "ZONE-22": {
@@ -379,10 +933,24 @@
       "owner": null,
       "branch": null,
       "title": "Chitungwiza Corridor",
-      "districts": ["Chitungwiza", "Makoni", "St Mary's", "Zengeza", "Seke"],
-      "landmarks": ["Seke Road South", "Makoni Shopping Centre", "St Mary's (Chigovanyika)", "Zengeza 2 & 4"],
+      "districts": [
+        "Chitungwiza",
+        "Makoni",
+        "St Mary's",
+        "Zengeza",
+        "Seke"
+      ],
+      "landmarks": [
+        "Seke Road South",
+        "Makoni Shopping Centre",
+        "St Mary's (Chigovanyika)",
+        "Zengeza 2 & 4"
+      ],
       "scope": "scenes/zones/chitungwiza_corridor/",
-      "enterable_targets": ["Makoni Shopping Centre retail hall", "Chigovanyika market building"],
+      "enterable_targets": [
+        "Makoni Shopping Centre retail hall",
+        "Chigovanyika market building"
+      ],
       "updated_utc": "2026-12-16T21:50:00Z"
     },
     "GAME-01": {
@@ -392,9 +960,12 @@
       "priority": "HIGH",
       "owner": null,
       "branch": null,
-      "title": "Mission 01 Polish & Cutscene/Dialogue ('Samora Machel Drop' — RBZ -> Joina City -> Africa Unity Square)",
+      "title": "Mission 01 Polish & Cutscene/Dialogue ('Samora Machel Drop' \u2014 RBZ -> Joina City -> Africa Unity Square)",
       "scope": "scripts/missions/mission_01/",
-      "dependencies": ["ZONE-00A", "ZONE-00B"],
+      "dependencies": [
+        "ZONE-00A",
+        "ZONE-00B"
+      ],
       "summary": "Polish Mission 01 state machine, cutscenes, dialogue/subtitles, objective markers, and V5AnimationDriver acting.",
       "updated_utc": "2026-12-16T21:50:00Z"
     },
@@ -405,9 +976,13 @@
       "priority": "HIGH",
       "owner": null,
       "branch": null,
-      "title": "Mission 02 ('Mbare Musika Hustle' — Drive from CBD to Mbare, ZRP chase, enterable market)",
+      "title": "Mission 02 ('Mbare Musika Hustle' \u2014 Drive from CBD to Mbare, ZRP chase, enterable market)",
       "scope": "scripts/missions/mission_02/",
-      "dependencies": ["ZONE-00A", "ZONE-04", "GAME-03"],
+      "dependencies": [
+        "ZONE-00A",
+        "ZONE-04",
+        "GAME-03"
+      ],
       "summary": "Build Mission 02 driving sequence from CBD to Mbare, ZRP chase escalation, and enterable Mbare Musika market objective.",
       "updated_utc": "2026-12-16T21:50:00Z"
     },
@@ -420,7 +995,9 @@
       "branch": null,
       "title": "Full Vehicle Physics, Traffic AI & ZRP Heat Pursuit Integration",
       "scope": "scripts/vehicles/",
-      "dependencies": ["ZONE-00A"],
+      "dependencies": [
+        "ZONE-00A"
+      ],
       "summary": "Implement drivable Zimbabwe vehicle physics, V5AnimationDriver enter/exit animations, Harare traffic AI (kombis, ZUPCO, taxis, sedans), and ZRP heat pursuit.",
       "updated_utc": "2026-12-16T21:50:00Z"
     },
@@ -439,11 +1016,10 @@
     }
   },
   "summary": {
-    "total_tasks": 30,
-    "v5_core_done": 3,
-    "open_ready_to_claim": 27,
-    "claimed": 0,
-    "locked_incomplete": 0
+    "total_tasks": 52,
+    "claimed_active": 10,
+    "open_ready_to_claim": 39,
+    "v5_core_done": 3
   },
   "legacy_note": "Previous MAP-01..MAP-78 tasks were consolidated into V5 Concentric Full-City Harare Taskboard (ZONE-00A..ZONE-22 + GAME-01..GAME-04). All 27 READY TO CLAIM tasks are unlocked for immediate pickup."
 }

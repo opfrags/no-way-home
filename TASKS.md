@@ -41,6 +41,63 @@ Every zone and gameplay PR **must** satisfy all six rules below before merge rev
 
 ---
 
+---
+
+## ACTIVE SPRINT — V11 Joina City Realism, Harare Streetscape & Non-Robotic Characters (`CLAIMED` — HANDS OFF)
+
+> **ANTI-OVERLAP LOCK:** These 10 tasks are actively claimed and running right now. **DO NOT edit any of the locked files below** until marked `[x] DONE`. Pick an `[ ] OPEN` task from **Priority 1 (Buildings & Interiors)** or **Priority 2 (Characters & Animations)** below and claim it in `TASKS.md` + `TASK_LOCKS.json` BEFORE editing files.
+
+- [/] `V11-01` **CLAIMED** by `gemini-v11-protagonist` (`agent/gemini-v11-protagonist/V11-01`) — **Protagonist V5 Fitted Streetwear Jersey Fix** — Locked: `assets/characters/protagonist_streetwear.glb`
+- [/] `V11-02` **CLAIMED** by `gemini-v11-animator` (`agent/gemini-v11-animator/V11-02`) — **Biomechanical Non-Robotic Walk Cycle & Zero-Gliding Stride Sync** — Locked: `scripts/v5/v5_arp_character_animator.gd`
+- [/] `V11-03` **CLAIMED** by `gemini-v11-crowd` (`agent/gemini-v11-crowd/V11-03`) — **Harare Crowd Realism, Grounded Contact Shadows & Citizen Shader** — Locked: `scripts/v5/v5_npc_crowd_manager.gd`, `assets/shaders/npc_variant_pbr.gdshader`
+- [/] `V11-04` **CLAIMED** by `gemini-v11-joina-interior` (`agent/gemini-v11-joina-interior/V11-04`) — **Real Joina City Harare Interior Atrium & Escalator Core Lookalike** — Locked: `assets/joina_city/joina_city_ground_arcade.glb`, `assets/joina_city/joina_city_vertical_core.glb`
+- [/] `V11-05` **CLAIMED** by `gemini-v11-joina-exterior` (`agent/gemini-v11-joina-exterior/V11-05`) — **Real Joina City Harare Exterior Tower, Halo Crown & Glass Entrances Lookalike** — Locked: `assets/joina_city/joina_city_exterior_shell.glb`
+- [/] `V11-06` **CLAIMED** by `gemini-v11-streetscape` (`agent/gemini-v11-streetscape/V11-06`) — **Julius Nyerere Way & Jason Moyo Ave Real Harare Streetscape (Royal Palms, Pavers, Benches)** — Locked: `assets/joina_city/joina_city_block_roads.glb`, `assets/joina_city/joina_city_footbridge.glb`
+- [/] `V11-07` **CLAIMED** by `gemini-v11-cbd-buildings` (`agent/gemini-v11-cbd-buildings/V11-07`) — **Surrounding Harare CBD Buildings Lookalikes** — Locked: `assets/landmarks/harare_main_post_office.glb`, `assets/landmarks/jason_moyo_verandah_arcade.glb`, `assets/landmarks/julius_nyerere_commercial_block.glb`, `assets/landmarks/old_mutual_centre.glb`
+- [/] `V11-08` **CLAIMED** by `gemini-v11-lighting` (`agent/gemini-v11-lighting/V11-08`) — **Harare Highveld Atmosphere & Anti-Overexposure Lighting** — Locked: `scripts/v5/v5_harare_lighting.gd`, `scripts/v5/v5_day_night_cycle.gd`
+- [/] `V11-09` **CLAIMED** by `gemini-v11-econet` (`agent/gemini-v11-econet/V11-09`) — **Joina City Econet Tech Shop Interior Realism & Lighting** — Locked: `assets/joina_city/joina_econet_tech_shop.glb`, `scripts/v5/v5_joina_econet_shop.gd`
+- [/] `V11-10` **CLAIMED** by `gemini-v11-cutscene` (`agent/gemini-v11-cutscene/V11-10`) — **V11 Mission 1 Cutscene & In-Game Showcase Renderer Upgrade** — Locked: `tools/render_mission1_cutscene_lite.gd`, `scripts/v5/v5_mission1_cutscene.gd`
+
+---
+
+## PRIORITY 1 (OPEN — READY TO CLAIM): City-Wide Building Lookalikes & Walkable Interiors (Real Harare References)
+
+> **START HERE FIRST:** Every building and walkable interior below must be built in Blender with real PBR textures from real internet / Street View photos of Harare, Zimbabwe, verified side-by-side in Godot 4.3 OpenGL3 against real references, and include open 4-wall doorway colliders.
+
+- [ ] `BLDG-01` **READY TO CLAIM** *(PRIORITY 1)* — **Eastgate Centre Biomimetic Facade & Walkable Glass Atrium Interior Lookalike** (`assets/landmarks/eastgate_centre/`, `scenes/zones/central_harare/eastgate_fourth_st/`)
+  - *Real References:* Terracotta concrete ventilation chimneys, deep-set stone/brick bays, central glass-roofed pedestrian atrium, steel bridges/walkways, ground-floor retail shops.
+- [ ] `BLDG-02` **READY TO CLAIM** *(PRIORITY 1)* — **Reserve Bank of Zimbabwe (RBZ) Tower & Samora Machel Public Plaza Lookalike** (`assets/landmarks/rbz_tower/`, `scenes/zones/central_harare/cbd_core/`)
+  - *Real References:* Stepped tapered granite & reflective-glass tower on Samora Machel Ave, public plaza forecourt, flagpoles, and street colonnade.
+- [ ] `BLDG-03` **READY TO CLAIM** *(PRIORITY 1)* — **ZB Life Towers, Karigamombe Centre & Fidelity Life Tower Lookalikes + Ground Lobbies** (`assets/landmarks/cbd_towers/`, `scenes/zones/central_harare/cbd_core/`)
+  - *Real References:* Authentic Harare CBD tower facades along Jason Moyo Ave, Samora Machel Ave & Julius Nyerere Way with walkable ground lobbies and streetfront retail.
+- [ ] `BLDG-04` **READY TO CLAIM** *(PRIORITY 1)* — **First Street Mall & Angwa City Shopping Arcade Lookalikes + Walkable Shops** (`assets/landmarks/first_street_mall/`, `scenes/zones/central_harare/eastgate_fourth_st/`)
+  - *Real References:* First Street pedestrian mall tiled concourse, Barbour's/Edgars/OK/Meikles frontages, planters, and Angwa City walkable arcade interior.
+- [ ] `BLDG-05` **READY TO CLAIM** *(PRIORITY 1)* — **Africa Unity Square Civic Block Lookalikes + Public Foyers** (`assets/landmarks/civic_square/`, `scenes/zones/central_harare/civic_square/`)
+  - *Real References:* Meikles Hotel twin towers & lobby, Old Parliament red-brick facade, Anglican Cathedral gothic stonework & nave, Herald House frontage.
+- [ ] `BLDG-06` **READY TO CLAIM** *(PRIORITY 1)* — **Rainbow Towers / HICC & National Gallery of Zimbabwe Lookalikes + Walkable Interiors** (`assets/landmarks/rainbow_hicc_gallery/`, `scenes/zones/central_harare/cbd_west_kopje/`)
+  - *Real References:* Golden reflective Rainbow Towers facade, HICC curved auditorium foyer, and National Gallery of Zimbabwe courtyard & exhibition hall.
+- [ ] `BLDG-07` **READY TO CLAIM** *(PRIORITY 1)* — **Mbare Musika Covered Market Hall, Magaba & Rufaro Stadium Lookalikes + Walkable Interiors** (`assets/suburbs/mbare/`, `scenes/zones/mbare/`)
+  - *Real References:* Mbare Musika corrugated steel market roofs, fresh produce stalls, bus bays, Magaba informal workshops, and Rufaro Stadium gatehouse.
+- [ ] `BLDG-08` **READY TO CLAIM** *(PRIORITY 1)* — **Suburban Mall & Landmark Lookalikes + Walkable Interiors** (`assets/suburbs/malls_and_landmarks/`)
+  - *Real References:* Sam Levy's Village Tudor courtyards & clock tower, Westgate Mall Fountain Court interior, Avondale Shopping Centre, Highlands Park Pick n Pay, New Parliament at Mount Hampden.
+
+---
+
+## PRIORITY 2 (OPEN — READY TO CLAIM): Characters & Non-Robotic Animations
+
+> **ZERO GLIDING, ZERO ROBOTIC STIFFNESS:** All character models and animations must have natural weight transfer, stride-locked foot contact, fitted clothing (no floating/deformed meshes), and authentic Harare, Zimbabwe representation.
+
+- [ ] `CHAR-01` **READY TO CLAIM** *(PRIORITY 2)* — **Protagonist Full Locomotion & Action Animation Pack** (`assets/characters/animations/protagonist/`, `scripts/v5/v5_player_controller.gd`)
+  - *Scope:* Natural idle variations, walk, jog, sprint, turn-in-place, jump/land, crouch, phone check, shop interact, enter/exit car.
+- [ ] `CHAR-02` **READY TO CLAIM** *(PRIORITY 2)* — **Hero Story NPC Cast & Expressive Dialogue/Cutscene Animations** (`assets/characters/heroes/`, `assets/characters/animations/heroes/`)
+  - *Scope:* Aria, Tariro, Gary, Econet/mall shopkeepers, and street vendors with natural head turns, hand gestures, talking loops, and authentic Zimbabwean attire.
+- [ ] `CHAR-03` **READY TO CLAIM** *(PRIORITY 2)* — **25+ Authentic Zimbabwean Harare Citizen Archetypes & Baked Animation Library** (`assets/characters/npcs/`, `assets/characters/animations/npcs/`)
+  - *Scope:* Diverse Harare commuters, office workers, vendors, kombi hwindi, students, and elders with varied natural walk cycles, bag/phone carry poses, and seated/leaning/chatting idles.
+- [ ] `CHAR-04` **READY TO CLAIM** *(PRIORITY 2)* — **Interactive Crowd, Foot-IK Grounding & Kombi-Boarding Behavior System** (`scripts/v5/v5_npc_behaviors/`)
+  - *Scope:* Terrain/stair foot-IK grounding, pedestrian obstacle avoidance, crosswalk waiting, shop browsing, and kombi boarding/alighting.
+
+---
+
 ## RING 0 — Harare CBD Core (V5 Foundation Built & Merged; Polish & CBD West Expansion)
 
 - [x] `ZONE-00A` **V5 CORE DONE** — **CBD Core: RBZ Tower, Joina City, Karigamombe, Samora Machel Ave & Julius Nyerere Way** (`scenes/zones/central_harare/cbd_core/`)
