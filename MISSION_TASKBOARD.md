@@ -66,7 +66,7 @@
 | Task ID | Status | Owner | Branch Rule | Reference Pointers | Acceptance Criteria |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | SYS-01 | OPEN | UNCLAIMED | agent/<name>/SYS-01 | bible/06, ambient_world/ZimTok_Skits_and_Nightlife_Barks.md | In-Game Harare Smartphone UI: Physical USD Cash Ledger, Air-Gap Mode toggle (kills GPS/minimap, blocks RF trace), IMEI Ping Radar, Burner SIM Swap, Calls/Texts, ZESA Schedule App, live ZimTok Viral Skit Feed reacting to missions. |
-| SYS-02 | OPEN | UNCLAIMED | agent/<name>/SYS-02 | bible/01, bible/05 | ZESA Load-Shedding & Diesel Sabotage Controller: dynamic power cuts with exact 12-second generator switchover blind spot (and 90s/extended blackout when diesel is contaminated). |
+| SYS-02 | IN PROGRESS (controller + tests delivered) | hermes-agent | agent/hermes/SYS-02 | bible/01, bible/05 | ZESA Load-Shedding & Diesel Sabotage Controller: dynamic power cuts with exact 12-second generator switchover blind spot (and 90s/extended blackout when diesel is contaminated). |
 | SYS-03 | OPEN | UNCLAIMED | agent/<name>/SYS-03 | bible/01, bible/04 | 4-Tier Shadow Heat AI Director (NO generic police chases): Tier 1 Static Spotters -> Tier 2 Silent ZRP Box-In -> Tier 3 Viper's Sweep (Air-Gap Mode) -> Tier 4 Citywide Blackout. |
 | SYS-04 | OPEN | UNCLAIMED | agent/<name>/SYS-04 | bible/01, bible/05 | Dual-Protagonist Switching (Tendai <-> Aria) & Partner AI: seamless mid-mission switch, Aria Fast-Talk & Sync CQC takedowns. |
 | SYS-05 | OPEN | UNCLAIMED | agent/<name>/SYS-05 | bible/05 | Bench Vision (Tendai: wiring, RF signals, CCTV cones, ZESA relays) & Street Read (Aria: NPC tells, guard shifts, crowd exits, social disguises). |

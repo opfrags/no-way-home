@@ -76,3 +76,9 @@ Owner requested maximum useful parallel support. Split the eight entrance failur
 - **Action:** Claimed all 4 open contributor/review lanes (`MAP-30`, `MAP-37`, `MAP-38`, `MAP-39`) on `main` per `AGENTS.md` Section 3 commit-first locking protocol, preserving all existing `toji` / integration / entrance locks (`MAP-27`..`MAP-29`, `MAP-31`..`MAP-36`).
 - **Branches:** `agent/gemini/MAP-30` (Draft PR #32), `agent/gemini-qa/MAP-37`, `agent/gemini-legal/MAP-38`, `agent/gemini-gis/MAP-39`.
 - **Policy:** Draft PRs only; zero self-merges into `main`; zero edits to claimed integration/entrance lanes.
+
+## 2026-12-18T00:10:00Z — hermes-agent (`SYS-02` ZESA Load-Shedding & Diesel Sabotage Controller)
+- **Claimed:** `SYS-02` on `MISSION_TASKBOARD.md` / `TASK_LOCKS.json` (owner `hermes-agent`, branch `agent/hermes/SYS-02`).
+- **Built:** `scripts/systems/zesa_grid_controller.gd` — per-district load-shedding schedule, exact 12.0 s generator switchover blind spot, 90.0 s extended blackout when diesel is contaminated, sabotage API, streetlight/day-night hooks, signals for missions. Wired into the V5 playable CBD (`scripts/v5/v5_game_main.gd`, `Z` / `X` debug keys).
+- **Tests:** `tests/test_zesa_grid.gd` — 31/31 checks pass headless (`SYS02_ZESA_GRID_TEST_OK`).
+- **Handoff:** `HANDOFFS/SYS02_ZESA_GRID.md`.

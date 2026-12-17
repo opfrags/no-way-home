@@ -11,6 +11,11 @@ extends Node3D
 
 const LOADER_SCRIPT: Script = preload("res://scripts/v5/v5_cbd_showcase_loader.gd")
 const PLAYER_SCRIPT: Script = preload("res://scripts/v5/v5_player_controller.gd")
+const ZESA_SCRIPT: Script = preload("res://scripts/systems/zesa_grid_controller.gd")
+
+## SYS-02: CBD load-shedding windows (24h Harare time) + standby genset blind spot.
+const CBD_GENSET_ID: String = "cbd_genset_1"
+const CBD_ZESA_SCHEDULE: Array = [[22.0, 23.5]]
 
 var showcase: Node3D = null
 var player: CharacterBody3D = null
@@ -38,6 +43,17 @@ func _ready() -> void:
 	add_child(player)
 	# Sidewalk spawn must happen after the node is in the tree (uses global_position).
 	player.call("snap_to_clear_sidewalk", 0.0, 0.0)
+
+	# SYS-02: ZESA load-shedding / diesel sabotage controller for the CBD.
+	# Press Z to trip the feeder (45 s) or X to sabotage feeder + diesel
+	# (12 s generator blind spot, then 90 s extended blackout).
+	var zesa: Node = ZESA_SCRIPT.new() as Node
+	zesa.name = "ZesaGridController"
+	zesa.set("debug_keys", true)
+	zesa.set("debug_district", "cbd_core")
+	zesa.set("start_time_hours", 21.5)
+	add_child(zesa)
+	zesa.call("register_district", "cbd_core", CBD_ZESA_SCHEDULE, {"id": CBD_GENSET_ID, "capacity_kva": 600.0})
 
 	# Mission 01 was wired to the stand-in; re-point it at the real player and start.
 	var mission: Node = showcase.call("get_mission_01_node")
