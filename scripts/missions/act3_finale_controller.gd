@@ -39,7 +39,7 @@ enum EndingBranch {
 }
 
 const DEFAULT_MISSIONS_JSON_PATH := "res://data/missions/act3_harare_missions.json"
-const CREW_IDS: PackedStringArray = PackedStringArray(["munashe", "tariro", "gary"])
+const CREW_IDS: PackedStringArray = ["munashe", "tariro", "gary"]
 
 const PHASE_NAMES: Dictionary = {
 	HeistPhase.INACTIVE: "INACTIVE",

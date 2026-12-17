@@ -525,6 +525,7 @@ const _WORLD_COLLISION_BUILDER := preload("res://scripts/v5/v5_world_collision_b
 
 const LANDMARK_DIR_CANDIDATES: PackedStringArray = [
 	"res://assets/blender/central_harare",
+	"res://assets/central_harare",
 	"res://v5_staging/landmarks_real",
 	"res://v5_staging/landmarks",
 	"res://assets/landmarks/cbd",

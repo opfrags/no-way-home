@@ -27,10 +27,10 @@ const PRESET_PAINT_COLORS: Dictionary = {
 	"highfield_silver": Color(0.68, 0.71, 0.74, 1.0),
 }
 
-const SKIP_RESPRAY_TOKENS: PackedStringArray = PackedStringArray([
+const SKIP_RESPRAY_TOKENS: PackedStringArray = [
 	"wheel", "tire", "tyre", "glass", "window", "windshield",
 	"light", "lamp", "plate", "interior", "seat", "chrome",
-])
+]
 
 @export var zrp_heat_manager: ZRPHeatManager = null
 @export var economy_manager: Node = null

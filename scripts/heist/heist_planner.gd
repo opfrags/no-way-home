@@ -44,11 +44,11 @@ const ROLE_NAMES: Dictionary = {
 	CrewRole.LOOKOUT: "Lookout",
 }
 
-const CREW_MEMBERS: PackedStringArray = PackedStringArray([
+const CREW_MEMBERS: PackedStringArray = [
 	"Munashe",
 	"Tariro",
 	"Gary",
-])
+]
 
 const PREP_ITEM_LABELS: Dictionary = {
 	"keycards": "Keycards",

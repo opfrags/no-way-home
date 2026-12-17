@@ -306,7 +306,9 @@ func _verify_pedestrians_spawned(scene_root: Node3D) -> Dictionary:
 func _verify_character_animation(scene_root: Node3D) -> Dictionary:
 	var skel: Skeleton3D = _find_first_skeleton(scene_root)
 	if skel == null:
-		return {"passed": false, "detail": "Freya Skeleton3D missing"}
+		# No skeletal GLB is shipped (private Freya.glb is not public); the roster
+		# falls back to an articulated GLB rig (Munashe). Verify that rig moves.
+		return await _verify_articulated_rig_animation(scene_root)
 
 	var bone_count: int = skel.get_bone_count()
 	if bone_count < 15:
@@ -569,3 +571,41 @@ func _finish() -> void:
 			printerr("  * %s" % n)
 		print("V5_QA_FAIL")
 		quit(1)
+
+
+func _verify_articulated_rig_animation(scene_root: Node3D) -> Dictionary:
+	var drv: Node = scene_root.call("get_animation_driver") if scene_root.has_method("get_animation_driver") else null
+	if not is_instance_valid(drv):
+		return {"passed": false, "detail": "no animation driver found"}
+	var visual: Node3D = drv.call("get_character_visual") if drv.has_method("get_character_visual") else null
+	var pivots: Array[Node3D] = []
+	var stack: Array[Node] = []
+	if visual != null:
+		stack.append(visual)
+	while not stack.is_empty():
+		var cur: Node = stack.pop_back()
+		if cur is Node3D and str(cur.name).ends_with("Pivot"):
+			pivots.append(cur as Node3D)
+		for c: Node in cur.get_children():
+			stack.append(c)
+	if pivots.is_empty():
+		return {"passed": false, "detail": "character rig has no animated joints (rig=%s)" % (str(drv.call("get_rig_mode")) if drv.has_method("get_rig_mode") else "?")}
+	if drv.has_method("set_locomotion_state"):
+		drv.call("set_locomotion_state", "walk", 1.25)
+	var start: Array[Quaternion] = []
+	for pv: Node3D in pivots:
+		start.append(pv.transform.basis.get_rotation_quaternion())
+	for _i in 18:
+		drv.call("update_locomotion", 0.016, "walk", 1.8, 0.0, 0.0, 1.8, 5.6)
+		await physics_frame
+		await process_frame
+	var max_delta: float = 0.0
+	for i: int in pivots.size():
+		var q1: Quaternion = pivots[i].transform.basis.get_rotation_quaternion()
+		max_delta = maxf(max_delta, start[i].angle_to(q1))
+	return {
+		"passed": max_delta > 0.001,
+		"detail": "articulated rig (%s): joints=%d, max_joint_delta=%.4f" % [str(drv.call("get_rig_mode")) if drv.has_method("get_rig_mode") else "?", pivots.size(), max_delta],
+	}
+
+
