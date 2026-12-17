@@ -1,0 +1,151 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/avenues_loc02/kings_cutz_controller.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/avenues_loc02/kings_cutz_barbershop.glb" id="2_glb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(8, 0.2, 6.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_lr"]
+size = Vector3(0.25, 3.2, 6.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_back"]
+size = Vector3(8, 3.2, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_front_seg"]
+size = Vector3(3.2, 3.2, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_counter"]
+size = Vector3(0.55, 0.9, 5.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bench"]
+size = Vector3(0.55, 0.55, 2.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_partition"]
+size = Vector3(3.2, 3.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_socket_chair"]
+size = Vector3(1.8, 2, 4.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_socket_small"]
+size = Vector3(1.5, 2, 1.5)
+
+[node name="KingsCutzBarbershop" type="Node3D"]
+script = ExtResource("1_script")
+barber_chair_socket_path = NodePath("Sockets/BarberChairSocket")
+radio_socket_path = NodePath("Sockets/StreetIntelRadioSocket")
+backroom_socket_path = NodePath("Sockets/BackroomMeetSocket")
+entry_socket_path = NodePath("Sockets/ShopfrontEntrySocket")
+main_lights_path = NodePath("Lighting/MainLights")
+emergency_leds_path = NodePath("Lighting/EmergencyLEDs")
+
+[node name="KingsCutzMesh" parent="." instance=ExtResource("2_glb")]
+
+[node name="WorldCollision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="FloorCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="LeftWallCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 1.6, 0)
+shape = SubResource("BoxShape3D_wall_lr")
+
+[node name="RightWallCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 1.6, 0)
+shape = SubResource("BoxShape3D_wall_lr")
+
+[node name="BackWallCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -3.15)
+shape = SubResource("BoxShape3D_wall_back")
+
+[node name="FrontLeftCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 1.6, 3.15)
+shape = SubResource("BoxShape3D_wall_front_seg")
+
+[node name="FrontRightCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 1.6, 3.15)
+shape = SubResource("BoxShape3D_wall_front_seg")
+
+[node name="CounterCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.45, 0)
+shape = SubResource("BoxShape3D_counter")
+
+[node name="BenchCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.275, 1)
+shape = SubResource("BoxShape3D_bench")
+
+[node name="BackroomPartitionCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 1.6, -1.6)
+shape = SubResource("BoxShape3D_partition")
+
+[node name="Sockets" type="Node3D" parent="."]
+
+[node name="BarberChairSocket" type="Area3D" parent="Sockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, 0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sockets/BarberChairSocket"]
+shape = SubResource("BoxShape3D_socket_chair")
+
+[node name="StreetIntelRadioSocket" type="Area3D" parent="Sockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 1, -0.7)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sockets/StreetIntelRadioSocket"]
+shape = SubResource("BoxShape3D_socket_small")
+
+[node name="BackroomMeetSocket" type="Area3D" parent="Sockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 1, -1.1)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sockets/BackroomMeetSocket"]
+shape = SubResource("BoxShape3D_socket_small")
+
+[node name="ShopfrontEntrySocket" type="Area3D" parent="Sockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 3)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sockets/ShopfrontEntrySocket"]
+shape = SubResource("BoxShape3D_socket_small")
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="MainLights" type="Node3D" parent="Lighting"]
+
+[node name="CeilingLightA" type="OmniLight3D" parent="Lighting/MainLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.95, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.8
+omni_range = 7.0
+
+[node name="CeilingLightB" type="OmniLight3D" parent="Lighting/MainLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0, 2.95, 0.6)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.5
+omni_range = 6.5
+
+[node name="EmergencyLEDs" type="Node3D" parent="Lighting"]
+visible = false
+
+[node name="EmergencyStripA" type="OmniLight3D" parent="Lighting/EmergencyLEDs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.85, 0)
+light_color = Color(0.95, 0.72, 0.25, 1)
+light_energy = 0.75
+omni_range = 5.5
+
+[node name="EmergencyStripB" type="OmniLight3D" parent="Lighting/EmergencyLEDs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 2.85, -1.1)
+light_color = Color(0.35, 0.95, 0.55, 1)
+light_energy = 0.65
+omni_range = 4.5
