@@ -1,69 +1,19 @@
-================================================================================
-              NO WAY HOME — FULL HARARE EDITION (V4 · GODOT 4.3)
-          33 DISTRICTS · 48 HERO PBR LANDMARKS · 8 ENTERABLE BUILDINGS
-                           QUICK LAPTOP LAUNCH GUIDE
-================================================================================
+No Way Home — Harare, Zimbabwe (Godot 4.3) — SINGLE LIVE BUILD (`main` Root)
 
-HOW TO PLAY IN 3 STEPS
-----------------------
-1. EXTRACT THIS ARCHIVE
-   Unzip the entire folder to your Desktop or Documents first.
-   (Do not run project.godot from inside a compressed ZIP preview window.)
+CRITICAL FOR ALL AGENTS & CONTRIBUTORS — READ FIRST:
+- There is ONLY ONE live version of the game: the repository root (`/project.godot`) on the `main` branch (currently V13, superseding all V3–V12 builds).
+- All old version folders (`v6/`) and obsolete `v3`/`v4`/`v5`/`v6` branches have been REMOVED so nobody accidentally edits outdated files.
+- Why do `scenes/v5/`, `scripts/v5/`, and `data/v5/` have `v5` in their folder names? Those are the LIVE V13 production paths kept for Godot 4.3 `res://` reference compatibility. Do NOT look for a separate `v9/` or `v13/` folder, and do NOT create duplicate versioned folders—always work directly in the repo root on `main`!
+- Claim Before Working: Check `TASKS.md` and `TASK_LOCKS.json` on `main` and claim/lock your task before editing any file.
+- Replace Old With New: Whenever you push an updated asset or script, replace the old file in place (or delete superseded files) so no stale duplicates remain.
+- Privacy Boundary: Never commit `private_content/` or private Rokoko `.tres` files to this public repository.
 
-2. OPEN IN GODOT 4.3
-   - Install Godot 4.3 Standard from: https://godotengine.org/download
-   - Open Godot 4.3 -> click "Import" -> pick "project.godot" in this folder.
-   - Click "Import & Edit" and wait ~15-45 seconds on first launch while
-     Godot finishes importing 3D models and PBR textures.
+#Quick Start (Godot 4.3)
+1. Clone `main` (`git clone https://github.com/opfrags/no-way-home.git`).
+2. Open `/project.godot` in Godot 4.3 (`4.3.stable`).
+3. Run the main playable Harare CBD scene: `res://scenes/v5/v5_harare_cbd_test.tscn`.
 
-3. PRESS F5 TO PLAY
-   Press F5 (or click the Play icon at top-right) to launch Full Harare.
-
-
-CONTROLS
---------
-  W / A / S / D     Move character / Drive & steer vehicle
-  Mouse             Orbit camera / look around
-  Shift (hold)      Run / sprint
-  C or Ctrl         Slide (while running) / Crouch (standing or walking)
-  Space             Jump (on foot) / Handbrake (driving)
-  E                 Enter / Exit Enterable Public Buildings & interact
-  F                 Enter / Exit drivable vehicles
-  Q                 Open / toggle Full 33-District Harare Map (114+ POIs)
-  Esc               Close Map / Burner Phone (or release/recapture mouse)
-  P                 Open / toggle Burner Phone (Missions & Jobs)
-  T                 Cycle Time of Day (Dawn / Midday / Golden Hour / Night)
-  Tab               Switch Crew Member
-  F5 / F8           Start / Stop game in Godot Editor
-
-
-HUD READOUTS
-------------
-  TOP-LEFT:   Current District (all 33), Active Mission Objective, Crew Member,
-              Locomotion/Driving Badge, Speed (m/s or km/h), Compass, Time, FPS
-  TOP-RIGHT:  Cash (USD), ZRP Heat Stars (0-5), Contextual [E]/[F] Prompts
-  BOTTOM BAR: Full quick-reference control strip
-
-
-FULL 33-DISTRICT HARARE MAP (Q / ESC)
--------------------------------------
-  - Press Q to open the map covering ALL 33 Greater Harare districts
-    (including Chitungwiza Corridor, Borrowdale Brooke, Greystone Park,
-    Sunningdale, Arcadia, Rugare, Kambuzuma, Mufakose, Bluff Hill, Gunhill,
-    and Mount Hampden), 48 Hero PBR Landmarks, 8 Enterable Public Buildings
-    ([E] emerald badges), NRZ Station, and RGM International Airport.
-  - Filter by Region, District, [E] Enterable, Hero PBR, or Search.
-  - Click "Teleport Here [Enter]" (or double-click a pin/row) for instant
-    ground-snapped fast travel. Press Esc or Q to close.
-
-
-TROUBLESHOOTING
----------------
-  * Black screen / GPU warning on older laptops:
-    Switch the renderer at top-right of Godot from "Forward+" to "Compatibility"
-    and restart Godot, then press F5 again.
-  * Mouse stuck or can't click UI:
-    Press Esc to close overlays or toggle mouse capture.
-
-For full documentation and automated QA commands, open README_OPEN_FIRST.md.
-================================================================================
+#Current Merged V13 Highlights (Live on `main`)
+- Joina City Harare V13: Real-reference curved silver-grey Alucobond corner entrance, 3D black `JOINA CITY` lettering + tower emblem, recessed glass doors, cantilevered canopy, east stair flights, stainless bollards, recessed Pick n Pay / Edgars / Steward Bank / Econet bays, with all fake palms and icosphere bushes removed.
+- 8 Real High-Detail 3D Vehicles (`assets/vehicles/`): BMW X4, BMW M5 Sedan, Audi Q7, Toyota Land Cruiser, Toyota Hilux Bakkie, Hyundai Tucson, Mercedes-Benz Sprinter ZRP Van, and HiAce/Delica Kombi (all low-poly boxy cars purged).
+- Zero-Gliding Biomechanical Locomotion & Natural Standing Posture: `scripts/v5/v5_arp_character_animator.gd`, Harare crowd manager (`v5_npc_crowd_manager.gd`), Highveld lighting (`v5_harare_lighting.gd`), and day-night cycle (`v5_day_night_cycle.gd`).

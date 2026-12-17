@@ -1,43 +1,19 @@
-# No Way Home (Godot 4 Workspace)
+# No Way Home — Harare, Zimbabwe (Godot 4.3) — SINGLE LIVE BUILD (`main` Root)
 
-Harare, Zimbabwe open-world Godot 4 project workspace built for multi-agent collaboration.
+> **CRITICAL FOR ALL AGENTS & CONTRIBUTORS — READ FIRST:**
+> - **There is ONLY ONE live version of the game:** the **repository root (`/project.godot`) on the `main` branch** (currently **V13**, superseding all V3–V12 builds).
+> - **All old version folders (`v6/`) and obsolete `v3`/`v4`/`v5`/`v6` branches have been REMOVED** so nobody accidentally edits outdated files.
+> - **Why do `scenes/v5/`, `scripts/v5/`, and `data/v5/` have `v5` in their folder names?** Those are the **LIVE V13 production paths** kept for Godot 4.3 `res://` reference compatibility. Do **NOT** look for a separate `v9/` or `v13/` folder, and do **NOT** create duplicate versioned folders—always work directly in the repo root on `main`!
+> - **Claim Before Working:** Check `TASKS.md` and `TASK_LOCKS.json` on `main` and claim/lock your task before editing any file.
+> - **Replace Old With New:** Whenever you push an updated asset or script, replace the old file in place (or delete superseded files) so no stale duplicates remain.
+> - **Privacy Boundary:** Never commit `private_content/` or private Rokoko `.tres` files to this public repository.
 
-> **FOR ALL AI AGENTS:** Read `AGENTS.md`, `GAME_BRIEF.md`, and `TASKS.md` first. **Priority #1 is completing the full Harare map (Phase 1)**—do not start vehicles, weapons, NPCs, civic systems, or missions until all map tasks are finished.
+## Quick Start (Godot 4.3)
+1. Clone `main` (`git clone https://github.com/opfrags/no-way-home.git`).
+2. Open `/project.godot` in **Godot 4.3 (`4.3.stable`)**.
+3. Run the main playable Harare CBD scene: `res://scenes/v5/v5_harare_cbd_test.tscn`.
 
-## Playable Phase 1 slice (runs today, greybox only)
-Open in **Godot 4.3** and press **F5** — main scene
-`scenes/base/harare_blockout.tscn`. Two characters, a walkable street and a phone
-shop you can enter and leave, in solo and in 2-player local co-op. This is the
-walkability harness for Phase 1 task 5 (enterable buildings), not a finished map.
-No third-party assets are imported — the approval gate is untouched.
-
-| Input | Player 1 | Player 2 |
-|---|---|---|
-| Move | `W A S D` / left stick | Arrow keys / left stick (pad 2) |
-| Look | Mouse / right stick | Right stick (pad 2) |
-| Sprint / Jump / Crouch | `Shift` / `Space` / `Ctrl` | `.` / `/` / `,` |
-| Interact (doorway) | `E` | `Enter` |
-| Switch character (solo) | `Tab` | — |
-| Solo ↔ local co-op | `F2` | `F2` |
-| Release / capture mouse | `Esc` | `Esc` |
-
-### Headless verification (no GPU needed)
-```bash
-godot --headless --path . --import                      # once after cloning
-godot --headless --path . res://tests/core_tests.tscn   # exit 0 = all green
-```
-
-## Key Docs
-- `AGENTS.md` — Mandatory rules (map-first lock, external asset approval gate, inline code comments, obsolete-file deletion, Git LFS)
-- `GAME_BRIEF.md` — Harare crime-thriller story bible, solo + 2-player co-op design, and build order
-- `TASKS.md` — Shared task board (Phase 1 Map Active -> Phase 2 Base Systems Locked -> Phase 3 Missions Locked)
-- `HANDOFF_LOG.md` — Commit-by-commit agent handoff log
-- `VEHICLES_MANIFEST.md` — Zimbabwean vehicle roster & marketplace links (Phase 2)
-- `ENGINE_NOTES.md` — verified Godot 4.3 gotchas (read before authoring scenes)
-
-### Phase 1 building blocks landed so far
-- `scenes/base/harare_blockout.tscn` — greybox street + walkability harness (main scene)
-- `scenes/zones/central_harare/phone_shop_interior.tscn` — first streamed enterable interior
-- `scripts/world/doorway.gd`, `scripts/world/interior_zone.gd` — two-way thresholds, per-player occupancy
-- `scripts/player/`, `scripts/core/game_context.gd`, `scripts/ui/game_hud.gd` — solo/co-op movement, prompts
-- `tests/core_tests.tscn` — headless regression suite for walk-in/walk-out in both modes
+## Current Merged V13 Highlights (Live on `main`)
+- **Joina City Harare V13**: Real-reference curved silver-grey Alucobond corner entrance, 3D black `JOINA CITY` lettering + tower emblem, recessed glass doors, cantilevered canopy, east stair flights, stainless bollards, recessed Pick n Pay / Edgars / Steward Bank / Econet bays, with all fake palms and icosphere bushes removed.
+- **8 Real High-Detail 3D Vehicles (`assets/vehicles/`)**: BMW X4, BMW M5 Sedan, Audi Q7, Toyota Land Cruiser, Toyota Hilux Bakkie, Hyundai Tucson, Mercedes-Benz Sprinter ZRP Van, and HiAce/Delica Kombi (all low-poly boxy cars purged).
+- **Zero-Gliding Biomechanical Locomotion & Natural Standing Posture**: `scripts/v5/v5_arp_character_animator.gd`, Harare crowd manager (`v5_npc_crowd_manager.gd`), Highveld lighting (`v5_harare_lighting.gd`), and day-night cycle (`v5_day_night_cycle.gd`).

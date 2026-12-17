@@ -1,3 +1,14 @@
+# AGENTS.md — MANDATORY SINGLE-VERSION RULE (NO OLD FILES)
+
+> **STOP AND VERIFY BEFORE DOING ANY WORK:**
+> 1. **ALWAYS work on `main` at the repository root (`/project.godot`)** — this is the ONLY live build (currently **V13**, superseding V3–V12).
+> 2. **NEVER work on old branches or old version folders.** The old `v6/` folder and obsolete `v3`/`v4`/`v5`/`v6` feature branches have been deleted.
+> 3. **Internal path note:** `scenes/v5/`, `scripts/v5/`, and `data/v5/` at the root ARE the live latest V13 files (named `v5` solely to preserve Godot `res://` UIDs/paths).
+> 4. **Always delete/replace old superseded files** when pushing new replacements—never leave duplicate version folders in the repo.
+> 5. **Always check & update `TASKS.md` and `TASK_LOCKS.json`** on `main` before editing any files.
+
+---
+
 # No Way Home — AI Agent & Contributor Operating Guide
 
 Any AI agent or contributor directed to this repository must read `GAME_BRIEF.md`, this file, `TASKS.md`, and `TASK_LOCKS.json` before making changes.
