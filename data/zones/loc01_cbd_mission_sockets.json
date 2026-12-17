@@ -1,0 +1,422 @@
+{
+  "schema_version": "loc01_cbd_mission_sockets_v1",
+  "origin_gps": {
+    "lat": -17.8292,
+    "lon": 31.0522,
+    "label": "Samora Machel Ave x Julius Nyerere Way"
+  },
+  "missions": {
+    "M01": {
+      "title": "Static on the Second Floor",
+      "act_or_arc": "Act 1",
+      "primary_landmark": "joina_city",
+      "default_zesa_state": "BLACKOUT_12S_BLIND_SPOT",
+      "default_time_of_day": "DUSK",
+      "sockets": [
+        {
+          "socket_id": "M01_JOINA_GLASS_BOOTH",
+          "role": "entry_objective",
+          "landmark_parent": "joina_city",
+          "local_pos": [
+            -510.07,
+            10.0,
+            284.96
+          ],
+          "bench_vision_tags": [
+            "WIRING",
+            "CCTV_CONE",
+            "HACKABLE_RELAY"
+          ]
+        },
+        {
+          "socket_id": "M01_SAMORA_GETAWAY",
+          "role": "extraction",
+          "landmark_parent": "samora_machel_ave",
+          "local_pos": [
+            -120.0,
+            0.0,
+            12.0
+          ],
+          "bench_vision_tags": [
+            "RF_SIGNAL"
+          ]
+        }
+      ]
+    },
+    "M05": {
+      "title": "Signal Over First Street",
+      "act_or_arc": "Act 1",
+      "primary_landmark": "first_street_mall",
+      "default_zesa_state": "GRID_LIVE",
+      "default_time_of_day": "DAY",
+      "sockets": [
+        {
+          "socket_id": "M05_FIRST_ST_RETAIL_DROP",
+          "role": "entry_objective",
+          "landmark_parent": "first_street_mall",
+          "local_pos": [
+            -259.63,
+            0.0,
+            120.23
+          ],
+          "bench_vision_tags": [
+            "RF_SIGNAL",
+            "CCTV_CONE"
+          ]
+        },
+        {
+          "socket_id": "M05_UNITY_SQ_BENCH_MEET",
+          "role": "contact",
+          "landmark_parent": "africa_unity_square",
+          "local_pos": [
+            -18.02,
+            0.0,
+            13.36
+          ],
+          "bench_vision_tags": [
+            "RF_SIGNAL"
+          ]
+        }
+      ]
+    },
+    "M11": {
+      "title": "Twelve Seconds of Dark",
+      "act_or_arc": "Act 2",
+      "primary_landmark": "joina_city",
+      "default_zesa_state": "BLACKOUT_12S_BLIND_SPOT",
+      "default_time_of_day": "NIGHT",
+      "sockets": [
+        {
+          "socket_id": "M11_JOINA_SERVICE_LIFT",
+          "role": "infiltration",
+          "landmark_parent": "joina_city",
+          "local_pos": [
+            -488.07,
+            0.0,
+            266.96
+          ],
+          "bench_vision_tags": [
+            "ZESA_RELAY",
+            "DIESEL_ATS",
+            "CCTV_CONE"
+          ]
+        },
+        {
+          "socket_id": "M11_JOINA_ROOFTOP_UPLINK",
+          "role": "objective",
+          "landmark_parent": "joina_city",
+          "local_pos": [
+            -498.07,
+            96.0,
+            274.96
+          ],
+          "bench_vision_tags": [
+            "RF_SIGNAL"
+          ]
+        }
+      ]
+    },
+    "M19": {
+      "title": "Gulf Circuit",
+      "act_or_arc": "Act 3",
+      "primary_landmark": "gulf_complex",
+      "default_zesa_state": "GENSET_ATS_ACTIVE",
+      "default_time_of_day": "DUSK",
+      "sockets": [
+        {
+          "socket_id": "M19_GULF_REPAIR_BENCH",
+          "role": "entry_objective",
+          "landmark_parent": "gulf_complex",
+          "local_pos": [
+            -1000.39,
+            3.8,
+            874.97
+          ],
+          "bench_vision_tags": [
+            "WIRING",
+            "HACKABLE_RELAY"
+          ]
+        },
+        {
+          "socket_id": "M19_MARKET_SQ_BLEND_EXIT",
+          "role": "extraction",
+          "landmark_parent": "market_square",
+          "local_pos": [
+            -1076.69,
+            0.0,
+            870.52
+          ],
+          "bench_vision_tags": [
+            "RF_SIGNAL"
+          ]
+        }
+      ]
+    },
+    "M22": {
+      "title": "Inez Terrace Tail",
+      "act_or_arc": "Act 4",
+      "primary_landmark": "inez_terrace",
+      "default_zesa_state": "GRID_LIVE",
+      "default_time_of_day": "DAY",
+      "sockets": [
+        {
+          "socket_id": "M22_INEZ_ARCADE_OBSERVATION",
+          "role": "surveillance",
+          "landmark_parent": "inez_terrace",
+          "local_pos": [
+            -441.91,
+            0.0,
+            585.54
+          ],
+          "bench_vision_tags": [
+            "CCTV_CONE",
+            "RF_SIGNAL"
+          ]
+        }
+      ]
+    },
+    "M25": {
+      "title": "Rank Wars at Copacabana",
+      "act_or_arc": "Act 4",
+      "primary_landmark": "copacabana_rank",
+      "default_zesa_state": "GENSET_ATS_ACTIVE",
+      "default_time_of_day": "NIGHT",
+      "sockets": [
+        {
+          "socket_id": "M25_COPACABANA_DISPATCH",
+          "role": "entry_objective",
+          "landmark_parent": "copacabana_rank",
+          "local_pos": [
+            -879.58,
+            0.0,
+            320.6
+          ],
+          "bench_vision_tags": [
+            "DIESEL_ATS",
+            "RF_SIGNAL"
+          ]
+        }
+      ]
+    },
+    "M28": {
+      "title": "Gridlock on Samora",
+      "act_or_arc": "Act 5",
+      "primary_landmark": "samora_machel_ave",
+      "default_zesa_state": "BLACKOUT_12S_BLIND_SPOT",
+      "default_time_of_day": "NIGHT",
+      "sockets": [
+        {
+          "socket_id": "M28_SAMORA_CONVOY_INTERCEPT",
+          "role": "ambush",
+          "landmark_parent": "samora_machel_ave",
+          "local_pos": [
+            45.0,
+            0.0,
+            0.0
+          ],
+          "bench_vision_tags": [
+            "ZESA_RELAY",
+            "RF_SIGNAL"
+          ]
+        }
+      ]
+    },
+    "M30": {
+      "title": "Fourth Street Cutoff",
+      "act_or_arc": "Act 5",
+      "primary_landmark": "fourth_street_rank",
+      "default_zesa_state": "GENSET_ATS_ACTIVE",
+      "default_time_of_day": "NIGHT",
+      "sockets": [
+        {
+          "socket_id": "M30_FOURTH_ST_FLOODLIGHT_GENSET",
+          "role": "sabotage",
+          "landmark_parent": "fourth_street_rank",
+          "local_pos": [
+            412.0,
+            0.0,
+            122.0
+          ],
+          "bench_vision_tags": [
+            "DIESEL_ATS",
+            "WIRING"
+          ]
+        }
+      ]
+    },
+    "M32": {
+      "title": "Gold & Static",
+      "act_or_arc": "Act 5 Finale",
+      "primary_landmark": "joina_city",
+      "default_zesa_state": "SABOTAGED_EXTENDED_BLACKOUT",
+      "default_time_of_day": "NIGHT",
+      "sockets": [
+        {
+          "socket_id": "M32_JOINA_SKYRAMPS_BREACH",
+          "role": "assault",
+          "landmark_parent": "joina_city",
+          "local_pos": [
+            -498.07,
+            5.0,
+            274.96
+          ],
+          "bench_vision_tags": [
+            "CCTV_CONE",
+            "ZESA_RELAY",
+            "HACKABLE_RELAY"
+          ]
+        },
+        {
+          "socket_id": "M32_JOINA_ROOFTOP_CONFRONTATION",
+          "role": "climax",
+          "landmark_parent": "joina_city",
+          "local_pos": [
+            -498.07,
+            96.0,
+            274.96
+          ],
+          "bench_vision_tags": [
+            "RF_SIGNAL"
+          ]
+        }
+      ]
+    },
+    "E01": {
+      "title": "Ending 01 \u2014 Broadcast Harare",
+      "act_or_arc": "Ending",
+      "primary_landmark": "africa_unity_square",
+      "default_zesa_state": "GRID_LIVE",
+      "default_time_of_day": "DAWN",
+      "sockets": [
+        {
+          "socket_id": "E01_UNITY_SQ_FOUNTAIN_BROADCAST",
+          "role": "ending_climax",
+          "landmark_parent": "africa_unity_square",
+          "local_pos": [
+            -18.02,
+            0.0,
+            13.36
+          ],
+          "bench_vision_tags": [
+            "RF_SIGNAL"
+          ]
+        }
+      ]
+    },
+    "E03": {
+      "title": "Ending 03 \u2014 Blackout Ledger",
+      "act_or_arc": "Ending",
+      "primary_landmark": "samora_machel_ave",
+      "default_zesa_state": "SABOTAGED_EXTENDED_BLACKOUT",
+      "default_time_of_day": "NIGHT",
+      "sockets": [
+        {
+          "socket_id": "E03_SAMORA_RBZ_EXCHANGE",
+          "role": "ending_climax",
+          "landmark_parent": "samora_machel_ave",
+          "local_pos": [
+            -40.0,
+            0.0,
+            -24.0
+          ],
+          "bench_vision_tags": [
+            "ZESA_RELAY",
+            "CCTV_CONE"
+          ]
+        }
+      ]
+    },
+    "S06_01": {
+      "title": "CBD Side Arc 1 \u2014 Ghost SIMs",
+      "act_or_arc": "Side Arc S06",
+      "primary_landmark": "gulf_complex",
+      "default_zesa_state": "GRID_LIVE",
+      "default_time_of_day": "DAY",
+      "sockets": [
+        {
+          "socket_id": "S06_01_GULF_BOOTH_TRACE",
+          "role": "investigation",
+          "landmark_parent": "gulf_complex",
+          "local_pos": [
+            -1005.0,
+            0.0,
+            872.0
+          ],
+          "bench_vision_tags": [
+            "RF_SIGNAL",
+            "WIRING"
+          ]
+        }
+      ]
+    },
+    "S06_02": {
+      "title": "CBD Side Arc 2 \u2014 Kombi Courier",
+      "act_or_arc": "Side Arc S06",
+      "primary_landmark": "copacabana_rank",
+      "default_zesa_state": "GRID_LIVE",
+      "default_time_of_day": "DAY",
+      "sockets": [
+        {
+          "socket_id": "S06_02_COPA_BAY_HANDOFF",
+          "role": "handoff",
+          "landmark_parent": "copacabana_rank",
+          "local_pos": [
+            -879.58,
+            0.0,
+            320.6
+          ],
+          "bench_vision_tags": [
+            "RF_SIGNAL"
+          ]
+        }
+      ]
+    },
+    "S06_03": {
+      "title": "CBD Side Arc 3 \u2014 First Street Wiretap",
+      "act_or_arc": "Side Arc S06",
+      "primary_landmark": "first_street_mall",
+      "default_zesa_state": "BLACKOUT_12S_BLIND_SPOT",
+      "default_time_of_day": "NIGHT",
+      "sockets": [
+        {
+          "socket_id": "S06_03_FIRST_ST_JUNCTION_BOX",
+          "role": "hack",
+          "landmark_parent": "first_street_mall",
+          "local_pos": [
+            -255.0,
+            0.0,
+            128.0
+          ],
+          "bench_vision_tags": [
+            "WIRING",
+            "HACKABLE_RELAY",
+            "ZESA_RELAY"
+          ]
+        }
+      ]
+    },
+    "S06_04": {
+      "title": "CBD Side Arc 4 \u2014 Market Square Vanishing",
+      "act_or_arc": "Side Arc S06",
+      "primary_landmark": "market_square",
+      "default_zesa_state": "GENSET_ATS_ACTIVE",
+      "default_time_of_day": "DUSK",
+      "sockets": [
+        {
+          "socket_id": "S06_04_MARKET_SQ_ALLEY_EXIT",
+          "role": "escape",
+          "landmark_parent": "market_square",
+          "local_pos": [
+            -1076.69,
+            0.0,
+            870.52
+          ],
+          "bench_vision_tags": [
+            "CCTV_CONE",
+            "DIESEL_ATS"
+          ]
+        }
+      ]
+    }
+  }
+}

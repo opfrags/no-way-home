@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://c6loc01gulfmarket"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gulf"]
+size = Vector3(48, 0.4, 42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_market"]
+size = Vector3(68, 0.4, 56)
+
+[node name="GulfComplexMarketSquare" type="Node3D" groups=["pbr_landmark", "loc01_mounted"]]
+
+[node name="GulfComplexDeck" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GulfComplexDeck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("BoxShape3D_gulf")
+
+[node name="TendaiRepairBenchMarker" type="Marker3D" parent="GulfComplexDeck" groups=["bench_vision_wiring"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.8, -16.2)
+
+[node name="MarketSquareDeck" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.3, 0, -4.45)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MarketSquareDeck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("BoxShape3D_market")
