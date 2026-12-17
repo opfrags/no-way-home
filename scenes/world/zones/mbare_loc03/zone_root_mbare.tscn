@@ -1,0 +1,44 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/mbare_loc03/mbare_zone_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/world/mbare_loc03/mbare_filler_stripper.gd" id="2_strip"]
+[ext_resource type="Script" path="res://scripts/world/mbare_loc03/mbare_crowd_nav_controller.gd" id="3_nav"]
+[ext_resource type="Script" path="res://scripts/world/mbare_loc03/mbare_ambience_audio_rig.gd" id="4_amb"]
+[ext_resource type="Script" path="res://scripts/world/mbare_loc03/mbare_mission_socket_registry.gd" id="5_sock"]
+[ext_resource type="PackedScene" path="res://assets/models/mbare_loc03/mbare_musika_stalls_pbr.glb" id="6_musika"]
+[ext_resource type="PackedScene" path="res://assets/models/mbare_loc03/magaba_siyaso_metalworks_pbr.glb" id="7_siyaso"]
+[ext_resource type="PackedScene" path="res://assets/models/mbare_loc03/matapi_flats_block_pbr.glb" id="8_matapi"]
+[ext_resource type="PackedScene" path="res://assets/models/mbare_loc03/stodart_hall_pbr.glb" id="9_stodart"]
+[ext_resource type="PackedScene" path="res://assets/models/mbare_loc03/mbare_flyover_pbr.glb" id="10_flyover"]
+
+[node name="ZoneRoot_Mbare" type="Node3D" groups=["loc03_zone_root", "zesa_grid_listener"]]
+script = ExtResource("1_ctrl")
+
+[node name="FillerStripper" type="Node" parent="."]
+script = ExtResource("2_strip")
+
+[node name="MissionSocketRegistry" type="Node" parent="."]
+script = ExtResource("5_sock")
+
+[node name="AmbienceCrowdRig" type="Node3D" parent="."]
+script = ExtResource("4_amb")
+
+[node name="CrowdBlendNavMesh" type="NavigationRegion3D" parent="."]
+script = ExtResource("3_nav")
+
+[node name="PrecinctSockets" type="Node3D" parent="."]
+
+[node name="MbareMusikaStalls" parent="PrecinctSockets" groups=["loc03_mounted", "pbr_landmark"] instance=ExtResource("6_musika")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 4)
+
+[node name="MagabaSiyasoMetalworks" parent="PrecinctSockets" groups=["loc03_mounted", "pbr_landmark"] instance=ExtResource("7_siyaso")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 4)
+
+[node name="MatapiFlatsBlock" parent="PrecinctSockets" groups=["loc03_mounted", "pbr_landmark"] instance=ExtResource("8_matapi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -26)
+
+[node name="StodartHall" parent="PrecinctSockets" groups=["loc03_mounted", "pbr_landmark"] instance=ExtResource("9_stodart")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -28)
+
+[node name="MbareFlyover" parent="PrecinctSockets" groups=["loc03_mounted", "pbr_landmark"] instance=ExtResource("10_flyover")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 28)

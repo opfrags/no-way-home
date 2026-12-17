@@ -1,0 +1,31 @@
+{
+  "project": "No Way Home (Godot 4.3 + Blender PBR)",
+  "task_id": "LOC-03",
+  "branch": "agent/gemini/LOC-03",
+  "date": "2026-12-18",
+  "location_scope": "Mbare PBR District, Harare, Zimbabwe (ZoneRoot_Mbare)",
+  "missions_supported": ["M03", "M18", "M31", "E05", "S02_02", "S02_03"],
+  "verified_photo_references": [
+    {"id": "img_01", "category": "architecture_streets", "landmark": "Mbare Musika Market Stalls", "source_url": "https://commons.wikimedia.org/wiki/File:2010_market_Harare_Zimbabwe_5866074969.jpg"},
+    {"id": "img_02", "category": "architecture_streets", "landmark": "Mbare Market & Bus Terminus Collection", "source_url": "https://www.alamy.com/stock-photo/mbare.html"},
+    {"id": "img_03", "category": "architecture_streets", "landmark": "Mbare Harare Editorial Archive (469 photos)", "source_url": "https://www.gettyimages.com/photos/mbare-harare"},
+    {"id": "img_04", "category": "architecture_streets", "landmark": "Magaba Siyaso Metalworking Market", "source_url": "https://pindula.co.zw/Magaba_Siyaso"},
+    {"id": "img_05", "category": "architecture_streets", "landmark": "Siyaso Scrap Metal & Welding Yards", "source_url": "https://www.zimbabwesituation.com/news/siyaso-where-scrap-metal-keeps-the-city-running/"},
+    {"id": "img_06", "category": "architecture_streets", "landmark": "Matapi Flats Refurbishment & Exterior Galleries", "source_url": "https://www.zbcnews.co.zw/matapi-flats-transformed-as-major-renovations-continue/"},
+    {"id": "img_07", "category": "architecture_streets", "landmark": "Matapi Flats Architectural Context", "source_url": "https://newsofthesouth.com/matapi-flats-renovations-are-not-development-they-are-a-reminder-of-how-little-has-changed/"},
+    {"id": "img_08", "category": "architecture_streets", "landmark": "Stodart Hall (1958) Heritage Record — Madzima Rd", "source_url": "https://www.preservezimbabwe.org/buildings/harare-metropolitan/harare/stodart-hall"},
+    {"id": "img_09", "category": "architecture_streets", "landmark": "Stodart Hall Community Centre & Forecourt", "source_url": "https://www.pindula.co.zw/Stodart_Hall"},
+    {"id": "img_10", "category": "vehicles_traffic", "landmark": "Simon Mazorodze & Mbare Flyover Stock Reference", "source_url": "https://www.pexels.com/search/flyover%20simon%20mazorodze%20road%20harare/"},
+    {"id": "img_11", "category": "vehicles_traffic", "landmark": "Mbare Bus Rank & Rural Coaches", "source_url": "https://staywyze.com/listing/mbare-rank/"}
+  ],
+  "verified_video_audio_motion_references": [
+    {"id": "vid_01", "focus": "Mbare Musika ambient field audio, Shona vendor price shouts, crate stacking & wheelbarrow clatter", "source_url": "https://www.youtube.com/watch?v=zc5q8MZRjtU"},
+    {"id": "vid_02", "focus": "Mbare Musika wholesale market documentary & crowd flow", "source_url": "https://www.youtube.com/watch?v=L46n6QJZ4ts"},
+    {"id": "vid_03", "focus": "New Mbare Musika Market Hub layout & pedestrian circulation", "source_url": "https://www.youtube.com/watch?v=UQNFIhAN0vs"},
+    {"id": "vid_04", "focus": "Mbare market & suburb street walk — everyday locomotion", "source_url": "https://www.youtube.com/watch?v=03QvXthpd0c"},
+    {"id": "vid_05", "focus": "Magaba Siyaso metalworking yards — hammering, welding sparks & informal trade", "source_url": "https://m.youtube.com/watch?v=JfoUKKK7Hn4"},
+    {"id": "vid_06", "focus": "Mbare Remembrance / Cripps Rd / Seke Rd flyover intersection traffic cadence", "source_url": "https://www.youtube.com/watch?v=l6fhmGpr3V0"},
+    {"id": "vid_07", "focus": "Simon Mazorodze & Willowvale / Remembrance flyover viaduct geometry", "source_url": "https://www.youtube.com/watch?v=I4v5wx5fBq0"},
+    {"id": "vid_08", "focus": "Mbare Bus Terminus kombi & rural bus boarding choreography", "source_url": "https://www.youtube.com/watch?v=lA3h9ITIGVI"}
+  ]
+}
