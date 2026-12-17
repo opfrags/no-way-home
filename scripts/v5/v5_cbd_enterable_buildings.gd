@@ -14,7 +14,7 @@ extends Node3D
 ##   - Seamless Area3D interior presence detection (emits building_entered /
 ##     building_exited signals and optional HUD toast notifications)
 ##
-## All 10 Major Harare CBD Enterable Buildings:
+## All 9 Hero GLB Harare CBD Enterable Buildings (Zero Procedural Filler Boxes):
 ##   1. Joina City Mall Concourse        (Jason Moyo Ave entrance)
 ##   2. Reserve Bank of Zimbabwe         (Samora Machel Ave colonnade entrance)
 ##   3. Eastgate Centre Biomimetic Atrium(Robert Mugabe Rd entrance)
@@ -24,7 +24,6 @@ extends Node3D
 ##   7. ZB Life Banking Hall             (Jason Moyo Ave / First St)
 ##   8. Parliament Foyer                 (Nelson Mandela Ave / Third St)
 ##   9. Anglican Cathedral Nave          (St Mary & All Saints, Africa Unity Sq)
-##  10. First Street Shops               (First Street Pedestrian Mall)
 ## =============================================================================
 
 signal building_entered(building_id: String, display_name: String)
@@ -37,6 +36,14 @@ const CEILING_THICKNESS_M: float = 0.45
 const MIN_DOORWAY_WIDTH_M: float = 4.0
 const MAX_DOORWAY_WIDTH_M: float = 8.0
 
+## Hero landmark exclusion zones synced with Wave-3 CBD placements
+const HERO_LANDMARK_EXCLUSIONS: Array[Dictionary] = [
+	{"id": "dominican_convent_showcase", "center": Vector2(-35.0, -184.0), "radius": 42.0},
+	{"id": "joina_city_mall", "center": Vector2(-519.2, 289.0), "radius": 42.0},
+	{"id": "harare_main_post_office", "center": Vector2(-520.0, 192.0), "radius": 36.0},
+	{"id": "century_mall_harare", "center": Vector2(-611.28, -177.49), "radius": 36.0},
+]
+
 ## Authoritative Harare CBD enterable building definitions aligned with
 ## HarareGeo (ORIGIN_LAT = -17.8292, ORIGIN_LON = 31.0522) and cbd_core.json.
 ## Doorway face conventions (local space before yaw_deg rotation):
@@ -46,7 +53,7 @@ const CBD_BUILDING_DEFINITIONS: Array[Dictionary] = [
 		"id": "joina_city_mall",
 		"name": "Joina City Mall Concourse",
 		"street": "Jason Moyo Ave",
-		"world_pos": Vector3(-517.37, 0.0, 267.18),
+		"world_pos": Vector3(-519.2, 0.0, 289.0),
 		"yaw_deg": 0.0,
 		"footprint": Vector2(36.0, 34.0),
 		"lobby_height": 11.5,
@@ -55,6 +62,8 @@ const CBD_BUILDING_DEFINITIONS: Array[Dictionary] = [
 		"door_width": 8.0,
 		"door_height": 5.2,
 		"accent_color": Color(0.22, 0.68, 0.88),
+		"has_hero_glb": true,
+		"exterior_shell_collision_only": true,
 	},
 	{
 		"id": "rbz_banking_hall",
@@ -69,6 +78,8 @@ const CBD_BUILDING_DEFINITIONS: Array[Dictionary] = [
 		"door_width": 7.0,
 		"door_height": 5.4,
 		"accent_color": Color(0.86, 0.72, 0.34),
+		"has_hero_glb": true,
+		"exterior_shell_collision_only": true,
 	},
 	{
 		"id": "eastgate_centre_atrium",
@@ -83,6 +94,8 @@ const CBD_BUILDING_DEFINITIONS: Array[Dictionary] = [
 		"door_width": 8.0,
 		"door_height": 5.4,
 		"accent_color": Color(0.82, 0.44, 0.24),
+		"has_hero_glb": true,
+		"exterior_shell_collision_only": true,
 	},
 	{
 		"id": "meikles_hotel_lobby",
@@ -97,6 +110,8 @@ const CBD_BUILDING_DEFINITIONS: Array[Dictionary] = [
 		"door_width": 6.0,
 		"door_height": 4.6,
 		"accent_color": Color(0.85, 0.68, 0.36),
+		"has_hero_glb": true,
+		"exterior_shell_collision_only": true,
 	},
 	{
 		"id": "karigamombe_arcade",
@@ -104,13 +119,15 @@ const CBD_BUILDING_DEFINITIONS: Array[Dictionary] = [
 		"street": "Samora Machel Ave",
 		"world_pos": Vector3(-457.87, 0.0, -201.13),
 		"yaw_deg": 0.0,
-		"footprint": Vector2(28.0, 24.0),
+		"footprint": Vector2(24.0, 20.0),
 		"lobby_height": 7.5,
 		"upper_tower_height": 38.0,
 		"door_face": "north",
 		"door_width": 5.5,
 		"door_height": 4.4,
 		"accent_color": Color(0.76, 0.42, 0.28),
+		"has_hero_glb": true,
+		"exterior_shell_collision_only": true,
 	},
 	{
 		"id": "old_mutual_lobby",
@@ -125,6 +142,8 @@ const CBD_BUILDING_DEFINITIONS: Array[Dictionary] = [
 		"door_width": 5.5,
 		"door_height": 4.5,
 		"accent_color": Color(0.20, 0.60, 0.42),
+		"has_hero_glb": true,
+		"exterior_shell_collision_only": true,
 	},
 	{
 		"id": "zb_life_banking_hall",
@@ -139,6 +158,8 @@ const CBD_BUILDING_DEFINITIONS: Array[Dictionary] = [
 		"door_width": 5.5,
 		"door_height": 4.4,
 		"accent_color": Color(0.18, 0.62, 0.34),
+		"has_hero_glb": true,
+		"exterior_shell_collision_only": true,
 	},
 	{
 		"id": "parliament_foyer",
@@ -153,6 +174,8 @@ const CBD_BUILDING_DEFINITIONS: Array[Dictionary] = [
 		"door_width": 5.0,
 		"door_height": 4.6,
 		"accent_color": Color(0.74, 0.22, 0.24),
+		"has_hero_glb": true,
+		"exterior_shell_collision_only": true,
 	},
 	{
 		"id": "anglican_cathedral_nave",
@@ -167,20 +190,8 @@ const CBD_BUILDING_DEFINITIONS: Array[Dictionary] = [
 		"door_width": 4.6,
 		"door_height": 4.8,
 		"accent_color": Color(0.78, 0.64, 0.38),
-	},
-	{
-		"id": "first_street_shops",
-		"name": "First Street Mall Shops",
-		"street": "First Street Pedestrian Mall",
-		"world_pos": Vector3(-326.0, 0.0, 42.0),
-		"yaw_deg": 0.0,
-		"footprint": Vector2(22.0, 30.0),
-		"lobby_height": 6.5,
-		"upper_tower_height": 12.0,
-		"door_face": "east",
-		"door_width": 6.0,
-		"door_height": 4.2,
-		"accent_color": Color(0.88, 0.52, 0.22),
+		"has_hero_glb": true,
+		"exterior_shell_collision_only": true,
 	},
 ]
 
@@ -233,7 +244,14 @@ func build_all_buildings(anchor_overrides: Dictionary = {}) -> Dictionary:
 	var total_lights: int = 0
 
 	for def: Dictionary in CBD_BUILDING_DEFINITIONS:
+		var has_hero_glb: bool = bool(def.get("has_hero_glb", false))
+		if not has_hero_glb:
+			continue
+		var exterior_shell_collision_only: bool = bool(def.get("exterior_shell_collision_only", true))
 		var bid: String = str(def["id"])
+		# Joina City uses the full modular Blender V2 PBR loader (JoinaCityV2Loader) with exact collision
+		if bid == "joina_city_mall":
+			continue
 		var display_name: String = str(def["name"])
 		var street: String = str(def["street"])
 		var world_pos: Vector3 = def["world_pos"] as Vector3
@@ -269,7 +287,7 @@ func build_all_buildings(anchor_overrides: Dictionary = {}) -> Dictionary:
 
 		# 1. Build 4-wall walkable perimeter shell with open doorway gap + upper tower collider
 		var shell_info: Dictionary = _build_walkable_perimeter_shell(
-			b_root, bid, footprint, lobby_h, upper_h, door_face, door_w, door_h, stats
+			b_root, bid, footprint, lobby_h, upper_h, door_face, door_w, door_h, stats, exterior_shell_collision_only
 		)
 
 		# 2. Build bespoke furnished interior lobby & architectural details
@@ -277,7 +295,7 @@ func build_all_buildings(anchor_overrides: Dictionary = {}) -> Dictionary:
 
 		# 3. Build exterior architectural doorway portal & street signage
 		if show_entrance_signage:
-			_build_entrance_portal_frame(b_root, display_name, street, footprint, door_face, door_w, door_h, accent)
+			_build_entrance_portal_frame(b_root, display_name, street, footprint, door_face, door_w, door_h, accent, exterior_shell_collision_only)
 
 		# 4. Build seamless Area3D presence volume inside lobby
 		_build_interior_presence_zone(b_root, bid, display_name, footprint, lobby_h)
@@ -322,6 +340,10 @@ func build_all_buildings(anchor_overrides: Dictionary = {}) -> Dictionary:
 
 func get_building_registry() -> Dictionary:
 	return _building_registry.duplicate(true)
+
+
+func get_landmark_exclusions() -> Array[Dictionary]:
+	return HERO_LANDMARK_EXCLUSIONS
 
 
 func get_building_info(building_id: String) -> Dictionary:
@@ -412,7 +434,8 @@ func _build_walkable_perimeter_shell(
 	door_face: String,
 	door_w: float,
 	door_h: float,
-	stats: Dictionary
+	stats: Dictionary,
+	exterior_shell_collision_only: bool = true
 ) -> Dictionary:
 	var w: float = footprint.x
 	var d: float = footprint.y
@@ -440,76 +463,93 @@ func _build_walkable_perimeter_shell(
 	)
 
 	# 2. Four Perimeter Walls — ONLY the designated entrance wall is split with an open doorway gap!
+	# When exterior_shell_collision_only is true, exterior walls are collision-only so zero boxes render over hero GLBs.
 	var doorway_center := Vector3.ZERO
 
 	# NORTH WALL (-Z)
 	if door_face == "north":
-		_add_wall_with_doorway_z(shell_node, "NorthWall", -hd + t * 0.5, w, lobby_h, t, door_w, door_h, wall_mat, stats)
+		_add_wall_with_doorway_z(shell_node, "NorthWall", -hd + t * 0.5, w, lobby_h, t, door_w, door_h, wall_mat, stats, exterior_shell_collision_only)
 		doorway_center = Vector3(0.0, 0.0, -hd)
 	else:
-		_add_collidable_box(shell_node, "NorthWall", Vector3(0.0, lobby_h * 0.5, -hd + t * 0.5), Vector3(w, lobby_h, t), wall_mat, stats, true)
+		_add_shell_box(shell_node, "NorthWall", Vector3(0.0, lobby_h * 0.5, -hd + t * 0.5), Vector3(w, lobby_h, t), wall_mat, stats, exterior_shell_collision_only)
 
 	# SOUTH WALL (+Z)
 	if door_face == "south":
-		_add_wall_with_doorway_z(shell_node, "SouthWall", hd - t * 0.5, w, lobby_h, t, door_w, door_h, wall_mat, stats)
+		_add_wall_with_doorway_z(shell_node, "SouthWall", hd - t * 0.5, w, lobby_h, t, door_w, door_h, wall_mat, stats, exterior_shell_collision_only)
 		doorway_center = Vector3(0.0, 0.0, hd)
 	else:
-		_add_collidable_box(shell_node, "SouthWall", Vector3(0.0, lobby_h * 0.5, hd - t * 0.5), Vector3(w, lobby_h, t), wall_mat, stats, true)
+		_add_shell_box(shell_node, "SouthWall", Vector3(0.0, lobby_h * 0.5, hd - t * 0.5), Vector3(w, lobby_h, t), wall_mat, stats, exterior_shell_collision_only)
 
 	# WEST WALL (-X)
 	if door_face == "west":
-		_add_wall_with_doorway_x(shell_node, "WestWall", -hw + t * 0.5, d - t * 2.0, lobby_h, t, door_w, door_h, wall_mat, stats)
+		_add_wall_with_doorway_x(shell_node, "WestWall", -hw + t * 0.5, d - t * 2.0, lobby_h, t, door_w, door_h, wall_mat, stats, exterior_shell_collision_only)
 		doorway_center = Vector3(-hw, 0.0, 0.0)
 	else:
-		_add_collidable_box(shell_node, "WestWall", Vector3(-hw + t * 0.5, lobby_h * 0.5, 0.0), Vector3(t, lobby_h, d - t * 2.0), wall_mat, stats, true)
+		_add_shell_box(shell_node, "WestWall", Vector3(-hw + t * 0.5, lobby_h * 0.5, 0.0), Vector3(t, lobby_h, d - t * 2.0), wall_mat, stats, exterior_shell_collision_only)
 
 	# EAST WALL (+X)
 	if door_face == "east":
-		_add_wall_with_doorway_x(shell_node, "EastWall", hw - t * 0.5, d - t * 2.0, lobby_h, t, door_w, door_h, wall_mat, stats)
+		_add_wall_with_doorway_x(shell_node, "EastWall", hw - t * 0.5, d - t * 2.0, lobby_h, t, door_w, door_h, wall_mat, stats, exterior_shell_collision_only)
 		doorway_center = Vector3(hw, 0.0, 0.0)
 	else:
-		_add_collidable_box(shell_node, "EastWall", Vector3(hw - t * 0.5, lobby_h * 0.5, 0.0), Vector3(t, lobby_h, d - t * 2.0), wall_mat, stats, true)
+		_add_shell_box(shell_node, "EastWall", Vector3(hw - t * 0.5, lobby_h * 0.5, 0.0), Vector3(t, lobby_h, d - t * 2.0), wall_mat, stats, exterior_shell_collision_only)
 
 	# 3. Lobby Ceiling Slab (split with glass skylight bay for Eastgate biomimetic atrium)
 	var ceil_y: float = lobby_h + CEILING_THICKNESS_M * 0.5
 	if open_skylight:
 		var sky_w: float = minf(w * 0.44, 18.0)
 		var side_w: float = maxf((w - sky_w) * 0.5, 2.0)
-		_add_collidable_box(shell_node, "CeilingLeft", Vector3(-hw + side_w * 0.5, ceil_y, 0.0), Vector3(side_w, CEILING_THICKNESS_M, d), ceil_mat, stats, true)
-		_add_collidable_box(shell_node, "CeilingRight", Vector3(hw - side_w * 0.5, ceil_y, 0.0), Vector3(side_w, CEILING_THICKNESS_M, d), ceil_mat, stats, true)
-		_add_visual_box(shell_node, "SkylightGlassRoof", Vector3(0.0, lobby_h + 0.15, 0.0), Vector3(sky_w, 0.18, d - 2.0), "skylight_glass")
+		_add_shell_box(shell_node, "CeilingLeft", Vector3(-hw + side_w * 0.5, ceil_y, 0.0), Vector3(side_w, CEILING_THICKNESS_M, d), ceil_mat, stats, exterior_shell_collision_only)
+		_add_shell_box(shell_node, "CeilingRight", Vector3(hw - side_w * 0.5, ceil_y, 0.0), Vector3(side_w, CEILING_THICKNESS_M, d), ceil_mat, stats, exterior_shell_collision_only)
+		if not exterior_shell_collision_only:
+			_add_visual_box(shell_node, "SkylightGlassRoof", Vector3(0.0, lobby_h + 0.15, 0.0), Vector3(sky_w, 0.18, d - 2.0), "skylight_glass")
 	else:
-		_add_collidable_box(shell_node, "CeilingSlab", Vector3(0.0, ceil_y, 0.0), Vector3(w, CEILING_THICKNESS_M, d), ceil_mat, stats, true)
+		_add_shell_box(shell_node, "CeilingSlab", Vector3(0.0, ceil_y, 0.0), Vector3(w, CEILING_THICKNESS_M, d), ceil_mat, stats, exterior_shell_collision_only)
 
-	# 4. Solid Upper-Tower Mass & Collision (strictly above lobby_h + CEILING_THICKNESS_M, never blocking ground floor!)
+	# 4. Solid Upper-Tower Collision (strictly collision-only on hero GLBs so no box exteriors render over GLBs!)
 	if upper_h > 1.0:
 		var tower_base_y: float = lobby_h + CEILING_THICKNESS_M
 		if open_skylight:
-			# Twin perimeter upper-office blocks flanking the open glass atrium (Eastgate Centre)
+			# Twin perimeter upper-office blocks flanking the open glass atrium (Eastgate Centre) — collision-only
 			var wing_w: float = maxf((w - 16.0) * 0.5, 4.0)
-			_add_collidable_box(
+			_add_shell_box(
 				shell_node, "UpperTowerWestWing",
 				Vector3(-hw + wing_w * 0.5, tower_base_y + upper_h * 0.5, 0.0),
 				Vector3(wing_w, upper_h, d),
 				tower_mat, stats, true
 			)
-			_add_collidable_box(
+			_add_shell_box(
 				shell_node, "UpperTowerEastWing",
 				Vector3(hw - wing_w * 0.5, tower_base_y + upper_h * 0.5, 0.0),
 				Vector3(wing_w, upper_h, d),
 				tower_mat, stats, true
 			)
 		else:
-			_add_collidable_box(
+			_add_shell_box(
 				shell_node, "UpperTowerVolume",
 				Vector3(0.0, tower_base_y + upper_h * 0.5, 0.0),
 				Vector3(w, upper_h, d),
-				tower_mat, stats, true
+				tower_mat, stats, exterior_shell_collision_only
 			)
 
 	return {
 		"doorway_center_local": doorway_center,
 	}
+
+
+func _add_shell_box(
+	parent_node: Node3D,
+	node_name: String,
+	pos: Vector3,
+	size: Vector3,
+	mat_key: String,
+	stats: Dictionary,
+	collision_only: bool
+) -> void:
+	if collision_only:
+		_add_collision_only_box(parent_node, node_name, pos, size, stats, true)
+	else:
+		_add_collidable_box(parent_node, node_name, pos, size, mat_key, stats, true)
 
 
 func _add_wall_with_doorway_z(
@@ -522,16 +562,17 @@ func _add_wall_with_doorway_z(
 	door_w: float,
 	door_h: float,
 	mat_key: String,
-	stats: Dictionary
+	stats: Dictionary,
+	collision_only: bool = true
 ) -> void:
 	var seg_w: float = maxf((total_width - door_w) * 0.5, 1.0)
 	var half_span: float = door_w * 0.5 + seg_w * 0.5
 	# Left & Right ground-to-ceiling wall segments flanking the open doorway
-	_add_collidable_box(parent_node, wall_prefix + "_Left", Vector3(-half_span, wall_h * 0.5, wall_z), Vector3(seg_w, wall_h, thickness), mat_key, stats, true)
-	_add_collidable_box(parent_node, wall_prefix + "_Right", Vector3(half_span, wall_h * 0.5, wall_z), Vector3(seg_w, wall_h, thickness), mat_key, stats, true)
+	_add_shell_box(parent_node, wall_prefix + "_Left", Vector3(-half_span, wall_h * 0.5, wall_z), Vector3(seg_w, wall_h, thickness), mat_key, stats, collision_only)
+	_add_shell_box(parent_node, wall_prefix + "_Right", Vector3(half_span, wall_h * 0.5, wall_z), Vector3(seg_w, wall_h, thickness), mat_key, stats, collision_only)
 	# Overhead lintel header strictly above door_h
 	var header_h: float = maxf(wall_h - door_h, 0.4)
-	_add_collidable_box(parent_node, wall_prefix + "_Header", Vector3(0.0, door_h + header_h * 0.5, wall_z), Vector3(door_w, header_h, thickness), mat_key, stats, true)
+	_add_shell_box(parent_node, wall_prefix + "_Header", Vector3(0.0, door_h + header_h * 0.5, wall_z), Vector3(door_w, header_h, thickness), mat_key, stats, collision_only)
 
 
 func _add_wall_with_doorway_x(
@@ -544,14 +585,15 @@ func _add_wall_with_doorway_x(
 	door_w: float,
 	door_h: float,
 	mat_key: String,
-	stats: Dictionary
+	stats: Dictionary,
+	collision_only: bool = true
 ) -> void:
 	var seg_d: float = maxf((total_depth - door_w) * 0.5, 1.0)
 	var half_span: float = door_w * 0.5 + seg_d * 0.5
-	_add_collidable_box(parent_node, wall_prefix + "_North", Vector3(wall_x, wall_h * 0.5, -half_span), Vector3(thickness, wall_h, seg_d), mat_key, stats, true)
-	_add_collidable_box(parent_node, wall_prefix + "_South", Vector3(wall_x, wall_h * 0.5, half_span), Vector3(thickness, wall_h, seg_d), mat_key, stats, true)
+	_add_shell_box(parent_node, wall_prefix + "_North", Vector3(wall_x, wall_h * 0.5, -half_span), Vector3(thickness, wall_h, seg_d), mat_key, stats, collision_only)
+	_add_shell_box(parent_node, wall_prefix + "_South", Vector3(wall_x, wall_h * 0.5, half_span), Vector3(thickness, wall_h, seg_d), mat_key, stats, collision_only)
 	var header_h: float = maxf(wall_h - door_h, 0.4)
-	_add_collidable_box(parent_node, wall_prefix + "_Header", Vector3(wall_x, door_h + header_h * 0.5, 0.0), Vector3(thickness, header_h, door_w), mat_key, stats, true)
+	_add_shell_box(parent_node, wall_prefix + "_Header", Vector3(wall_x, door_h + header_h * 0.5, 0.0), Vector3(thickness, header_h, door_w), mat_key, stats, collision_only)
 
 
 # =============================================================================
@@ -592,8 +634,6 @@ func _build_bespoke_interior(
 			_furnish_parliament_foyer(furn, fp, lobby_h, stats)
 		"anglican_cathedral_nave":
 			_furnish_anglican_cathedral_nave(furn, fp, lobby_h, stats)
-		"first_street_shops":
-			_furnish_first_street_shops(furn, fp, lobby_h, stats)
 		_:
 			_add_lobby_lights(furn, [Vector3(0.0, lobby_h - 1.2, 0.0)], Color(1.0, 0.96, 0.90), 3.0, 22.0, stats)
 
@@ -770,18 +810,18 @@ func _furnish_meikles_grand_lobby(root: Node3D, fp: Vector2, h: float, stats: Di
 
 ## 5. Karigamombe Centre Shopping Arcade (entrance: north -Z)
 func _furnish_karigamombe_arcade(root: Node3D, _fp: Vector2, h: float, stats: Dictionary) -> void:
-	_add_visual_box(root, "ArcadeRunner", Vector3(0.0, 0.04, 0.0), Vector3(6.5, 0.04, 20.0), "terrazzo_warm")
+	_add_visual_box(root, "ArcadeRunner", Vector3(0.0, 0.04, 0.0), Vector3(5.8, 0.04, 17.6), "terrazzo_warm")
 	for side: float in [-1.0, 1.0]:
-		for z_s: float in [-6.5, 0.5, 7.5]:
-			_add_collidable_box(root, "ArcadeShop", Vector3(side * 11.4, 2.1, z_s), Vector3(3.4, 4.2, 5.4), "retail_facade", stats, false)
-			_add_visual_box(root, "ArcadeGlass", Vector3(side * 9.62, 1.9, z_s), Vector3(0.12, 2.7, 4.2), "shop_glass")
-			_add_visual_box(root, "ArcadeSign", Vector3(side * 9.50, 3.65, z_s), Vector3(0.20, 0.50, 4.6), "terracotta_brick")
-		for z_c: float in [-3.0, 4.0]:
-			_add_collidable_cylinder(root, "ArcadeCol", Vector3(side * 5.6, h * 0.5, z_c), 0.42, h, "concrete_rib", stats)
+		for z_s: float in [-5.6, 0.2, 6.0]:
+			_add_collidable_box(root, "ArcadeShop", Vector3(side * 9.6, 2.1, z_s), Vector3(2.6, 4.2, 4.6), "retail_facade", stats, false)
+			_add_visual_box(root, "ArcadeGlass", Vector3(side * 8.24, 1.9, z_s), Vector3(0.12, 2.7, 3.6), "shop_glass")
+			_add_visual_box(root, "ArcadeSign", Vector3(side * 8.12, 3.65, z_s), Vector3(0.20, 0.50, 4.0), "terracotta_brick")
+		for z_c: float in [-2.6, 3.4]:
+			_add_collidable_cylinder(root, "ArcadeCol", Vector3(side * 5.0, h * 0.5, z_c), 0.38, h, "concrete_rib", stats)
 
 	# Central directory & planter bench at rear
-	_add_collidable_box(root, "ArcadePlanter", Vector3(0.0, 0.45, 7.5), Vector3(3.2, 0.90, 2.0), "terracotta_brick", stats, false)
-	_add_visual_box(root, "ArcadeFoliage", Vector3(0.0, 1.25, 7.5), Vector3(2.4, 0.75, 1.4), "foliage_green")
+	_add_collidable_box(root, "ArcadePlanter", Vector3(0.0, 0.45, 6.2), Vector3(2.8, 0.90, 1.8), "terracotta_brick", stats, false)
+	_add_visual_box(root, "ArcadeFoliage", Vector3(0.0, 1.25, 6.2), Vector3(2.1, 0.75, 1.2), "foliage_green")
 	for z_l: float in [-6.0, 0.0, 6.0]:
 		_add_visual_box(root, "ArcadeCeilingLight", Vector3(0.0, h - 0.14, z_l), Vector3(6.8, 0.12, 0.36), "emissive_warm")
 
@@ -949,7 +989,8 @@ func _build_entrance_portal_frame(
 	door_face: String,
 	door_w: float,
 	door_h: float,
-	accent: Color
+	accent: Color,
+	exterior_shell_collision_only: bool = true
 ) -> void:
 	var portal := Node3D.new()
 	portal.name = "EntrancePortal"
@@ -970,19 +1011,20 @@ func _build_entrance_portal_frame(
 			portal.rotation_degrees.y = 90.0
 	root.add_child(portal)
 
-	# Decorative non-blocking architectural canopy & illuminated lintel fascia
-	var canopy_mat := StandardMaterial3D.new()
-	canopy_mat.albedo_color = accent.lerp(Color(0.18, 0.20, 0.24), 0.55)
-	canopy_mat.roughness = 0.68
-	canopy_mat.metallic = 0.16
+	if not exterior_shell_collision_only:
+		# Decorative non-blocking architectural canopy & illuminated lintel fascia
+		var canopy_mat := StandardMaterial3D.new()
+		canopy_mat.albedo_color = accent.lerp(Color(0.18, 0.20, 0.24), 0.55)
+		canopy_mat.roughness = 0.68
+		canopy_mat.metallic = 0.16
 
-	var fascia := MeshInstance3D.new()
-	var fm := BoxMesh.new()
-	fm.size = Vector3(door_w + 1.4, 0.65, 1.35)
-	fascia.mesh = fm
-	fascia.position = Vector3(0.0, door_h + 0.35, 0.55)
-	fascia.material_override = canopy_mat
-	portal.add_child(fascia)
+		var fascia := MeshInstance3D.new()
+		var fm := BoxMesh.new()
+		fm.size = Vector3(door_w + 1.4, 0.65, 1.35)
+		fascia.mesh = fm
+		fascia.position = Vector3(0.0, door_h + 0.35, 0.55)
+		fascia.material_override = canopy_mat
+		portal.add_child(fascia)
 
 	# 3D signage above open doorway
 	var lbl := Label3D.new()
@@ -1070,6 +1112,34 @@ func _notify_hud(entering: bool, display_name: String) -> void:
 # =============================================================================
 # GEOMETRY & COLLIDER PRIMITIVE HELPERS
 # =============================================================================
+
+func _add_collision_only_box(
+	parent_node: Node3D,
+	node_name: String,
+	pos: Vector3,
+	size: Vector3,
+	stats: Dictionary,
+	is_shell_wall: bool
+) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	body.name = node_name + "_Body"
+	body.position = pos
+	body.collision_layer = collision_layer_bits
+	body.collision_mask = collision_mask_bits
+	var col := CollisionShape3D.new()
+	col.name = node_name + "_Col"
+	var shape := BoxShape3D.new()
+	shape.size = size
+	col.shape = shape
+	body.add_child(col)
+	parent_node.add_child(body)
+
+	if is_shell_wall:
+		stats["wall_colliders"] = int(stats["wall_colliders"]) + 1
+	else:
+		stats["furniture_colliders"] = int(stats["furniture_colliders"]) + 1
+	return body
+
 
 func _add_collidable_box(
 	parent_node: Node3D,
@@ -1210,8 +1280,6 @@ func _get_shell_materials(bid: String) -> Dictionary:
 			return {"floor": "marble_cream", "wall": "sandstone_tile", "ceiling": "plaster_warm", "tower": "sandstone_tile", "skylight": false}
 		"anglican_cathedral_nave":
 			return {"floor": "sandstone_tile", "wall": "sandstone_tile", "ceiling": "concrete_rib", "tower": "sandstone_tile", "skylight": false}
-		"first_street_shops":
-			return {"floor": "terrazzo_warm", "wall": "retail_facade", "ceiling": "warm_timber", "tower": "retail_facade", "skylight": false}
 		_:
 			return {"floor": "terrazzo_warm", "wall": "plaster_warm", "ceiling": "plaster_cool", "tower": "office_facade", "skylight": false}
 

@@ -1,208 +1,414 @@
 class_name V5AnimationDriver
 extends Node3D
 ## =============================================================================
-## No Way Home (V5) — GTA 6-Quality Full-Joint Humanoid Animation Driver
+## No Way Home (V5) — Freya GTA-5 Locomotion, Punch Combat & Hair Physics Driver
 ## -----------------------------------------------------------------------------
-## Upgrades V4AnimationDriver with full-body biomechanical joint layering and
-## multi-joint procedural curves across every humanoid bone:
-##   - Pelvis (Hips / DEF-spine): vertical double-frequency bob, lateral weight
-##     shift toward stance leg, pelvic list/drop (roll), and yaw rotation.
-##   - Spine/Chest (Spine, Spine1, Spine2 / DEF-spine.001..003): counter-rotation
-##     against pelvis, speed-proportional forward lean, idle breathing.
-##   - Shoulders & Arms (Shoulder, Arm, ForeArm, Hand): clavicle roll/shrug,
-##     out-of-phase shoulder swing, relaxed elbow bend (15-35 deg walk,
-##     75-95 deg run), delayed wrist/hand follow-through.
-##   - Legs & Feet (UpLeg, Leg, Foot, ToeBase): full hip flexion/extension,
-##     swing knee flexion + heel-strike shock absorption, ankle
-##     plantar/dorsiflexion + toe-off curl.
-##   - Neck & Head (Neck, Head / DEF-spine.004..006): vestibular head
-##     stabilization counteracting torso sway + subtle look-into-turn.
-##
-## Combines local Rokoko clips (approved_idle_link.tres, approved_walk_link.tres)
-## with full-joint procedural layering in Idle/Walk, and drives 100% full-joint
-## procedural biomechanics when clips are missing or during Run/Slide/Crouch/
-## Jump/Air/Land/LandRoll/Strafe/Turn/Interact/Driving.
+## Drives Freya.glb (175-bone Rigify DEF-* Skeleton3D at Unity_Rig/Skeleton3D):
+##   1. Unified 7-clip 54-track AnimationLibrary
+##      (res://assets/animations/freya_locomotion_lib.tres):
+##      idle (2.00s), walk (1.05s), jog (0.72s), run (0.54s), jump (0.75s),
+##      punch_left (0.48s), punch_right (0.56s) — pure quaternion-interpolated
+##      full-body blending across all 53 rotation tracks (including fingers)
+##      + DEF-spine root position track.
+##   2. GTA-5 continuous speed-blended locomotion:
+##      Idle (0.0 m/s) -> Walk (2.1 m/s) -> Jog (4.0 m/s) -> Run (6.2 m/s)
+##      with ~0.22s exponential smoothing, synchronized normalized stride phase
+##      (zero Walk->Jog->Run snaps), subtle turn banking (±6° max), and subtle
+##      camera head-look (±15° max).
+##   3. Punch combat overlay (trigger_punch / is_punching):
+##      Alternates punch_left (jab) -> punch_right (cross) with crisp 0.08s
+##      blend-in, 0.16s blend-out, 0.65s combo window, and dynamic hair whip!
+##   4. Real-time damped 3D spring-mass hair physics on Freya's Hair mesh
+##      (ShaderMaterial preserving her exact original textures & alpha prepass).
 ## =============================================================================
 
 signal character_loaded(character_id: String, display_name: String, rig_mode: String)
+signal punch_triggered(punch_clip: String)
 
+const PROTAGONIST_GLB_PATH := "res://assets/characters/protagonist_streetwear.glb"
+const ARP_ANIMATOR_SCRIPT_PATH := "res://scripts/v5/v5_arp_character_animator.gd"
 const FREYA_GLB_PATH := "res://private_content/Freya.glb"
-const ROKOKO_IDLE_PATH := "res://approved_idle_link.tres"
-const ROKOKO_WALK_PATH := "res://approved_walk_link.tres"
-const ROKOKO_AUTHORED_STRIDE_MPS := 1.15
-const ROKOKO_IDLE_GROUND_OFFSET_Y := -0.020
-const MAX_ROOT_BOB_Y := 0.025
+const FREYA_ASSET_GLB_PATH := "res://assets/characters/Freya.glb"
+const FREYA_LOCO_LIB_PATH := "res://assets/animations/freya_locomotion_lib.tres"
+const REQUIRED_CLIP_NAMES: Array[StringName] = [
+	&"idle",
+	&"walk",
+	&"jog",
+	&"run",
+	&"jump",
+	&"punch_left",
+	&"punch_right",
+]
 
+# GTA-5 locomotion speed anchors (m/s) and smooth ~0.22s exponential time constants
+const WALK_REF_SPEED := 2.1
+const JOG_REF_SPEED := 4.0
+const RUN_REF_SPEED := 6.2
+const SPEED_SMOOTH_TAU := 0.073    # 3*tau ~= 0.22s smooth transition
+const GROUND_POSE_TAU := 0.073     # ~0.22s exponential pose smoothing
+const JUMP_POSE_TAU := 0.045
+const PUNCH_POSE_TAU := 0.024
+
+# Subtle non-destructive layering limits (radians)
+const MAX_TURN_BANK_RAD := 0.10472   # ±6 degrees max pelvis/torso roll
+const MAX_HEAD_LOOK_RAD := 0.26180   # ±15 degrees max neck/head yaw
+
+# Punch combat timings
+const PUNCH_BLEND_IN := 0.08
+const PUNCH_BLEND_OUT := 0.16
+const PUNCH_COMBO_WINDOW := 0.65
+const PUNCH_CHAIN_THRESHOLD := 0.62
+
+## Playable character roster: Main Protagonist (Streetwear ARP rig) default + V9 Freya.
 const CHARACTER_ROSTER: Array[Dictionary] = [
+	{
+		"id": "protagonist",
+		"display_name": "Protagonist (Streetwear)",
+		"paths": [
+			"res://assets/characters/protagonist_streetwear.glb",
+			"res://private_content/protagonist_streetwear.glb",
+		],
+		"sole_offset_y": 0.0,
+		"height": 1.80,
+		"use_freya_lib": false,
+		"use_hair_shader": false,
+	},
 	{
 		"id": "freya",
 		"display_name": "Freya",
 		"paths": [
 			"res://private_content/Freya.glb",
+			"res://private_content/Freya.gltf",
+			"res://assets/characters/Freya.glb",
 		],
-		"use_rokoko": true,
 		"sole_offset_y": 0.0008,
 		"height": 1.72,
-	},
-	{
-		"id": "munashe",
-		"display_name": "Munashe",
-		"paths": [
-			"res://assets/characters/munashe_jeremy.glb",
-			"res://assets/blender/characters/munashe_jeremy.glb",
-		],
-		"use_rokoko": false,
-		"sole_offset_y": 0.0,
-		"height": 1.80,
-	},
-	{
-		"id": "tariro",
-		"display_name": "Tariro",
-		"paths": [
-			"res://assets/characters/tariro.glb",
-			"res://assets/blender/characters/tariro.glb",
-		],
-		"use_rokoko": false,
-		"sole_offset_y": 0.0,
-		"height": 1.70,
-	},
-	{
-		"id": "gary",
-		"display_name": "Gary",
-		"paths": [
-			"res://assets/characters/gary.glb",
-			"res://assets/blender/characters/gary.glb",
-		],
-		"use_rokoko": false,
-		"sole_offset_y": 0.0,
-		"height": 1.82,
+		"use_freya_lib": true,
+		"use_hair_shader": true,
 	},
 ]
 
-const BONE_CANDIDATES: Dictionary = {
-	"hips": ["Hips", "DEF-spine", "mixamorig:Hips", "pelvis", "Pelvis"],
-	"spine": ["Spine", "DEF-spine.001", "mixamorig:Spine", "spine_01"],
-	"spine1": ["Spine1", "DEF-spine.002", "mixamorig:Spine1", "spine_02"],
-	"spine2": ["Spine2", "DEF-spine.003", "mixamorig:Spine2", "spine_03", "Chest"],
-	"neck": ["Neck", "DEF-spine.004", "mixamorig:Neck", "neck_01"],
-	"neck1": ["DEF-spine.005"],
-	"head": ["Head", "DEF-spine.006", "mixamorig:Head", "head"],
-	"shoulder_l": ["LeftShoulder", "DEF-shoulder.L", "mixamorig:LeftShoulder", "clavicle_l"],
-	"arm_l": ["LeftArm", "DEF-upper_arm.L", "mixamorig:LeftArm", "upperarm_l"],
-	"forearm_l": ["LeftForeArm", "DEF-forearm.L", "mixamorig:LeftForeArm", "lowerarm_l"],
-	"hand_l": ["LeftHand", "DEF-hand.L", "mixamorig:LeftHand", "hand_l"],
-	"shoulder_r": ["RightShoulder", "DEF-shoulder.R", "mixamorig:RightShoulder", "clavicle_r"],
-	"arm_r": ["RightArm", "DEF-upper_arm.R", "mixamorig:RightArm", "upperarm_r"],
-	"forearm_r": ["RightForeArm", "DEF-forearm.R", "mixamorig:RightForeArm", "lowerarm_r"],
-	"hand_r": ["RightHand", "DEF-hand.R", "mixamorig:RightHand", "hand_r"],
-	"upleg_l": ["LeftUpLeg", "DEF-thigh.L", "mixamorig:LeftUpLeg", "thigh_l"],
-	"leg_l": ["LeftLeg", "DEF-shin.L", "mixamorig:LeftLeg", "calf_l"],
-	"foot_l": ["LeftFoot", "DEF-foot.L", "mixamorig:LeftFoot", "foot_l"],
-	"toe_l": ["LeftToeBase", "DEF-toe.L", "mixamorig:LeftToeBase", "ball_l"],
-	"upleg_r": ["RightUpLeg", "DEF-thigh.R", "mixamorig:RightUpLeg", "thigh_r"],
-	"leg_r": ["RightLeg", "DEF-shin.R", "mixamorig:RightLeg", "calf_r"],
-	"foot_r": ["RightFoot", "DEF-foot.R", "mixamorig:RightFoot", "foot_r"],
-	"toe_r": ["RightToeBase", "DEF-toe.R", "mixamorig:RightToeBase", "ball_r"],
+## Auto-Rig Pro (ARP) 68-deform-bone skeleton exact alias map for protagonist_streetwear.glb.
+const ARP_BONE_ALIASES: Dictionary = {
+	"hips": "root.x",
+	"spine": "spine_01.x",
+	"spine1": "spine_02.x",
+	"spine2": "spine_03.x",
+	"neck": "neck.x",
+	"head": "head.x",
+	"shoulder_l": "shoulder.l",
+	"arm_l": "arm_stretch.l",
+	"forearm_l": "forearm_stretch.l",
+	"forearm_twist_l": "forearm_twist.l",
+	"hand_l": "hand.l",
+	"shoulder_r": "shoulder.r",
+	"arm_r": "arm_stretch.r",
+	"forearm_r": "forearm_stretch.r",
+	"forearm_twist_r": "forearm_twist.r",
+	"hand_r": "hand.r",
+	"upleg_l": "thigh_stretch.l",
+	"thigh_twist_l": "thigh_twist.l",
+	"leg_l": "leg_stretch.l",
+	"foot_l": "foot.l",
+	"toe_l": "toes_01.l",
+	"upleg_r": "thigh_stretch.r",
+	"thigh_twist_r": "thigh_twist.r",
+	"leg_r": "leg_stretch.r",
+	"foot_r": "foot.r",
+	"toe_r": "toes_01.r",
 }
 
+## Verified Freya Rigify DEF-*, Auto-Rig Pro (*.x/*.l/*.r), and Mixamo/humanoid bone candidates.
+const BONE_CANDIDATES: Dictionary = {
+	"hips": ["DEF-spine", "root.x", "Hips", "mixamorig:Hips", "pelvis", "Pelvis"],
+	"spine": ["DEF-spine.001", "spine_01.x", "Spine", "mixamorig:Spine", "spine_01"],
+	"spine1": ["DEF-spine.002", "spine_02.x", "Spine1", "mixamorig:Spine1", "spine_02"],
+	"spine2": ["DEF-spine.003", "spine_03.x", "Spine2", "mixamorig:Spine2", "spine_03", "Chest"],
+	"neck": ["DEF-spine.004", "neck.x", "Neck", "mixamorig:Neck", "neck_01"],
+	"neck1": ["DEF-spine.005"],
+	"head": ["DEF-spine.006", "head.x", "Head", "mixamorig:Head", "head"],
+	"shoulder_l": ["DEF-shoulder.L", "shoulder.l", "LeftShoulder", "mixamorig:LeftShoulder", "clavicle_l"],
+	"arm_l": ["DEF-upper_arm.L", "arm_stretch.l", "LeftArm", "mixamorig:LeftArm", "upperarm_l"],
+	"forearm_l": ["DEF-forearm.L", "forearm_stretch.l", "LeftForeArm", "mixamorig:LeftForeArm", "lowerarm_l"],
+	"forearm_twist_l": ["forearm_twist.l"],
+	"hand_l": ["DEF-hand.L", "hand.l", "LeftHand", "mixamorig:LeftHand", "hand_l"],
+	"shoulder_r": ["DEF-shoulder.R", "shoulder.r", "RightShoulder", "mixamorig:RightShoulder", "clavicle_r"],
+	"arm_r": ["DEF-upper_arm.R", "arm_stretch.r", "RightArm", "mixamorig:RightArm", "upperarm_r"],
+	"forearm_r": ["DEF-forearm.R", "forearm_stretch.r", "RightForeArm", "mixamorig:RightForeArm", "lowerarm_r"],
+	"forearm_twist_r": ["forearm_twist.r"],
+	"hand_r": ["DEF-hand.R", "hand.r", "RightHand", "mixamorig:RightHand", "hand_r"],
+	"upleg_l": ["DEF-thigh.L", "thigh_stretch.l", "LeftUpLeg", "mixamorig:LeftUpLeg", "thigh_l"],
+	"thigh_twist_l": ["thigh_twist.l"],
+	"leg_l": ["DEF-shin.L", "leg_stretch.l", "LeftLeg", "mixamorig:LeftLeg", "calf_l"],
+	"foot_l": ["DEF-foot.L", "foot.l", "LeftFoot", "mixamorig:LeftFoot", "foot_l"],
+	"toe_l": ["DEF-toe.L", "toes_01.l", "LeftToeBase", "mixamorig:LeftToeBase", "ball_l"],
+	"upleg_r": ["DEF-thigh.R", "thigh_stretch.r", "RightUpLeg", "mixamorig:RightUpLeg", "thigh_r"],
+	"thigh_twist_r": ["thigh_twist.r"],
+	"leg_r": ["DEF-shin.R", "leg_stretch.r", "RightLeg", "mixamorig:RightLeg", "calf_r"],
+	"foot_r": ["DEF-foot.R", "foot.r", "RightFoot", "mixamorig:RightFoot", "foot_r"],
+	"toe_r": ["DEF-toe.R", "toes_01.r", "RightToeBase", "mixamorig:RightToeBase", "ball_r"],
+}
 
-## ClipBridge drives Rokoko / embedded skeletal AnimationPlayer crossfades in
-## manual advance mode so V5 procedural full-joint biomechanics layer cleanly
-## on top without frame-order fighting.
-class ClipBridge extends RefCounted:
+## Real-time GPU hair physics shader (preserves Freya's original albedo/normal/alpha).
+const HAIR_PHYSICS_SHADER_CODE := """
+shader_type spatial;
+render_mode depth_prepass_alpha, cull_disabled, diffuse_burley, specular_schlick_ggx;
+
+uniform sampler2D u_albedo_tex : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D u_normal_tex : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform bool u_has_albedo_tex = true;
+uniform bool u_has_normal_tex = true;
+uniform vec4 u_albedo_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform float u_roughness : hint_range(0.0, 1.0) = 0.72;
+uniform float u_specular : hint_range(0.0, 1.0) = 0.22;
+uniform float u_alpha_scissor : hint_range(0.0, 1.0) = 0.35;
+
+uniform float u_head_root_y = 1.71;
+uniform float u_hair_len = 0.688;
+uniform vec3 u_hair_offset = vec3(0.0, 0.0, 0.0);
+uniform vec3 u_hair_sway = vec3(0.0, 0.0, 0.0);
+uniform float u_wind_time = 0.0;
+uniform float u_motion_energy = 0.0;
+
+void vertex() {
+	float w_lin = clamp((u_head_root_y - VERTEX.y) / max(u_hair_len, 0.1), 0.0, 1.0);
+	float weight = w_lin * w_lin;
+	float tip_weight = weight * w_lin;
+
+	// Harare Highveld ambient breeze + stride/punch strand flutter
+	float phase_a = u_wind_time * 2.35 + VERTEX.x * 9.0 + VERTEX.y * 5.2;
+	float phase_b = u_wind_time * 3.80 + VERTEX.z * 10.5 - VERTEX.y * 6.5;
+	float breeze_amp = 0.0085 + 0.015 * u_motion_energy;
+	vec3 breeze = vec3(
+		sin(phase_a) * breeze_amp + cos(phase_b * 0.7) * breeze_amp * 0.45,
+		sin(phase_b) * breeze_amp * 0.25,
+		cos(phase_a * 0.85) * breeze_amp * 0.70
+	);
+
+	vec3 disp = u_hair_offset * weight + u_hair_sway * tip_weight + breeze * weight;
+
+	// Subtle aerodynamic lift & arc-length preservation when flowing backward
+	float horiz_len = length(disp.xz);
+	disp.y += horiz_len * 0.24 * w_lin;
+
+	// Prevent hair strands from collapsing forward into the torso/chest
+	if (VERTEX.z < 0.02) {
+		disp.z -= horiz_len * 0.08 * weight;
+	}
+
+	VERTEX += disp;
+}
+
+void fragment() {
+	vec4 alb = u_albedo_color;
+	if (u_has_albedo_tex) {
+		alb *= texture(u_albedo_tex, UV);
+	}
+	ALBEDO = alb.rgb;
+	ALPHA = alb.a;
+	ALPHA_SCISSOR_THRESHOLD = u_alpha_scissor;
+	ROUGHNESS = u_roughness;
+	METALLIC = 0.0;
+	SPECULAR = u_specular;
+	if (u_has_normal_tex) {
+		NORMAL_MAP = texture(u_normal_tex, UV).xyz;
+		NORMAL_MAP_DEPTH = 0.85;
+	}
+}
+"""
+
+
+## FreyaClipLibrary loads res://assets/animations/freya_locomotion_lib.tres,
+## registers all 7 clips onto Freya's AnimationPlayer, and indexes all 54
+## tracks (53 rotation_3d + 1 DEF-spine position_3d) for direct zero-snap
+## quaternion-interpolated full-body blending.
+class FreyaClipLibrary extends RefCounted:
 	var _player: AnimationPlayer = null
-	var _idle: StringName = &""
-	var _walk: StringName = &""
-	var _stride_speed: float = 1.15
+	var _lib_prefix: String = "freya/"
+	var _clips: Dictionary = {}             # StringName -> Animation
+	var _rot_tracks: Dictionary = {}        # StringName -> Dictionary(bone_idx -> track_idx)
+	var _hips_pos_tracks: Dictionary = {}   # StringName -> int track_idx
+	var _tracked_bones: Array[int] = []     # Sorted union of all animated bone indices
+	var _max_track_count: int = 0
 
-	func configure(player: AnimationPlayer, idle: StringName, walk: StringName, stride_speed: float) -> bool:
+	func configure(
+		player: AnimationPlayer,
+		anim_lib: AnimationLibrary,
+		model: Node3D,
+		skeleton: Skeleton3D
+	) -> bool:
 		_player = null
-		if not is_instance_valid(player) or idle == walk or not is_finite(stride_speed) or stride_speed <= 0.0:
+		_clips.clear()
+		_rot_tracks.clear()
+		_hips_pos_tracks.clear()
+		_tracked_bones.clear()
+		_max_track_count = 0
+
+		if not is_instance_valid(player) or anim_lib == null or not is_instance_valid(skeleton):
 			return false
-		for clip_name: StringName in [idle, walk]:
-			if not player.has_animation(clip_name):
-				return false
-			var clip: Animation = player.get_animation(clip_name)
-			if clip == null or clip.length <= 0.0 or clip.loop_mode == Animation.LOOP_NONE:
-				return false
+
+		var skel_rel_path: String = String(model.get_path_to(skeleton)) if is_instance_valid(model) else "Unity_Rig/Skeleton3D"
+		var working_lib := AnimationLibrary.new()
+		var bone_set: Dictionary = {}
+
+		for clip_name: StringName in anim_lib.get_animation_list():
+			var src_clip: Animation = anim_lib.get_animation(clip_name)
+			if src_clip == null or src_clip.length <= 0.0:
+				continue
+			var clip: Animation = src_clip.duplicate() as Animation
+			if clip == null:
+				continue
+
+			var rot_map: Dictionary = {}
+			var hips_pos_idx: int = -1
+			var track_count: int = clip.get_track_count()
+			_max_track_count = maxi(_max_track_count, track_count)
+
+			for t_idx: int in range(track_count):
+				var tp: NodePath = clip.track_get_path(t_idx)
+				if tp.get_subname_count() != 1:
+					continue
+				var bname: StringName = tp.get_subname(0)
+				var bidx: int = skeleton.find_bone(bname)
+				if bidx < 0:
+					continue
+
+				# Ensure AnimationPlayer track path resolves cleanly to Freya's Skeleton3D
+				if is_instance_valid(model) and not skel_rel_path.is_empty():
+					var target_node: Node = model.get_node_or_null(NodePath(tp.get_concatenated_names()))
+					if target_node != skeleton:
+						clip.track_set_path(t_idx, NodePath("%s:%s" % [skel_rel_path, String(bname)]))
+
+				var ttype: Animation.TrackType = clip.track_get_type(t_idx)
+				if ttype == Animation.TYPE_ROTATION_3D:
+					rot_map[bidx] = t_idx
+					bone_set[bidx] = true
+				elif ttype == Animation.TYPE_POSITION_3D and String(bname) == "DEF-spine":
+					hips_pos_idx = t_idx
+
+			if rot_map.size() > 0:
+				working_lib.add_animation(clip_name, clip)
+				_clips[clip_name] = clip
+				_rot_tracks[clip_name] = rot_map
+				_hips_pos_tracks[clip_name] = hips_pos_idx
+
+		# Require core locomotion clips
+		if not _clips.has(&"idle") or not _clips.has(&"walk"):
+			return false
+
+		if player.has_animation_library(&"freya"):
+			player.remove_animation_library(&"freya")
+		player.add_animation_library(&"freya", working_lib)
+		player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 		_player = player
-		_idle = idle
-		_walk = walk
-		_stride_speed = stride_speed
-		_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-		return true
+
+		for bidx: int in bone_set.keys():
+			_tracked_bones.append(bidx)
+		_tracked_bones.sort()
+		return _tracked_bones.size() > 0
 
 	func is_configured() -> bool:
-		return is_instance_valid(_player)
+		return is_instance_valid(_player) and _clips.size() > 0 and _tracked_bones.size() > 0
 
-	func advance(delta: float) -> void:
-		if is_instance_valid(_player) and _player.is_playing():
-			_player.advance(delta)
+	func has_clip(clip_name: StringName) -> bool:
+		return _clips.has(clip_name)
 
-	func apply_ground_speed(metres_per_second: float) -> bool:
-		if not is_instance_valid(_player) or not is_finite(metres_per_second) or metres_per_second < 0.0:
-			return false
-		var moving: bool = metres_per_second >= 0.12
-		var clip: StringName = _walk if moving else _idle
-		if _player.current_animation != clip or not _player.is_playing():
-			_player.play(clip, 0.16)
-		_player.speed_scale = clampf(metres_per_second / _stride_speed, 0.65, 1.55) if moving else 1.0
-		return true
+	func get_clip_count() -> int:
+		return _clips.size()
 
-	func apply_idle_pose(blend_time: float = 0.16) -> bool:
-		if not is_instance_valid(_player):
-			return false
-		if _player.current_animation != _idle or not _player.is_playing():
-			_player.play(_idle, blend_time)
-		_player.speed_scale = 1.0
-		return true
+	func get_clip_names() -> Array[String]:
+		var names: Array[String] = []
+		for k: StringName in _clips.keys():
+			names.append(String(k))
+		names.sort()
+		return names
 
-	func apply_crouch_walk_speed(metres_per_second: float) -> bool:
-		if not is_instance_valid(_player) or not is_finite(metres_per_second) or metres_per_second < 0.0:
-			return false
-		if _player.current_animation != _walk or not _player.is_playing():
-			_player.play(_walk, 0.14)
-		_player.speed_scale = clampf(metres_per_second / _stride_speed, 0.45, 0.90)
-		return true
+	func get_tracked_bones() -> Array[int]:
+		return _tracked_bones
+
+	func get_track_count() -> int:
+		return _max_track_count
+
+	func get_clip_length(clip_name: StringName) -> float:
+		var c: Animation = _clips.get(clip_name, null) as Animation
+		return c.length if c != null else 1.0
+
+	func sample_rot(clip_name: StringName, bone_idx: int, time_sec: float, fallback_q: Quaternion) -> Quaternion:
+		var c: Animation = _clips.get(clip_name, null) as Animation
+		if c == null:
+			return fallback_q
+		var rmap: Dictionary = _rot_tracks.get(clip_name, {})
+		if not rmap.has(bone_idx):
+			return fallback_q
+		var t_idx: int = int(rmap[bone_idx])
+		var clamped_t: float = fposmod(time_sec, c.length) if c.loop_mode != Animation.LOOP_NONE else clampf(time_sec, 0.0, c.length)
+		return c.rotation_track_interpolate(t_idx, clamped_t).normalized()
+
+	func sample_hips_pos(clip_name: StringName, time_sec: float, fallback_pos: Vector3) -> Vector3:
+		var c: Animation = _clips.get(clip_name, null) as Animation
+		if c == null:
+			return fallback_pos
+		var t_idx: int = int(_hips_pos_tracks.get(clip_name, -1))
+		if t_idx < 0:
+			return fallback_pos
+		var clamped_t: float = fposmod(time_sec, c.length) if c.loop_mode != Animation.LOOP_NONE else clampf(time_sec, 0.0, c.length)
+		return c.position_track_interpolate(t_idx, clamped_t)
+
+	func sync_player_state(active_clip: StringName, time_sec: float) -> void:
+		if not is_instance_valid(_player) or not _clips.has(active_clip):
+			return
+		var full_name: StringName = StringName(_lib_prefix + String(active_clip))
+		if _player.current_animation != full_name:
+			_player.play(full_name)
+		var c: Animation = _clips[active_clip] as Animation
+		var t: float = fposmod(time_sec, c.length) if c.loop_mode != Animation.LOOP_NONE else clampf(time_sec, 0.0, c.length)
+		_player.seek(t, false)
 
 
 @export var auto_load_on_ready: bool = true
 
 var _available_ids: Array[String] = []
-var _active_character_id: String = "stylized"
-var _active_display_name: String = "Munashe (Stylized)"
-var _rig_mode: String = "stylized_rig"  # "rokoko_skeletal", "articulated_glb", "stylized_rig"
+var _active_character_id: String = "protagonist"
+var _active_display_name: String = "Protagonist (Streetwear)"
+var _rig_mode: String = "arp_procedural"
 
 var _visual_carrier: Node3D = null
 var _model_root: Node3D = null
-var _fallback_rig: Node3D = null
 var _skeleton: Skeleton3D = null
 var _anim_player: AnimationPlayer = null
-var _clip_bridge: ClipBridge = null
-var _base_carrier_y: float = 0.0
+var _clip_lib: FreyaClipLibrary = null
+var _arp_animator: Node = null
+var _base_carrier_y: float = -0.0008
 
-# Resolved full-joint bone map & rest-space caches for rig-agnostic biomechanics
+# Resolved full-joint bone map & rest-space caches for ALL bones on Freya's Skeleton3D
 var _bone_map: Dictionary = {}              # canonical_key -> int bone_idx
 var _bone_rest_q: Dictionary = {}           # bone_idx -> Quaternion
 var _bone_global_rest_q: Dictionary = {}    # bone_idx -> Quaternion
 var _bone_rest_pos: Dictionary = {}         # bone_idx -> Vector3
 var _bone_pose_cache: Dictionary = {}       # bone_idx -> Quaternion (smoothed output)
 var _hips_pos_cache: Vector3 = Vector3.ZERO
-var _skeleton_is_rigify: bool = false
+var _skeleton_is_rigify: bool = true
+var _skeleton_is_arp: bool = false
+var _rest_arm_adduct_l: float = -0.56
+var _rest_arm_adduct_r: float = 0.56
+var _forearm_hinge_axis_l: Vector3 = Vector3.LEFT
+var _forearm_hinge_axis_r: Vector3 = Vector3.LEFT
 
-# Articulated pivots (used by both articulated_glb and stylized_rig)
-var _pelvis_pivot: Node3D = null
-var _torso_pivot: Node3D = null
-var _head_pivot: Node3D = null
-var _arm_l_pivot: Node3D = null
-var _arm_r_pivot: Node3D = null
-var _leg_l_pivot: Node3D = null
-var _leg_r_pivot: Node3D = null
-var _pelvis_base_y: float = 0.94
-
-# Animation phase & smoothing state
-var _stride_phase: float = 0.0
+# Synchronized normalized locomotion phase & clip clocks
+var _norm_stride_phase: float = 0.0  # [0.0, 1.0) shared across walk/jog/run
+var _stride_phase: float = 0.0       # [0.0, TAU) mirror for hair bounce & special states
 var _idle_time: float = 0.0
+var _jump_time: float = 0.0
+var _was_airborne: bool = false
+
+# Punch combat overlay state (alternates punch_left -> punch_right)
+var _punch_active: bool = false
+var _punch_clip: StringName = &""
+var _punch_time: float = 0.0
+var _punch_next_is_right: bool = false
+var _punch_combo_timer: float = 0.0
+
+# Auxiliary V4/V5 state parameters
 var _land_impact_strength: float = 0.0
 var _roll_progress: float = 0.0
 var _interact_progress: float = 0.0
@@ -215,6 +421,36 @@ var _smoothed_y_offset: float = 0.0
 var _smoothed_scale: Vector3 = Vector3.ONE
 var _last_state: String = "idle"
 
+# GTA-5 continuous momentum, banking & head-look state
+var _smoothed_speed: float = 0.0
+var _prev_planar_speed: float = 0.0
+var _smoothed_accel: float = 0.0
+var _smoothed_turn_rate: float = 0.0
+var _camera_look_yaw: float = 0.0
+var _world_velocity_hint: Vector3 = Vector3.ZERO
+var _has_world_velocity_hint: bool = false
+
+# Real-time 3D damped spring-mass hair physics state
+var _hair_mesh: MeshInstance3D = null
+var _hair_shader_mat: ShaderMaterial = null
+var _hair_root_y_rest: float = 1.71
+var _hair_length: float = 0.688
+var _hair_pos: Vector3 = Vector3.ZERO
+var _hair_vel: Vector3 = Vector3.ZERO
+var _hair_sway_pos: Vector3 = Vector3.ZERO
+var _hair_sway_vel: Vector3 = Vector3.ZERO
+var _hair_wind_time: float = 0.0
+var _hair_motion_energy: float = 0.0
+
+# Continuous _process() state backing (ensures Freya animates even without external tick)
+var _current_state: String = "idle"
+var _current_planar_speed: float = 0.0
+var _current_vertical_velocity: float = 0.0
+var _current_turn_rate: float = 0.0
+var _current_walk_speed: float = WALK_REF_SPEED
+var _current_sprint_speed: float = RUN_REF_SPEED
+var _updated_this_frame: bool = false
+
 
 func _ready() -> void:
 	_scan_available_characters()
@@ -222,7 +458,25 @@ func _ready() -> void:
 		load_default_character()
 
 
-## Scans disk for available playable character GLBs in roster order.
+## Drives smooth skeletal animation & hair physics every frame even when no
+## external controller calls update_locomotion().
+func _process(delta: float) -> void:
+	if _updated_this_frame:
+		_updated_this_frame = false
+		return
+	if is_instance_valid(_skeleton) and is_instance_valid(_visual_carrier):
+		_step_skeletal_animation(
+			delta,
+			_current_state,
+			_current_planar_speed,
+			_current_vertical_velocity,
+			_current_turn_rate,
+			_current_walk_speed,
+			_current_sprint_speed
+		)
+
+
+## Scans disk for Freya GLB availability.
 func refresh_available_characters() -> Array[String]:
 	_scan_available_characters()
 	return _available_ids.duplicate()
@@ -244,58 +498,203 @@ func get_rig_mode() -> String:
 	return _rig_mode
 
 
-## Returns the active character visual carrier node (for visibility/QA checks).
 func get_character_visual() -> Node3D:
 	return _visual_carrier
 
 
-## Loads the highest-priority available character:
-## Freya (if private_content/Freya.glb exists) -> Munashe -> Tariro -> Gary -> Stylized rig.
+func get_skeleton() -> Skeleton3D:
+	return _skeleton
+
+
+func get_animation_player() -> AnimationPlayer:
+	return _anim_player
+
+
+func get_hair_shader_material() -> ShaderMaterial:
+	return _hair_shader_mat
+
+
+func get_hair_physics_state() -> Dictionary:
+	return {
+		"has_hair_shader": _hair_shader_mat != null,
+		"hair_offset": _hair_pos,
+		"hair_sway": _hair_sway_pos,
+		"wind_time": _hair_wind_time,
+		"motion_energy": _hair_motion_energy,
+		"root_y": _hair_root_y_rest,
+		"hair_len": _hair_length,
+	}
+
+
+func get_locomotion_library_status() -> Dictionary:
+	return {
+		"configured": _clip_lib != null and _clip_lib.is_configured(),
+		"rig_mode": _rig_mode,
+		"clip_count": _clip_lib.get_clip_count() if _clip_lib != null else 0,
+		"clips": _clip_lib.get_clip_names() if _clip_lib != null else [],
+		"track_count": _clip_lib.get_track_count() if _clip_lib != null else 0,
+		"tracked_bones": _clip_lib.get_tracked_bones().size() if _clip_lib != null else 0,
+		"smoothed_speed": _smoothed_speed,
+		"smoothed_turn_rate": _smoothed_turn_rate,
+		"is_punching": _punch_active,
+		"active_punch_clip": String(_punch_clip),
+	}
+
+
+## Backwards-compatible status alias.
+func get_rokoko_status() -> Dictionary:
+	var st: Dictionary = get_locomotion_library_status()
+	st["idle_tracks"] = _clip_lib.get_tracked_bones().size() if _clip_lib != null else 0
+	st["walk_tracks"] = _clip_lib.get_tracked_bones().size() if _clip_lib != null else 0
+	st["smoothed_accel"] = _smoothed_accel
+	return st
+
+
+# -----------------------------------------------------------------------------
+# Punch Combat API
+# -----------------------------------------------------------------------------
+## Triggers an alternating left jab (punch_left, 0.48s) -> right cross
+## (punch_right, 0.56s) with crisp 0.08s blend-in, 0.16s blend-out, and a
+## dynamic hair whip impulse matching her torso twist.
+## Returns the triggered clip name ("punch_left" or "punch_right"), or "" if
+## blocked mid-windup.
+func _get_punch_duration(clip_name: StringName) -> float:
+	if _clip_lib != null and _clip_lib.is_configured() and _clip_lib.has_clip(clip_name):
+		return _clip_lib.get_clip_length(clip_name)
+	return 0.56 if clip_name == &"punch_right" else 0.48
+
+
+func trigger_punch(force_clip: String = "") -> String:
+	var has_lib: bool = _clip_lib != null and _clip_lib.is_configured()
+	if not has_lib and not is_instance_valid(_skeleton):
+		return ""
+
+	if _punch_active and force_clip.is_empty():
+		var cur_len: float = _get_punch_duration(_punch_clip)
+		if _punch_time < cur_len * PUNCH_CHAIN_THRESHOLD:
+			return ""
+
+	var chosen: StringName
+	if not force_clip.is_empty():
+		var fc := StringName(force_clip.to_lower().strip_edges())
+		if (has_lib and _clip_lib.has_clip(fc)) or (not has_lib and (fc == &"punch_left" or fc == &"punch_right")):
+			chosen = fc
+		else:
+			chosen = &"punch_left"
+	else:
+		var use_right: bool = _punch_next_is_right and (_punch_combo_timer > 0.0 or _punch_active)
+		var can_right: bool = (not has_lib) or _clip_lib.has_clip(&"punch_right")
+		chosen = &"punch_right" if (use_right and can_right) else &"punch_left"
+
+	if has_lib and not _clip_lib.has_clip(chosen):
+		return ""
+
+	_punch_active = true
+	_punch_clip = chosen
+	_punch_time = 0.0
+	_punch_next_is_right = (chosen == &"punch_left")
+	_punch_combo_timer = PUNCH_COMBO_WINDOW
+
+	if is_instance_valid(_arp_animator) and _arp_animator.has_method("trigger_punch"):
+		_arp_animator.call("trigger_punch", String(chosen))
+
+	# Inject dynamic punch whip impulse into the 3D hair spring-mass system!
+	_apply_punch_hair_impulse(chosen)
+	punch_triggered.emit(String(chosen))
+	return String(chosen)
+
+
+func is_punching() -> bool:
+	return _punch_active
+
+
+func get_active_punch_clip() -> String:
+	return String(_punch_clip) if _punch_active else ""
+
+
+func _apply_punch_hair_impulse(punch_clip: StringName) -> void:
+	if punch_clip == &"punch_right":
+		# Right cross: strong counter-clockwise torso snap whips hair right/back + tip snap
+		_hair_vel += Vector3(0.95, 0.28, -1.05)
+		_hair_sway_vel += Vector3(1.45, 0.34, -0.95)
+	else:
+		# Left jab: crisp clockwise torso snap whips hair left/back + tip snap
+		_hair_vel += Vector3(-0.78, 0.22, -0.88)
+		_hair_sway_vel += Vector3(-1.20, 0.26, -0.78)
+	_hair_motion_energy = maxf(_hair_motion_energy, 0.85)
+
+
+# -----------------------------------------------------------------------------
+# Character Loading
+# -----------------------------------------------------------------------------
+func _get_roster_entry(character_id: String) -> Dictionary:
+	var norm: String = character_id.to_lower().strip_edges()
+	for entry: Dictionary in CHARACTER_ROSTER:
+		if String(entry.get("id", "")).to_lower() == norm:
+			return entry
+	return CHARACTER_ROSTER[0]
+
+
 func load_default_character() -> String:
 	_scan_available_characters()
-	for char_id: String in _available_ids:
-		if load_character(char_id):
-			return _active_character_id
-	_build_stylized_rig()
+	if load_character("protagonist"):
+		return _active_character_id
+	if load_character("freya"):
+		return _active_character_id
+	push_warning("V5AnimationDriver: Neither %s nor Freya.glb found." % PROTAGONIST_GLB_PATH)
 	return _active_character_id
 
 
-## Cycles to the next available playable character in roster order.
-## If only 0 or 1 GLB character is present, retains the active rig with 0 errors.
 func cycle_character() -> String:
 	_scan_available_characters()
 	if _available_ids.is_empty():
-		if _visual_carrier == null:
-			_build_stylized_rig()
+		if not is_instance_valid(_skeleton):
+			load_default_character()
 		return _active_character_id
-
-	var idx: int = _available_ids.find(_active_character_id)
-	var count: int = _available_ids.size()
-	for step: int in range(1, count + 1):
-		var candidate_id: String = _available_ids[(idx + step) % count]
-		if candidate_id == _active_character_id and count == 1:
-			return _active_character_id
-		if load_character(candidate_id):
-			return _active_character_id
+	if _available_ids.size() == 1:
+		if not is_instance_valid(_skeleton) or _active_character_id != _available_ids[0]:
+			load_character(_available_ids[0])
+		return _active_character_id
+	var cur_idx: int = _available_ids.find(_active_character_id)
+	var next_idx: int = (cur_idx + 1) % _available_ids.size()
+	load_character(_available_ids[next_idx])
 	return _active_character_id
 
 
-## Loads a specific character by id ("freya", "munashe", "tariro", "gary", or "stylized").
-func load_character(character_id: String) -> bool:
-	var target_id: String = character_id.to_lower().strip_edges()
-	if target_id == "stylized":
-		_build_stylized_rig()
-		return true
+func toggle_protagonist_freya() -> String:
+	_scan_available_characters()
+	var target_id: String = "freya" if _active_character_id == "protagonist" else "protagonist"
+	if load_character(target_id):
+		return _active_character_id
+	return cycle_character()
 
-	var entry: Dictionary = _find_roster_entry(target_id)
-	if entry.is_empty():
-		return false
 
+func load_freya_from_path(glb_path: String) -> bool:
+	var entry: Dictionary = _get_roster_entry("freya")
+	return _load_character_model(glb_path, entry)
+
+
+func load_protagonist_from_path(glb_path: String) -> bool:
+	var entry: Dictionary = _get_roster_entry("protagonist")
+	return _load_character_model(glb_path, entry)
+
+
+func load_character(character_id: String = "protagonist") -> bool:
+	var target: String = character_id.strip_edges()
+	if target.to_lower().ends_with(".glb") or target.to_lower().ends_with(".gltf"):
+		if target.to_lower().contains("protagonist"):
+			return load_protagonist_from_path(target)
+		return load_freya_from_path(target)
+
+	var entry: Dictionary = _get_roster_entry(target)
 	var resolved_path: String = _resolve_first_existing_path(entry.get("paths", []))
 	if resolved_path.is_empty():
 		return false
+	return _load_character_model(resolved_path, entry)
 
-	var model: Node3D = _instantiate_glb(resolved_path)
+
+func _load_character_model(glb_path: String, entry: Dictionary) -> bool:
+	var model: Node3D = _instantiate_glb(glb_path)
 	if model == null:
 		return false
 
@@ -315,35 +714,44 @@ func load_character(character_id: String) -> bool:
 	_visual_carrier.add_child(_model_root)
 
 	_sanitize_character_materials(_model_root)
+	if bool(entry.get("use_hair_shader", false)):
+		_setup_hair_physics_shader(_model_root)
 
-	_active_character_id = String(entry.get("id", target_id))
-	_active_display_name = String(entry.get("display_name", target_id.capitalize()))
+	_active_character_id = String(entry.get("id", "protagonist"))
+	_active_display_name = String(entry.get("display_name", "Protagonist (Streetwear)"))
 
 	var skeletons: Array[Node] = _model_root.find_children("*", "Skeleton3D", true, false)
-	if not skeletons.is_empty():
-		_skeleton = skeletons[0] as Skeleton3D
-		_cache_humanoid_bones(_skeleton)
-		_rig_mode = "rokoko_skeletal"
-		if bool(entry.get("use_rokoko", false)):
-			if not _setup_rokoko_clip_bridge(_model_root, _skeleton):
-				_try_attach_embedded_clip_bridge(_model_root)
-		else:
-			_try_attach_embedded_clip_bridge(_model_root)
+	if skeletons.is_empty():
+		push_warning("V5AnimationDriver: Loaded %s without a Skeleton3D." % glb_path)
+		return false
+
+	_skeleton = skeletons[0] as Skeleton3D
+	_cache_skeleton_bones(_skeleton)
+
+	var has_lib: bool = false
+	if bool(entry.get("use_freya_lib", false)) and _skeleton_is_rigify:
+		has_lib = _setup_freya_locomotion_library(_model_root, _skeleton)
+
+	if has_lib:
+		_rig_mode = "freya_locomotion_lib"
+	elif _skeleton_is_arp:
+		_setup_arp_character_animator(_model_root, _skeleton)
+		_rig_mode = "arp_procedural_fk" if _arp_animator != null else "arp_procedural"
+	elif _skeleton_is_rigify:
+		_rig_mode = "freya_skeletal"
 	else:
-		_rig_mode = "articulated_glb"
-		_setup_articulated_glb_pivots(_model_root, float(entry.get("height", 1.80)))
+		_rig_mode = "humanoid_procedural"
 
 	reset_pose()
 	character_loaded.emit(_active_character_id, _active_display_name, _rig_mode)
 	return true
 
 
-## Returns resolved bone mapping dictionary (canonical_key -> bone_idx) for QA/tests.
 func get_resolved_bone_map() -> Dictionary:
 	return _bone_map.duplicate()
 
 
-## Resets transient procedural offsets (e.g., after teleport_to or vehicle exit).
+## Resets transient states and immediately snaps Freya into her verified idle clip.
 func reset_pose() -> void:
 	_land_impact_strength = 0.0
 	_roll_progress = 0.0
@@ -355,7 +763,36 @@ func reset_pose() -> void:
 	_smoothed_roll = 0.0
 	_smoothed_y_offset = 0.0
 	_smoothed_scale = Vector3.ONE
+	_smoothed_speed = 0.0
+	_prev_planar_speed = 0.0
+	_smoothed_accel = 0.0
+	_smoothed_turn_rate = 0.0
+	_camera_look_yaw = 0.0
+	_world_velocity_hint = Vector3.ZERO
+	_has_world_velocity_hint = false
+	_norm_stride_phase = 0.0
+	_stride_phase = 0.0
+	_jump_time = 0.0
+	_was_airborne = false
+	_punch_active = false
+	_punch_clip = &""
+	_punch_time = 0.0
+	_punch_next_is_right = false
+	_punch_combo_timer = 0.0
+	_hair_pos = Vector3.ZERO
+	_hair_vel = Vector3.ZERO
+	_hair_sway_pos = Vector3.ZERO
+	_hair_sway_vel = Vector3.ZERO
+	_hair_motion_energy = 0.0
 	_last_state = "idle"
+	_current_state = "idle"
+	_current_planar_speed = 0.0
+	_current_vertical_velocity = 0.0
+	_current_turn_rate = 0.0
+
+	if is_instance_valid(_arp_animator) and _arp_animator.has_method("reset_pose"):
+		_arp_animator.call("reset_pose")
+
 	if is_instance_valid(_skeleton):
 		_skeleton.reset_bone_poses()
 		for b_idx: int in _bone_rest_q.keys():
@@ -363,9 +800,12 @@ func reset_pose() -> void:
 		var hips_idx: int = _bone_map.get("hips", -1)
 		if hips_idx >= 0:
 			_hips_pos_cache = _bone_rest_pos.get(hips_idx, Vector3.ZERO)
+		_apply_skeletal_frame(0.0, "idle", 0.0, 0.0, 0.0, _current_walk_speed, _current_sprint_speed, true)
+		_update_hair_physics(0.0, "idle", 0.0, 0.0, 0.0, true)
+
 	if is_instance_valid(_visual_carrier):
 		_visual_carrier.visible = true
-		_visual_carrier.position = Vector3(0.0, _base_carrier_y, 0.0)
+		_visual_carrier.position = Vector3(0.0, _base_carrier_y + _smoothed_y_offset, 0.0)
 		_visual_carrier.rotation = Vector3.ZERO
 		_visual_carrier.scale = Vector3.ONE
 	if is_instance_valid(_model_root):
@@ -373,13 +813,16 @@ func reset_pose() -> void:
 		_model_root.position = Vector3.ZERO
 
 
-## Triggers a landing squash impulse scaled by downward impact speed (m/s).
 func notify_landed(impact_speed_mps: float) -> void:
-	_land_impact_strength = clampf(impact_speed_mps / 10.0, 0.25, 1.0)
+	_land_impact_strength = clampf(impact_speed_mps / 10.0, 0.28, 1.0)
+	if is_instance_valid(_arp_animator) and _arp_animator.has_method("notify_landed"):
+		_arp_animator.call("notify_landed", impact_speed_mps)
+	_was_airborne = false
+	# Downward hair bounce impulse on landing
+	_hair_vel.y -= clampf(impact_speed_mps * 0.14, 0.35, 1.4)
+	_hair_vel.z -= clampf(impact_speed_mps * 0.04, 0.08, 0.35)
 
 
-## Sets normalized [0..1] progress for landing roll, interact gesture, strafe
-## direction (-1..+1), and vehicle steering (-1..+1) from V4PlayerController.
 func set_v4_motion_params(
 	roll_progress: float,
 	interact_progress: float,
@@ -392,7 +835,36 @@ func set_v4_motion_params(
 	_driving_steer = clampf(driving_steer, -1.0, 1.0)
 
 
-## Called every physics frame by V4PlayerController to drive animations.
+## Optional GTA-5 motion context from V5PlayerController: world velocity vector
+## (for directional hair physics), camera-relative head look yaw, and forward accel.
+func set_gta5_motion_context(
+	world_velocity: Vector3,
+	look_yaw_offset: float = 0.0,
+	forward_accel: float = 0.0
+) -> void:
+	_world_velocity_hint = world_velocity
+	_has_world_velocity_hint = true
+	_camera_look_yaw = clampf(look_yaw_offset, -MAX_HEAD_LOOK_RAD * 2.0, MAX_HEAD_LOOK_RAD * 2.0)
+	if is_finite(forward_accel):
+		_smoothed_accel = lerpf(_smoothed_accel, clampf(forward_accel, -8.0, 8.0), 0.35)
+
+
+func set_locomotion_state(
+	state: String,
+	planar_speed: float = 0.0,
+	vertical_velocity: float = 0.0,
+	turn_rate: float = 0.0,
+	walk_speed: float = WALK_REF_SPEED,
+	sprint_speed: float = RUN_REF_SPEED
+) -> void:
+	_current_state = _normalize_state(state)
+	_current_planar_speed = planar_speed
+	_current_vertical_velocity = vertical_velocity
+	_current_turn_rate = turn_rate
+	_current_walk_speed = walk_speed
+	_current_sprint_speed = sprint_speed
+
+
 func update_locomotion(
 	delta: float,
 	state: String,
@@ -402,45 +874,41 @@ func update_locomotion(
 	walk_speed: float,
 	sprint_speed: float
 ) -> void:
-	if not is_instance_valid(_visual_carrier):
-		return
+	var norm_state: String = _normalize_state(state)
+	_current_state = norm_state
+	_current_planar_speed = planar_speed
+	_current_vertical_velocity = vertical_velocity
+	_current_turn_rate = turn_rate
+	_current_walk_speed = walk_speed
+	_current_sprint_speed = sprint_speed
+	_updated_this_frame = true
 
-	# V3/V4/V5 invariant: Freya & all characters NEVER disappear and NEVER drift in X/Z.
-	_visual_carrier.visible = true
-	_visual_carrier.position.x = 0.0
-	_visual_carrier.position.z = 0.0
-	if is_instance_valid(_model_root):
-		_model_root.visible = true
-		_model_root.position = Vector3.ZERO
+	# Allow direct punch state driving (e.g. from QA scripts calling update_locomotion("punch_left", ...))
+	if norm_state == "punch_left" or norm_state == "punch_right":
+		if not _punch_active or String(_punch_clip) != norm_state:
+			trigger_punch(norm_state)
 
-	_idle_time += delta
-	_last_state = state
-
-	var stride_rate: float = 0.0
-	match state:
-		"walk":
-			# Sync procedural phase rate to Rokoko authored walk cycle (1.1333s @ 1.15 m/s -> 5.544 rad/s)
-			stride_rate = clampf(planar_speed / maxf(walk_speed, 0.1), 0.35, 1.4) * 5.65
-		"crouch_walk":
-			stride_rate = clampf(planar_speed / maxf(walk_speed, 0.1), 0.25, 1.0) * 5.0
-		"run":
-			stride_rate = clampf(planar_speed / maxf(sprint_speed, 0.1), 0.70, 1.35) * 10.8
-		"strafe":
-			stride_rate = clampf(planar_speed / maxf(walk_speed, 0.1), 0.4, 1.35) * 7.0
-		"turn_left", "turn_right":
-			stride_rate = 5.2
-	_stride_phase = fmod(_stride_phase + delta * stride_rate, TAU)
-
-	if _rig_mode == "rokoko_skeletal" and is_instance_valid(_skeleton):
-		_update_full_joint_skeletal(delta, state, planar_speed, vertical_velocity, turn_rate, walk_speed, sprint_speed)
-	else:
-		_update_articulated_rig(delta, state, planar_speed, vertical_velocity, turn_rate, walk_speed, sprint_speed)
+	_step_skeletal_animation(
+		delta,
+		norm_state,
+		planar_speed,
+		vertical_velocity,
+		turn_rate,
+		walk_speed,
+		sprint_speed
+	)
 
 
-# -----------------------------------------------------------------------------
-# V5 Full-Joint Skeletal Biomechanics (Clip Blend + Multi-Joint Layering)
-# -----------------------------------------------------------------------------
-func _update_full_joint_skeletal(
+func _normalize_state(raw_state: String) -> String:
+	var s: String = raw_state.to_lower().strip_edges()
+	if s == "sprint":
+		return "run"
+	if s.is_empty():
+		return "idle"
+	return s
+
+
+func _step_skeletal_animation(
 	delta: float,
 	state: String,
 	planar_speed: float,
@@ -449,188 +917,434 @@ func _update_full_joint_skeletal(
 	walk_speed: float,
 	sprint_speed: float
 ) -> void:
-	var has_clip: bool = _clip_bridge != null and _clip_bridge.is_configured()
-	var clip_weight: float = 0.0
+	if not is_instance_valid(_visual_carrier) or not is_instance_valid(_skeleton):
+		return
 
-	if has_clip:
-		match state:
-			"idle":
-				_clip_bridge.apply_idle_pose(0.18)
-				clip_weight = 1.0
-			"walk":
-				_clip_bridge.apply_ground_speed(planar_speed)
-				clip_weight = 1.0
-			"crouch_walk":
-				_clip_bridge.apply_crouch_walk_speed(planar_speed)
-				clip_weight = 0.35
-			"crouch":
-				_clip_bridge.apply_idle_pose(0.16)
-				clip_weight = 0.25
-			_:
-				# Run, Slide, Jump, Air, Land, LandRoll, Strafe, Turn, Interact, Driving:
-				# 100% full-joint procedural biomechanical curves drive every bone.
-				clip_weight = 0.0
+	# Invariant: Freya NEVER disappears and NEVER drifts in X/Z.
+	_visual_carrier.visible = true
+	_visual_carrier.position.x = 0.0
+	_visual_carrier.position.z = 0.0
+	if is_instance_valid(_model_root):
+		_model_root.visible = true
+		_model_root.position = Vector3.ZERO
 
-		if clip_weight > 0.0:
-			_skeleton.reset_bone_poses()
-			_clip_bridge.advance(delta)
+	var dt: float = clampf(delta, 0.0, 0.1)
+	_idle_time += dt
+	_last_state = state
 
-	# Compute model-space biomechanical targets for every joint
-	# Vector3(pitch_x, yaw_y, roll_z) in radians
-	var j := _compute_biomechanical_targets(
-		state, planar_speed, vertical_velocity, turn_rate, walk_speed, sprint_speed
-	)
+	# Smooth GTA-5 momentum (~0.22s exponential transition)
+	var raw_accel: float = (planar_speed - _prev_planar_speed) / maxf(dt, 0.001)
+	_prev_planar_speed = planar_speed
+	var speed_alpha: float = 1.0 - exp(-dt / SPEED_SMOOTH_TAU)
+	_smoothed_speed = lerpf(_smoothed_speed, maxf(planar_speed, 0.0), speed_alpha)
+	_smoothed_accel = lerpf(_smoothed_accel, clampf(raw_accel, -8.0, 8.0), 1.0 - exp(-dt / 0.10))
+	_smoothed_turn_rate = lerpf(_smoothed_turn_rate, clampf(turn_rate, -6.0, 6.0), 1.0 - exp(-dt / 0.09))
 
-	var bone_blend: float = clampf(delta * 16.0, 0.0, 1.0)
-	if state == "land_roll" or state == "jump_takeoff" or delta >= 0.09:
-		bone_blend = clampf(delta * 24.0, 0.0, 1.0)
+	if _land_impact_strength > 0.0 and state != "land":
+		_land_impact_strength = maxf(0.0, _land_impact_strength - dt * 3.5)
 
-	# 1. Pelvis (Hips) position (vertical bob + lateral weight shift toward stance leg)
-	var hips_idx: int = _bone_map.get("hips", -1)
-	if hips_idx >= 0:
-		var base_hips_pos: Vector3 = _bone_rest_pos.get(hips_idx, Vector3.ZERO)
-		var hips_offset: Vector3 = j.get("hips_offset", Vector3.ZERO)
-		var target_hips_pos := base_hips_pos + hips_offset
-		_hips_pos_cache = _hips_pos_cache.lerp(target_hips_pos, bone_blend)
-		_skeleton.set_bone_pose_position(hips_idx, _hips_pos_cache)
+	# Advance punch overlay timer & combo window
+	if _punch_active:
+		_punch_time += dt
+		var punch_len: float = _get_punch_duration(_punch_clip)
+		if _punch_time >= punch_len:
+			_punch_active = false
+			_punch_clip = &""
+			_punch_time = 0.0
+			_punch_combo_timer = PUNCH_COMBO_WINDOW
+	elif _punch_combo_timer > 0.0:
+		_punch_combo_timer = maxf(0.0, _punch_combo_timer - dt)
+		if _punch_combo_timer <= 0.0:
+			_punch_next_is_right = false
 
-	# 2. Apply rotations across all 22+ humanoid joints
-	# Note: When clip_weight > 0 (idle/walk with .tres), bones already animated by the clip
-	# receive clean biomechanical layering; unkeyed bones (spine.001..006, shoulders, toes)
-	# and frozen DEF-spine receive full procedural motion.
-	var layered_bones: Dictionary = {
-		"hips": j.get("hips_rot", Vector3.ZERO),
-		"spine": j.get("spine_rot", Vector3.ZERO),
-		"spine1": j.get("spine1_rot", Vector3.ZERO),
-		"spine2": j.get("spine2_rot", Vector3.ZERO),
-		"neck": j.get("neck_rot", Vector3.ZERO),
-		"neck1": j.get("neck1_rot", Vector3.ZERO),
-		"head": j.get("head_rot", Vector3.ZERO),
-		"shoulder_l": j.get("shoulder_l_rot", Vector3.ZERO),
-		"arm_l": j.get("arm_l_rot", Vector3.ZERO),
-		"forearm_l": j.get("forearm_l_rot", Vector3.ZERO),
-		"hand_l": j.get("hand_l_rot", Vector3.ZERO),
-		"shoulder_r": j.get("shoulder_r_rot", Vector3.ZERO),
-		"arm_r": j.get("arm_r_rot", Vector3.ZERO),
-		"forearm_r": j.get("forearm_r_rot", Vector3.ZERO),
-		"hand_r": j.get("hand_r_rot", Vector3.ZERO),
-		"upleg_l": j.get("upleg_l_rot", Vector3.ZERO),
-		"leg_l": j.get("leg_l_rot", Vector3.ZERO),
-		"foot_l": j.get("foot_l_rot", Vector3.ZERO),
-		"toe_l": j.get("toe_l_rot", Vector3.ZERO),
-		"upleg_r": j.get("upleg_r_rot", Vector3.ZERO),
-		"leg_r": j.get("leg_r_rot", Vector3.ZERO),
-		"foot_r": j.get("foot_r_rot", Vector3.ZERO),
-		"toe_r": j.get("toe_r_rot", Vector3.ZERO),
-	}
-
-	for key: String in layered_bones.keys():
-		var b_idx: int = _bone_map.get(key, -1)
-		if b_idx < 0:
-			continue
-		var euler: Vector3 = layered_bones[key]
-		var target_q: Quaternion = _compute_bone_target_quaternion(key, b_idx, euler, clip_weight, state)
-		var prev_q: Quaternion = _bone_pose_cache.get(b_idx, _bone_rest_q.get(b_idx, Quaternion.IDENTITY))
-		var smoothed_q: Quaternion = prev_q.slerp(target_q, bone_blend).normalized()
-		_bone_pose_cache[b_idx] = smoothed_q
-		_skeleton.set_bone_pose_rotation(b_idx, smoothed_q)
-
-	# Keep carrier grounded and upright (zero whole-body robotic tilt; joints do the work!)
-	var target_carrier_y: float = float(j.get("carrier_y_offset", 0.0))
-	var target_carrier_pitch: float = float(j.get("carrier_pitch", 0.0))
-	var target_carrier_roll: float = float(j.get("carrier_roll", 0.0))
-	var target_scale: Vector3 = j.get("carrier_scale", Vector3.ONE)
-
-	var carrier_blend: float = clampf(delta * 14.0, 0.0, 1.0)
-	_smoothed_y_offset = lerpf(_smoothed_y_offset, target_carrier_y, carrier_blend)
-	if state == "land_roll":
-		_smoothed_pitch = target_carrier_pitch
+	# Advance jump clip clock cleanly whenever airborne
+	var is_airborne: bool = state in ["jump_takeoff", "jump", "air", "fall"]
+	if is_airborne:
+		if not _was_airborne:
+			_jump_time = 0.0
+			_was_airborne = true
+		var jump_len: float = _clip_lib.get_clip_length(&"jump") if _clip_lib != null else 0.75
+		_jump_time = minf(_jump_time + dt, jump_len)
 	else:
-		_smoothed_pitch = lerp_angle(_smoothed_pitch, target_carrier_pitch, carrier_blend)
-	_smoothed_roll = lerpf(_smoothed_roll, target_carrier_roll, carrier_blend)
-	_smoothed_scale = _smoothed_scale.lerp(target_scale, carrier_blend)
+		_was_airborne = false
 
-	_visual_carrier.position = Vector3(0.0, _base_carrier_y + _smoothed_y_offset, 0.0)
-	_visual_carrier.rotation = Vector3(_smoothed_pitch, 0.0, _smoothed_roll)
-	_visual_carrier.scale = _smoothed_scale
+	# Advance synchronized normalized stride phase [0, 1) across Walk -> Jog -> Run
+	var loco_w: Vector4 = _compute_ground_loco_weights(state, _smoothed_speed, walk_speed, sprint_speed)
+	var move_w: float = loco_w.y + loco_w.z + loco_w.w
+	var is_ground_loco: bool = state in ["idle", "walk", "jog", "run", "land", "punch_left", "punch_right"]
+	if is_ground_loco and move_w > 0.005 and _smoothed_speed >= 0.05:
+		var walk_len: float = _clip_lib.get_clip_length(&"walk") if _clip_lib != null else 1.05
+		var jog_len: float = _clip_lib.get_clip_length(&"jog") if _clip_lib != null else 0.72
+		var run_len: float = _clip_lib.get_clip_length(&"run") if _clip_lib != null else 0.54
+		var blended_period: float = (loco_w.y * walk_len + loco_w.z * jog_len + loco_w.w * run_len) / move_w
+		var authored_speed: float = (loco_w.y * WALK_REF_SPEED + loco_w.z * JOG_REF_SPEED + loco_w.w * RUN_REF_SPEED) / move_w
+		var speed_ratio: float = clampf(_smoothed_speed / maxf(authored_speed, 0.5), 0.65, 1.30)
+		_norm_stride_phase = fposmod(_norm_stride_phase + (dt * speed_ratio) / maxf(blended_period, 0.25), 1.0)
+		_stride_phase = _norm_stride_phase * TAU
+	elif state == "crouch_walk":
+		_stride_phase = fposmod(_stride_phase + dt * clampf(planar_speed / maxf(walk_speed, 0.1), 0.25, 1.0) * 5.0, TAU)
+		_norm_stride_phase = _stride_phase / TAU
+	elif state == "strafe":
+		_stride_phase = fposmod(_stride_phase + dt * clampf(planar_speed / maxf(walk_speed, 0.1), 0.4, 1.35) * 7.0, TAU)
+		_norm_stride_phase = _stride_phase / TAU
+	elif state == "turn_left" or state == "turn_right":
+		_stride_phase = fposmod(_stride_phase + dt * 5.2, TAU)
+		_norm_stride_phase = _stride_phase / TAU
+
+	_apply_skeletal_frame(dt, state, planar_speed, vertical_velocity, turn_rate, walk_speed, sprint_speed, false)
+	_update_hair_physics(dt, state, planar_speed, vertical_velocity, turn_rate, false)
+	_has_world_velocity_hint = false
 
 
-func _compute_bone_target_quaternion(
-	key: String,
+# -----------------------------------------------------------------------------
+# GTA-5 Continuous Speed-Blended Weights & 54-Track Clip Evaluation
+# -----------------------------------------------------------------------------
+func _compute_ground_loco_weights(state: String, speed: float, walk_speed: float, sprint_speed: float) -> Vector4:
+	# Returns Vector4(w_idle, w_walk, w_jog, w_run) summing to 1.0
+	var walk_ref: float = clampf(walk_speed, 1.8, 2.5)
+	var jog_ref: float = JOG_REF_SPEED
+	var run_ref: float = maxf(sprint_speed, 5.6)
+
+	var eff_speed: float = maxf(speed, 0.0)
+	if state == "idle" and eff_speed < 0.08:
+		return Vector4(1.0, 0.0, 0.0, 0.0)
+	if state == "run" and eff_speed < jog_ref:
+		eff_speed = maxf(eff_speed, jog_ref)
+
+	var w_idle: float = 0.0
+	var w_walk: float = 0.0
+	var w_jog: float = 0.0
+	var w_run: float = 0.0
+
+	if eff_speed <= 0.08:
+		w_idle = 1.0
+	elif eff_speed < walk_ref:
+		var t: float = smoothstep(0.08, walk_ref, eff_speed)
+		w_idle = 1.0 - t
+		w_walk = t
+	elif eff_speed < jog_ref:
+		var t: float = smoothstep(walk_ref, jog_ref, eff_speed)
+		w_walk = 1.0 - t
+		w_jog = t
+	elif eff_speed < run_ref:
+		var t: float = smoothstep(jog_ref, run_ref, eff_speed)
+		w_jog = 1.0 - t
+		w_run = t
+	else:
+		w_run = 1.0
+
+	var total: float = w_idle + w_walk + w_jog + w_run
+	if total > 0.0001:
+		return Vector4(w_idle / total, w_walk / total, w_jog / total, w_run / total)
+	return Vector4(1.0, 0.0, 0.0, 0.0)
+
+
+func _compute_punch_blend_weight() -> float:
+	if not _punch_active or _punch_clip == &"":
+		return 0.0
+	if _clip_lib != null and _clip_lib.is_configured() and not _clip_lib.has_clip(_punch_clip):
+		return 0.0
+	var clip_len: float = _get_punch_duration(_punch_clip)
+	var w_in: float = clampf(_punch_time / PUNCH_BLEND_IN, 0.0, 1.0)
+	var w_out: float = clampf((clip_len - _punch_time) / PUNCH_BLEND_OUT, 0.0, 1.0)
+	var raw_w: float = minf(w_in, w_out)
+	return raw_w * raw_w * (3.0 - 2.0 * raw_w)
+
+
+func _apply_skeletal_frame(
+	delta: float,
+	state: String,
+	planar_speed: float,
+	vertical_velocity: float,
+	turn_rate: float,
+	walk_speed: float,
+	sprint_speed: float,
+	snap_immediately: bool
+) -> void:
+	var has_lib: bool = _clip_lib != null and _clip_lib.is_configured()
+	var is_airborne: bool = state in ["jump_takeoff", "jump", "air", "fall"]
+	var is_clip_loco: bool = state in ["idle", "walk", "jog", "run", "land", "punch_left", "punch_right"]
+	var loco_w: Vector4 = _compute_ground_loco_weights(
+		state,
+		_smoothed_speed if not snap_immediately else planar_speed,
+		walk_speed,
+		sprint_speed
+	)
+	var punch_w: float = _compute_punch_blend_weight() if not is_airborne else 0.0
+
+	# Mirror dominant clip into AnimationPlayer for inspector/QA visibility
+	if has_lib:
+		var walk_t: float = _norm_stride_phase * _clip_lib.get_clip_length(&"walk")
+		var jog_t: float = _norm_stride_phase * _clip_lib.get_clip_length(&"jog")
+		var run_t: float = _norm_stride_phase * _clip_lib.get_clip_length(&"run")
+		if punch_w > 0.25:
+			_clip_lib.sync_player_state(_punch_clip, _punch_time)
+		elif is_airborne:
+			_clip_lib.sync_player_state(&"jump", _jump_time)
+		elif loco_w.w >= loco_w.z and loco_w.w >= loco_w.y and loco_w.w >= loco_w.x:
+			_clip_lib.sync_player_state(&"run", run_t)
+		elif loco_w.z >= loco_w.y and loco_w.z >= loco_w.x:
+			_clip_lib.sync_player_state(&"jog", jog_t)
+		elif loco_w.y >= loco_w.x:
+			_clip_lib.sync_player_state(&"walk", walk_t)
+		else:
+			_clip_lib.sync_player_state(&"idle", _idle_time)
+
+	# Choose exponential smoothing time constant
+	var tau: float = GROUND_POSE_TAU
+	if punch_w > 0.01:
+		tau = PUNCH_POSE_TAU
+	elif is_airborne or state in ["land_roll", "land"]:
+		tau = JUMP_POSE_TAU
+	var bone_blend: float = 1.0 if snap_immediately else clampf(1.0 - exp(-delta / tau), 0.0, 1.0)
+
+	var hips_idx: int = _bone_map.get("hips", -1)
+	var carrier_y_offset: float = 0.0
+	var carrier_pitch: float = 0.0
+	var carrier_roll: float = 0.0
+	var carrier_scale: Vector3 = Vector3.ONE
+
+	if has_lib and (is_clip_loco or is_airborne):
+		# Precompute subtle non-destructive GTA-5 turn banking (±6° max) & camera head-look (±15° max)
+		var move_intensity: float = clampf(loco_w.y * 0.45 + loco_w.z * 0.75 + loco_w.w * 1.0, 0.0, 1.0)
+		var bank_scale: float = (0.30 + 0.70 * move_intensity) * (1.0 - punch_w)
+		var turn_bank: float = clampf(-_smoothed_turn_rate * 0.032 * bank_scale, -MAX_TURN_BANK_RAD, MAX_TURN_BANK_RAD)
+		var head_look_yaw: float = clampf(_camera_look_yaw * 0.55 + _smoothed_turn_rate * 0.06, -MAX_HEAD_LOOK_RAD, MAX_HEAD_LOOK_RAD) * (1.0 - punch_w * 0.85)
+
+		var idle_t: float = _idle_time
+		var walk_t: float = _norm_stride_phase * _clip_lib.get_clip_length(&"walk")
+		var jog_t: float = _norm_stride_phase * _clip_lib.get_clip_length(&"jog")
+		var run_t: float = _norm_stride_phase * _clip_lib.get_clip_length(&"run")
+
+		# 1. Pelvis (DEF-spine) root position track blended directly across clips
+		if hips_idx >= 0:
+			var rest_hips: Vector3 = _bone_rest_pos.get(hips_idx, Vector3.ZERO)
+			var target_hips_pos: Vector3
+			if is_airborne:
+				target_hips_pos = _clip_lib.sample_hips_pos(&"jump", _jump_time, rest_hips)
+			else:
+				target_hips_pos = _blend_ground_hips_pos(loco_w, idle_t, walk_t, jog_t, run_t, rest_hips)
+				if punch_w > 0.001:
+					var punch_hips: Vector3 = _clip_lib.sample_hips_pos(_punch_clip, _punch_time, rest_hips)
+					target_hips_pos = target_hips_pos.lerp(punch_hips, punch_w)
+			_hips_pos_cache = target_hips_pos if snap_immediately else _hips_pos_cache.lerp(target_hips_pos, bone_blend)
+			_skeleton.set_bone_pose_position(hips_idx, _hips_pos_cache)
+
+		# 2. Pure quaternion-interpolated blending across ALL 53 tracked bones (incl. fingers!)
+		var spine_idx: int = _bone_map.get("spine", -1)
+		var spine1_idx: int = _bone_map.get("spine1", -1)
+		var spine2_idx: int = _bone_map.get("spine2", -1)
+		var neck_idx: int = _bone_map.get("neck", -1)
+		var neck1_idx: int = _bone_map.get("neck1", -1)
+		var head_idx: int = _bone_map.get("head", -1)
+
+		for b_idx: int in _clip_lib.get_tracked_bones():
+			var rest_q: Quaternion = _bone_rest_q.get(b_idx, Quaternion.IDENTITY)
+			var target_q: Quaternion
+			if is_airborne:
+				target_q = _clip_lib.sample_rot(&"jump", b_idx, _jump_time, rest_q)
+			else:
+				target_q = _blend_ground_bone_q(b_idx, loco_w, idle_t, walk_t, jog_t, run_t, rest_q)
+				if punch_w > 0.001:
+					var punch_q: Quaternion = _clip_lib.sample_rot(_punch_clip, b_idx, _punch_time, rest_q)
+					target_q = target_q.slerp(punch_q, punch_w).normalized()
+
+			# Subtle non-destructive turn banking (±6° total) & head-look (±15° total) ONLY
+			if absf(turn_bank) > 0.0005:
+				if b_idx == hips_idx:
+					target_q = _apply_model_delta_to_q(b_idx, target_q, Vector3(0.0, 0.0, turn_bank * 0.40))
+				elif b_idx == spine_idx:
+					target_q = _apply_model_delta_to_q(b_idx, target_q, Vector3(0.0, 0.0, turn_bank * 0.20))
+				elif b_idx == spine1_idx:
+					target_q = _apply_model_delta_to_q(b_idx, target_q, Vector3(0.0, 0.0, turn_bank * 0.20))
+				elif b_idx == spine2_idx:
+					target_q = _apply_model_delta_to_q(b_idx, target_q, Vector3(0.0, 0.0, turn_bank * 0.20))
+			if absf(head_look_yaw) > 0.0005:
+				if b_idx == neck_idx:
+					target_q = _apply_model_delta_to_q(b_idx, target_q, Vector3(0.0, head_look_yaw * 0.30, 0.0))
+				elif b_idx == neck1_idx:
+					target_q = _apply_model_delta_to_q(b_idx, target_q, Vector3(0.0, head_look_yaw * 0.20, 0.0))
+				elif b_idx == head_idx:
+					target_q = _apply_model_delta_to_q(b_idx, target_q, Vector3(0.0, head_look_yaw * 0.50, 0.0))
+
+			var prev_q: Quaternion = _bone_pose_cache.get(b_idx, rest_q)
+			var smoothed_q: Quaternion = target_q if snap_immediately else prev_q.slerp(target_q, bone_blend).normalized()
+			_bone_pose_cache[b_idx] = smoothed_q
+			_skeleton.set_bone_pose_rotation(b_idx, smoothed_q)
+	elif is_instance_valid(_arp_animator) and _arp_animator.has_method("update_animation"):
+		if _arp_animator.has_method("set_motion_context"):
+			_arp_animator.call("set_motion_context", _camera_look_yaw, _roll_progress, _interact_progress, _strafe_dir, _driving_steer)
+		_arp_animator.call("update_animation", delta, state, planar_speed, vertical_velocity, turn_rate, walk_speed, sprint_speed, snap_immediately)
+		if state == "slide":
+			carrier_y_offset = -0.10
+		elif state == "land_roll":
+			var roll_arc: float = sin(_roll_progress * PI)
+			carrier_pitch = _roll_progress * TAU
+			carrier_roll = roll_arc * 0.18
+			carrier_y_offset = -0.32 * roll_arc
+		elif state == "driving":
+			carrier_y_offset = -0.14
+			carrier_scale = Vector3(0.96, 0.90, 0.96)
+	else:
+		# Special auxiliary states (crouch, slide, land_roll, strafe, turn_in_place, interact, driving)
+		var j: Dictionary = _compute_special_state_targets(state, planar_speed, vertical_velocity, turn_rate, walk_speed, sprint_speed)
+		if hips_idx >= 0:
+			var base_hips_pos: Vector3 = _bone_rest_pos.get(hips_idx, Vector3.ZERO)
+			var target_hips_pos: Vector3 = base_hips_pos + (j.get("hips_offset", Vector3.ZERO) as Vector3)
+			_hips_pos_cache = target_hips_pos if snap_immediately else _hips_pos_cache.lerp(target_hips_pos, bone_blend)
+			_skeleton.set_bone_pose_position(hips_idx, _hips_pos_cache)
+
+		var bone_keys: Array[String] = [
+			"hips", "spine", "spine1", "spine2", "neck", "neck1", "head",
+			"shoulder_l", "arm_l", "forearm_l", "hand_l",
+			"shoulder_r", "arm_r", "forearm_r", "hand_r",
+			"upleg_l", "leg_l", "foot_l", "toe_l",
+			"upleg_r", "leg_r", "foot_r", "toe_r",
+		]
+		var driven_set: Dictionary = {}
+		for key: String in bone_keys:
+			var b_idx: int = _bone_map.get(key, -1)
+			if b_idx < 0:
+				continue
+			driven_set[b_idx] = true
+			var euler: Vector3 = j.get(key + "_rot", Vector3.ZERO)
+			var target_q: Quaternion = _compute_procedural_bone_q(key, b_idx, euler)
+			var prev_q: Quaternion = _bone_pose_cache.get(b_idx, _bone_rest_q.get(b_idx, Quaternion.IDENTITY))
+			var smoothed_q: Quaternion = target_q if snap_immediately else prev_q.slerp(target_q, bone_blend).normalized()
+			_bone_pose_cache[b_idx] = smoothed_q
+			_skeleton.set_bone_pose_rotation(b_idx, smoothed_q)
+
+		# Keep finger bones naturally relaxed from idle clip during special states
+		if has_lib:
+			for b_idx: int in _clip_lib.get_tracked_bones():
+				if driven_set.has(b_idx):
+					continue
+				var rest_q: Quaternion = _bone_rest_q.get(b_idx, Quaternion.IDENTITY)
+				var finger_q: Quaternion = _clip_lib.sample_rot(&"idle", b_idx, _idle_time, rest_q)
+				var prev_q: Quaternion = _bone_pose_cache.get(b_idx, rest_q)
+				var smoothed_q: Quaternion = finger_q if snap_immediately else prev_q.slerp(finger_q, bone_blend).normalized()
+				_bone_pose_cache[b_idx] = smoothed_q
+				_skeleton.set_bone_pose_rotation(b_idx, smoothed_q)
+
+		carrier_y_offset = float(j.get("carrier_y_offset", 0.0))
+		carrier_pitch = float(j.get("carrier_pitch", 0.0))
+		carrier_roll = float(j.get("carrier_roll", 0.0))
+		carrier_scale = j.get("carrier_scale", Vector3.ONE)
+
+	# 3. Carrier vertical grounding & roll/pitch
+	var carrier_blend: float = 1.0 if snap_immediately else clampf(1.0 - exp(-delta / 0.08), 0.0, 1.0)
+	_smoothed_y_offset = lerpf(_smoothed_y_offset, carrier_y_offset, carrier_blend)
+	if state == "land_roll" or snap_immediately:
+		_smoothed_pitch = carrier_pitch
+	else:
+		_smoothed_pitch = lerp_angle(_smoothed_pitch, carrier_pitch, carrier_blend)
+	_smoothed_roll = lerpf(_smoothed_roll, carrier_roll, carrier_blend)
+	_smoothed_scale = _smoothed_scale.lerp(carrier_scale, carrier_blend)
+
+	if is_instance_valid(_visual_carrier):
+		_visual_carrier.position = Vector3(0.0, _base_carrier_y + _smoothed_y_offset, 0.0)
+		_visual_carrier.rotation = Vector3(_smoothed_pitch, 0.0, _smoothed_roll)
+		_visual_carrier.scale = _smoothed_scale
+
+
+func _blend_ground_bone_q(
 	bone_idx: int,
-	model_euler: Vector3,
-	clip_weight: float,
-	state: String
+	loco_w: Vector4,
+	idle_t: float,
+	walk_t: float,
+	jog_t: float,
+	run_t: float,
+	rest_q: Quaternion
 ) -> Quaternion:
+	var w_idle: float = loco_w.x
+	var w_walk: float = loco_w.y
+	var w_jog: float = loco_w.z
+	var w_run: float = loco_w.w
+
+	var w_move: float = w_walk + w_jog + w_run
+	if w_move <= 0.0001:
+		return _clip_lib.sample_rot(&"idle", bone_idx, idle_t, rest_q)
+
+	var move_q: Quaternion
+	var w_fast: float = w_jog + w_run
+	if w_fast <= 0.0001:
+		move_q = _clip_lib.sample_rot(&"walk", bone_idx, walk_t, rest_q)
+	elif w_walk <= 0.0001:
+		if w_run <= 0.0001:
+			move_q = _clip_lib.sample_rot(&"jog", bone_idx, jog_t, rest_q)
+		elif w_jog <= 0.0001:
+			move_q = _clip_lib.sample_rot(&"run", bone_idx, run_t, rest_q)
+		else:
+			var jog_q: Quaternion = _clip_lib.sample_rot(&"jog", bone_idx, jog_t, rest_q)
+			var run_q: Quaternion = _clip_lib.sample_rot(&"run", bone_idx, run_t, rest_q)
+			move_q = jog_q.slerp(run_q, w_run / w_fast).normalized()
+	else:
+		var walk_q: Quaternion = _clip_lib.sample_rot(&"walk", bone_idx, walk_t, rest_q)
+		var fast_q: Quaternion
+		if w_run <= 0.0001:
+			fast_q = _clip_lib.sample_rot(&"jog", bone_idx, jog_t, rest_q)
+		elif w_jog <= 0.0001:
+			fast_q = _clip_lib.sample_rot(&"run", bone_idx, run_t, rest_q)
+		else:
+			var jog_q: Quaternion = _clip_lib.sample_rot(&"jog", bone_idx, jog_t, rest_q)
+			var run_q: Quaternion = _clip_lib.sample_rot(&"run", bone_idx, run_t, rest_q)
+			fast_q = jog_q.slerp(run_q, w_run / w_fast).normalized()
+		move_q = walk_q.slerp(fast_q, w_fast / w_move).normalized()
+
+	if w_idle <= 0.0001:
+		return move_q
+	var idle_q: Quaternion = _clip_lib.sample_rot(&"idle", bone_idx, idle_t, rest_q)
+	return idle_q.slerp(move_q, w_move).normalized()
+
+
+func _blend_ground_hips_pos(
+	loco_w: Vector4,
+	idle_t: float,
+	walk_t: float,
+	jog_t: float,
+	run_t: float,
+	rest_pos: Vector3
+) -> Vector3:
+	var out := Vector3.ZERO
+	if loco_w.x > 0.0001:
+		out += _clip_lib.sample_hips_pos(&"idle", idle_t, rest_pos) * loco_w.x
+	if loco_w.y > 0.0001:
+		out += _clip_lib.sample_hips_pos(&"walk", walk_t, rest_pos) * loco_w.y
+	if loco_w.z > 0.0001:
+		out += _clip_lib.sample_hips_pos(&"jog", jog_t, rest_pos) * loco_w.z
+	if loco_w.w > 0.0001:
+		out += _clip_lib.sample_hips_pos(&"run", run_t, rest_pos) * loco_w.w
+	return out
+
+
+func _apply_model_delta_to_q(bone_idx: int, base_q: Quaternion, model_euler: Vector3) -> Quaternion:
+	if model_euler.length_squared() < 1e-8:
+		return base_q
+	var global_rest_q: Quaternion = _bone_global_rest_q.get(bone_idx, Quaternion.IDENTITY)
+	var model_delta_q: Quaternion = Quaternion.from_euler(model_euler)
+	var local_delta_q: Quaternion = (global_rest_q.inverse() * model_delta_q * global_rest_q).normalized()
+	return (base_q * local_delta_q).normalized()
+
+
+func _compute_procedural_bone_q(key: String, bone_idx: int, model_euler: Vector3) -> Quaternion:
 	var rest_q: Quaternion = _bone_rest_q.get(bone_idx, Quaternion.IDENTITY)
 	var global_rest_q: Quaternion = _bone_global_rest_q.get(bone_idx, Quaternion.IDENTITY)
 	var local_delta_q: Quaternion
 	if _skeleton_is_rigify and (key == "forearm_l" or key == "forearm_r"):
-		# Rigify forearm bends forward around its local +X hinge axis (after upper-arm adduction)
 		local_delta_q = Quaternion(Vector3.RIGHT, -model_euler.x).normalized()
+	elif not _skeleton_is_rigify and (key == "forearm_l" or key == "forearm_r"):
+		var hinge_axis: Vector3 = _forearm_hinge_axis_l if key == "forearm_l" else _forearm_hinge_axis_r
+		var bend_q: Quaternion = Quaternion(hinge_axis, -model_euler.x).normalized()
+		local_delta_q = (global_rest_q.inverse() * bend_q * global_rest_q).normalized()
 	else:
-		var model_delta_q := Quaternion.from_euler(model_euler)
+		var model_delta_q: Quaternion = Quaternion.from_euler(model_euler)
 		local_delta_q = (global_rest_q.inverse() * model_delta_q * global_rest_q).normalized()
-	var proc_q: Quaternion = (rest_q * local_delta_q).normalized()
-
-	if clip_weight <= 0.0:
-		return proc_q
-
-	# In walk, approved_walk_link.tres has a frozen DEF-spine with a baked yaw bias;
-	# replace hips with clean procedural GTA-6 pelvis motion, and layer secondary
-	# biomechanics on top of clip-driven limbs.
-	if key == "hips" and state == "walk":
-		return proc_q
-
-	var clip_q: Quaternion = _skeleton.get_bone_pose_rotation(bone_idx)
-	# For spine/neck/head/shoulders/toes in walk (not keyed in walk .tres), clip_q == rest_q,
-	# so (clip_q * local_delta_q) applies the exact full procedural curve.
-	# For clip-keyed limbs (arm/forearm/hand/thigh/shin/foot), layer subtle secondary
-	# delta on top of the Rokoko pose!
-	# Strip A-pose arm adduction when layering onto an active Rokoko clip (clip already
-	# leaves A-pose; re-adding adduction pins arms straight down against the hips!).
-	var layered_euler: Vector3 = model_euler
-	if _skeleton_is_rigify:
-		if key == "arm_l":
-			layered_euler.z += 0.56
-		elif key == "arm_r":
-			layered_euler.z -= 0.56
-
-	var layer_scale: float = 1.0
-	if state == "walk":
-		if key in ["arm_l", "arm_r"]:
-			layer_scale = 0.78
-		elif key in ["forearm_l", "forearm_r", "hand_l", "hand_r"]:
-			layer_scale = 0.96
-		elif key in ["upleg_l", "upleg_r", "leg_l", "leg_r", "foot_l", "foot_r"]:
-			layer_scale = 0.38
-	elif state == "idle":
-		if key in ["forearm_l", "forearm_r", "hand_l", "hand_r"]:
-			layer_scale = 0.65
-		elif key in ["arm_l", "arm_r", "upleg_l", "upleg_r", "leg_l", "leg_r", "foot_l", "foot_r"]:
-			layer_scale = 0.38
-
-	var scaled_local_delta: Quaternion
-	if _skeleton_is_rigify and (key == "forearm_l" or key == "forearm_r"):
-		scaled_local_delta = Quaternion(Vector3.RIGHT, -layered_euler.x * layer_scale).normalized()
-	else:
-		var scaled_model_q := Quaternion.from_euler(layered_euler * layer_scale)
-		scaled_local_delta = (global_rest_q.inverse() * scaled_model_q * global_rest_q).normalized()
-	var layered_clip_q: Quaternion = (clip_q * scaled_local_delta).normalized()
-
-	if clip_weight >= 0.999:
-		return layered_clip_q
-	return proc_q.slerp(layered_clip_q, clip_weight).normalized()
+	return (rest_q * local_delta_q).normalized()
 
 
-## Computes full-joint model-space Euler targets for all 15 locomotion states.
-## Conventions in character model space (+X = Left, +Y = Up, +Z = Forward):
-##   pitch (X): + = lean forward / knee bend / plantarflex; - = leg/arm swing forward / elbow flex / dorsiflex
-##   yaw   (Y): + = twist left; - = twist right
-##   roll  (Z): + = left hip up (tilt right); - = right hip up (tilt left)
-##   arms rest in A-pose on Rigify Freya (~36 deg out), so procedural arm_l adds -0.45 roll
-##   and arm_r adds +0.45 roll to bring arms naturally to the sides.
-func _compute_biomechanical_targets(
+## Auxiliary biomechanical targets for non-library special states
+## (slide, crouch, crouch_walk, land_roll, strafe, turn_left/right, interact, driving).
+func _compute_special_state_targets(
 	state: String,
 	planar_speed: float,
 	vertical_velocity: float,
@@ -639,12 +1353,11 @@ func _compute_biomechanical_targets(
 	sprint_speed: float
 ) -> Dictionary:
 	var out: Dictionary = {}
-	var arm_adduct_l: float = -0.56 if _skeleton_is_rigify else 0.0
-	var arm_adduct_r: float = 0.56 if _skeleton_is_rigify else 0.0
-	var turn_bank: float = clampf(-turn_rate * 0.04, -0.14, 0.14)
-	var look_turn_yaw: float = clampf(turn_rate * 0.10, -0.32, 0.32)
+	var arm_adduct_l: float = -0.56 if _skeleton_is_rigify else _rest_arm_adduct_l
+	var arm_adduct_r: float = 0.56 if _skeleton_is_rigify else _rest_arm_adduct_r
+	var turn_bank: float = clampf(-turn_rate * 0.032, -MAX_TURN_BANK_RAD, MAX_TURN_BANK_RAD)
+	var look_turn_yaw: float = clampf(turn_rate * 0.08 + _camera_look_yaw * 0.45, -MAX_HEAD_LOOK_RAD, MAX_HEAD_LOOK_RAD)
 
-	# Default relaxed neutral values (never stiff straight arms!)
 	var hips_offset := Vector3.ZERO
 	var hips_rot := Vector3.ZERO
 	var spine_rot := Vector3.ZERO
@@ -656,12 +1369,12 @@ func _compute_biomechanical_targets(
 
 	var shoulder_l_rot := Vector3.ZERO
 	var arm_l_rot := Vector3(0.0, 0.0, arm_adduct_l)
-	var forearm_l_rot := Vector3(-0.32, 0.0, 0.0)  # ~18 deg relaxed elbow bend
+	var forearm_l_rot := Vector3(-0.34, 0.0, 0.0)
 	var hand_l_rot := Vector3(0.0, 0.0, -0.05)
 
 	var shoulder_r_rot := Vector3.ZERO
 	var arm_r_rot := Vector3(0.0, 0.0, arm_adduct_r)
-	var forearm_r_rot := Vector3(-0.32, 0.0, 0.0)
+	var forearm_r_rot := Vector3(-0.34, 0.0, 0.0)
 	var hand_r_rot := Vector3(0.0, 0.0, 0.05)
 
 	var upleg_l_rot := Vector3.ZERO
@@ -680,155 +1393,148 @@ func _compute_biomechanical_targets(
 	var carrier_scale := Vector3.ONE
 
 	match state:
-		"idle":
-			var breath: float = sin(_idle_time * 1.9)
-			var breath_chest: float = sin(_idle_time * 1.9 - 0.35)
-			var weight_shift: float = sin(_idle_time * 0.65)
-			var micro_look: float = sin(_idle_time * 0.42)
-
-			# Subtle weight transfer onto one hip with spine counter-curve
-			hips_offset = Vector3(weight_shift * 0.016, breath * 0.003, 0.0)
-			hips_rot = Vector3(0.01 * breath, weight_shift * 0.035, weight_shift * 0.032)
-			spine_rot = Vector3(-0.015 + breath_chest * 0.012, -weight_shift * 0.015, -weight_shift * 0.018)
-			spine1_rot = Vector3(breath_chest * 0.014, -weight_shift * 0.012, -weight_shift * 0.012)
-			spine2_rot = Vector3(breath_chest * 0.018, -weight_shift * 0.010, -weight_shift * 0.008)
-
-			# Vestibular head stabilization & natural ambient glance
-			neck_rot = Vector3(-breath_chest * 0.012, micro_look * 0.05 + look_turn_yaw * 0.4, -weight_shift * 0.010)
-			head_rot = Vector3(sin(_idle_time * 0.52) * 0.025, micro_look * 0.07 + look_turn_yaw * 0.6, 0.0)
-
-			# Relaxed arms with breathing shoulder rise and slight elbow bend (20-24 deg)
-			shoulder_l_rot = Vector3(0.0, 0.0, -0.02 * breath_chest)
-			shoulder_r_rot = Vector3(0.0, 0.0, 0.02 * breath_chest)
-			arm_l_rot = Vector3(0.04 * breath, 0.0, arm_adduct_l - 0.02 * breath_chest)
-			arm_r_rot = Vector3(-0.04 * breath, 0.0, arm_adduct_r + 0.02 * breath_chest)
-			forearm_l_rot = Vector3(-0.36 - 0.03 * breath, 0.0, 0.0)
-			forearm_r_rot = Vector3(-0.34 + 0.03 * breath, 0.0, 0.0)
-			hand_l_rot = Vector3(0.05 * sin(_idle_time * 1.9 - 0.6), 0.0, -0.06)
-			hand_r_rot = Vector3(-0.05 * sin(_idle_time * 1.9 - 0.6), 0.0, 0.06)
-			carrier_y_offset = ROKOKO_IDLE_GROUND_OFFSET_Y
-
-		"walk":
-			# GTA 6 Lucia-style fluid, grounded, weight-transferred walk
-			var spd_r: float = clampf(planar_speed / maxf(walk_speed, 0.1), 0.35, 1.35)
-			var ph: float = _stride_phase
-			var s: float = sin(ph)           # +1 = Left leg forward / Right stance
-			var c: float = cos(ph)           # +1 = Left heel strike / transition
-			var dbl: float = -cos(ph * 2.0)  # Double-frequency vertical bob (+1 at mid-stance, -1 at double-support)
-
-			# Pelvis: double-frequency vertical bob, lateral weight shift toward stance leg, pelvic list/drop, yaw
-			# When s = +1 (Left swinging forward, Right stance): shift right (-X), right hip up (-roll), pelvis twists right (-yaw)
-			hips_offset = Vector3(-s * 0.034 * spd_r, dbl * 0.026 * spd_r, 0.0)
-			hips_rot = Vector3(
-				0.040 * spd_r + 0.018 * dbl,
-				-s * 0.145 * spd_r,
-				-s * 0.088 * spd_r + turn_bank * 0.35
-			)
-
-			# Spine/Chest: expressive counter-twist against pelvis + speed-proportional forward lean
-			var lean: float = 0.075 * spd_r
-			spine_rot = Vector3(lean * 0.35, s * 0.065 * spd_r, s * 0.034 * spd_r)
-			spine1_rot = Vector3(lean * 0.35, s * 0.080 * spd_r, s * 0.034 * spd_r)
-			spine2_rot = Vector3(lean * 0.30, s * 0.095 * spd_r, s * 0.028 * spd_r + turn_bank * 0.30)
-
-			# Neck & Head: vestibular stabilization (counteracts torso yaw/roll) + look-into-turn
-			neck_rot = Vector3(-lean * 0.40, -s * 0.048 * spd_r + look_turn_yaw * 0.4, -s * 0.024 * spd_r)
-			neck1_rot = Vector3(-lean * 0.25, -s * 0.028 * spd_r + look_turn_yaw * 0.3, 0.0)
-			head_rot = Vector3(-lean * 0.25 - dbl * 0.018, -s * 0.035 * spd_r + look_turn_yaw * 0.5, -turn_bank * 0.4)
-
-			# Shoulders: clavicle roll/shrug & protraction out-of-phase with pelvis
-			shoulder_l_rot = Vector3(0.0, s * 0.11 * spd_r, -0.055 * s * spd_r)
-			shoulder_r_rot = Vector3(0.0, s * 0.11 * spd_r, -0.055 * s * spd_r)
-
-			# Arms: fluid GTA 6 out-of-phase shoulder swing with subtle hip clearance
-			var arm_l_sw: float = s * 0.50 * spd_r - 0.04
-			var arm_r_sw: float = -s * 0.50 * spd_r - 0.04
-			arm_l_rot = Vector3(arm_l_sw, -s * 0.085 * spd_r, arm_adduct_l + 0.05 + 0.03 * absf(s))
-			arm_r_rot = Vector3(arm_r_sw, -s * 0.085 * spd_r, arm_adduct_r - 0.05 - 0.03 * absf(s))
-
-			# Relaxed elbow bend: 20 deg (-0.35 rad) on backswing -> 38 deg (-0.66 rad) on forward swing
-			var elb_l: float = -0.36 - maxf(0.0, -s) * 0.34 * spd_r - maxf(0.0, s) * 0.02
-			var elb_r: float = -0.36 - maxf(0.0, s) * 0.34 * spd_r - maxf(0.0, -s) * 0.02
-			forearm_l_rot = Vector3(elb_l, 0.0, 0.0)
-			forearm_r_rot = Vector3(elb_r, 0.0, 0.0)
-
-			# Delayed wrist/hand follow-through (phase-lagged by ~0.55 rad)
-			var s_lag: float = sin(ph - 0.55)
-			hand_l_rot = Vector3(s_lag * 0.20 * spd_r, 0.0, -0.08)
-			hand_r_rot = Vector3(-s_lag * 0.20 * spd_r, 0.0, 0.08)
-
-			# Legs & Feet: hip flexion/extension, swing knee flexion + heel-strike shock absorption,
-			# ankle plantar/dorsiflexion + toe-off curl
-			upleg_l_rot = Vector3(-s * 0.52 * spd_r, 0.0, 0.02 * s)
-			upleg_r_rot = Vector3(s * 0.52 * spd_r, 0.0, 0.02 * s)
-
-			# Knee flexion: big bend during swing phase, subtle ~12 deg shock absorption on heel strike
-			var l_swing_knee: float = maxf(0.0, c) * 0.78 * spd_r
-			var l_strike_absorb: float = maxf(0.0, sin(ph - 0.35)) * 0.20 * spd_r
-			var r_swing_knee: float = maxf(0.0, -c) * 0.78 * spd_r
-			var r_strike_absorb: float = maxf(0.0, -sin(ph - 0.35)) * 0.20 * spd_r
-			leg_l_rot = Vector3(0.08 + l_swing_knee + l_strike_absorb, 0.0, 0.0)
-			leg_r_rot = Vector3(0.08 + r_swing_knee + r_strike_absorb, 0.0, 0.0)
-
-			# Ankle: dorsiflex (-pitch) before heel strike, plantarflex (+pitch) at push-off
-			foot_l_rot = Vector3(-s * 0.26 * spd_r - c * 0.14 * spd_r, 0.0, 0.0)
-			foot_r_rot = Vector3(s * 0.26 * spd_r + c * 0.14 * spd_r, 0.0, 0.0)
-
-			# Toe-off curl: toes bend upward (-pitch) during trailing push-off
-			toe_l_rot = Vector3(-maxf(0.0, -s) * 0.48 * spd_r, 0.0, 0.0)
-			toe_r_rot = Vector3(-maxf(0.0, s) * 0.48 * spd_r, 0.0, 0.0)
-
-		"run":
-			# Athletic GTA 6 sprint: 75-95 deg elbow pump, dynamic forward lean, deep knee drive
-			var sp_r: float = clampf(planar_speed / maxf(sprint_speed, 0.1), 0.70, 1.30)
+		"idle", "walk", "jog", "run", "land", "punch_left", "punch_right":
+			var loco_w: Vector4 = _compute_ground_loco_weights(state, _smoothed_speed, walk_speed, sprint_speed)
+			var move_w: float = clampf(loco_w.y + loco_w.z + loco_w.w, 0.0, 1.0)
+			var pace: float = loco_w.y * 0.45 + loco_w.z * 0.78 + loco_w.w * 1.15
+			var breath: float = sin(_idle_time * 2.0)
+			var sway_idle: float = sin(_idle_time * 0.9)
 			var ph: float = _stride_phase
 			var s: float = sin(ph)
 			var c: float = cos(ph)
 			var dbl: float = -cos(ph * 2.0)
 
-			hips_offset = Vector3(-s * 0.032 * sp_r, dbl * 0.042 * sp_r - 0.025, 0.0)
-			hips_rot = Vector3(
-				0.10 * sp_r + 0.025 * dbl,
-				-s * 0.16 * sp_r,
-				-s * 0.075 * sp_r + turn_bank * 0.55
-			)
+			# Smoothly blended Idle -> Walk -> Jog -> Run GTA-style biomechanics
+			var bob_y: float = lerpf(breath * 0.006, dbl * (0.022 + 0.028 * pace) - 0.015 * pace, move_w)
+			var hip_lat: float = lerpf(sway_idle * 0.008, -s * (0.018 + 0.014 * pace), move_w)
+			var forward_lean: float = lerpf(0.015, 0.06 + 0.14 * pace, move_w)
+			var hip_yaw: float = -s * (0.08 + 0.07 * pace) * move_w
+			var chest_yaw: float = s * (0.09 + 0.08 * pace) * move_w
 
-			var lean: float = 0.22 * sp_r
-			spine_rot = Vector3(lean * 0.35, s * 0.07 * sp_r, s * 0.03 * sp_r)
-			spine1_rot = Vector3(lean * 0.35, s * 0.08 * sp_r, s * 0.03 * sp_r)
-			spine2_rot = Vector3(lean * 0.30, s * 0.09 * sp_r, s * 0.02 * sp_r + turn_bank * 0.40)
+			hips_offset = Vector3(hip_lat, bob_y, 0.0)
+			hips_rot = Vector3(forward_lean * 0.35, hip_yaw, -s * 0.035 * move_w + turn_bank * 0.40)
+			spine_rot = Vector3(forward_lean * 0.30 + breath * 0.012 * (1.0 - move_w), chest_yaw * 0.35, turn_bank * 0.25)
+			spine1_rot = Vector3(forward_lean * 0.25 + breath * 0.012 * (1.0 - move_w), chest_yaw * 0.35, turn_bank * 0.20)
+			spine2_rot = Vector3(forward_lean * 0.20 + breath * 0.010 * (1.0 - move_w), chest_yaw * 0.30, turn_bank * 0.15)
+			neck_rot = Vector3(-forward_lean * 0.35, look_turn_yaw * 0.40 - chest_yaw * 0.25, 0.0)
+			head_rot = Vector3(-forward_lean * 0.30, look_turn_yaw * 0.60 - chest_yaw * 0.25, 0.0)
 
-			neck_rot = Vector3(-lean * 0.45, -s * 0.05 * sp_r + look_turn_yaw * 0.4, -s * 0.02 * sp_r)
-			neck1_rot = Vector3(-lean * 0.25, -s * 0.03 * sp_r + look_turn_yaw * 0.3, 0.0)
-			head_rot = Vector3(-lean * 0.35 - dbl * 0.02, -s * 0.04 * sp_r + look_turn_yaw * 0.5, -turn_bank * 0.5)
+			# Naturally lowered arms at sides with stride swing (never stuck in T-pose)
+			var arm_swing: float = (0.34 + 0.56 * pace) * move_w
+			var elbow_base: float = lerpf(-0.20, -0.45 - 0.55 * pace, move_w)
+			shoulder_l_rot = Vector3(0.0, s * 0.04 * move_w, 0.0)
+			shoulder_r_rot = Vector3(0.0, -s * 0.04 * move_w, 0.0)
+			arm_l_rot = Vector3(s * arm_swing + 0.04 * (1.0 - move_w), 0.0, arm_adduct_l)
+			arm_r_rot = Vector3(-s * arm_swing + 0.04 * (1.0 - move_w), 0.0, arm_adduct_r)
+			forearm_l_rot = Vector3(elbow_base - maxf(0.0, -s) * 0.32 * pace, 0.0, 0.0)
+			forearm_r_rot = Vector3(elbow_base - maxf(0.0, s) * 0.32 * pace, 0.0, 0.0)
 
-			shoulder_l_rot = Vector3(0.0, s * 0.12 * sp_r, -0.06 * s * sp_r)
-			shoulder_r_rot = Vector3(0.0, s * 0.12 * sp_r, -0.06 * s * sp_r)
+			# Grounded leg stride with knee lift and toe push-off
+			var thigh_amp: float = (0.42 + 0.44 * pace) * move_w
+			var knee_swing_l: float = maxf(0.0, c) * (0.58 + 0.48 * pace) * move_w
+			var knee_swing_r: float = maxf(0.0, -c) * (0.58 + 0.48 * pace) * move_w
+			upleg_l_rot = Vector3(-s * thigh_amp - 0.04 * move_w, 0.0, 0.02 * (1.0 - move_w))
+			upleg_r_rot = Vector3(s * thigh_amp - 0.04 * move_w, 0.0, -0.02 * (1.0 - move_w))
+			leg_l_rot = Vector3(0.04 + knee_swing_l, 0.0, 0.0)
+			leg_r_rot = Vector3(0.04 + knee_swing_r, 0.0, 0.0)
+			foot_l_rot = Vector3(s * 0.20 * move_w - knee_swing_l * 0.22, 0.0, 0.0)
+			foot_r_rot = Vector3(-s * 0.20 * move_w - knee_swing_r * 0.22, 0.0, 0.0)
+			toe_l_rot = Vector3(-maxf(0.0, -s) * 0.32 * move_w, 0.0, 0.0)
+			toe_r_rot = Vector3(-maxf(0.0, s) * 0.32 * move_w, 0.0, 0.0)
 
-			arm_l_rot = Vector3(s * 0.78 * sp_r - 0.12, -s * 0.10 * sp_r, arm_adduct_l - 0.08)
-			arm_r_rot = Vector3(-s * 0.78 * sp_r - 0.12, -s * 0.10 * sp_r, arm_adduct_r + 0.08)
+			# Landing impact knee absorption
+			if state == "land" or _land_impact_strength > 0.02:
+				var imp: float = _land_impact_strength if _land_impact_strength > 0.02 else 0.45
+				hips_offset.y -= 0.16 * imp
+				hips_rot.x += 0.10 * imp
+				spine_rot.x += 0.08 * imp
+				spine1_rot.x += 0.06 * imp
+				upleg_l_rot.x -= 0.38 * imp
+				upleg_r_rot.x -= 0.38 * imp
+				leg_l_rot.x += 0.72 * imp
+				leg_r_rot.x += 0.72 * imp
+				foot_l_rot.x -= 0.30 * imp
+				foot_r_rot.x -= 0.30 * imp
+				arm_l_rot.z += 0.22 * imp
+				arm_r_rot.z -= 0.22 * imp
 
-			# Athletic 75-95 deg elbow bend (-1.31 to -1.66 rad)
-			forearm_l_rot = Vector3(-1.42 - maxf(0.0, -s) * 0.22 * sp_r, 0.0, 0.0)
-			forearm_r_rot = Vector3(-1.42 - maxf(0.0, s) * 0.22 * sp_r, 0.0, 0.0)
+			# Punch combat overlay (Left Jab -> Right Cross)
+			var pw: float = _compute_punch_blend_weight()
+			if pw > 0.001:
+				var p_len: float = maxf(_get_punch_duration(_punch_clip), 0.1)
+				var p_norm: float = clampf(_punch_time / p_len, 0.0, 1.0)
+				var strike_arc: float = sin(clampf(p_norm * 1.45, 0.0, 1.0) * PI)
+				var is_right: bool = (_punch_clip == &"punch_right")
+				var twist_sign: float = 1.0 if is_right else -1.0
+				hips_rot.y = lerpf(hips_rot.y, twist_sign * 0.28 * strike_arc, pw)
+				spine_rot.y = lerpf(spine_rot.y, twist_sign * 0.22 * strike_arc, pw)
+				spine1_rot.y = lerpf(spine1_rot.y, twist_sign * 0.24 * strike_arc, pw)
+				spine2_rot.y = lerpf(spine2_rot.y, twist_sign * 0.26 * strike_arc, pw)
+				spine2_rot.x = lerpf(spine2_rot.x, 0.12 * strike_arc, pw)
+				head_rot.y = lerpf(head_rot.y, -twist_sign * 0.45 * strike_arc, pw)
+				if is_right:
+					arm_r_rot = arm_r_rot.lerp(Vector3(-1.42 * strike_arc - 0.25, -0.18 * strike_arc, arm_adduct_r - 0.12 * strike_arc), pw)
+					forearm_r_rot = forearm_r_rot.lerp(Vector3(-0.12 - 0.95 * (1.0 - strike_arc), 0.0, 0.0), pw)
+					arm_l_rot = arm_l_rot.lerp(Vector3(-0.62, 0.18, arm_adduct_l + 0.08), pw)
+					forearm_l_rot = forearm_l_rot.lerp(Vector3(-1.35, 0.0, 0.0), pw)
+				else:
+					arm_l_rot = arm_l_rot.lerp(Vector3(-1.38 * strike_arc - 0.22, 0.16 * strike_arc, arm_adduct_l + 0.12 * strike_arc), pw)
+					forearm_l_rot = forearm_l_rot.lerp(Vector3(-0.12 - 0.90 * (1.0 - strike_arc), 0.0, 0.0), pw)
+					arm_r_rot = arm_r_rot.lerp(Vector3(-0.62, -0.18, arm_adduct_r - 0.08), pw)
+					forearm_r_rot = forearm_r_rot.lerp(Vector3(-1.35, 0.0, 0.0), pw)
 
-			var s_lag: float = sin(ph - 0.5)
-			hand_l_rot = Vector3(s_lag * 0.16 * sp_r, 0.0, -0.08)
-			hand_r_rot = Vector3(-s_lag * 0.16 * sp_r, 0.0, 0.08)
+		"jump_takeoff":
+			hips_offset = Vector3(0.0, -0.14, 0.0)
+			hips_rot = Vector3(0.14, 0.0, 0.0)
+			spine_rot = Vector3(0.10, 0.0, 0.0)
+			spine1_rot = Vector3(0.08, 0.0, 0.0)
+			neck_rot = Vector3(-0.14, 0.0, 0.0)
+			head_rot = Vector3(-0.12, look_turn_yaw * 0.4, 0.0)
+			arm_l_rot = Vector3(0.45, 0.0, arm_adduct_l + 0.12)
+			arm_r_rot = Vector3(0.45, 0.0, arm_adduct_r - 0.12)
+			forearm_l_rot = Vector3(-0.55, 0.0, 0.0)
+			forearm_r_rot = Vector3(-0.55, 0.0, 0.0)
+			upleg_l_rot = Vector3(-0.48, 0.0, 0.03)
+			upleg_r_rot = Vector3(-0.42, 0.0, -0.03)
+			leg_l_rot = Vector3(0.88, 0.0, 0.0)
+			leg_r_rot = Vector3(0.82, 0.0, 0.0)
+			foot_l_rot = Vector3(-0.34, 0.0, 0.0)
+			foot_r_rot = Vector3(-0.30, 0.0, 0.0)
 
-			# Deep hip & knee drive
-			upleg_l_rot = Vector3(-s * 0.88 * sp_r - 0.10, 0.0, 0.02)
-			upleg_r_rot = Vector3(s * 0.88 * sp_r - 0.10, 0.0, -0.02)
-
-			var l_knee: float = maxf(0.0, c) * 1.25 * sp_r + maxf(0.0, sin(ph - 0.3)) * 0.28 * sp_r
-			var r_knee: float = maxf(0.0, -c) * 1.25 * sp_r + maxf(0.0, -sin(ph - 0.3)) * 0.28 * sp_r
-			leg_l_rot = Vector3(0.14 + l_knee, 0.0, 0.0)
-			leg_r_rot = Vector3(0.14 + r_knee, 0.0, 0.0)
-
-			foot_l_rot = Vector3(-s * 0.36 * sp_r - c * 0.18 * sp_r, 0.0, 0.0)
-			foot_r_rot = Vector3(s * 0.36 * sp_r + c * 0.18 * sp_r, 0.0, 0.0)
-			toe_l_rot = Vector3(-maxf(0.0, -s) * 0.62 * sp_r, 0.0, 0.0)
-			toe_r_rot = Vector3(-maxf(0.0, s) * 0.62 * sp_r, 0.0, 0.0)
+		"jump", "air", "fall":
+			var is_falling: bool = (state == "fall") or (vertical_velocity < -0.9)
+			if is_falling:
+				hips_offset = Vector3(0.0, 0.02, 0.0)
+				hips_rot = Vector3(0.06, 0.0, turn_bank * 0.4)
+				spine_rot = Vector3(0.05, 0.0, 0.0)
+				spine1_rot = Vector3(0.05, 0.0, 0.0)
+				head_rot = Vector3(0.10, look_turn_yaw * 0.5, 0.0)
+				arm_l_rot = Vector3(-0.48, 0.0, arm_adduct_l + 0.42)
+				arm_r_rot = Vector3(-0.48, 0.0, arm_adduct_r - 0.42)
+				forearm_l_rot = Vector3(-0.62, 0.0, 0.0)
+				forearm_r_rot = Vector3(-0.62, 0.0, 0.0)
+				upleg_l_rot = Vector3(-0.28, 0.0, 0.05)
+				upleg_r_rot = Vector3(-0.14, 0.0, -0.05)
+				leg_l_rot = Vector3(0.42, 0.0, 0.0)
+				leg_r_rot = Vector3(0.28, 0.0, 0.0)
+				foot_l_rot = Vector3(0.20, 0.0, 0.0)
+				foot_r_rot = Vector3(0.16, 0.0, 0.0)
+			else:
+				hips_offset = Vector3(0.0, 0.06, 0.0)
+				hips_rot = Vector3(-0.08, 0.0, turn_bank * 0.4)
+				spine_rot = Vector3(0.08, 0.0, 0.0)
+				spine1_rot = Vector3(0.06, 0.0, 0.0)
+				head_rot = Vector3(-0.08, look_turn_yaw * 0.5, 0.0)
+				arm_l_rot = Vector3(-0.85, 0.0, arm_adduct_l + 0.28)
+				arm_r_rot = Vector3(-0.65, 0.0, arm_adduct_r - 0.28)
+				forearm_l_rot = Vector3(-0.88, 0.0, 0.0)
+				forearm_r_rot = Vector3(-0.78, 0.0, 0.0)
+				upleg_l_rot = Vector3(-0.76, 0.0, 0.04)
+				upleg_r_rot = Vector3(0.18, 0.0, -0.04)
+				leg_l_rot = Vector3(1.05, 0.0, 0.0)
+				leg_r_rot = Vector3(0.45, 0.0, 0.0)
+				foot_l_rot = Vector3(0.22, 0.0, 0.0)
+				foot_r_rot = Vector3(0.30, 0.0, 0.0)
 
 		"slide":
 			hips_offset = Vector3(0.0, -0.36, 0.0)
@@ -844,7 +1550,6 @@ func _compute_biomechanical_targets(
 			arm_r_rot = Vector3(0.55, -0.15, arm_adduct_r + 0.40)
 			forearm_l_rot = Vector3(-0.75, 0.0, 0.0)
 			forearm_r_rot = Vector3(-0.55, 0.0, 0.0)
-			# Lead leg extended forward, trailing leg tucked
 			upleg_l_rot = Vector3(-1.05, 0.0, 0.06)
 			leg_l_rot = Vector3(0.28, 0.0, 0.0)
 			foot_l_rot = Vector3(-0.22, 0.0, 0.0)
@@ -879,7 +1584,6 @@ func _compute_biomechanical_targets(
 			var s: float = sin(ph)
 			var c: float = cos(ph)
 			var dbl: float = -cos(ph * 2.0)
-
 			hips_offset = Vector3(-s * 0.024 * cr_r, -0.27 + dbl * 0.016 * cr_r, 0.0)
 			hips_rot = Vector3(0.20, -s * 0.10 * cr_r, -s * 0.05 * cr_r + turn_bank * 0.3)
 			spine_rot = Vector3(0.11, s * 0.04 * cr_r, s * 0.02 * cr_r)
@@ -887,12 +1591,10 @@ func _compute_biomechanical_targets(
 			spine2_rot = Vector3(0.09, s * 0.05 * cr_r, s * 0.02 * cr_r)
 			neck_rot = Vector3(-0.24, -s * 0.03 * cr_r + look_turn_yaw * 0.4, 0.0)
 			head_rot = Vector3(-0.24, -s * 0.03 * cr_r + look_turn_yaw * 0.5, 0.0)
-
 			arm_l_rot = Vector3(s * 0.32 * cr_r - 0.28, 0.06, arm_adduct_l - 0.12)
 			arm_r_rot = Vector3(-s * 0.32 * cr_r - 0.28, -0.06, arm_adduct_r + 0.12)
 			forearm_l_rot = Vector3(-0.92, 0.0, 0.0)
 			forearm_r_rot = Vector3(-0.92, 0.0, 0.0)
-
 			upleg_l_rot = Vector3(-0.68 - s * 0.45 * cr_r, 0.06, 0.05)
 			upleg_r_rot = Vector3(-0.68 + s * 0.45 * cr_r, -0.06, -0.05)
 			leg_l_rot = Vector3(1.12 + maxf(0.0, c) * 0.35 * cr_r, 0.0, 0.0)
@@ -901,66 +1603,6 @@ func _compute_biomechanical_targets(
 			foot_r_rot = Vector3(-0.45 + s * 0.18 * cr_r, 0.0, 0.0)
 			toe_l_rot = Vector3(-maxf(0.0, -s) * 0.40 * cr_r, 0.0, 0.0)
 			toe_r_rot = Vector3(-maxf(0.0, s) * 0.40 * cr_r, 0.0, 0.0)
-
-		"jump_takeoff":
-			hips_offset = Vector3(0.0, -0.14, 0.0)
-			hips_rot = Vector3(0.14, 0.0, 0.0)
-			spine_rot = Vector3(0.10, 0.0, 0.0)
-			spine1_rot = Vector3(0.08, 0.0, 0.0)
-			spine2_rot = Vector3(0.06, 0.0, 0.0)
-			neck_rot = Vector3(-0.14, 0.0, 0.0)
-			head_rot = Vector3(-0.12, 0.0, 0.0)
-			arm_l_rot = Vector3(0.35, 0.0, arm_adduct_l - 0.14)
-			arm_r_rot = Vector3(0.35, 0.0, arm_adduct_r + 0.14)
-			forearm_l_rot = Vector3(-0.85, 0.0, 0.0)
-			forearm_r_rot = Vector3(-0.85, 0.0, 0.0)
-			upleg_l_rot = Vector3(-0.52, 0.0, 0.04)
-			upleg_r_rot = Vector3(-0.38, 0.0, -0.04)
-			leg_l_rot = Vector3(0.85, 0.0, 0.0)
-			leg_r_rot = Vector3(0.72, 0.0, 0.0)
-			foot_l_rot = Vector3(-0.32, 0.0, 0.0)
-			foot_r_rot = Vector3(-0.26, 0.0, 0.0)
-
-		"air":
-			var ascent: float = clampf(vertical_velocity / 6.0, -1.0, 1.0)
-			var t: float = (ascent + 1.0) * 0.5  # 0 = falling, 1 = rising
-			hips_offset = Vector3(0.0, lerpf(-0.04, 0.04, t), 0.0)
-			hips_rot = Vector3(lerpf(0.16, -0.06, t), 0.05, 0.0)
-			spine_rot = Vector3(lerpf(0.10, -0.04, t), -0.03, 0.0)
-			spine1_rot = Vector3(lerpf(0.08, -0.04, t), -0.02, 0.0)
-			spine2_rot = Vector3(lerpf(0.06, -0.02, t), 0.0, 0.0)
-			neck_rot = Vector3(lerpf(-0.14, 0.06, t), 0.0, 0.0)
-			head_rot = Vector3(lerpf(-0.14, 0.06, t), look_turn_yaw * 0.5, 0.0)
-			arm_l_rot = Vector3(lerpf(-0.65, -1.10, t), 0.0, arm_adduct_l - 0.32)
-			arm_r_rot = Vector3(lerpf(-0.50, -0.90, t), 0.0, arm_adduct_r + 0.32)
-			forearm_l_rot = Vector3(-0.95, 0.0, 0.0)
-			forearm_r_rot = Vector3(-0.88, 0.0, 0.0)
-			upleg_l_rot = Vector3(lerpf(-0.42, -0.78, t), 0.0, 0.05)
-			upleg_r_rot = Vector3(lerpf(0.18, 0.05, t), 0.0, -0.05)
-			leg_l_rot = Vector3(lerpf(0.75, 1.15, t), 0.0, 0.0)
-			leg_r_rot = Vector3(lerpf(0.35, 0.65, t), 0.0, 0.0)
-			foot_l_rot = Vector3(0.28, 0.0, 0.0)
-			foot_r_rot = Vector3(0.35, 0.0, 0.0)
-
-		"land":
-			var k: float = _land_impact_strength
-			hips_offset = Vector3(0.0, -0.18 * k, 0.0)
-			hips_rot = Vector3(0.16 * k, 0.0, 0.0)
-			spine_rot = Vector3(0.10 * k, 0.0, 0.0)
-			spine1_rot = Vector3(0.10 * k, 0.0, 0.0)
-			spine2_rot = Vector3(0.08 * k, 0.0, 0.0)
-			neck_rot = Vector3(-0.16 * k, 0.0, 0.0)
-			head_rot = Vector3(-0.14 * k, 0.0, 0.0)
-			arm_l_rot = Vector3(0.22 * k, 0.0, arm_adduct_l - 0.22 * k)
-			arm_r_rot = Vector3(0.22 * k, 0.0, arm_adduct_r + 0.22 * k)
-			forearm_l_rot = Vector3(-0.65 * k - 0.28, 0.0, 0.0)
-			forearm_r_rot = Vector3(-0.65 * k - 0.28, 0.0, 0.0)
-			upleg_l_rot = Vector3(-0.62 * k, 0.0, 0.06)
-			upleg_r_rot = Vector3(-0.48 * k, 0.0, -0.06)
-			leg_l_rot = Vector3(0.95 * k, 0.0, 0.0)
-			leg_r_rot = Vector3(0.82 * k, 0.0, 0.0)
-			foot_l_rot = Vector3(-0.35 * k, 0.0, 0.0)
-			foot_r_rot = Vector3(-0.30 * k, 0.0, 0.0)
 
 		"land_roll":
 			var arc: float = sin(_roll_progress * PI)
@@ -1084,421 +1726,316 @@ func _compute_biomechanical_targets(
 	return out
 
 
-func _cache_humanoid_bones(skeleton: Skeleton3D) -> void:
+# -----------------------------------------------------------------------------
+# Real-Time Secondary Hair Physics (3D Damped Spring-Mass + ShaderMaterial)
+# -----------------------------------------------------------------------------
+func _setup_hair_physics_shader(root: Node) -> void:
+	_hair_mesh = null
+	_hair_shader_mat = null
+	if root == null:
+		return
+
+	var meshes: Array[Node] = root.find_children("*", "MeshInstance3D", true, false)
+	for node: Node in meshes:
+		var mi: MeshInstance3D = node as MeshInstance3D
+		if mi == null or mi.mesh == null:
+			continue
+		if not mi.name.to_lower().contains("hair"):
+			continue
+
+		_hair_mesh = mi
+		# Surface 0 is Freya's long flowing Hair strands; Surface 1 is scalp Cap (stays pinned)
+		var surf_idx: int = 0
+		if mi.mesh.get_surface_count() <= 0:
+			continue
+
+		# Compute exact vertex Y bounds from crown to tips
+		var arrays: Array = mi.mesh.surface_get_arrays(surf_idx)
+		if arrays.size() > Mesh.ARRAY_VERTEX and arrays[Mesh.ARRAY_VERTEX] is PackedVector3Array:
+			var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			if verts.size() > 0:
+				var min_y: float = 1e9
+				var max_y: float = -1e9
+				for v: Vector3 in verts:
+					min_y = minf(min_y, v.y)
+					max_y = maxf(max_y, v.y)
+				if max_y > min_y + 0.05:
+					_hair_root_y_rest = max_y - 0.01
+					_hair_length = max_y - min_y
+
+		var src_mat: Material = mi.get_surface_override_material(surf_idx)
+		if src_mat == null:
+			src_mat = mi.mesh.surface_get_material(surf_idx)
+
+		var shader := Shader.new()
+		shader.code = HAIR_PHYSICS_SHADER_CODE
+		var smat := ShaderMaterial.new()
+		smat.shader = shader
+
+		if src_mat is BaseMaterial3D:
+			var bm: BaseMaterial3D = src_mat as BaseMaterial3D
+			smat.set_shader_parameter("u_albedo_color", bm.albedo_color)
+			smat.set_shader_parameter("u_has_albedo_tex", bm.albedo_texture != null)
+			if bm.albedo_texture != null:
+				smat.set_shader_parameter("u_albedo_tex", bm.albedo_texture)
+			smat.set_shader_parameter("u_has_normal_tex", bm.normal_texture != null)
+			if bm.normal_texture != null:
+				smat.set_shader_parameter("u_normal_tex", bm.normal_texture)
+			smat.set_shader_parameter("u_roughness", clampf(bm.roughness, 0.65, 0.88))
+			smat.set_shader_parameter("u_alpha_scissor", clampf(bm.alpha_scissor_threshold, 0.25, 0.50))
+		else:
+			smat.set_shader_parameter("u_has_albedo_tex", false)
+			smat.set_shader_parameter("u_has_normal_tex", false)
+
+		smat.set_shader_parameter("u_head_root_y", _hair_root_y_rest)
+		smat.set_shader_parameter("u_hair_len", _hair_length)
+		smat.set_shader_parameter("u_hair_offset", Vector3.ZERO)
+		smat.set_shader_parameter("u_hair_sway", Vector3.ZERO)
+		smat.set_shader_parameter("u_wind_time", 0.0)
+		smat.set_shader_parameter("u_motion_energy", 0.0)
+
+		mi.set_surface_override_material(surf_idx, smat)
+		_hair_shader_mat = smat
+		break
+
+
+func _update_hair_physics(
+	delta: float,
+	state: String,
+	planar_speed: float,
+	vertical_velocity: float,
+	_turn_rate: float,
+	snap_immediately: bool
+) -> void:
+	if _hair_shader_mat == null:
+		return
+
+	var dt: float = clampf(delta, 0.0, 0.05)
+	_hair_wind_time += dt
+
+	# Compute Freya's local-space linear velocity (+Z = forward, +X = left, +Y = up)
+	var local_vel: Vector3
+	if _has_world_velocity_hint and is_inside_tree():
+		local_vel = global_transform.basis.inverse() * _world_velocity_hint
+	else:
+		local_vel = Vector3(_strafe_dir * planar_speed, vertical_velocity, planar_speed)
+
+	# Harare Highveld breeze (gentle ambient sway even during idle)
+	var breeze_x: float = sin(_hair_wind_time * 0.95) * 0.012 + sin(_hair_wind_time * 2.1) * 0.005
+	var breeze_z: float = -0.008 + cos(_hair_wind_time * 0.72) * 0.007
+
+	# Footstep vertical bounce & stride hip-sway impulse
+	var move_factor: float = clampf(_smoothed_speed / maxf(_current_sprint_speed, 5.0), 0.0, 1.0)
+	var step_bounce_y: float = 0.0
+	var step_sway_x: float = 0.0
+	if state in ["walk", "jog", "run", "crouch_walk"] and _smoothed_speed > 0.15:
+		step_bounce_y = -cos(_stride_phase * 2.0) * (0.018 + 0.036 * move_factor)
+		step_sway_x = sin(_stride_phase) * (0.014 + 0.024 * move_factor)
+
+	# Punch torso-twist hair equilibrium pull during active strike
+	var punch_pull := Vector3.ZERO
+	var punch_energy: float = 0.0
+	if _punch_active:
+		var pw: float = _compute_punch_blend_weight()
+		var p_sign: float = 1.0 if _punch_clip == &"punch_right" else -1.0
+		punch_pull = Vector3(p_sign * 0.055 * pw, 0.018 * pw, -0.055 * pw)
+		punch_energy = 0.75 * pw
+
+	# Target equilibrium displacement in local space
+	var target_offset := Vector3(
+		clampf(-local_vel.x * 0.024 - _smoothed_turn_rate * 0.032 + step_sway_x + breeze_x + punch_pull.x, -0.18, 0.18),
+		clampf(-local_vel.y * 0.018 + absf(local_vel.z) * 0.012 + step_bounce_y - _land_impact_strength * 0.045 + punch_pull.y, -0.10, 0.14),
+		clampf(-local_vel.z * 0.034 + breeze_z + punch_pull.z, -0.22, 0.10)
+	)
+
+	if snap_immediately or dt <= 0.0:
+		_hair_pos = target_offset
+		_hair_vel = Vector3.ZERO
+		_hair_sway_pos = Vector3.ZERO
+		_hair_sway_vel = Vector3.ZERO
+	else:
+		# Primary damped spring-mass (hair body)
+		var stiffness: float = 30.0
+		var damping: float = 6.4
+		var force: Vector3 = (target_offset - _hair_pos) * stiffness - _hair_vel * damping
+		_hair_vel += force * dt
+		_hair_pos += _hair_vel * dt
+		if _hair_pos.length() > 0.24:
+			_hair_pos = _hair_pos.normalized() * 0.24
+			_hair_vel *= 0.6
+
+		# Secondary tip-whip spring (lags primary hair body for organic follow-through)
+		var tip_target: Vector3 = (_hair_pos - target_offset) * 0.65 + Vector3(
+			-_smoothed_turn_rate * 0.016 + punch_pull.x * 0.85,
+			step_bounce_y * 0.6 + punch_pull.y * 0.5,
+			-absf(local_vel.z) * 0.008 + punch_pull.z * 0.75
+		)
+		var tip_force: Vector3 = (tip_target - _hair_sway_pos) * 44.0 - _hair_sway_vel * 5.2
+		_hair_sway_vel += tip_force * dt
+		_hair_sway_pos += _hair_sway_vel * dt
+		if _hair_sway_pos.length() > 0.14:
+			_hair_sway_pos = _hair_sway_pos.normalized() * 0.14
+			_hair_sway_vel *= 0.6
+
+	_hair_motion_energy = clampf(
+		maxf(move_factor + absf(_smoothed_turn_rate) * 0.18 + absf(vertical_velocity) * 0.10, punch_energy),
+		0.0,
+		1.0
+	)
+
+	# Keep crown anchor synced to Freya's live head bone Y (works in crouch/slide/jump/punch!)
+	var live_root_y: float = _hair_root_y_rest
+	var head_idx: int = _bone_map.get("head", -1)
+	if is_instance_valid(_skeleton) and head_idx >= 0:
+		var head_pos: Vector3 = _skeleton.get_bone_global_pose(head_idx).origin
+		if head_pos.y > 0.35:
+			live_root_y = head_pos.y + 0.155
+
+	_hair_shader_mat.set_shader_parameter("u_head_root_y", live_root_y)
+	_hair_shader_mat.set_shader_parameter("u_hair_offset", _hair_pos)
+	_hair_shader_mat.set_shader_parameter("u_hair_sway", _hair_sway_pos)
+	_hair_shader_mat.set_shader_parameter("u_wind_time", _hair_wind_time)
+	_hair_shader_mat.set_shader_parameter("u_motion_energy", _hair_motion_energy)
+
+
+# -----------------------------------------------------------------------------
+# Bone Caching & Unified Freya Locomotion AnimationLibrary Loading
+# -----------------------------------------------------------------------------
+func _cache_skeleton_bones(skeleton: Skeleton3D) -> void:
 	_bone_map.clear()
 	_bone_rest_q.clear()
 	_bone_global_rest_q.clear()
 	_bone_rest_pos.clear()
 	_bone_pose_cache.clear()
 	_skeleton_is_rigify = false
+	_skeleton_is_arp = false
+	_rest_arm_adduct_l = -0.56
+	_rest_arm_adduct_r = 0.56
+	_forearm_hinge_axis_l = Vector3.LEFT
+	_forearm_hinge_axis_r = Vector3.LEFT
 
 	if not is_instance_valid(skeleton):
 		return
 
-	for key: String in BONE_CANDIDATES.keys():
-		var candidates: Array = BONE_CANDIDATES[key]
-		for cand: Variant in candidates:
-			var bname: String = String(cand)
-			var idx: int = skeleton.find_bone(bname)
+	# Cache rest transforms for ALL bones (including all finger & twist bones!)
+	var bone_count: int = skeleton.get_bone_count()
+	for idx: int in range(bone_count):
+		var bname: String = skeleton.get_bone_name(idx)
+		if bname.begins_with("DEF-"):
+			_skeleton_is_rigify = true
+		if bname == "root.x" or bname == "arm_stretch.l" or bname == "thigh_stretch.l":
+			_skeleton_is_arp = true
+		var rest_xf: Transform3D = skeleton.get_bone_rest(idx)
+		var grest_xf: Transform3D = skeleton.get_bone_global_rest(idx)
+		var rest_q: Quaternion = rest_xf.basis.get_rotation_quaternion().normalized()
+		_bone_rest_q[idx] = rest_q
+		_bone_global_rest_q[idx] = grest_xf.basis.get_rotation_quaternion().normalized()
+		_bone_rest_pos[idx] = rest_xf.origin
+		_bone_pose_cache[idx] = rest_q
+
+	# Resolve Auto-Rig Pro (ARP) exact bone aliases first when detected
+	if _skeleton_is_arp:
+		for key: String in ARP_BONE_ALIASES.keys():
+			var arp_name: String = String(ARP_BONE_ALIASES[key])
+			var idx: int = skeleton.find_bone(arp_name)
 			if idx >= 0:
 				_bone_map[key] = idx
-				if bname.begins_with("DEF-"):
-					_skeleton_is_rigify = true
-				var rest_xf: Transform3D = skeleton.get_bone_rest(idx)
-				var grest_xf: Transform3D = skeleton.get_bone_global_rest(idx)
-				var rest_q: Quaternion = rest_xf.basis.get_rotation_quaternion().normalized()
-				_bone_rest_q[idx] = rest_q
-				_bone_global_rest_q[idx] = grest_xf.basis.get_rotation_quaternion().normalized()
-				_bone_rest_pos[idx] = rest_xf.origin
-				_bone_pose_cache[idx] = rest_q
+
+	# Resolve canonical humanoid keys for any unmapped bones (Rigify / Mixamo / generic)
+	for key: String in BONE_CANDIDATES.keys():
+		if _bone_map.has(key):
+			continue
+		var candidates: Array = BONE_CANDIDATES[key]
+		for cand: Variant in candidates:
+			var idx: int = skeleton.find_bone(String(cand))
+			if idx >= 0:
+				_bone_map[key] = idx
 				break
+
+	# Auto-calibrate arm adduction & forearm hinge axis from actual rest-pose geometry
+	# so T-pose or A-pose ARP/humanoid rigs always lower arms naturally at their sides!
+	_calibrate_arm_rest_axes(skeleton)
 
 	var hips_idx: int = _bone_map.get("hips", -1)
 	if hips_idx >= 0:
 		_hips_pos_cache = _bone_rest_pos.get(hips_idx, Vector3.ZERO)
 
 
-# -----------------------------------------------------------------------------
-# Articulated GLB & Stylized Rig Procedural Animation Update
-# -----------------------------------------------------------------------------
-func _update_articulated_rig(
-	delta: float,
-	state: String,
-	planar_speed: float,
-	vertical_velocity: float,
-	turn_rate: float,
-	walk_speed: float,
-	sprint_speed: float
-) -> void:
-	var blend: float = clampf(delta * 14.0, 0.0, 1.0)
+func _calibrate_arm_rest_axes(skeleton: Skeleton3D) -> void:
+	if not is_instance_valid(skeleton):
+		return
+	var arm_l_idx: int = _bone_map.get("arm_l", -1)
+	var fore_l_idx: int = _bone_map.get("forearm_l", -1)
+	if arm_l_idx >= 0 and fore_l_idx >= 0:
+		var v_l: Vector3 = skeleton.get_bone_global_rest(fore_l_idx).origin - skeleton.get_bone_global_rest(arm_l_idx).origin
+		if v_l.length_squared() > 1e-6:
+			var dir_l: Vector3 = v_l.normalized()
+			var angle_from_down_l: float = atan2(absf(dir_l.x), -dir_l.y)
+			var sign_l: float = -1.0 if dir_l.x >= 0.0 else 1.0
+			_rest_arm_adduct_l = sign_l * clampf(angle_from_down_l - 0.19, 0.0, 1.48)
+			var h_l: Vector3 = dir_l.cross(Vector3.BACK)
+			if h_l.length_squared() > 1e-6:
+				_forearm_hinge_axis_l = h_l.normalized()
+	elif _skeleton_is_arp:
+		_rest_arm_adduct_l = -1.28
 
-	var pelvis_y: float = _pelvis_base_y
-	var pelvis_x: float = 0.0
-	var pelvis_pitch: float = 0.0
-	var pelvis_yaw: float = 0.0
-	var pelvis_roll: float = 0.0
-	var torso_pitch: float = 0.0
-	var torso_yaw: float = 0.0
-	var torso_roll: float = 0.0
-	var head_pitch: float = 0.0
-	var head_yaw: float = 0.0
-	var leg_l_pitch: float = 0.0
-	var leg_r_pitch: float = 0.0
-	var leg_l_roll: float = 0.0
-	var leg_r_roll: float = 0.0
-	var arm_l_pitch: float = 0.0
-	var arm_r_pitch: float = 0.0
-	var arm_l_roll: float = 0.04
-	var arm_r_roll: float = -0.04
-	var carrier_scale: Vector3 = Vector3.ONE
-
-	match state:
-		"idle":
-			var breath: float = sin(_idle_time * 2.1)
-			var weight_shift: float = sin(_idle_time * 0.78)
-			pelvis_x = weight_shift * 0.015
-			pelvis_y = _pelvis_base_y + breath * 0.009
-			pelvis_roll = weight_shift * 0.024
-			pelvis_yaw = weight_shift * 0.03
-			torso_pitch = breath * 0.020
-			torso_yaw = -weight_shift * 0.025
-			torso_roll = -weight_shift * 0.015
-			head_yaw = sin(_idle_time * 0.62) * 0.075
-			head_pitch = -breath * 0.015 + sin(_idle_time * 0.42) * 0.02
-			arm_l_pitch = sin(_idle_time * 1.4) * 0.035 - 0.08
-			arm_r_pitch = -sin(_idle_time * 1.4) * 0.035 - 0.08
-			arm_l_roll = 0.055 + breath * 0.012
-			arm_r_roll = -0.055 - breath * 0.012
-
-		"walk":
-			var speed_ratio: float = clampf(planar_speed / maxf(walk_speed, 0.1), 0.25, 1.3)
-			var swing: float = sin(_stride_phase)
-			var bob: float = -cos(_stride_phase * 2.0)
-			pelvis_x = -swing * 0.022 * speed_ratio
-			pelvis_y = _pelvis_base_y + bob * 0.022 * speed_ratio
-			pelvis_roll = -swing * 0.045 * speed_ratio + clampf(-turn_rate * 0.03, -0.07, 0.07)
-			pelvis_yaw = -swing * 0.08 * speed_ratio
-			torso_pitch = 0.07 * speed_ratio
-			torso_yaw = swing * 0.10 * speed_ratio
-			torso_roll = swing * 0.025 * speed_ratio
-			head_pitch = -0.04 * speed_ratio
-			head_yaw = clampf(turn_rate * 0.08, -0.25, 0.25) - swing * 0.02
-			leg_l_pitch = swing * 0.56 * speed_ratio
-			leg_r_pitch = -swing * 0.56 * speed_ratio
-			arm_l_pitch = -swing * 0.44 * speed_ratio - 0.08
-			arm_r_pitch = swing * 0.44 * speed_ratio - 0.08
-			arm_l_roll = 0.06
-			arm_r_roll = -0.06
-
-		"run":
-			var sprint_ratio: float = clampf(planar_speed / maxf(sprint_speed, 0.1), 0.7, 1.25)
-			var swing: float = sin(_stride_phase)
-			var bounce: float = -cos(_stride_phase * 2.0)
-			pelvis_x = -swing * 0.028 * sprint_ratio
-			pelvis_y = _pelvis_base_y + bounce * 0.045 * sprint_ratio - 0.025
-			pelvis_pitch = 0.09 * sprint_ratio
-			pelvis_roll = -swing * 0.06 * sprint_ratio + clampf(-turn_rate * 0.055, -0.14, 0.14)
-			pelvis_yaw = -swing * 0.14 * sprint_ratio
-			torso_pitch = 0.24 * sprint_ratio
-			torso_yaw = swing * 0.18 * sprint_ratio
-			torso_roll = swing * 0.03 * sprint_ratio
-			head_pitch = -0.18 * sprint_ratio
-			leg_l_pitch = swing * 0.96 * sprint_ratio
-			leg_r_pitch = -swing * 0.96 * sprint_ratio
-			arm_l_pitch = -swing * 0.92 * sprint_ratio - 0.24
-			arm_r_pitch = swing * 0.92 * sprint_ratio - 0.24
-			arm_l_roll = 0.14
-			arm_r_roll = -0.14
-
-		"slide":
-			pelvis_y = _pelvis_base_y - 0.52
-			pelvis_pitch = -0.58
-			pelvis_roll = 0.18 + clampf(-turn_rate * 0.05, -0.12, 0.12)
-			torso_pitch = -0.18
-			torso_yaw = 0.24
-			head_pitch = 0.55
-			head_yaw = -0.18
-			leg_l_pitch = -0.95
-			leg_r_pitch = 0.62
-			arm_l_pitch = -0.55
-			arm_r_pitch = 0.65
-			arm_l_roll = 0.34
-			arm_r_roll = -0.42
-			carrier_scale = Vector3(1.04, 0.92, 1.04)
-
-		"crouch":
-			var breath: float = sin(_idle_time * 1.9)
-			pelvis_y = _pelvis_base_y - 0.26 + breath * 0.006
-			pelvis_pitch = 0.14
-			torso_pitch = 0.24 + breath * 0.012
-			head_pitch = -0.26
-			head_yaw = sin(_idle_time * 0.6) * 0.045
-			leg_l_pitch = -0.32
-			leg_r_pitch = 0.22
-			arm_l_pitch = -0.26
-			arm_r_pitch = -0.22
-			arm_l_roll = 0.14
-			arm_r_roll = -0.14
-			carrier_scale = Vector3(1.04, 0.90, 1.04)
-
-		"crouch_walk":
-			var c_ratio: float = clampf(planar_speed / maxf(walk_speed, 0.1), 0.25, 0.85)
-			var swing: float = sin(_stride_phase)
-			var bob: float = absf(cos(_stride_phase))
-			pelvis_y = _pelvis_base_y - 0.28 + bob * 0.022 * c_ratio
-			pelvis_pitch = 0.16
-			pelvis_roll = swing * 0.045 * c_ratio
-			torso_pitch = 0.28
-			torso_yaw = -swing * 0.10 * c_ratio
-			head_pitch = -0.28
-			leg_l_pitch = swing * 0.48 * c_ratio - 0.12
-			leg_r_pitch = -swing * 0.48 * c_ratio - 0.12
-			arm_l_pitch = -swing * 0.32 * c_ratio - 0.24
-			arm_r_pitch = swing * 0.32 * c_ratio - 0.24
-			arm_l_roll = 0.16
-			arm_r_roll = -0.16
-			carrier_scale = Vector3(1.04, 0.90, 1.04)
-
-		"jump_takeoff":
-			pelvis_y = _pelvis_base_y - 0.14
-			pelvis_pitch = 0.14
-			torso_pitch = 0.22
-			head_pitch = -0.16
-			leg_l_pitch = -0.35
-			leg_r_pitch = 0.22
-			arm_l_pitch = 0.45
-			arm_r_pitch = 0.45
-			arm_l_roll = 0.16
-			arm_r_roll = -0.16
-			carrier_scale = Vector3(1.06, 0.89, 1.06)
-
-		"air":
-			var ascent: float = clampf(vertical_velocity / 6.0, -1.0, 1.0)
-			pelvis_y = _pelvis_base_y + 0.04
-			pelvis_pitch = lerpf(0.14, -0.08, (ascent + 1.0) * 0.5)
-			torso_pitch = lerpf(0.18, -0.06, (ascent + 1.0) * 0.5)
-			head_pitch = lerpf(-0.10, 0.08, (ascent + 1.0) * 0.5)
-			leg_l_pitch = lerpf(-0.42, -0.68, (ascent + 1.0) * 0.5)
-			leg_r_pitch = lerpf(0.28, 0.18, (ascent + 1.0) * 0.5)
-			arm_l_pitch = lerpf(-0.62, -0.95, (ascent + 1.0) * 0.5)
-			arm_r_pitch = lerpf(-0.48, -0.78, (ascent + 1.0) * 0.5)
-			arm_l_roll = 0.36
-			arm_r_roll = -0.36
-			carrier_scale = Vector3(0.96, 1.05, 0.96)
-
-		"land":
-			var k: float = _land_impact_strength
-			pelvis_y = _pelvis_base_y - 0.14 * k
-			pelvis_pitch = 0.12 * k
-			torso_pitch = 0.22 * k
-			head_pitch = -0.15 * k
-			leg_l_pitch = -0.26 * k
-			leg_r_pitch = 0.20 * k
-			arm_l_pitch = 0.24 * k
-			arm_r_pitch = 0.24 * k
-			arm_l_roll = 0.22 * k
-			arm_r_roll = -0.22 * k
-			var sq: float = 0.12 * k
-			carrier_scale = Vector3(1.0 + sq * 0.65, 1.0 - sq, 1.0 + sq * 0.65)
-
-		"land_roll":
-			var arc: float = sin(_roll_progress * PI)
-			pelvis_y = _pelvis_base_y - 0.38 * arc
-			pelvis_pitch = _roll_progress * TAU
-			pelvis_roll = 0.22 * arc
-			torso_pitch = 0.45 * arc
-			head_pitch = 0.35 * arc
-			leg_l_pitch = -0.95 * arc
-			leg_r_pitch = -0.82 * arc
-			arm_l_pitch = -0.85 * arc
-			arm_r_pitch = -0.85 * arc
-			arm_l_roll = 0.28 * arc
-			arm_r_roll = -0.28 * arc
-			carrier_scale = Vector3(1.04, 1.0 - 0.14 * arc, 1.04)
-
-		"strafe":
-			var step: float = sin(_stride_phase)
-			var bob: float = absf(cos(_stride_phase))
-			pelvis_y = _pelvis_base_y + bob * 0.028 - 0.03
-			pelvis_yaw = -_strafe_dir * 0.28
-			pelvis_roll = -_strafe_dir * 0.09
-			torso_pitch = 0.09
-			torso_yaw = _strafe_dir * 0.22
-			head_yaw = _strafe_dir * 0.08
-			leg_l_pitch = step * 0.24
-			leg_r_pitch = -step * 0.24
-			leg_l_roll = maxf(0.0, step * _strafe_dir) * 0.34
-			leg_r_roll = -maxf(0.0, -step * _strafe_dir) * 0.34
-			arm_l_pitch = -0.22 - step * 0.16
-			arm_r_pitch = -0.22 + step * 0.16
-			arm_l_roll = 0.18
-			arm_r_roll = -0.18
-
-		"turn_left", "turn_right":
-			var dir_sign: float = 1.0 if state == "turn_left" else -1.0
-			var step: float = sin(_stride_phase)
-			pelvis_y = _pelvis_base_y - 0.02 + absf(step) * 0.016
-			pelvis_yaw = dir_sign * 0.18 * step
-			torso_yaw = dir_sign * 0.26
-			head_yaw = dir_sign * 0.32
-			leg_l_pitch = step * 0.22
-			leg_r_pitch = -step * 0.22
-			arm_l_pitch = -step * 0.18
-			arm_r_pitch = step * 0.18
-			arm_l_roll = 0.10
-			arm_r_roll = -0.10
-
-		"interact":
-			var reach: float = sin(_interact_progress * PI)
-			pelvis_y = _pelvis_base_y - 0.04 * reach
-			torso_pitch = 0.16 * reach
-			torso_yaw = -0.18 * reach
-			head_pitch = 0.10 * reach
-			head_yaw = 0.10 * reach
-			arm_r_pitch = -1.15 * reach
-			arm_r_roll = -0.14 * reach
-			arm_l_pitch = -0.18 * reach
-			arm_l_roll = 0.12
-
-		"driving":
-			pelvis_y = _pelvis_base_y - 0.44
-			pelvis_pitch = -0.06
-			torso_pitch = -0.12
-			torso_yaw = _driving_steer * 0.12
-			head_pitch = 0.05
-			head_yaw = _driving_steer * 0.22
-			leg_l_pitch = -1.32
-			leg_r_pitch = -1.26
-			leg_l_roll = 0.06
-			leg_r_roll = -0.06
-			arm_l_pitch = -1.08 + _driving_steer * 0.24
-			arm_r_pitch = -1.08 - _driving_steer * 0.24
-			arm_l_roll = 0.14 - _driving_steer * 0.08
-			arm_r_roll = -0.14 - _driving_steer * 0.08
-			carrier_scale = Vector3(0.96, 0.94, 0.96)
-
-	if is_instance_valid(_pelvis_pivot):
-		_pelvis_pivot.position.x = lerpf(_pelvis_pivot.position.x, pelvis_x, blend)
-		_pelvis_pivot.position.y = lerpf(_pelvis_pivot.position.y, pelvis_y, blend)
-		if state == "land_roll":
-			_pelvis_pivot.rotation.x = pelvis_pitch
-		else:
-			_pelvis_pivot.rotation.x = lerp_angle(_pelvis_pivot.rotation.x, pelvis_pitch, blend)
-		_pelvis_pivot.rotation.y = lerpf(_pelvis_pivot.rotation.y, pelvis_yaw, blend)
-		_pelvis_pivot.rotation.z = lerpf(_pelvis_pivot.rotation.z, pelvis_roll, blend)
-	if is_instance_valid(_torso_pivot):
-		_torso_pivot.rotation.x = lerpf(_torso_pivot.rotation.x, torso_pitch, blend)
-		_torso_pivot.rotation.y = lerpf(_torso_pivot.rotation.y, torso_yaw, blend)
-		_torso_pivot.rotation.z = lerpf(_torso_pivot.rotation.z, torso_roll, blend)
-	if is_instance_valid(_head_pivot):
-		_head_pivot.rotation.x = lerpf(_head_pivot.rotation.x, head_pitch, blend)
-		_head_pivot.rotation.y = lerpf(_head_pivot.rotation.y, head_yaw, blend)
-	if is_instance_valid(_leg_l_pivot):
-		_leg_l_pivot.rotation.x = lerpf(_leg_l_pivot.rotation.x, leg_l_pitch, blend)
-		_leg_l_pivot.rotation.z = lerpf(_leg_l_pivot.rotation.z, leg_l_roll, blend)
-	if is_instance_valid(_leg_r_pivot):
-		_leg_r_pivot.rotation.x = lerpf(_leg_r_pivot.rotation.x, leg_r_pitch, blend)
-		_leg_r_pivot.rotation.z = lerpf(_leg_r_pivot.rotation.z, leg_r_roll, blend)
-	if is_instance_valid(_arm_l_pivot):
-		_arm_l_pivot.rotation.x = lerpf(_arm_l_pivot.rotation.x, arm_l_pitch, blend)
-		_arm_l_pivot.rotation.z = lerpf(_arm_l_pivot.rotation.z, arm_l_roll, blend)
-	if is_instance_valid(_arm_r_pivot):
-		_arm_r_pivot.rotation.x = lerpf(_arm_r_pivot.rotation.x, arm_r_pitch, blend)
-		_arm_r_pivot.rotation.z = lerpf(_arm_r_pivot.rotation.z, arm_r_roll, blend)
-
-	_smoothed_scale = _smoothed_scale.lerp(carrier_scale, blend)
-	_visual_carrier.scale = _smoothed_scale
+	var arm_r_idx: int = _bone_map.get("arm_r", -1)
+	var fore_r_idx: int = _bone_map.get("forearm_r", -1)
+	if arm_r_idx >= 0 and fore_r_idx >= 0:
+		var v_r: Vector3 = skeleton.get_bone_global_rest(fore_r_idx).origin - skeleton.get_bone_global_rest(arm_r_idx).origin
+		if v_r.length_squared() > 1e-6:
+			var dir_r: Vector3 = v_r.normalized()
+			var angle_from_down_r: float = atan2(absf(dir_r.x), -dir_r.y)
+			var sign_r: float = -1.0 if dir_r.x >= 0.0 else 1.0
+			_rest_arm_adduct_r = sign_r * clampf(angle_from_down_r - 0.19, 0.0, 1.48)
+			var h_r: Vector3 = dir_r.cross(Vector3.BACK)
+			if h_r.length_squared() > 1e-6:
+				_forearm_hinge_axis_r = h_r.normalized()
+	elif _skeleton_is_arp:
+		_rest_arm_adduct_r = 1.28
 
 
-# -----------------------------------------------------------------------------
-# Rokoko ClipBridge Wiring + Root-Motion Translation Stripping/Clamping
-# -----------------------------------------------------------------------------
-func _setup_rokoko_clip_bridge(model: Node3D, skeleton: Skeleton3D) -> bool:
-	var idle_clip: Animation = _load_validated_rokoko_clip(ROKOKO_IDLE_PATH, model, skeleton)
-	var walk_clip: Animation = _load_validated_rokoko_clip(ROKOKO_WALK_PATH, model, skeleton)
-	if idle_clip == null or walk_clip == null:
+func _setup_arp_character_animator(model: Node3D, skeleton: Skeleton3D) -> bool:
+	_arp_animator = null
+	if not is_instance_valid(model) or not is_instance_valid(skeleton):
+		return false
+	var arp_script: Script = ResourceLoader.load(ARP_ANIMATOR_SCRIPT_PATH) as Script
+	if arp_script == null:
+		return false
+	var anim_node: Node = arp_script.new() as Node
+	if anim_node == null:
+		return false
+	anim_node.name = "V5ARPCharacterAnimator"
+	_visual_carrier.add_child(anim_node)
+	if anim_node.has_method("bind_skeleton") and bool(anim_node.call("bind_skeleton", skeleton, true, model)):
+		_arp_animator = anim_node
+		return true
+	anim_node.queue_free()
+	return false
+
+
+func _setup_freya_locomotion_library(model: Node3D, skeleton: Skeleton3D) -> bool:
+	if not ResourceLoader.exists(FREYA_LOCO_LIB_PATH) and not FileAccess.file_exists(ProjectSettings.globalize_path(FREYA_LOCO_LIB_PATH)):
+		push_warning("V5AnimationDriver: Missing %s." % FREYA_LOCO_LIB_PATH)
+		return false
+
+	var anim_lib: AnimationLibrary = ResourceLoader.load(FREYA_LOCO_LIB_PATH, "AnimationLibrary") as AnimationLibrary
+	if anim_lib == null:
+		push_warning("V5AnimationDriver: Failed to load AnimationLibrary from %s." % FREYA_LOCO_LIB_PATH)
 		return false
 
 	_anim_player = AnimationPlayer.new()
-	_anim_player.name = "RokokoAnimationPlayer"
+	_anim_player.name = "FreyaLocomotionPlayer"
 	_anim_player.root_node = NodePath("..")
 	model.add_child(_anim_player)
 
-	var library := AnimationLibrary.new()
-	library.add_animation(&"idle", idle_clip)
-	library.add_animation(&"walk", walk_clip)
-	_anim_player.add_animation_library(&"rokoko", library)
-
-	_clip_bridge = ClipBridge.new()
-	if not _clip_bridge.configure(_anim_player, &"rokoko/idle", &"rokoko/walk", ROKOKO_AUTHORED_STRIDE_MPS):
-		_clip_bridge = null
+	_clip_lib = FreyaClipLibrary.new()
+	if not _clip_lib.configure(_anim_player, anim_lib, model, skeleton):
+		_clip_lib = null
 		return false
 
-	_clip_bridge.apply_idle_pose(0.0)
-	_clip_bridge.advance(0.0)
+	_clip_lib.sync_player_state(&"idle", 0.0)
 	return true
-
-
-func _load_validated_rokoko_clip(res_path: String, model: Node3D, skeleton: Skeleton3D) -> Animation:
-	if not ResourceLoader.exists(res_path) and not FileAccess.file_exists(res_path):
-		return null
-	var clip: Animation = ResourceLoader.load(res_path, "Animation") as Animation
-	if clip == null or clip.length <= 0.0:
-		return null
-
-	var working_clip: Animation = clip.duplicate() as Animation
-	if working_clip == null:
-		return null
-	if working_clip.loop_mode == Animation.LOOP_NONE:
-		working_clip.loop_mode = Animation.LOOP_LINEAR
-
-	var valid_tracks: int = 0
-	for i: int in range(working_clip.get_track_count()):
-		var track_path: NodePath = working_clip.track_get_path(i)
-		var target_node: Node = model.get_node_or_null(NodePath(track_path.get_concatenated_names()))
-		if target_node == skeleton and track_path.get_subname_count() == 1:
-			if skeleton.find_bone(track_path.get_subname(0)) >= 0:
-				valid_tracks += 1
-		if working_clip.track_get_type(i) == Animation.TYPE_POSITION_3D:
-			_clamp_root_position_track(working_clip, i)
-	if valid_tracks == 0:
-		return null
-	return working_clip
-
-
-## Locks X/Z translation of a 3D position track to key 0 (zero horizontal root
-## drift) and clamps Y variation to subtle vertical stride bob.
-func _clamp_root_position_track(clip: Animation, track_idx: int) -> void:
-	var key_count: int = clip.track_get_key_count(track_idx)
-	if key_count <= 0:
-		return
-	var base_pos: Vector3 = clip.track_get_key_value(track_idx, 0)
-	for k: int in range(key_count):
-		var key_pos: Vector3 = clip.track_get_key_value(track_idx, k)
-		var clamped_y: float = clampf(key_pos.y, base_pos.y - MAX_ROOT_BOB_Y, base_pos.y + MAX_ROOT_BOB_Y)
-		clip.track_set_key_value(track_idx, k, Vector3(base_pos.x, clamped_y, base_pos.z))
-
-
-func _try_attach_embedded_clip_bridge(model: Node3D) -> void:
-	var players: Array[Node] = model.find_children("*", "AnimationPlayer", true, false)
-	if players.is_empty():
-		return
-	var player: AnimationPlayer = players[0] as AnimationPlayer
-	var idle_name: StringName = &""
-	var walk_name: StringName = &""
-	for anim_name: StringName in player.get_animation_list():
-		var lower: String = String(anim_name).to_lower()
-		if idle_name == &"" and lower.contains("idle"):
-			idle_name = anim_name
-		elif walk_name == &"" and lower.contains("walk"):
-			walk_name = anim_name
-	if idle_name != &"" and walk_name != &"":
-		var bridge := ClipBridge.new()
-		if bridge.configure(player, idle_name, walk_name, ROKOKO_AUTHORED_STRIDE_MPS):
-			_anim_player = player
-			_clip_bridge = bridge
-			_clip_bridge.apply_idle_pose(0.0)
-			_clip_bridge.advance(0.0)
 
 
 # -----------------------------------------------------------------------------
@@ -1539,8 +2076,6 @@ func _sanitize_base_material(source_mat: BaseMaterial3D) -> BaseMaterial3D:
 	return clean_mat
 
 
-## Permanently removes any legacy fallback capsule/cylinder mesh on the parent
-## CharacterBody3D so it can never reappear during any locomotion state.
 func _purge_parent_fallback_meshes() -> void:
 	var parent_node: Node = get_parent()
 	if parent_node == null:
@@ -1555,192 +2090,6 @@ func _purge_parent_fallback_meshes() -> void:
 
 
 # -----------------------------------------------------------------------------
-# Articulated Multi-Part GLB Pivot Rig Builder (Munashe, Tariro, Gary)
-# -----------------------------------------------------------------------------
-func _setup_articulated_glb_pivots(model: Node3D, char_height: float) -> void:
-	var scale_h: float = char_height / 1.80
-	_pelvis_base_y = 0.94 * scale_h
-
-	_pelvis_pivot = Node3D.new()
-	_pelvis_pivot.name = "PelvisPivot"
-	_pelvis_pivot.position = Vector3(0.0, _pelvis_base_y, 0.0)
-	_visual_carrier.add_child(_pelvis_pivot)
-
-	_torso_pivot = Node3D.new()
-	_torso_pivot.name = "TorsoPivot"
-	_torso_pivot.position = Vector3(0.0, 0.06 * scale_h, 0.0)
-	_pelvis_pivot.add_child(_torso_pivot)
-
-	_head_pivot = Node3D.new()
-	_head_pivot.name = "HeadPivot"
-	_head_pivot.position = Vector3(0.0, 0.54 * scale_h, 0.0)
-	_torso_pivot.add_child(_head_pivot)
-
-	_arm_l_pivot = Node3D.new()
-	_arm_l_pivot.name = "ArmLPivot"
-	_arm_l_pivot.position = Vector3(0.20 * scale_h, 0.44 * scale_h, 0.0)
-	_torso_pivot.add_child(_arm_l_pivot)
-
-	_arm_r_pivot = Node3D.new()
-	_arm_r_pivot.name = "ArmRPivot"
-	_arm_r_pivot.position = Vector3(-0.20 * scale_h, 0.44 * scale_h, 0.0)
-	_torso_pivot.add_child(_arm_r_pivot)
-
-	_leg_l_pivot = Node3D.new()
-	_leg_l_pivot.name = "LegLPivot"
-	_leg_l_pivot.position = Vector3(0.10 * scale_h, -0.02 * scale_h, 0.0)
-	_pelvis_pivot.add_child(_leg_l_pivot)
-
-	_leg_r_pivot = Node3D.new()
-	_leg_r_pivot.name = "LegRPivot"
-	_leg_r_pivot.position = Vector3(-0.10 * scale_h, -0.02 * scale_h, 0.0)
-	_pelvis_pivot.add_child(_leg_r_pivot)
-
-	var meshes: Array[Node] = model.find_children("*", "MeshInstance3D", true, false)
-	for node: Node in meshes:
-		var mesh_node: MeshInstance3D = node as MeshInstance3D
-		if mesh_node == null:
-			continue
-		var target_pivot: Node3D = _classify_part_pivot(mesh_node.name.to_lower())
-		mesh_node.reparent(target_pivot, true)
-
-
-func _classify_part_pivot(part_name: String) -> Node3D:
-	if (
-		part_name.contains("_leg_l")
-		or part_name.contains("_shoe_l")
-		or part_name.contains("_boot_l")
-		or part_name.contains("_cargo_pkt_l")
-		or part_name.contains("_cargo_flap_l")
-		or part_name.contains("_cargo_snap_l")
-		or part_name.contains("_knee_pad_l")
-	):
-		return _leg_l_pivot
-	if (
-		part_name.contains("_leg_r")
-		or part_name.contains("_shoe_r")
-		or part_name.contains("_boot_r")
-		or part_name.contains("_cargo_pkt_r")
-		or part_name.contains("_cargo_flap_r")
-		or part_name.contains("_cargo_snap_r")
-		or part_name.contains("_knee_pad_r")
-	):
-		return _leg_r_pivot
-	if (
-		part_name.contains("_sleeve_l")
-		or part_name.contains("_forearm_l")
-		or part_name.contains("_cuff_l")
-		or part_name.contains("_cuff_roll_l")
-		or part_name.contains("_hand_l")
-		or part_name.contains("_watch_")
-		or part_name.contains("_bicep_pkt")
-	):
-		return _arm_l_pivot
-	if (
-		part_name.contains("_sleeve_r")
-		or part_name.contains("_forearm_r")
-		or part_name.contains("_cuff_r")
-		or part_name.contains("_cuff_roll_r")
-		or part_name.contains("_hand_r")
-	):
-		return _arm_r_pivot
-	if (
-		part_name.contains("_head")
-		or part_name.contains("_neck")
-		or part_name.contains("_nose")
-		or part_name.contains("_lip")
-		or part_name.contains("_eye")
-		or part_name.contains("_brow")
-		or part_name.contains("_ear")
-		or part_name.contains("_hair")
-		or part_name.contains("_beard")
-		or part_name.contains("_braid")
-		or part_name.contains("_bun")
-		or part_name.contains("_cap_")
-	):
-		return _head_pivot
-	if part_name.contains("_pelvis") or part_name.contains("_belt") or part_name.contains("_buckle"):
-		return _pelvis_pivot
-	return _torso_pivot
-
-
-# -----------------------------------------------------------------------------
-# Stylized Articulated Humanoid Fallback Rig (0-error Public Build Guarantee)
-# -----------------------------------------------------------------------------
-func _build_stylized_rig() -> void:
-	_clear_current_visual()
-
-	_active_character_id = "stylized"
-	_active_display_name = "Munashe (Stylized)"
-	_rig_mode = "stylized_rig"
-	_base_carrier_y = 0.0
-	_pelvis_base_y = 0.92
-
-	_visual_carrier = Node3D.new()
-	_visual_carrier.name = "CharacterVisualCarrier"
-	_visual_carrier.visible = true
-	add_child(_visual_carrier)
-	_fallback_rig = _visual_carrier
-
-	var mat_jacket := _make_material(Color(0.14, 0.16, 0.20), 0.82)
-	var mat_accent := _make_material(Color(0.84, 0.56, 0.16), 0.76)
-	var mat_pants := _make_material(Color(0.12, 0.15, 0.22), 0.88)
-	var mat_skin := _make_material(Color(0.36, 0.22, 0.15), 0.78)
-	var mat_shoe := _make_material(Color(0.92, 0.92, 0.94), 0.74)
-
-	_pelvis_pivot = Node3D.new()
-	_pelvis_pivot.name = "PelvisPivot"
-	_pelvis_pivot.position = Vector3(0.0, _pelvis_base_y, 0.0)
-	_visual_carrier.add_child(_pelvis_pivot)
-	_add_capsule_part(_pelvis_pivot, "PelvisMesh", 0.16, 0.28, Vector3(0.0, 0.0, 0.0), mat_pants)
-
-	_torso_pivot = Node3D.new()
-	_torso_pivot.name = "TorsoPivot"
-	_torso_pivot.position = Vector3(0.0, 0.06, 0.0)
-	_pelvis_pivot.add_child(_torso_pivot)
-	_add_capsule_part(_torso_pivot, "TorsoMesh", 0.19, 0.52, Vector3(0.0, 0.24, 0.0), mat_jacket)
-	_add_box_part(_torso_pivot, "ChestStripe", Vector3(0.32, 0.06, 0.28), Vector3(0.0, 0.34, 0.03), mat_accent)
-
-	_head_pivot = Node3D.new()
-	_head_pivot.name = "HeadPivot"
-	_head_pivot.position = Vector3(0.0, 0.52, 0.0)
-	_torso_pivot.add_child(_head_pivot)
-	_add_sphere_part(_head_pivot, "HeadMesh", 0.12, Vector3(0.0, 0.13, 0.0), mat_skin)
-	_add_box_part(_head_pivot, "VisorAccent", Vector3(0.14, 0.035, 0.06), Vector3(0.0, 0.15, 0.10), mat_jacket)
-
-	_arm_l_pivot = Node3D.new()
-	_arm_l_pivot.name = "ArmLPivot"
-	_arm_l_pivot.position = Vector3(0.24, 0.42, 0.0)
-	_torso_pivot.add_child(_arm_l_pivot)
-	_add_capsule_part(_arm_l_pivot, "ArmLMesh", 0.065, 0.56, Vector3(0.0, -0.26, 0.0), mat_jacket)
-	_add_sphere_part(_arm_l_pivot, "HandLMesh", 0.055, Vector3(0.0, -0.56, 0.0), mat_skin)
-
-	_arm_r_pivot = Node3D.new()
-	_arm_r_pivot.name = "ArmRPivot"
-	_arm_r_pivot.position = Vector3(-0.24, 0.42, 0.0)
-	_torso_pivot.add_child(_arm_r_pivot)
-	_add_capsule_part(_arm_r_pivot, "ArmRMesh", 0.065, 0.56, Vector3(0.0, -0.26, 0.0), mat_jacket)
-	_add_sphere_part(_arm_r_pivot, "HandRMesh", 0.055, Vector3(0.0, -0.56, 0.0), mat_skin)
-
-	_leg_l_pivot = Node3D.new()
-	_leg_l_pivot.name = "LegLPivot"
-	_leg_l_pivot.position = Vector3(0.11, -0.02, 0.0)
-	_pelvis_pivot.add_child(_leg_l_pivot)
-	_add_capsule_part(_leg_l_pivot, "LegLMesh", 0.085, 0.78, Vector3(0.0, -0.40, 0.0), mat_pants)
-	_add_box_part(_leg_l_pivot, "ShoeLMesh", Vector3(0.12, 0.09, 0.24), Vector3(0.0, -0.84, 0.04), mat_shoe)
-
-	_leg_r_pivot = Node3D.new()
-	_leg_r_pivot.name = "LegRPivot"
-	_leg_r_pivot.position = Vector3(-0.11, -0.02, 0.0)
-	_pelvis_pivot.add_child(_leg_r_pivot)
-	_add_capsule_part(_leg_r_pivot, "LegRMesh", 0.085, 0.78, Vector3(0.0, -0.40, 0.0), mat_pants)
-	_add_box_part(_leg_r_pivot, "ShoeRMesh", Vector3(0.12, 0.09, 0.24), Vector3(0.0, -0.84, 0.04), mat_shoe)
-
-	reset_pose()
-	character_loaded.emit(_active_character_id, _active_display_name, _rig_mode)
-
-
-# -----------------------------------------------------------------------------
 # Asset Discovery & GLB Instantiation Helpers
 # -----------------------------------------------------------------------------
 func _scan_available_characters() -> void:
@@ -1748,14 +2097,7 @@ func _scan_available_characters() -> void:
 	for entry: Dictionary in CHARACTER_ROSTER:
 		var resolved: String = _resolve_first_existing_path(entry.get("paths", []))
 		if not resolved.is_empty():
-			_available_ids.append(String(entry.get("id", "")))
-
-
-func _find_roster_entry(character_id: String) -> Dictionary:
-	for entry: Dictionary in CHARACTER_ROSTER:
-		if String(entry.get("id", "")) == character_id:
-			return entry
-	return {}
+			_available_ids.append(String(entry.get("id", "freya")))
 
 
 func _resolve_first_existing_path(paths: Variant) -> String:
@@ -1773,15 +2115,15 @@ func _resolve_first_existing_path(paths: Variant) -> String:
 	return ""
 
 
-func _instantiate_glb(res_path: String) -> Node3D:
-	if ResourceLoader.exists(res_path, "PackedScene"):
-		var packed: PackedScene = ResourceLoader.load(res_path, "PackedScene") as PackedScene
+func _instantiate_glb(path_or_res: String) -> Node3D:
+	if path_or_res.begins_with("res://") and ResourceLoader.exists(path_or_res, "PackedScene"):
+		var packed: PackedScene = ResourceLoader.load(path_or_res, "PackedScene") as PackedScene
 		if packed != null:
 			var inst: Node3D = packed.instantiate() as Node3D
 			if inst != null:
 				return inst
 
-	var abs_path: String = ProjectSettings.globalize_path(res_path)
+	var abs_path: String = ProjectSettings.globalize_path(path_or_res) if path_or_res.begins_with("res://") else path_or_res
 	if not FileAccess.file_exists(abs_path):
 		return null
 
@@ -1795,77 +2137,21 @@ func _instantiate_glb(res_path: String) -> Node3D:
 
 
 func _clear_current_visual() -> void:
-	_clip_bridge = null
+	_clip_lib = null
+	_arp_animator = null
 	_anim_player = null
 	_skeleton = null
 	_model_root = null
+	_hair_mesh = null
+	_hair_shader_mat = null
 	_bone_map.clear()
 	_bone_rest_q.clear()
 	_bone_global_rest_q.clear()
 	_bone_rest_pos.clear()
 	_bone_pose_cache.clear()
-	_pelvis_pivot = null
-	_torso_pivot = null
-	_head_pivot = null
-	_arm_l_pivot = null
-	_arm_r_pivot = null
-	_leg_l_pivot = null
-	_leg_r_pivot = null
-	if is_instance_valid(_fallback_rig):
-		_fallback_rig.visible = false
-		if _fallback_rig.get_parent() == self:
-			remove_child(_fallback_rig)
-		_fallback_rig.queue_free()
-	_fallback_rig = null
 	if is_instance_valid(_visual_carrier):
 		_visual_carrier.visible = false
 		if _visual_carrier.get_parent() == self:
 			remove_child(_visual_carrier)
 		_visual_carrier.queue_free()
 	_visual_carrier = null
-
-
-func _make_material(albedo: Color, roughness: float) -> StandardMaterial3D:
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = albedo
-	mat.roughness = clampf(roughness, 0.72, 0.92)
-	mat.metallic = 0.0
-	mat.metallic_specular = 0.18
-	mat.clearcoat_enabled = false
-	mat.rim_enabled = false
-	return mat
-
-
-func _add_capsule_part(parent: Node3D, part_name: String, radius: float, height: float, pos: Vector3, mat: Material) -> void:
-	var mi := MeshInstance3D.new()
-	mi.name = part_name
-	var mesh := CapsuleMesh.new()
-	mesh.radius = radius
-	mesh.height = height
-	mi.mesh = mesh
-	mi.position = pos
-	mi.material_override = mat
-	parent.add_child(mi)
-
-
-func _add_box_part(parent: Node3D, part_name: String, size: Vector3, pos: Vector3, mat: Material) -> void:
-	var mi := MeshInstance3D.new()
-	mi.name = part_name
-	var mesh := BoxMesh.new()
-	mesh.size = size
-	mi.mesh = mesh
-	mi.position = pos
-	mi.material_override = mat
-	parent.add_child(mi)
-
-
-func _add_sphere_part(parent: Node3D, part_name: String, radius: float, pos: Vector3, mat: Material) -> void:
-	var mi := MeshInstance3D.new()
-	mi.name = part_name
-	var mesh := SphereMesh.new()
-	mesh.radius = radius
-	mesh.height = radius * 2.0
-	mi.mesh = mesh
-	mi.position = pos
-	mi.material_override = mat
-	parent.add_child(mi)

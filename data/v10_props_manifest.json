@@ -1,0 +1,373 @@
+{
+  "manifest_version": "v10.0",
+  "game": "No Way Home (Harare, Zimbabwe)",
+  "engine": "Godot 4.3",
+  "generated_by": "Agent 8 (New 3D Props & Construction Kit Optimizer)",
+  "generated_at_utc": "2026-12-17T18:32:15.543732+00:00",
+  "total_props": 11,
+  "total_size_mb": 20.08,
+  "all_verified": true,
+  "constraints": {
+    "max_glb_size_mb": 4.5,
+    "extensions_required": [],
+    "grounded_y": 0.0,
+    "coordinate_system": "glTF 2.0 Y-up (Godot native)"
+  },
+  "props": [
+    {
+      "id": "site_office_trailer",
+      "category": "construction",
+      "res_path": "res://assets/blender/props/construction/site_office_trailer.glb",
+      "relative_path": "assets/blender/props/construction/site_office_trailer.glb",
+      "source": "Construction_Site_Kit/site_office_trailer/glb/site_office_trailer_lod1.glb",
+      "size_bytes": 1633096,
+      "size_mb": 1.557,
+      "max_budget_mb": 4.5,
+      "extensions_required": [],
+      "extensions_used": [],
+      "mesh_count": 1,
+      "mesh_names": [
+        "site_office_trailer_lod1"
+      ],
+      "material_count": 1,
+      "image_count": 3,
+      "triangle_count": 2110,
+      "vertex_count": 4916,
+      "bounds_m": {
+        "width_x": 6.0,
+        "height_y": 3.04,
+        "depth_z": 2.76,
+        "min_y": 0.0,
+        "max_y": 3.04002
+      },
+      "grounded_y0": true,
+      "verified": true
+    },
+    {
+      "id": "site_porta_potty",
+      "category": "construction",
+      "res_path": "res://assets/blender/props/construction/site_porta_potty.glb",
+      "relative_path": "assets/blender/props/construction/site_porta_potty.glb",
+      "source": "Construction_Site_Kit/site_porta_potty/glb/site_porta_potty_lod1.glb",
+      "size_bytes": 1513728,
+      "size_mb": 1.444,
+      "max_budget_mb": 4.5,
+      "extensions_required": [],
+      "extensions_used": [],
+      "mesh_count": 1,
+      "mesh_names": [
+        "site_porta_potty_lod1"
+      ],
+      "material_count": 1,
+      "image_count": 3,
+      "triangle_count": 2267,
+      "vertex_count": 4815,
+      "bounds_m": {
+        "width_x": 1.204,
+        "height_y": 2.3,
+        "depth_z": 1.166,
+        "min_y": 0.0,
+        "max_y": 2.3
+      },
+      "grounded_y0": true,
+      "verified": true
+    },
+    {
+      "id": "site_generator_trailer",
+      "category": "construction",
+      "res_path": "res://assets/blender/props/construction/site_generator_trailer.glb",
+      "relative_path": "assets/blender/props/construction/site_generator_trailer.glb",
+      "source": "Construction_Site_Kit/site_generator_trailer/glb/site_generator_trailer_lod1.glb",
+      "size_bytes": 1703380,
+      "size_mb": 1.624,
+      "max_budget_mb": 4.5,
+      "extensions_required": [],
+      "extensions_used": [],
+      "mesh_count": 1,
+      "mesh_names": [
+        "site_generator_trailer_lod1"
+      ],
+      "material_count": 1,
+      "image_count": 3,
+      "triangle_count": 2723,
+      "vertex_count": 5320,
+      "bounds_m": {
+        "width_x": 1.617,
+        "height_y": 2.005,
+        "depth_z": 3.2,
+        "min_y": 0.0,
+        "max_y": 2.00509
+      },
+      "grounded_y0": true,
+      "verified": true
+    },
+    {
+      "id": "site_cement_pallet",
+      "category": "construction",
+      "res_path": "res://assets/blender/props/construction/site_cement_pallet.glb",
+      "relative_path": "assets/blender/props/construction/site_cement_pallet.glb",
+      "source": "Construction_Site_Kit/site_cement_pallet/glb/site_cement_pallet_lod1.glb",
+      "size_bytes": 1643340,
+      "size_mb": 1.567,
+      "max_budget_mb": 4.5,
+      "extensions_required": [],
+      "extensions_used": [],
+      "mesh_count": 1,
+      "mesh_names": [
+        "site_cement_pallet_lod1"
+      ],
+      "material_count": 1,
+      "image_count": 3,
+      "triangle_count": 2766,
+      "vertex_count": 6290,
+      "bounds_m": {
+        "width_x": 1.2,
+        "height_y": 1.144,
+        "depth_z": 1.057,
+        "min_y": 0.0,
+        "max_y": 1.14379
+      },
+      "grounded_y0": true,
+      "verified": true
+    },
+    {
+      "id": "site_steel_beams",
+      "category": "construction",
+      "res_path": "res://assets/blender/props/construction/site_steel_beams.glb",
+      "relative_path": "assets/blender/props/construction/site_steel_beams.glb",
+      "source": "Construction_Site_Kit/site_steel_beams/glb/site_steel_beams_lod1.glb",
+      "size_bytes": 1713840,
+      "size_mb": 1.634,
+      "max_budget_mb": 4.5,
+      "extensions_required": [],
+      "extensions_used": [],
+      "mesh_count": 1,
+      "mesh_names": [
+        "site_steel_beams_lod1"
+      ],
+      "material_count": 1,
+      "image_count": 3,
+      "triangle_count": 1740,
+      "vertex_count": 3749,
+      "bounds_m": {
+        "width_x": 6.0,
+        "height_y": 2.022,
+        "depth_z": 3.652,
+        "min_y": 0.0,
+        "max_y": 2.02172
+      },
+      "grounded_y0": true,
+      "verified": true
+    },
+    {
+      "id": "site_rolloff_container",
+      "category": "construction",
+      "res_path": "res://assets/blender/props/construction/site_rolloff_container.glb",
+      "relative_path": "assets/blender/props/construction/site_rolloff_container.glb",
+      "source": "Construction_Site_Kit/site_rolloff_container/glb/site_rolloff_container_lod1.glb",
+      "size_bytes": 1648420,
+      "size_mb": 1.572,
+      "max_budget_mb": 4.5,
+      "extensions_required": [],
+      "extensions_used": [],
+      "mesh_count": 1,
+      "mesh_names": [
+        "site_rolloff_container_lod1"
+      ],
+      "material_count": 1,
+      "image_count": 3,
+      "triangle_count": 2183,
+      "vertex_count": 5076,
+      "bounds_m": {
+        "width_x": 6.5,
+        "height_y": 2.248,
+        "depth_z": 2.762,
+        "min_y": 0.0,
+        "max_y": 2.24826
+      },
+      "grounded_y0": true,
+      "verified": true
+    },
+    {
+      "id": "site_mini_excavator",
+      "category": "construction",
+      "res_path": "res://assets/blender/props/construction/site_mini_excavator.glb",
+      "relative_path": "assets/blender/props/construction/site_mini_excavator.glb",
+      "source": "Construction_Site_Kit/site_mini_excavator/glb/site_mini_excavator_lod1.glb",
+      "size_bytes": 1656228,
+      "size_mb": 1.58,
+      "max_budget_mb": 4.5,
+      "extensions_required": [],
+      "extensions_used": [],
+      "mesh_count": 1,
+      "mesh_names": [
+        "site_mini_excavator_lod1"
+      ],
+      "material_count": 1,
+      "image_count": 3,
+      "triangle_count": 2919,
+      "vertex_count": 6438,
+      "bounds_m": {
+        "width_x": 2.122,
+        "height_y": 2.938,
+        "depth_z": 4.5,
+        "min_y": 0.0,
+        "max_y": 2.93763
+      },
+      "grounded_y0": true,
+      "verified": true
+    },
+    {
+      "id": "site_traffic_barrel",
+      "category": "construction",
+      "res_path": "res://assets/blender/props/construction/site_traffic_barrel.glb",
+      "relative_path": "assets/blender/props/construction/site_traffic_barrel.glb",
+      "source": "Construction_Site_Kit/site_traffic_barrel/glb/site_traffic_barrel_lod1.glb",
+      "size_bytes": 1339160,
+      "size_mb": 1.277,
+      "max_budget_mb": 4.5,
+      "extensions_required": [],
+      "extensions_used": [],
+      "mesh_count": 1,
+      "mesh_names": [
+        "site_traffic_barrel_lod1"
+      ],
+      "material_count": 1,
+      "image_count": 3,
+      "triangle_count": 3109,
+      "vertex_count": 4416,
+      "bounds_m": {
+        "width_x": 0.807,
+        "height_y": 1.0,
+        "depth_z": 0.806,
+        "min_y": 0.0,
+        "max_y": 1.0
+      },
+      "grounded_y0": true,
+      "verified": true
+    },
+    {
+      "id": "pallet_rack_starter",
+      "category": "warehouse",
+      "res_path": "res://assets/blender/props/pallet_rack_starter.glb",
+      "relative_path": "assets/blender/props/pallet_rack_starter.glb",
+      "source": "palletrack/PalletRackStarter.glb",
+      "size_bytes": 1424224,
+      "size_mb": 1.358,
+      "max_budget_mb": 4.5,
+      "extensions_required": [],
+      "extensions_used": [
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_specular"
+      ],
+      "mesh_count": 8,
+      "mesh_names": [
+        "Warehouse_HeavyDuty_PalletRack_Bay",
+        "Warehouse_Steel_SafetyBollard_GuardRail",
+        "Logistics_Euro_TimberPallet_Standard",
+        "Logistics_Stackable_PlasticTotes_Set",
+        "Logistics_Corrugated_CardboardBoxes_Stack",
+        "Warehouse_Manual_HydraulicPalletJack",
+        "Logistics_Steel_RollCage_Trolley",
+        "Warehouse_Digital_PlatformScale_Station"
+      ],
+      "material_count": 9,
+      "image_count": 18,
+      "triangle_count": 12528,
+      "vertex_count": 11272,
+      "bounds_m": {
+        "width_x": 7.55,
+        "height_y": 2.85,
+        "depth_z": 3.63,
+        "min_y": 0.0,
+        "max_y": 2.85
+      },
+      "grounded_y0": true,
+      "verified": true
+    },
+    {
+      "id": "pour_over_coffee_station",
+      "category": "interior_cafe",
+      "res_path": "res://assets/blender/props/pour_over_coffee_station.glb",
+      "relative_path": "assets/blender/props/pour_over_coffee_station.glb",
+      "source": "pouroverstarter_glb/PourOverStarter.glb",
+      "size_bytes": 3517312,
+      "size_mb": 3.354,
+      "max_budget_mb": 3.8,
+      "extensions_required": [],
+      "extensions_used": [
+        "KHR_materials_clearcoat",
+        "KHR_materials_transmission",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_specular",
+        "KHR_materials_ior"
+      ],
+      "mesh_count": 10,
+      "mesh_names": [
+        "SM_POS_WalnutBrewTrayStage",
+        "SM_POS_ManualBurrGrinderBody",
+        "SM_POS_GrinderCrankArm",
+        "SM_POS_PrintableCeramicDripper",
+        "SM_POS_GlassRangeCarafe",
+        "SM_POS_CopperGooseneckKettle",
+        "SM_POS_DigitalTimerScale",
+        "SM_POS_BeanStorageCanister",
+        "SM_POS_FlutedTastingCups",
+        "SM_POS_BrassArchLampStand"
+      ],
+      "material_count": 14,
+      "image_count": 30,
+      "triangle_count": 56870,
+      "vertex_count": 53537,
+      "bounds_m": {
+        "width_x": 1.456,
+        "height_y": 0.443,
+        "depth_z": 0.796,
+        "min_y": 0.0,
+        "max_y": 0.44259
+      },
+      "grounded_y0": true,
+      "verified": true
+    },
+    {
+      "id": "roadster_bicycle",
+      "category": "street_vehicle",
+      "res_path": "res://assets/blender/props/roadster_bicycle.glb",
+      "relative_path": "assets/blender/props/roadster_bicycle.glb",
+      "source": "raw/bicycle.blend",
+      "size_bytes": 3267316,
+      "size_mb": 3.116,
+      "max_budget_mb": 3.5,
+      "extensions_required": [],
+      "extensions_used": [],
+      "mesh_count": 11,
+      "mesh_names": [
+        "Bicycle_Roadster_Chain",
+        "Bicycle_Roadster_PedalLeft",
+        "Bicycle_Roadster_PedalRight",
+        "Bicycle_Roadster_Crank",
+        "Bicycle_Roadster_Stand",
+        "Bicycle_Roadster_LeverLeft",
+        "Bicycle_Roadster_LeverRight",
+        "Bicycle_Roadster_WheelFront",
+        "Bicycle_Roadster_Steering",
+        "Bicycle_Roadster_WheelRear",
+        "Bicycle_Roadster"
+      ],
+      "material_count": 1,
+      "image_count": 3,
+      "triangle_count": 75288,
+      "vertex_count": 76423,
+      "bounds_m": {
+        "width_x": 1.851,
+        "height_y": 1.188,
+        "depth_z": 0.608,
+        "min_y": 0.0,
+        "max_y": 1.1879
+      },
+      "grounded_y0": true,
+      "verified": true
+    }
+  ]
+}

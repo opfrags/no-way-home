@@ -820,8 +820,9 @@ func _load_vehicle_glb() -> void:
 		model = _instantiate_glb(resolved_path)
 
 	if model == null:
-		# Clean minimal geometric fallback if GLB is unavailable in isolated test
-		model = _build_fallback_chassis_mesh()
+		# ZERO low-poly/BoxMesh fallback cars allowed: log error if AAA GLB is missing
+		push_error("[V4DriveableVehicle] Missing required AAA vehicle GLB: %s (BoxMesh fallback disabled)" % glb_file)
+		return
 
 	model.name = "VehicleVisual"
 	model.position = Vector3(0.0, float(_cfg.get("y_offset", 0.0)), 0.0)
@@ -996,17 +997,3 @@ func _instantiate_glb(res_path: String) -> Node3D:
 	return gltf_doc.generate_scene(gltf_state) as Node3D
 
 
-func _build_fallback_chassis_mesh() -> Node3D:
-	var root := Node3D.new()
-	var mi := MeshInstance3D.new()
-	var bm := BoxMesh.new()
-	bm.size = _cfg.get("box_size", Vector3(1.88, 1.80, 4.80))
-	mi.mesh = bm
-	mi.position = Vector3(0.0, float(_cfg.get("box_center_y", 0.95)), 0.0)
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.92, 0.92, 0.94) if vehicle_kind == "harare_kombi" else (Color(0.18, 0.28, 0.56) if vehicle_kind == "zrp_patrol_van" else Color(0.68, 0.16, 0.18))
-	mat.roughness = 0.72
-	mat.metallic = 0.0
-	mi.material_override = mat
-	root.add_child(mi)
-	return root

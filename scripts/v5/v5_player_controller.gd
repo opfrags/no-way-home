@@ -27,16 +27,18 @@ signal vehicle_entered(vehicle: Node3D)
 signal vehicle_exited(vehicle: Node3D)
 signal wall_collided(collider: Object, normal: Vector3)
 signal interior_state_changed(inside_interior: bool, interior_id: String)
+signal punched(punch_clip: String)
 
 @export_group("Locomotion")
 @export var walk_speed: float = 2.1
-@export var sprint_speed: float = 5.6
+@export var jog_speed: float = 4.0
+@export var sprint_speed: float = 6.2
 @export var crouch_speed: float = 1.25
 @export var strafe_speed: float = 2.4
-@export var acceleration: float = 18.0
+@export var acceleration: float = 12.0
 @export var air_acceleration: float = 6.5
-@export var friction: float = 22.0
-@export var rotation_speed: float = 12.0
+@export var friction: float = 14.5
+@export var rotation_speed: float = 10.5
 @export var jump_velocity: float = 5.7
 @export var gravity_scale: float = 1.25
 @export var coyote_time: float = 0.10
@@ -85,6 +87,11 @@ signal interior_state_changed(inside_interior: bool, interior_id: String)
 @export var capture_mouse_on_ready: bool = true
 @export var indoor_ceiling_probe_height: float = 8.5
 
+@export_group("Combat")
+@export var punch_combo_window: float = 0.65
+@export var punch_step_speed: float = 2.4
+@export var punch_step_duration: float = 0.14
+
 @export_group("Vehicles")
 @export var vehicle_search_radius: float = 4.8
 
@@ -100,6 +107,7 @@ var camera: Camera3D = null
 
 var _gravity: float = 9.8
 var _input_locked: bool = false
+var is_dialogue_open: bool = false
 var _locomotion_state: String = "idle"
 
 # Camera orbit state
@@ -119,6 +127,12 @@ var _roll_direction: Vector3 = Vector3.FORWARD
 var _was_on_floor: bool = true
 var _peak_fall_speed: float = 0.0
 var _jump_pending_impulse: bool = false
+
+# Punch combat state (Left Jab -> Right Cross combo with forward step-in)
+var _punch_combo_timer: float = 0.0
+var _punch_step_timer: float = 0.0
+var _punch_step_dir: Vector3 = Vector3.FORWARD
+var _punch_step_vel_mag: float = 0.0
 
 # Interact / strafe / turn state
 var _interact_timer: float = 0.0
@@ -152,9 +166,12 @@ var _indoor_probe_cooldown: float = 0.0
 var _jump_was_down: bool = false
 var _crouch_was_down: bool = false
 var _tab_was_down: bool = false
+var _char_toggle_was_down: bool = false
 var _interact_was_down: bool = false
 var _vehicle_was_down: bool = false
+var _punch_key_was_down: bool = false
 var _prev_yaw: float = 0.0
+var _prev_planar_speed: float = 0.0
 
 
 func _ready() -> void:
@@ -229,6 +246,8 @@ func _ensure_v5_animation_driver() -> void:
 	var existing: Node = get_node_or_null("AnimationDriver")
 	if existing is V5AnimationDriver:
 		animation_driver = existing as V5AnimationDriver
+		if animation_driver.get_skeleton() == null:
+			animation_driver.load_default_character()
 		return
 
 	# Upgrade any legacy V4AnimationDriver child or create a fresh V5AnimationDriver directly
@@ -289,12 +308,15 @@ func teleport_to(world_pos: Vector3, yaw_rad: float = 0.0) -> void:
 
 	_cam_yaw = yaw_rad
 	_prev_yaw = yaw_rad
+	_prev_planar_speed = 0.0
 	_coyote_timer = 0.0
 	_jump_buffer_timer = 0.0
 	_takeoff_timer = 0.0
 	_land_timer = 0.0
 	_roll_timer = 0.0
 	_interact_timer = 0.0
+	_punch_combo_timer = 0.0
+	_punch_step_timer = 0.0
 	_jump_pending_impulse = false
 	_peak_fall_speed = 0.0
 	_was_on_floor = true
@@ -325,6 +347,9 @@ func set_input_locked(locked: bool) -> void:
 	if locked:
 		_is_sliding = false
 		_slide_timer = 0.0
+		_punch_step_timer = 0.0
+		velocity.x = 0.0
+		velocity.z = 0.0
 	if DisplayServer.get_name() != "headless":
 		if locked:
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
@@ -334,7 +359,16 @@ func set_input_locked(locked: bool) -> void:
 
 
 func is_input_locked() -> bool:
-	return _input_locked
+	return _input_locked or is_dialogue_open
+
+
+func set_dialogue_open(open: bool) -> void:
+	is_dialogue_open = open
+	set_input_locked(open)
+
+
+func get_is_dialogue_open() -> bool:
+	return is_dialogue_open
 
 
 func get_locomotion_state() -> String:
@@ -359,6 +393,32 @@ func is_rolling() -> bool:
 
 func is_interacting() -> bool:
 	return _interact_timer > 0.0
+
+
+func is_punching() -> bool:
+	return is_instance_valid(animation_driver) and animation_driver.is_punching()
+
+
+## Triggers Freya's alternating punch combo (punch_left jab -> punch_right cross)
+## with a 0.65s combo window and subtle forward step-in momentum.
+## Returns the triggered clip name ("punch_left" / "punch_right") or "" if blocked.
+func trigger_punch(force_clip: String = "") -> String:
+	if is_driving() or _is_sliding or _roll_timer > 0.0:
+		return ""
+	if not is_instance_valid(animation_driver):
+		return ""
+	var clip: String = animation_driver.trigger_punch(force_clip)
+	if clip.is_empty():
+		return ""
+	_interact_timer = 0.0
+	_punch_combo_timer = punch_combo_window
+	if is_on_floor():
+		_punch_step_dir = Vector3(sin(rotation.y), 0.0, cos(rotation.y)).normalized()
+		_punch_step_timer = punch_step_duration
+		_punch_step_vel_mag = punch_step_speed * (1.15 if clip == "punch_right" else 0.92)
+	_set_locomotion_state(clip)
+	punched.emit(clip)
+	return clip
 
 
 func is_driving() -> bool:
@@ -419,6 +479,15 @@ func set_interior_state(inside: bool, interior_id: String = "") -> void:
 func cycle_character() -> String:
 	if not is_instance_valid(animation_driver):
 		return ""
+	return animation_driver.cycle_character()
+
+
+## Toggles live between "protagonist" (Streetwear Main Character) and "freya" (V9 Freya).
+func toggle_character() -> String:
+	if not is_instance_valid(animation_driver):
+		return ""
+	if animation_driver.has_method("toggle_protagonist_freya"):
+		return String(animation_driver.call("toggle_protagonist_freya"))
 	return animation_driver.cycle_character()
 
 
@@ -520,6 +589,8 @@ func enter_vehicle(vehicle: Node3D) -> bool:
 	_is_crouching = false
 	_roll_timer = 0.0
 	_interact_timer = 0.0
+	_punch_combo_timer = 0.0
+	_punch_step_timer = 0.0
 	_jump_pending_impulse = false
 	velocity = Vector3.ZERO
 
@@ -576,7 +647,7 @@ func exit_vehicle() -> bool:
 # Input Handling (Orbit Camera, Zoom, Mouse Capture)
 # -----------------------------------------------------------------------------
 func _unhandled_input(event: InputEvent) -> void:
-	if _input_locked or is_driving():
+	if is_input_locked() or is_driving():
 		return
 
 	if event is InputEventMouseMotion:
@@ -598,9 +669,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif mb.button_index == MOUSE_BUTTON_RIGHT:
 			_rmb_orbiting = mb.pressed
 		elif mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed:
-			if capture_mouse_on_ready and DisplayServer.get_name() != "headless":
-				if Input.get_mouse_mode() != Input.MOUSE_MODE_CAPTURED:
-					Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+			if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
+				trigger_punch()
+			elif capture_mouse_on_ready and DisplayServer.get_name() != "headless":
+				Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 	elif event is InputEventKey:
 		var key_ev: InputEventKey = event as InputEventKey
@@ -617,28 +689,37 @@ func _physics_process(delta: float) -> void:
 	if _vehicle_toggle_cooldown > 0.0:
 		_vehicle_toggle_cooldown = maxf(0.0, _vehicle_toggle_cooldown - delta)
 
+	var locked_now: bool = is_input_locked()
 	var tab_down: bool = false
+	var char_toggle_down: bool = false
 	var vehicle_down: bool = false
-	if not _input_locked:
+	if not locked_now:
 		tab_down = _is_tab_pressed()
+		char_toggle_down = _is_character_toggle_pressed()
 		vehicle_down = _is_vehicle_key_pressed()
+
+	# [C] live character toggle between "protagonist" (Streetwear) and "freya" (V9)
+	if char_toggle_down and not _char_toggle_was_down:
+		toggle_character()
+	_char_toggle_was_down = char_toggle_down
 
 	# Tab character switching works both on foot and seated in a vehicle
 	if tab_down and not _tab_was_down:
 		cycle_character()
 	_tab_was_down = tab_down
 
-	# F key: Enter nearest Harare vehicle or exit current vehicle onto sidewalk
+	# F key: Enter/exit nearby vehicle, or trigger punch when on foot away from vehicles
 	var vehicle_just_pressed: bool = vehicle_down and not _vehicle_was_down
 	_vehicle_was_down = vehicle_down
-	if vehicle_just_pressed and _vehicle_toggle_cooldown <= 0.0:
-		if is_driving():
+	if vehicle_just_pressed:
+		if _vehicle_toggle_cooldown <= 0.0 and is_driving():
 			exit_vehicle()
 			return
-		else:
-			var nearby: Node3D = get_nearby_driveable_vehicle()
+		elif not is_driving():
+			var nearby: Node3D = get_nearby_driveable_vehicle() if _vehicle_toggle_cooldown <= 0.0 else null
 			if nearby != null and enter_vehicle(nearby):
 				return
+			trigger_punch()
 
 	# Seated Driving Update
 	if is_driving():
@@ -659,24 +740,35 @@ func _physics_process(delta: float) -> void:
 		_slide_cooldown_timer = maxf(0.0, _slide_cooldown_timer - delta)
 	if _interact_timer > 0.0:
 		_interact_timer = maxf(0.0, _interact_timer - delta)
+	if _punch_combo_timer > 0.0:
+		_punch_combo_timer = maxf(0.0, _punch_combo_timer - delta)
+	if _punch_step_timer > 0.0:
+		_punch_step_timer = maxf(0.0, _punch_step_timer - delta)
 
 	var move_input: Vector2 = Vector2.ZERO
 	var wants_sprint: bool = false
 	var crouch_down: bool = false
 	var jump_down: bool = false
 	var interact_down: bool = false
+	var punch_key_down: bool = false
 
-	if not _input_locked:
+	if not locked_now:
 		move_input = _read_move_vector()
 		wants_sprint = _is_sprint_pressed()
 		crouch_down = _is_crouch_pressed()
 		jump_down = _is_jump_pressed()
 		interact_down = _is_interact_pressed()
+		punch_key_down = _is_punch_key_pressed()
 
 	# Edge-triggered Interact (E)
 	if interact_down and not _interact_was_down and grounded:
 		trigger_interact()
 	_interact_was_down = interact_down
+
+	# Edge-triggered Punch (J key)
+	if punch_key_down and not _punch_key_was_down:
+		trigger_punch()
+	_punch_key_was_down = punch_key_down
 
 	# Camera-relative wish direction
 	var yaw_basis := Basis(Vector3.UP, _cam_yaw)
@@ -785,6 +877,15 @@ func _physics_process(delta: float) -> void:
 				var cam_forward_yaw: float = _cam_yaw + PI
 				rotation.y = lerp_angle(rotation.y, cam_forward_yaw, clampf(rotation_speed * 0.85 * delta, 0.0, 1.0))
 
+	# Subtle forward step-in momentum during punch strike
+	if _punch_step_timer > 0.0 and grounded and not _is_sliding and _roll_timer <= 0.0:
+		var step_ratio: float = _punch_step_timer / maxf(punch_step_duration, 0.01)
+		var step_v: float = _punch_step_vel_mag * step_ratio
+		var fwd_proj: float = velocity.x * _punch_step_dir.x + velocity.z * _punch_step_dir.z
+		if fwd_proj < step_v:
+			velocity.x = lerpf(velocity.x, _punch_step_dir.x * step_v, clampf(16.0 * delta, 0.0, 1.0))
+			velocity.z = lerpf(velocity.z, _punch_step_dir.z * step_v, clampf(16.0 * delta, 0.0, 1.0))
+
 	# Smoothly adjust collision capsule height for slide / roll / crouch / standing
 	var desired_capsule_h: float = standing_capsule_height
 	if _is_sliding or _roll_timer > 0.0:
@@ -835,10 +936,17 @@ func _physics_process(delta: float) -> void:
 	var next_state: String = _resolve_locomotion_state(now_grounded, planar_speed, wants_sprint, is_strafing)
 	_set_locomotion_state(next_state)
 
+	var forward_accel: float = (planar_speed - _prev_planar_speed) / maxf(delta, 0.0001)
+	_prev_planar_speed = planar_speed
+	var cam_look_offset: float = angle_difference(rotation.y, _cam_yaw + PI)
+	if absf(cam_look_offset) > 1.35:
+		cam_look_offset = 0.0
+
 	if is_instance_valid(animation_driver):
 		var roll_prog: float = 1.0 - (_roll_timer / maxf(roll_duration, 0.01)) if _roll_timer > 0.0 else 0.0
 		var interact_prog: float = 1.0 - (_interact_timer / maxf(interact_duration, 0.01)) if _interact_timer > 0.0 else 0.0
 		animation_driver.set_v4_motion_params(roll_prog, interact_prog, _strafe_dir, 0.0)
+		animation_driver.set_gta5_motion_context(velocity, cam_look_offset, forward_accel)
 		animation_driver.update_locomotion(
 			delta,
 			_locomotion_state,
@@ -856,7 +964,7 @@ func _process(delta: float) -> void:
 	if is_driving():
 		return
 
-	if not _input_locked:
+	if not is_input_locked():
 		var look_vec: Vector2 = _read_look_vector()
 		if look_vec != Vector2.ZERO:
 			_cam_yaw -= look_vec.x * keyboard_look_speed * delta
@@ -894,6 +1002,8 @@ func _process(delta: float) -> void:
 			target_fov = slide_fov
 		elif _locomotion_state == "run":
 			target_fov = sprint_fov
+		elif _locomotion_state == "jog":
+			target_fov = lerpf(base_fov, sprint_fov, 0.45)
 		camera.fov = lerpf(camera.fov, target_fov, clampf(8.0 * delta, 0.0, 1.0))
 
 
@@ -1075,11 +1185,15 @@ func _resolve_locomotion_state(grounded: bool, planar_speed: float, wants_sprint
 	if _jump_pending_impulse:
 		return "jump_takeoff"
 	if not grounded:
-		return "air"
+		return "jump"
 	if _roll_timer > 0.0:
 		return "land_roll"
 	if _is_sliding:
 		return "slide"
+	if is_punching():
+		var pclip: String = animation_driver.get_active_punch_clip()
+		if not pclip.is_empty():
+			return pclip
 	if _interact_timer > 0.0 and planar_speed < 0.45:
 		return "interact"
 	if _is_crouching:
@@ -1089,8 +1203,10 @@ func _resolve_locomotion_state(grounded: bool, planar_speed: float, wants_sprint
 	if is_strafing and planar_speed >= 0.12:
 		return "strafe"
 	if planar_speed >= 0.12:
-		if wants_sprint and planar_speed > walk_speed + 0.6:
+		if planar_speed >= sprint_speed - 0.85 or (wants_sprint and planar_speed >= jog_speed + 0.65):
 			return "run"
+		if planar_speed >= walk_speed + 0.65:
+			return "jog"
 		return "walk"
 	if absf(_turn_in_place_rate) > 1.2:
 		return "turn_left" if _turn_in_place_rate > 0.0 else "turn_right"
@@ -1154,7 +1270,11 @@ func _is_sprint_pressed() -> bool:
 func _is_crouch_pressed() -> bool:
 	if InputMap.has_action(&"p1_crouch") and Input.is_action_pressed(&"p1_crouch"):
 		return true
-	return Input.is_physical_key_pressed(KEY_C) or Input.is_key_pressed(KEY_C) or Input.is_physical_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_CTRL)
+	return Input.is_physical_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_CTRL)
+
+
+func _is_character_toggle_pressed() -> bool:
+	return Input.is_physical_key_pressed(KEY_C) or Input.is_key_pressed(KEY_C)
 
 
 func _is_jump_pressed() -> bool:
@@ -1179,3 +1299,9 @@ func _is_vehicle_key_pressed() -> bool:
 	if InputMap.has_action(&"p1_enter_vehicle") and Input.is_action_pressed(&"p1_enter_vehicle"):
 		return true
 	return Input.is_physical_key_pressed(KEY_F)
+
+
+func _is_punch_key_pressed() -> bool:
+	if InputMap.has_action(&"p1_punch") and Input.is_action_pressed(&"p1_punch"):
+		return true
+	return Input.is_physical_key_pressed(KEY_J)

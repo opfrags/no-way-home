@@ -1,0 +1,4769 @@
+{
+  "version": "4.0",
+  "edition": "Full Harare Edition (33 Districts · 48 Hero PBR Landmarks · 8 Enterable Public Buildings)",
+  "city": "Harare, Zimbabwe",
+  "geo_contract": {
+    "origin_lat": -17.8292,
+    "origin_lon": 31.0522,
+    "origin_name": "Samora Machel Ave x Julius Nyerere Way",
+    "axes": "+X east, -Z north, +Y up (1 unit = 1 metre)"
+  },
+  "stats": {
+    "total_districts": 33,
+    "new_v4_districts": 11,
+    "total_locations": 114,
+    "hero_pbr_landmarks": 48,
+    "enterable_public_buildings": 8,
+    "arterial_roads": 10,
+    "rail_lines": 4
+  },
+  "world_bounds": {
+    "min_x": -16500.0,
+    "max_x": 18500.0,
+    "min_z": -16500.0,
+    "max_z": 22500.0
+  },
+  "regions": [
+    "All",
+    "CBD",
+    "North",
+    "West",
+    "South/Mbare",
+    "East",
+    "Outer/Corridors"
+  ],
+  "district_zones": [
+    {
+      "id": "borrowdale",
+      "map_task": "MAP-44",
+      "name": "Borrowdale",
+      "region": "North",
+      "lat": -17.7595,
+      "lon": 31.0905,
+      "world_pos": [
+        4058.79,
+        0.0,
+        -7707.01
+      ],
+      "map_uv": [
+        0.58739,
+        0.22546
+      ],
+      "radius_m": 2200.0,
+      "color": "#38BDF8",
+      "is_new_v4": false
+    },
+    {
+      "id": "central_harare_cbd",
+      "map_task": "MAP-45",
+      "name": "Central Harare CBD Core",
+      "region": "CBD",
+      "lat": -17.8292,
+      "lon": 31.051,
+      "world_pos": [
+        -127.17,
+        0.0,
+        -0.0
+      ],
+      "map_uv": [
+        0.4678,
+        0.42308
+      ],
+      "radius_m": 1200.0,
+      "color": "#F5B841",
+      "is_new_v4": false
+    },
+    {
+      "id": "first_street_frontages",
+      "map_task": "MAP-46",
+      "name": "First Street & Civic Core",
+      "region": "CBD",
+      "lat": -17.8278,
+      "lon": 31.0496,
+      "world_pos": [
+        -275.53,
+        0.0,
+        -154.8
+      ],
+      "map_uv": [
+        0.46356,
+        0.41911
+      ],
+      "radius_m": 850.0,
+      "color": "#FBBF24",
+      "is_new_v4": false
+    },
+    {
+      "id": "eastgate_fourth",
+      "map_task": "MAP-47",
+      "name": "Eastgate & Fourth Street",
+      "region": "CBD",
+      "lat": -17.8318,
+      "lon": 31.0574,
+      "world_pos": [
+        551.06,
+        0.0,
+        287.49
+      ],
+      "map_uv": [
+        0.48717,
+        0.43045
+      ],
+      "radius_m": 900.0,
+      "color": "#F59E0B",
+      "is_new_v4": false
+    },
+    {
+      "id": "highlands_park",
+      "map_task": "MAP-48",
+      "name": "Highlands Park",
+      "region": "North",
+      "lat": -17.799,
+      "lon": 31.09,
+      "world_pos": [
+        4005.81,
+        0.0,
+        -3339.33
+      ],
+      "map_uv": [
+        0.58588,
+        0.33745
+      ],
+      "radius_m": 1650.0,
+      "color": "#34D399",
+      "is_new_v4": false
+    },
+    {
+      "id": "mbare",
+      "map_task": "MAP-49",
+      "name": "Mbare / Musika",
+      "region": "South/Mbare",
+      "lat": -17.8595,
+      "lon": 31.039,
+      "world_pos": [
+        -1398.85,
+        0.0,
+        3350.39
+      ],
+      "map_uv": [
+        0.43146,
+        0.50898
+      ],
+      "radius_m": 1600.0,
+      "color": "#FB7185",
+      "is_new_v4": false
+    },
+    {
+      "id": "ridgeway",
+      "map_task": "MAP-50",
+      "name": "Ridgeway",
+      "region": "East",
+      "lat": -17.7992,
+      "lon": 31.1062,
+      "world_pos": [
+        5722.58,
+        0.0,
+        -3317.22
+      ],
+      "map_uv": [
+        0.63493,
+        0.33802
+      ],
+      "radius_m": 1200.0,
+      "color": "#A78BFA",
+      "is_new_v4": false
+    },
+    {
+      "id": "westgate",
+      "map_task": "MAP-51",
+      "name": "Westgate",
+      "region": "West",
+      "lat": -17.7685,
+      "lon": 30.9765,
+      "world_pos": [
+        -8022.21,
+        0.0,
+        -6711.84
+      ],
+      "map_uv": [
+        0.24222,
+        0.25098
+      ],
+      "radius_m": 1900.0,
+      "color": "#60A5FA",
+      "is_new_v4": false
+    },
+    {
+      "id": "avondale_mount_pleasant",
+      "map_task": "MAP-52",
+      "name": "Avondale & Mount Pleasant",
+      "region": "North",
+      "lat": -17.792,
+      "lon": 31.044,
+      "world_pos": [
+        -868.98,
+        0.0,
+        -4113.35
+      ],
+      "map_uv": [
+        0.4466,
+        0.31761
+      ],
+      "radius_m": 2100.0,
+      "color": "#2DD4BF",
+      "is_new_v4": false
+    },
+    {
+      "id": "belvedere_warren_park",
+      "map_task": "MAP-53",
+      "name": "Belvedere & Warren Park",
+      "region": "West",
+      "lat": -17.83,
+      "lon": 31.0105,
+      "world_pos": [
+        -4419.1,
+        0.0,
+        88.46
+      ],
+      "map_uv": [
+        0.34517,
+        0.42535
+      ],
+      "radius_m": 2200.0,
+      "color": "#818CF8",
+      "is_new_v4": false
+    },
+    {
+      "id": "budiriro_glen_view",
+      "map_task": "MAP-54",
+      "name": "Budiriro & Glen View",
+      "region": "South/Mbare",
+      "lat": -17.905,
+      "lon": 30.9465,
+      "world_pos": [
+        -11201.42,
+        0.0,
+        8381.51
+      ],
+      "map_uv": [
+        0.15139,
+        0.63799
+      ],
+      "radius_m": 2500.0,
+      "color": "#F472B6",
+      "is_new_v4": false
+    },
+    {
+      "id": "chisipite_glen_lorne",
+      "map_task": "MAP-55",
+      "name": "Chisipite & Glen Lorne",
+      "region": "North",
+      "lat": -17.776,
+      "lon": 31.132,
+      "world_pos": [
+        8456.7,
+        0.0,
+        -5882.54
+      ],
+      "map_uv": [
+        0.71305,
+        0.27224
+      ],
+      "radius_m": 2400.0,
+      "color": "#4ADE80",
+      "is_new_v4": false
+    },
+    {
+      "id": "eastlea_milton_park",
+      "map_task": "MAP-56",
+      "name": "Eastlea & Milton Park",
+      "region": "East",
+      "lat": -17.818,
+      "lon": 31.058,
+      "world_pos": [
+        614.65,
+        0.0,
+        -1238.43
+      ],
+      "map_uv": [
+        0.48899,
+        0.39132
+      ],
+      "radius_m": 1800.0,
+      "color": "#FCD34D",
+      "is_new_v4": false
+    },
+    {
+      "id": "greendale_msasa",
+      "map_task": "MAP-57",
+      "name": "Greendale & Msasa",
+      "region": "East",
+      "lat": -17.824,
+      "lon": 31.1175,
+      "world_pos": [
+        6920.08,
+        0.0,
+        -574.98
+      ],
+      "map_uv": [
+        0.66915,
+        0.40833
+      ],
+      "radius_m": 2300.0,
+      "color": "#FB923C",
+      "is_new_v4": false
+    },
+    {
+      "id": "hatfield_cranborne",
+      "map_task": "MAP-58",
+      "name": "Hatfield & Cranborne",
+      "region": "East",
+      "lat": -17.867,
+      "lon": 31.085,
+      "world_pos": [
+        3475.94,
+        0.0,
+        4179.7
+      ],
+      "map_uv": [
+        0.57074,
+        0.53025
+      ],
+      "radius_m": 2200.0,
+      "color": "#C084FC",
+      "is_new_v4": false
+    },
+    {
+      "id": "highfield_glen_norah",
+      "map_task": "MAP-59",
+      "name": "Highfield & Glen Norah",
+      "region": "South/Mbare",
+      "lat": -17.9,
+      "lon": 30.997,
+      "world_pos": [
+        -5849.75,
+        0.0,
+        7828.64
+      ],
+      "map_uv": [
+        0.30429,
+        0.62381
+      ],
+      "radius_m": 2200.0,
+      "color": "#F87171",
+      "is_new_v4": false
+    },
+    {
+      "id": "kuwadzana_dzivarasekwa",
+      "map_task": "MAP-60",
+      "name": "Kuwadzana & Dzivarasekwa",
+      "region": "West",
+      "lat": -17.8215,
+      "lon": 30.9485,
+      "world_pos": [
+        -10989.47,
+        0.0,
+        -851.42
+      ],
+      "map_uv": [
+        0.15744,
+        0.40125
+      ],
+      "radius_m": 2500.0,
+      "color": "#38BDF8",
+      "is_new_v4": false
+    },
+    {
+      "id": "mabelreign_marlborough",
+      "map_task": "MAP-61",
+      "name": "Mabelreign & Marlborough",
+      "region": "West",
+      "lat": -17.7785,
+      "lon": 31.0085,
+      "world_pos": [
+        -4631.05,
+        0.0,
+        -5606.1
+      ],
+      "map_uv": [
+        0.33911,
+        0.27933
+      ],
+      "radius_m": 2100.0,
+      "color": "#67E8F9",
+      "is_new_v4": false
+    },
+    {
+      "id": "mabvuku_tafara_epworth",
+      "map_task": "MAP-62",
+      "name": "Mabvuku, Tafara & Epworth",
+      "region": "East",
+      "lat": -17.865,
+      "lon": 31.172,
+      "world_pos": [
+        12695.65,
+        0.0,
+        3958.55
+      ],
+      "map_uv": [
+        0.83416,
+        0.52458
+      ],
+      "radius_m": 2800.0,
+      "color": "#FDBA74",
+      "is_new_v4": false
+    },
+    {
+      "id": "southerton_workington",
+      "map_task": "MAP-63",
+      "name": "Southerton & Workington",
+      "region": "South/Mbare",
+      "lat": -17.856,
+      "lon": 31.022,
+      "world_pos": [
+        -3200.41,
+        0.0,
+        2963.38
+      ],
+      "map_uv": [
+        0.37999,
+        0.49906
+      ],
+      "radius_m": 1800.0,
+      "color": "#D97706",
+      "is_new_v4": false
+    },
+    {
+      "id": "vainona_pomona",
+      "map_task": "MAP-64",
+      "name": "Vainona & Pomona",
+      "region": "North",
+      "lat": -17.748,
+      "lon": 31.068,
+      "world_pos": [
+        1674.38,
+        0.0,
+        -8978.61
+      ],
+      "map_uv": [
+        0.51927,
+        0.19286
+      ],
+      "radius_m": 2200.0,
+      "color": "#22D3EE",
+      "is_new_v4": false
+    },
+    {
+      "id": "waterfalls_airport",
+      "map_task": "MAP-65",
+      "name": "Waterfalls & Airport Road",
+      "region": "South/Mbare",
+      "lat": -17.912,
+      "lon": 31.068,
+      "world_pos": [
+        1674.38,
+        0.0,
+        9155.53
+      ],
+      "map_uv": [
+        0.51927,
+        0.65783
+      ],
+      "radius_m": 2900.0,
+      "color": "#EF4444",
+      "is_new_v4": false
+    },
+    {
+      "id": "chitungwiza_corridor",
+      "map_task": "MAP-66",
+      "name": "Chitungwiza Corridor",
+      "region": "Outer/Corridors",
+      "lat": -18.0055,
+      "lon": 31.0765,
+      "world_pos": [
+        2575.16,
+        0.0,
+        19494.2
+      ],
+      "map_uv": [
+        0.545,
+        0.92293
+      ],
+      "radius_m": 3200.0,
+      "color": "#F97316",
+      "is_new_v4": true
+    },
+    {
+      "id": "borrowdale_brooke",
+      "map_task": "MAP-67",
+      "name": "Borrowdale Brooke",
+      "region": "North",
+      "lat": -17.7215,
+      "lon": 31.1185,
+      "world_pos": [
+        7026.06,
+        0.0,
+        -11908.82
+      ],
+      "map_uv": [
+        0.67217,
+        0.11772
+      ],
+      "radius_m": 2100.0,
+      "color": "#10B981",
+      "is_new_v4": true
+    },
+    {
+      "id": "greystone_park",
+      "map_task": "MAP-68",
+      "name": "Greystone Park",
+      "region": "North",
+      "lat": -17.7465,
+      "lon": 31.1245,
+      "world_pos": [
+        7661.9,
+        0.0,
+        -9144.47
+      ],
+      "map_uv": [
+        0.69034,
+        0.1886
+      ],
+      "radius_m": 1900.0,
+      "color": "#14B8A6",
+      "is_new_v4": true
+    },
+    {
+      "id": "sunningdale",
+      "map_task": "MAP-69",
+      "name": "Sunningdale",
+      "region": "South/Mbare",
+      "lat": -17.8675,
+      "lon": 31.0575,
+      "world_pos": [
+        561.66,
+        0.0,
+        4234.98
+      ],
+      "map_uv": [
+        0.48748,
+        0.53167
+      ],
+      "radius_m": 1300.0,
+      "color": "#E879F9",
+      "is_new_v4": true
+    },
+    {
+      "id": "arcadia",
+      "map_task": "MAP-70",
+      "name": "Arcadia",
+      "region": "East",
+      "lat": -17.8495,
+      "lon": 31.0595,
+      "world_pos": [
+        773.61,
+        0.0,
+        2244.65
+      ],
+      "map_uv": [
+        0.49353,
+        0.48063
+      ],
+      "radius_m": 1100.0,
+      "color": "#F43F5E",
+      "is_new_v4": true
+    },
+    {
+      "id": "rugare",
+      "map_task": "MAP-71",
+      "name": "Rugare",
+      "region": "West",
+      "lat": -17.8495,
+      "lon": 31.0015,
+      "world_pos": [
+        -5372.87,
+        0.0,
+        2244.65
+      ],
+      "map_uv": [
+        0.31792,
+        0.48063
+      ],
+      "radius_m": 1300.0,
+      "color": "#A3E635",
+      "is_new_v4": true
+    },
+    {
+      "id": "kambuzuma",
+      "map_task": "MAP-72",
+      "name": "Kambuzuma",
+      "region": "West",
+      "lat": -17.8545,
+      "lon": 30.9855,
+      "world_pos": [
+        -7068.44,
+        0.0,
+        2797.52
+      ],
+      "map_uv": [
+        0.26947,
+        0.49481
+      ],
+      "radius_m": 1500.0,
+      "color": "#FACC15",
+      "is_new_v4": true
+    },
+    {
+      "id": "mufakose",
+      "map_task": "MAP-73",
+      "name": "Mufakose",
+      "region": "West",
+      "lat": -17.8665,
+      "lon": 30.9465,
+      "world_pos": [
+        -11201.42,
+        0.0,
+        4124.41
+      ],
+      "map_uv": [
+        0.15139,
+        0.52883
+      ],
+      "radius_m": 1800.0,
+      "color": "#FB923C",
+      "is_new_v4": true
+    },
+    {
+      "id": "bluff_hill",
+      "map_task": "MAP-74",
+      "name": "Bluff Hill",
+      "region": "West",
+      "lat": -17.7795,
+      "lon": 30.9875,
+      "world_pos": [
+        -6856.5,
+        0.0,
+        -5495.53
+      ],
+      "map_uv": [
+        0.27553,
+        0.28217
+      ],
+      "radius_m": 1500.0,
+      "color": "#38BDF8",
+      "is_new_v4": true
+    },
+    {
+      "id": "gunhill",
+      "map_task": "MAP-75",
+      "name": "Gunhill",
+      "region": "North",
+      "lat": -17.7855,
+      "lon": 31.0695,
+      "world_pos": [
+        1833.34,
+        0.0,
+        -4832.08
+      ],
+      "map_uv": [
+        0.52381,
+        0.29918
+      ],
+      "radius_m": 1250.0,
+      "color": "#818CF8",
+      "is_new_v4": true
+    },
+    {
+      "id": "mount_hampden",
+      "map_task": "MAP-76",
+      "name": "Mount Hampden",
+      "region": "Outer/Corridors",
+      "lat": -17.7405,
+      "lon": 30.94,
+      "world_pos": [
+        -11890.25,
+        0.0,
+        -9807.91
+      ],
+      "map_uv": [
+        0.13171,
+        0.17159
+      ],
+      "radius_m": 2600.0,
+      "color": "#EAB308",
+      "is_new_v4": true
+    }
+  ],
+  "arterial_roads": [
+    {
+      "name": "Samora Machel Ave / Bulawayo Rd",
+      "color": "#F5B841",
+      "width": 3.4,
+      "world_points": [
+        [
+          -13479.85,
+          0.0,
+          641.33
+        ],
+        [
+          -9770.77,
+          0.0,
+          309.61
+        ],
+        [
+          -5531.83,
+          0.0,
+          -22.11
+        ],
+        [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        [
+          2946.07,
+          0.0,
+          -243.26
+        ],
+        [
+          6655.15,
+          0.0,
+          530.76
+        ],
+        [
+          14179.28,
+          0.0,
+          1636.5
+        ]
+      ],
+      "uv_points": [
+        [
+          0.08629,
+          0.43952
+        ],
+        [
+          0.19226,
+          0.43102
+        ],
+        [
+          0.31338,
+          0.42251
+        ],
+        [
+          0.47143,
+          0.42308
+        ],
+        [
+          0.5556,
+          0.41684
+        ],
+        [
+          0.66158,
+          0.43669
+        ],
+        [
+          0.87655,
+          0.46504
+        ]
+      ]
+    },
+    {
+      "name": "Julius Nyerere / Second St / Mazowe Rd",
+      "color": "#E2E8F0",
+      "width": 2.8,
+      "world_points": [
+        [
+          -1398.85,
+          0.0,
+          3405.68
+        ],
+        [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        [
+          -339.12,
+          0.0,
+          -3228.76
+        ],
+        [
+          -763.01,
+          0.0,
+          -6767.13
+        ],
+        [
+          -1292.88,
+          0.0,
+          -9863.2
+        ]
+      ],
+      "uv_points": [
+        [
+          0.43146,
+          0.5104
+        ],
+        [
+          0.47143,
+          0.42308
+        ],
+        [
+          0.46174,
+          0.34029
+        ],
+        [
+          0.44963,
+          0.24956
+        ],
+        [
+          0.43449,
+          0.17017
+        ]
+      ]
+    },
+    {
+      "name": "Enterprise Rd (Highlands - Chisipite)",
+      "color": "#34D399",
+      "width": 2.8,
+      "world_points": [
+        [
+          1038.54,
+          0.0,
+          -796.13
+        ],
+        [
+          2522.17,
+          0.0,
+          -2786.46
+        ],
+        [
+          4111.78,
+          0.0,
+          -3449.91
+        ],
+        [
+          7608.91,
+          0.0,
+          -4887.37
+        ],
+        [
+          9728.38,
+          0.0,
+          -6877.7
+        ]
+      ],
+      "uv_points": [
+        [
+          0.5011,
+          0.40266
+        ],
+        [
+          0.54349,
+          0.35163
+        ],
+        [
+          0.58891,
+          0.33462
+        ],
+        [
+          0.68883,
+          0.29776
+        ],
+        [
+          0.74938,
+          0.24673
+        ]
+      ]
+    },
+    {
+      "name": "Borrowdale Rd (CBD - Brooke)",
+      "color": "#38BDF8",
+      "width": 3.0,
+      "world_points": [
+        [
+          402.7,
+          0.0,
+          -574.98
+        ],
+        [
+          1886.33,
+          0.0,
+          -4887.37
+        ],
+        [
+          4005.81,
+          0.0,
+          -7762.29
+        ],
+        [
+          6125.28,
+          0.0,
+          -9199.76
+        ],
+        [
+          7079.04,
+          0.0,
+          -11964.11
+        ]
+      ],
+      "uv_points": [
+        [
+          0.48293,
+          0.40833
+        ],
+        [
+          0.52532,
+          0.29776
+        ],
+        [
+          0.58588,
+          0.22404
+        ],
+        [
+          0.64644,
+          0.18719
+        ],
+        [
+          0.67369,
+          0.1163
+        ]
+      ]
+    },
+    {
+      "name": "Lomagundi Rd (CBD - Westgate - Mt Hampden)",
+      "color": "#60A5FA",
+      "width": 3.0,
+      "world_points": [
+        [
+          -763.01,
+          0.0,
+          -353.84
+        ],
+        [
+          -1610.8,
+          0.0,
+          -3560.48
+        ],
+        [
+          -6591.56,
+          0.0,
+          -5440.24
+        ],
+        [
+          -7757.27,
+          0.0,
+          -6214.26
+        ],
+        [
+          -10936.48,
+          0.0,
+          -8978.61
+        ],
+        [
+          -12314.14,
+          0.0,
+          -10084.35
+        ]
+      ],
+      "uv_points": [
+        [
+          0.44963,
+          0.414
+        ],
+        [
+          0.42541,
+          0.33178
+        ],
+        [
+          0.2831,
+          0.28358
+        ],
+        [
+          0.24979,
+          0.26374
+        ],
+        [
+          0.15896,
+          0.19286
+        ],
+        [
+          0.1196,
+          0.1645
+        ]
+      ]
+    },
+    {
+      "name": "Simon Mazorodze Rd (Mbare - Waterfalls)",
+      "color": "#FB7185",
+      "width": 3.0,
+      "world_points": [
+        [
+          -657.04,
+          0.0,
+          751.9
+        ],
+        [
+          -1398.85,
+          0.0,
+          3295.11
+        ],
+        [
+          -1610.8,
+          0.0,
+          5948.88
+        ],
+        [
+          -2246.64,
+          0.0,
+          7275.77
+        ],
+        [
+          -3200.41,
+          0.0,
+          10592.99
+        ]
+      ],
+      "uv_points": [
+        [
+          0.45266,
+          0.44236
+        ],
+        [
+          0.43146,
+          0.50757
+        ],
+        [
+          0.42541,
+          0.57561
+        ],
+        [
+          0.40724,
+          0.60964
+        ],
+        [
+          0.37999,
+          0.69469
+        ]
+      ]
+    },
+    {
+      "name": "Seke Rd (CBD - Chitungwiza Corridor)",
+      "color": "#F97316",
+      "width": 3.2,
+      "world_points": [
+        [
+          190.75,
+          0.0,
+          530.76
+        ],
+        [
+          720.62,
+          0.0,
+          2299.94
+        ],
+        [
+          932.57,
+          0.0,
+          4290.27
+        ],
+        [
+          2310.23,
+          0.0,
+          5396.01
+        ],
+        [
+          2204.25,
+          0.0,
+          10040.12
+        ],
+        [
+          2098.28,
+          0.0,
+          15568.82
+        ],
+        [
+          2522.17,
+          0.0,
+          19438.91
+        ]
+      ],
+      "uv_points": [
+        [
+          0.47688,
+          0.43669
+        ],
+        [
+          0.49202,
+          0.48205
+        ],
+        [
+          0.49807,
+          0.53308
+        ],
+        [
+          0.53744,
+          0.56144
+        ],
+        [
+          0.53441,
+          0.68052
+        ],
+        [
+          0.53138,
+          0.82228
+        ],
+        [
+          0.54349,
+          0.92151
+        ]
+      ]
+    },
+    {
+      "name": "Joshua Mqabuko Nkomo Expwy (Airport Rd)",
+      "color": "#EF4444",
+      "width": 3.0,
+      "world_points": [
+        [
+          2310.23,
+          0.0,
+          5396.01
+        ],
+        [
+          3369.96,
+          0.0,
+          7386.34
+        ],
+        [
+          3899.83,
+          0.0,
+          9487.25
+        ],
+        [
+          4323.73,
+          0.0,
+          11367.01
+        ]
+      ],
+      "uv_points": [
+        [
+          0.53744,
+          0.56144
+        ],
+        [
+          0.56771,
+          0.61247
+        ],
+        [
+          0.58285,
+          0.66634
+        ],
+        [
+          0.59496,
+          0.71454
+        ]
+      ]
+    },
+    {
+      "name": "High Glen / Kambuzuma - Budiriro Rd",
+      "color": "#F472B6",
+      "width": 2.4,
+      "world_points": [
+        [
+          -4472.09,
+          0.0,
+          88.46
+        ],
+        [
+          -7015.46,
+          0.0,
+          2742.24
+        ],
+        [
+          -11148.43,
+          0.0,
+          4069.12
+        ],
+        [
+          -9876.75,
+          0.0,
+          8160.36
+        ],
+        [
+          -12526.09,
+          0.0,
+          8602.66
+        ]
+      ],
+      "uv_points": [
+        [
+          0.34365,
+          0.42535
+        ],
+        [
+          0.27099,
+          0.49339
+        ],
+        [
+          0.1529,
+          0.52741
+        ],
+        [
+          0.18924,
+          0.63232
+        ],
+        [
+          0.11354,
+          0.64366
+        ]
+      ]
+    },
+    {
+      "name": "Chiremba Rd (Cranborne - Epworth)",
+      "color": "#C084FC",
+      "width": 2.4,
+      "world_points": [
+        [
+          1780.36,
+          0.0,
+          1968.22
+        ],
+        [
+          2416.2,
+          0.0,
+          2742.24
+        ],
+        [
+          6655.15,
+          0.0,
+          5064.29
+        ],
+        [
+          10152.28,
+          0.0,
+          6612.33
+        ]
+      ],
+      "uv_points": [
+        [
+          0.5223,
+          0.47354
+        ],
+        [
+          0.54046,
+          0.49339
+        ],
+        [
+          0.66158,
+          0.55293
+        ],
+        [
+          0.76149,
+          0.59262
+        ]
+      ]
+    }
+  ],
+  "rail_lines": [
+    {
+      "name": "NRZ Main Line West (Bulawayo via Rugare)",
+      "kind": "rail",
+      "color": "#CBD5E1",
+      "width": 2.2,
+      "world_points": [
+        [
+          -635.84,
+          0.0,
+          884.59
+        ],
+        [
+          -2564.56,
+          0.0,
+          1857.64
+        ],
+        [
+          -4843.0,
+          0.0,
+          2686.95
+        ],
+        [
+          -7651.3,
+          0.0,
+          3626.83
+        ],
+        [
+          -11890.25,
+          0.0,
+          5064.29
+        ]
+      ],
+      "uv_points": [
+        [
+          0.45326,
+          0.44576
+        ],
+        [
+          0.39816,
+          0.47071
+        ],
+        [
+          0.33306,
+          0.49197
+        ],
+        [
+          0.25282,
+          0.51607
+        ],
+        [
+          0.13171,
+          0.55293
+        ]
+      ]
+    },
+    {
+      "name": "NRZ Main Line East (Mutare via Msasa)",
+      "kind": "rail",
+      "color": "#CBD5E1",
+      "width": 2.2,
+      "world_points": [
+        [
+          -635.84,
+          0.0,
+          884.59
+        ],
+        [
+          1674.38,
+          0.0,
+          1304.77
+        ],
+        [
+          6655.15,
+          0.0,
+          1083.63
+        ],
+        [
+          13013.57,
+          0.0,
+          1415.35
+        ]
+      ],
+      "uv_points": [
+        [
+          0.45326,
+          0.44576
+        ],
+        [
+          0.51927,
+          0.45653
+        ],
+        [
+          0.66158,
+          0.45086
+        ],
+        [
+          0.84324,
+          0.45937
+        ]
+      ]
+    },
+    {
+      "name": "NRZ Northern Branch (Mount Hampden / Sinoia)",
+      "kind": "rail",
+      "color": "#94A3B8",
+      "width": 1.8,
+      "world_points": [
+        [
+          -4843.0,
+          0.0,
+          2686.95
+        ],
+        [
+          -6379.62,
+          0.0,
+          -464.41
+        ],
+        [
+          -7863.25,
+          0.0,
+          -4887.37
+        ],
+        [
+          -10936.48,
+          0.0,
+          -8757.46
+        ],
+        [
+          -12208.17,
+          0.0,
+          -9973.77
+        ]
+      ],
+      "uv_points": [
+        [
+          0.33306,
+          0.49197
+        ],
+        [
+          0.28915,
+          0.41117
+        ],
+        [
+          0.24676,
+          0.29776
+        ],
+        [
+          0.15896,
+          0.19853
+        ],
+        [
+          0.12262,
+          0.16734
+        ]
+      ]
+    },
+    {
+      "name": "NRZ Southerton / Workington Freight Spur",
+      "kind": "rail",
+      "color": "#94A3B8",
+      "width": 1.8,
+      "world_points": [
+        [
+          -2564.56,
+          0.0,
+          1857.64
+        ],
+        [
+          -3412.35,
+          0.0,
+          3184.53
+        ],
+        [
+          -3942.22,
+          0.0,
+          3958.55
+        ]
+      ],
+      "uv_points": [
+        [
+          0.39816,
+          0.47071
+        ],
+        [
+          0.37393,
+          0.50473
+        ],
+        [
+          0.35879,
+          0.52458
+        ]
+      ]
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "cbd_origin",
+      "name": "Central Harare CBD (Samora x Julius Nyerere)",
+      "district": "Central Harare CBD Core",
+      "region": "CBD",
+      "category": "district",
+      "map_task": "MAP-45",
+      "description": "Heart of Harare at the intersection of Samora Machel Ave and Julius Nyerere Way (World Origin 0,0).",
+      "lat": -17.8292,
+      "lon": 31.0522,
+      "world_pos": [
+        0.0,
+        0.5,
+        -0.0
+      ],
+      "safe_spawn_pos": [
+        6.0,
+        0.5,
+        6.0
+      ],
+      "map_uv": [
+        0.47143,
+        0.42308
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "rbz_tower",
+      "name": "Reserve Bank of Zimbabwe (RBZ Tower)",
+      "district": "Central Harare CBD Core",
+      "region": "CBD",
+      "category": "landmark",
+      "map_task": "MAP-45",
+      "description": "Iconic 28-storey Samora Machel Avenue financial skyscraper dominating the Harare skyline.",
+      "lat": -17.8276,
+      "lon": 31.0518,
+      "world_pos": [
+        -42.39,
+        0.5,
+        -176.92
+      ],
+      "safe_spawn_pos": [
+        -36.39,
+        0.5,
+        -170.92
+      ],
+      "map_uv": [
+        0.47022,
+        0.41854
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/central_harare/rbz_tower.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "joina_city",
+      "name": "Joina City",
+      "district": "Central Harare CBD Core",
+      "region": "CBD",
+      "category": "shopping",
+      "map_task": "MAP-45",
+      "description": "Flagship multi-level CBD shopping mall and office tower on Jason Moyo Ave. Enterable public atrium.",
+      "lat": -17.8313,
+      "lon": 31.0478,
+      "world_pos": [
+        -466.28,
+        0.5,
+        232.21
+      ],
+      "safe_spawn_pos": [
+        -460.28,
+        0.5,
+        238.21
+      ],
+      "map_uv": [
+        0.45811,
+        0.42903
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/central_harare/joina_city_tower.glb",
+      "enterable": true,
+      "interior_id": "interior_joina_city"
+    },
+    {
+      "id": "first_street_mall",
+      "name": "First Street Mall",
+      "district": "First Street & Civic Core",
+      "region": "CBD",
+      "category": "landmark",
+      "map_task": "MAP-46",
+      "description": "Pedestrianised promenade lined with heritage arcades, cafés, and street life.",
+      "lat": -17.8294,
+      "lon": 31.0496,
+      "world_pos": [
+        -275.53,
+        0.5,
+        22.11
+      ],
+      "safe_spawn_pos": [
+        -269.53,
+        0.5,
+        28.11
+      ],
+      "map_uv": [
+        0.46356,
+        0.42364
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/central_harare/first_street_mall_canopy.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "africa_unity_square",
+      "name": "Africa Unity Square",
+      "district": "First Street & Civic Core",
+      "region": "CBD",
+      "category": "culture",
+      "map_task": "MAP-46",
+      "description": "Historic jacaranda-ringed civic park and Union Jack fountain opposite Parliament.",
+      "lat": -17.829,
+      "lon": 31.0515,
+      "world_pos": [
+        -74.18,
+        0.5,
+        -22.11
+      ],
+      "safe_spawn_pos": [
+        -68.18,
+        0.5,
+        -16.11
+      ],
+      "map_uv": [
+        0.46931,
+        0.42251
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/central_harare/africa_unity_square_fountain.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "meikles_hotel",
+      "name": "Meikles Hotel & Arcade",
+      "district": "First Street & Civic Core",
+      "region": "CBD",
+      "category": "landmark",
+      "map_task": "MAP-46",
+      "description": "Historic five-star hotel and public ground-floor lobby overlooking Africa Unity Square.",
+      "lat": -17.83,
+      "lon": 31.052,
+      "world_pos": [
+        -21.19,
+        0.5,
+        88.46
+      ],
+      "safe_spawn_pos": [
+        -15.19,
+        0.5,
+        94.46
+      ],
+      "map_uv": [
+        0.47082,
+        0.42535
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": true,
+      "interior_id": "interior_meikles_lobby"
+    },
+    {
+      "id": "herald_house",
+      "name": "Herald House (Zimpapers)",
+      "district": "First Street & Civic Core",
+      "region": "CBD",
+      "category": "civic",
+      "map_task": "MAP-46",
+      "description": "Corner of George Silundika & Second Street — historic national press headquarters.",
+      "lat": -17.8286,
+      "lon": 31.0504,
+      "world_pos": [
+        -190.75,
+        0.5,
+        -66.34
+      ],
+      "safe_spawn_pos": [
+        -184.75,
+        0.5,
+        -60.34
+      ],
+      "map_uv": [
+        0.46598,
+        0.42138
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "zb_life_towers",
+      "name": "ZB Life Towers",
+      "district": "Central Harare CBD Core",
+      "region": "CBD",
+      "category": "civic",
+      "map_task": "MAP-45",
+      "description": "Prominent CBD commercial tower along Jason Moyo Avenue.",
+      "lat": -17.8285,
+      "lon": 31.0484,
+      "world_pos": [
+        -402.7,
+        0.5,
+        -77.4
+      ],
+      "safe_spawn_pos": [
+        -396.7,
+        0.5,
+        -71.4
+      ],
+      "map_uv": [
+        0.45992,
+        0.42109
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "eastgate_centre",
+      "name": "Eastgate Centre",
+      "district": "Eastgate & Fourth Street",
+      "region": "CBD",
+      "category": "landmark",
+      "map_task": "MAP-47",
+      "description": "World-famous biomimetic termite-mound-cooled shopping & office complex by Mick Pearce. Enterable public atrium.",
+      "lat": -17.8318,
+      "lon": 31.0574,
+      "world_pos": [
+        551.06,
+        0.5,
+        287.49
+      ],
+      "safe_spawn_pos": [
+        557.06,
+        0.5,
+        293.49
+      ],
+      "map_uv": [
+        0.48717,
+        0.43045
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/central_harare/eastgate_biomimetic_centre.glb",
+      "enterable": true,
+      "interior_id": "interior_eastgate_atrium"
+    },
+    {
+      "id": "fourth_street_rank",
+      "name": "Fourth Street Kombi Rank",
+      "district": "Eastgate & Fourth Street",
+      "region": "CBD",
+      "category": "transport",
+      "map_task": "MAP-47",
+      "description": "Bustling commuter omnibus terminus serving eastern suburbs and Greendale/Msasa.",
+      "lat": -17.8312,
+      "lon": 31.0592,
+      "world_pos": [
+        741.82,
+        0.5,
+        221.15
+      ],
+      "safe_spawn_pos": [
+        747.82,
+        0.5,
+        227.15
+      ],
+      "map_uv": [
+        0.49262,
+        0.42875
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/central_harare/fourth_street_kombi_rank.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "harare_railway_station_nrz",
+      "name": "Harare Railway Station (NRZ)",
+      "district": "Central Harare CBD Core",
+      "region": "CBD",
+      "category": "transport",
+      "map_task": "MAP-45",
+      "description": "Historic National Railways of Zimbabwe main terminal on Kenneth Kaunda Avenue with active locomotives.",
+      "lat": -17.8372,
+      "lon": 31.0462,
+      "world_pos": [
+        -635.84,
+        0.5,
+        884.59
+      ],
+      "safe_spawn_pos": [
+        -629.84,
+        0.5,
+        890.59
+      ],
+      "map_uv": [
+        0.45326,
+        0.44576
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/central_harare/nrz_station_terminal.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "copacabana_rank",
+      "name": "Copacabana Kombi Terminus",
+      "district": "Central Harare CBD Core",
+      "region": "CBD",
+      "category": "transport",
+      "map_task": "MAP-45",
+      "description": "Major western-corridor commuter omnibus and mushikashika hub.",
+      "lat": -17.8319,
+      "lon": 31.0446,
+      "world_pos": [
+        -805.4,
+        0.5,
+        298.55
+      ],
+      "safe_spawn_pos": [
+        -799.4,
+        0.5,
+        304.55
+      ],
+      "map_uv": [
+        0.44842,
+        0.43073
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "harare_gardens",
+      "name": "Harare Gardens",
+      "district": "First Street & Civic Core",
+      "region": "CBD",
+      "category": "culture",
+      "map_task": "MAP-46",
+      "description": "Harare's largest central public park beside the National Gallery of Zimbabwe.",
+      "lat": -17.8256,
+      "lon": 31.0482,
+      "world_pos": [
+        -423.89,
+        0.5,
+        -398.07
+      ],
+      "safe_spawn_pos": [
+        -417.89,
+        0.5,
+        -392.07
+      ],
+      "map_uv": [
+        0.45932,
+        0.41287
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "highlands_park_district",
+      "name": "Highlands Park",
+      "district": "Highlands Park",
+      "region": "North",
+      "category": "district",
+      "map_task": "MAP-48",
+      "description": "Leafy northeastern suburb along Enterprise Road with modern retail and tree-lined avenues.",
+      "lat": -17.799,
+      "lon": 31.09,
+      "world_pos": [
+        4005.81,
+        0.5,
+        -3339.33
+      ],
+      "safe_spawn_pos": [
+        4011.81,
+        0.5,
+        -3333.33
+      ],
+      "map_uv": [
+        0.58588,
+        0.33745
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "highlands_park_mall",
+      "name": "Highlands Park Shopping Centre",
+      "district": "Highlands Park",
+      "region": "North",
+      "category": "shopping",
+      "map_task": "MAP-48",
+      "description": "Open-air lifestyle retail centre and enterable public pavilion off Enterprise Road.",
+      "lat": -17.7982,
+      "lon": 31.0912,
+      "world_pos": [
+        4132.97,
+        0.5,
+        -3427.79
+      ],
+      "safe_spawn_pos": [
+        4138.97,
+        0.5,
+        -3421.79
+      ],
+      "map_uv": [
+        0.58951,
+        0.33518
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/highlands_park/highlands_park_mall_pavilion.glb",
+      "enterable": true,
+      "interior_id": "interior_highlands_mall"
+    },
+    {
+      "id": "highlands_enterprise_gate",
+      "name": "Highlands Enterprise Gate",
+      "district": "Highlands Park",
+      "region": "North",
+      "category": "landmark",
+      "map_task": "MAP-48",
+      "description": "Monumental stone-and-steel gateway marking the Highlands Park commercial strip.",
+      "lat": -17.8012,
+      "lon": 31.0874,
+      "world_pos": [
+        3730.27,
+        0.5,
+        -3096.07
+      ],
+      "safe_spawn_pos": [
+        3736.27,
+        0.5,
+        -3090.07
+      ],
+      "map_uv": [
+        0.57801,
+        0.34369
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/highlands_park/highlands_enterprise_gate.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "highlands_sports_club",
+      "name": "Highlands Sports Club",
+      "district": "Highlands Park",
+      "region": "North",
+      "category": "sports",
+      "map_task": "MAP-48",
+      "description": "Classic Harare bowling, tennis, and social club framed by msasa trees.",
+      "lat": -17.796,
+      "lon": 31.084,
+      "world_pos": [
+        3369.96,
+        0.5,
+        -3671.06
+      ],
+      "safe_spawn_pos": [
+        3375.96,
+        0.5,
+        -3665.06
+      ],
+      "map_uv": [
+        0.56771,
+        0.32895
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "ridgeway_district",
+      "name": "Ridgeway",
+      "district": "Ridgeway",
+      "region": "East",
+      "category": "district",
+      "map_task": "MAP-50",
+      "description": "Quiet, upscale residential enclave between Highlands and Chisipite.",
+      "lat": -17.7992,
+      "lon": 31.1062,
+      "world_pos": [
+        5722.58,
+        0.5,
+        -3317.22
+      ],
+      "safe_spawn_pos": [
+        5728.58,
+        0.5,
+        -3311.22
+      ],
+      "map_uv": [
+        0.63493,
+        0.33802
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "ridgeway_north_villa",
+      "name": "Ridgeway North Estate Villa",
+      "district": "Ridgeway",
+      "region": "East",
+      "category": "landmark",
+      "map_task": "MAP-50",
+      "description": "Signature double-storey Zimbabwean brick-and-tile estate residence.",
+      "lat": -17.7968,
+      "lon": 31.1074,
+      "world_pos": [
+        5849.75,
+        0.5,
+        -3582.6
+      ],
+      "safe_spawn_pos": [
+        5855.75,
+        0.5,
+        -3576.6
+      ],
+      "map_uv": [
+        0.63856,
+        0.33122
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/ridgeway/ridgeway_north_estate_villa.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "ridgeway_corner_veranda",
+      "name": "Ridgeway Corner Veranda",
+      "district": "Ridgeway",
+      "region": "East",
+      "category": "shopping",
+      "map_task": "MAP-50",
+      "description": "Neighbourhood corner café, bakery, and enterable veranda shopfront.",
+      "lat": -17.8015,
+      "lon": 31.105,
+      "world_pos": [
+        5595.41,
+        0.5,
+        -3062.9
+      ],
+      "safe_spawn_pos": [
+        5601.41,
+        0.5,
+        -3056.9
+      ],
+      "map_uv": [
+        0.6313,
+        0.34454
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/ridgeway/ridgeway_corner_veranda.glb",
+      "enterable": true,
+      "interior_id": "interior_ridgeway_veranda"
+    },
+    {
+      "id": "borrowdale_district",
+      "name": "Borrowdale",
+      "district": "Borrowdale",
+      "region": "North",
+      "category": "district",
+      "map_task": "MAP-44",
+      "description": "Premier northern suburb famous for Sam Levy's Village, Borrowdale Road, and leafy estates.",
+      "lat": -17.7595,
+      "lon": 31.0905,
+      "world_pos": [
+        4058.79,
+        0.5,
+        -7707.01
+      ],
+      "safe_spawn_pos": [
+        4064.79,
+        0.5,
+        -7701.01
+      ],
+      "map_uv": [
+        0.58739,
+        0.22546
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "sam_levys_village",
+      "name": "Sam Levy's Village",
+      "district": "Borrowdale",
+      "region": "North",
+      "category": "shopping",
+      "map_task": "MAP-44",
+      "description": "Iconic colonial-courtyard shopping village with clock tower and enterable public arcade.",
+      "lat": -17.7574,
+      "lon": 31.0914,
+      "world_pos": [
+        4154.17,
+        0.5,
+        -7939.21
+      ],
+      "safe_spawn_pos": [
+        4160.17,
+        0.5,
+        -7933.21
+      ],
+      "map_uv": [
+        0.59012,
+        0.21951
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/borrowdale/sam_levys_clock_tower.glb",
+      "enterable": true,
+      "interior_id": "interior_sam_levys_shop"
+    },
+    {
+      "id": "borrowdale_racecourse",
+      "name": "Borrowdale Park Racecourse",
+      "district": "Borrowdale",
+      "region": "North",
+      "category": "sports",
+      "map_task": "MAP-44",
+      "description": "Historic turf racecourse and grandstand hosting the Castle Tankard and OK Grand Challenge.",
+      "lat": -17.764,
+      "lon": 31.085,
+      "world_pos": [
+        3475.94,
+        0.5,
+        -7209.42
+      ],
+      "safe_spawn_pos": [
+        3481.94,
+        0.5,
+        -7203.42
+      ],
+      "map_uv": [
+        0.57074,
+        0.23822
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/borrowdale/borrowdale_racecourse_grandstand.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "avondale_district",
+      "name": "Avondale",
+      "district": "Avondale & Mount Pleasant",
+      "region": "North",
+      "category": "district",
+      "map_task": "MAP-52",
+      "description": "Vibrant inner-north suburb home to Avondale Flea Market, restaurants, and Reps Theatre.",
+      "lat": -17.7988,
+      "lon": 31.0382,
+      "world_pos": [
+        -1483.63,
+        0.5,
+        -3361.45
+      ],
+      "safe_spawn_pos": [
+        -1477.63,
+        0.5,
+        -3355.45
+      ],
+      "map_uv": [
+        0.42904,
+        0.33689
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "avondale_shopping_centre",
+      "name": "Avondale Shopping Centre",
+      "district": "Avondale & Mount Pleasant",
+      "region": "North",
+      "category": "shopping",
+      "map_task": "MAP-52",
+      "description": "Bustling retail plaza anchored by the Avondale Clock Pavilion and craft market.",
+      "lat": -17.7975,
+      "lon": 31.0378,
+      "world_pos": [
+        -1526.02,
+        0.5,
+        -3505.2
+      ],
+      "safe_spawn_pos": [
+        -1520.02,
+        0.5,
+        -3499.2
+      ],
+      "map_uv": [
+        0.42783,
+        0.3332
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/avondale_mount_pleasant/avondale_clock_pavilion.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "reps_theatre",
+      "name": "Reps Theatre",
+      "district": "Avondale & Mount Pleasant",
+      "region": "North",
+      "category": "culture",
+      "map_task": "MAP-52",
+      "description": "Harare's premier repertory theatre beside Avondale Shopping Centre.",
+      "lat": -17.7962,
+      "lon": 31.0365,
+      "world_pos": [
+        -1663.79,
+        0.5,
+        -3648.94
+      ],
+      "safe_spawn_pos": [
+        -1657.79,
+        0.5,
+        -3642.94
+      ],
+      "map_uv": [
+        0.42389,
+        0.32951
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "mount_pleasant_district",
+      "name": "Mount Pleasant",
+      "district": "Avondale & Mount Pleasant",
+      "region": "North",
+      "category": "district",
+      "map_task": "MAP-52",
+      "description": "Academic heart of northern Harare surrounding the University of Zimbabwe.",
+      "lat": -17.781,
+      "lon": 31.0495,
+      "world_pos": [
+        -286.13,
+        0.5,
+        -5329.67
+      ],
+      "safe_spawn_pos": [
+        -280.13,
+        0.5,
+        -5323.67
+      ],
+      "map_uv": [
+        0.46325,
+        0.28642
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "arundel_village",
+      "name": "Arundel Village",
+      "district": "Avondale & Mount Pleasant",
+      "region": "North",
+      "category": "shopping",
+      "map_task": "MAP-52",
+      "description": "Upscale Mount Pleasant shopping courtyard on Quorn Avenue.",
+      "lat": -17.7745,
+      "lon": 31.041,
+      "world_pos": [
+        -1186.91,
+        0.5,
+        -6048.4
+      ],
+      "safe_spawn_pos": [
+        -1180.91,
+        0.5,
+        -6042.4
+      ],
+      "map_uv": [
+        0.43752,
+        0.26799
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "uz_south_gate",
+      "name": "University of Zimbabwe (UZ Great Hall)",
+      "district": "Avondale & Mount Pleasant",
+      "region": "North",
+      "category": "education",
+      "map_task": "MAP-52",
+      "description": "Zimbabwe's flagship national university campus and modernist Great Hall.",
+      "lat": -17.7845,
+      "lon": 31.0532,
+      "world_pos": [
+        105.97,
+        0.5,
+        -4942.66
+      ],
+      "safe_spawn_pos": [
+        111.97,
+        0.5,
+        -4936.66
+      ],
+      "map_uv": [
+        0.47446,
+        0.29634
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/avondale_mount_pleasant/uz_great_hall.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "mbare_musika",
+      "name": "Mbare Musika",
+      "district": "Mbare / Musika",
+      "region": "South/Mbare",
+      "category": "transport",
+      "map_task": "MAP-49",
+      "description": "Harare's legendary long-distance bus terminus and rebuilt enterable fresh-produce market hall.",
+      "lat": -17.8595,
+      "lon": 31.039,
+      "world_pos": [
+        -1398.85,
+        0.5,
+        3350.39
+      ],
+      "safe_spawn_pos": [
+        -1392.85,
+        0.5,
+        3356.39
+      ],
+      "map_uv": [
+        0.43146,
+        0.50898
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/mbare/mbare_musika_market_shed.glb",
+      "enterable": true,
+      "interior_id": "interior_mbare_market"
+    },
+    {
+      "id": "rufaro_stadium",
+      "name": "Rufaro Stadium",
+      "district": "Mbare / Musika",
+      "region": "South/Mbare",
+      "category": "sports",
+      "map_task": "MAP-49",
+      "description": "Historic Mbare football ground — ceremonial home of Dynamos FC and Independence 1980.",
+      "lat": -17.857,
+      "lon": 31.0345,
+      "world_pos": [
+        -1875.73,
+        0.5,
+        3073.96
+      ],
+      "safe_spawn_pos": [
+        -1869.73,
+        0.5,
+        3079.96
+      ],
+      "map_uv": [
+        0.41784,
+        0.5019
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/mbare/rufaro_stadium_stand.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "mbare_magaba",
+      "name": "Magaba Home Industries",
+      "district": "Mbare / Musika",
+      "region": "South/Mbare",
+      "category": "industrial",
+      "map_task": "MAP-49",
+      "description": "Famed metalworking, timber, and artisan fabrication hub on the northern edge of Mbare.",
+      "lat": -17.853,
+      "lon": 31.0415,
+      "world_pos": [
+        -1133.92,
+        0.5,
+        2631.66
+      ],
+      "safe_spawn_pos": [
+        -1127.92,
+        0.5,
+        2637.66
+      ],
+      "map_uv": [
+        0.43903,
+        0.49056
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "westgate_mall",
+      "name": "Westgate Shopping Mall",
+      "district": "Westgate",
+      "region": "West",
+      "category": "shopping",
+      "map_task": "MAP-51",
+      "description": "Landmark northwestern open-air fountain-court shopping mall. Enterable public atrium.",
+      "lat": -17.7685,
+      "lon": 30.9765,
+      "world_pos": [
+        -8022.21,
+        0.5,
+        -6711.84
+      ],
+      "safe_spawn_pos": [
+        -8016.21,
+        0.5,
+        -6705.84
+      ],
+      "map_uv": [
+        0.24222,
+        0.25098
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/westgate/westgate_mall_fountain_court.glb",
+      "enterable": true,
+      "interior_id": "interior_westgate_mall"
+    },
+    {
+      "id": "westgate_traffic_circle",
+      "name": "Westgate Traffic Circle",
+      "district": "Westgate",
+      "region": "West",
+      "category": "transport",
+      "map_task": "MAP-51",
+      "description": "Major Lomagundi Road roundabout gateway connecting Harare to Chinhoyi and Mount Hampden.",
+      "lat": -17.7735,
+      "lon": 30.9795,
+      "world_pos": [
+        -7704.29,
+        0.5,
+        -6158.97
+      ],
+      "safe_spawn_pos": [
+        -7698.29,
+        0.5,
+        -6152.97
+      ],
+      "map_uv": [
+        0.25131,
+        0.26515
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/westgate/westgate_traffic_circle_monument.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "belvedere_district",
+      "name": "Belvedere Square",
+      "district": "Belvedere & Warren Park",
+      "region": "West",
+      "category": "district",
+      "map_task": "MAP-53",
+      "description": "Established inner-west suburb flanking Samora Machel Ave West.",
+      "lat": -17.826,
+      "lon": 31.0185,
+      "world_pos": [
+        -3571.31,
+        0.5,
+        -353.84
+      ],
+      "safe_spawn_pos": [
+        -3565.31,
+        0.5,
+        -347.84
+      ],
+      "map_uv": [
+        0.36939,
+        0.414
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "national_sports_stadium",
+      "name": "National Sports Stadium",
+      "district": "Belvedere & Warren Park",
+      "region": "West",
+      "category": "sports",
+      "map_task": "MAP-53",
+      "description": "60,000-seat national stadium hosting Warriors football matches and state ceremonies.",
+      "lat": -17.8225,
+      "lon": 30.9945,
+      "world_pos": [
+        -6114.68,
+        0.5,
+        -740.85
+      ],
+      "safe_spawn_pos": [
+        -6108.68,
+        0.5,
+        -734.85
+      ],
+      "map_uv": [
+        0.29672,
+        0.40408
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/belvedere_warren_park/national_sports_stadium_bowl.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "longcheng_plaza",
+      "name": "Longcheng Plaza",
+      "district": "Belvedere & Warren Park",
+      "region": "West",
+      "category": "shopping",
+      "map_task": "MAP-53",
+      "description": "Expansive Sino-Zimbabwean retail mall and iconic ceremonial entrance arch.",
+      "lat": -17.8255,
+      "lon": 31.0035,
+      "world_pos": [
+        -5160.92,
+        0.5,
+        -409.12
+      ],
+      "safe_spawn_pos": [
+        -5154.92,
+        0.5,
+        -403.12
+      ],
+      "map_uv": [
+        0.32397,
+        0.41259
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/belvedere_warren_park/longcheng_plaza_arch.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "harare_institute_of_tech",
+      "name": "Harare Institute of Technology (HIT)",
+      "district": "Belvedere & Warren Park",
+      "region": "West",
+      "category": "education",
+      "map_task": "MAP-53",
+      "description": "National engineering and technology university in Ganges Road, Belvedere.",
+      "lat": -17.8385,
+      "lon": 31.0065,
+      "world_pos": [
+        -4843.0,
+        0.5,
+        1028.34
+      ],
+      "safe_spawn_pos": [
+        -4837.0,
+        0.5,
+        1034.34
+      ],
+      "map_uv": [
+        0.33306,
+        0.44944
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "warren_park_shops",
+      "name": "Warren Park 1 Shopping Centre",
+      "district": "Belvedere & Warren Park",
+      "region": "West",
+      "category": "shopping",
+      "map_task": "MAP-53",
+      "description": "Lively high-density commercial hub west of the National Sports Stadium.",
+      "lat": -17.8355,
+      "lon": 30.9885,
+      "world_pos": [
+        -6750.52,
+        0.5,
+        696.62
+      ],
+      "safe_spawn_pos": [
+        -6744.52,
+        0.5,
+        702.62
+      ],
+      "map_uv": [
+        0.27856,
+        0.44094
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "eastlea_district",
+      "name": "Eastlea Shopping Centre",
+      "district": "Eastlea & Milton Park",
+      "region": "East",
+      "category": "district",
+      "map_task": "MAP-56",
+      "description": "Inner-east commercial strip along Samora Machel Ave East.",
+      "lat": -17.8215,
+      "lon": 31.0685,
+      "world_pos": [
+        1727.37,
+        0.5,
+        -851.42
+      ],
+      "safe_spawn_pos": [
+        1733.37,
+        0.5,
+        -845.42
+      ],
+      "map_uv": [
+        0.52078,
+        0.40125
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "harare_sports_club",
+      "name": "Harare Sports Club",
+      "district": "Eastlea & Milton Park",
+      "region": "East",
+      "category": "sports",
+      "map_task": "MAP-56",
+      "description": "Test cricket ground and historic pavilion framed by jacarandas on Josiah Tongogara Ave.",
+      "lat": -17.8195,
+      "lon": 31.049,
+      "world_pos": [
+        -339.12,
+        0.5,
+        -1072.57
+      ],
+      "safe_spawn_pos": [
+        -333.12,
+        0.5,
+        -1066.57
+      ],
+      "map_uv": [
+        0.46174,
+        0.39558
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/eastlea_milton_park/harare_sports_club_pavilion.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "parirenyatwa_hospital",
+      "name": "Parirenyatwa Group of Hospitals",
+      "district": "Eastlea & Milton Park",
+      "region": "East",
+      "category": "medical",
+      "map_task": "MAP-56",
+      "description": "Zimbabwe's largest referral and teaching hospital along Mazowe Street.",
+      "lat": -17.8125,
+      "lon": 31.0465,
+      "world_pos": [
+        -604.05,
+        0.5,
+        -1846.59
+      ],
+      "safe_spawn_pos": [
+        -598.05,
+        0.5,
+        -1840.59
+      ],
+      "map_uv": [
+        0.45417,
+        0.37573
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/eastlea_milton_park/parirenyatwa_canopy.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "royal_harare_golf",
+      "name": "Royal Harare Golf Club",
+      "district": "Eastlea & Milton Park",
+      "region": "East",
+      "category": "sports",
+      "map_task": "MAP-56",
+      "description": "Championship parkland golf course north of Josiah Tongogara Ave.",
+      "lat": -17.812,
+      "lon": 31.0575,
+      "world_pos": [
+        561.66,
+        0.5,
+        -1901.87
+      ],
+      "safe_spawn_pos": [
+        567.66,
+        0.5,
+        -1895.87
+      ],
+      "map_uv": [
+        0.48748,
+        0.37431
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "greendale_district",
+      "name": "Greendale (Kamfinsa Shopping Centre)",
+      "district": "Greendale & Msasa",
+      "region": "East",
+      "category": "district",
+      "map_task": "MAP-57",
+      "description": "Tree-lined eastern suburb anchored by Kamfinsa Arcade and Food Lovers Market.",
+      "lat": -17.817,
+      "lon": 31.1195,
+      "world_pos": [
+        7132.03,
+        0.5,
+        -1349.0
+      ],
+      "safe_spawn_pos": [
+        7138.03,
+        0.5,
+        -1343.0
+      ],
+      "map_uv": [
+        0.6752,
+        0.38849
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/greendale_msasa/kamfinsa_arcade.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "food_lovers_greendale",
+      "name": "Food Lovers Market Greendale",
+      "district": "Greendale & Msasa",
+      "region": "East",
+      "category": "shopping",
+      "map_task": "MAP-57",
+      "description": "Popular fresh-market hub on Arcturus Road.",
+      "lat": -17.8155,
+      "lon": 31.117,
+      "world_pos": [
+        6867.09,
+        0.5,
+        -1514.86
+      ],
+      "safe_spawn_pos": [
+        6873.09,
+        0.5,
+        -1508.86
+      ],
+      "map_uv": [
+        0.66763,
+        0.38423
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "msasa_industrial_park",
+      "name": "Msasa Industrial Park",
+      "district": "Greendale & Msasa",
+      "region": "East",
+      "category": "industrial",
+      "map_task": "MAP-57",
+      "description": "Eastern manufacturing, logistics, and gantry-crane industrial corridor along Mutare Road.",
+      "lat": -17.838,
+      "lon": 31.1155,
+      "world_pos": [
+        6708.13,
+        0.5,
+        973.05
+      ],
+      "safe_spawn_pos": [
+        6714.13,
+        0.5,
+        979.05
+      ],
+      "map_uv": [
+        0.66309,
+        0.44803
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/greendale_msasa/msasa_gantry_crane.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "hatfield_district",
+      "name": "Hatfield (Kilwinning Shopping Centre)",
+      "district": "Hatfield & Cranborne",
+      "region": "East",
+      "category": "district",
+      "map_task": "MAP-58",
+      "description": "Southeastern residential suburb on the route to RGM International Airport.",
+      "lat": -17.8755,
+      "lon": 31.0905,
+      "world_pos": [
+        4058.79,
+        0.5,
+        5119.58
+      ],
+      "safe_spawn_pos": [
+        4064.79,
+        0.5,
+        5125.58
+      ],
+      "map_uv": [
+        0.58739,
+        0.55435
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/hatfield_cranborne/kilwinning_market_canopy.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "cranborne_clock",
+      "name": "Cranborne Clock Monument",
+      "district": "Hatfield & Cranborne",
+      "region": "East",
+      "category": "landmark",
+      "map_task": "MAP-58",
+      "description": "Historic Cranborne civic clock tower along Chiremba Road.",
+      "lat": -17.854,
+      "lon": 31.0745,
+      "world_pos": [
+        2363.21,
+        0.5,
+        2742.24
+      ],
+      "safe_spawn_pos": [
+        2369.21,
+        0.5,
+        2748.24
+      ],
+      "map_uv": [
+        0.53895,
+        0.49339
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/hatfield_cranborne/cranborne_clock_monument.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "braeside_shops",
+      "name": "Braeside Shopping Centre",
+      "district": "Hatfield & Cranborne",
+      "region": "East",
+      "category": "shopping",
+      "map_task": "MAP-58",
+      "description": "Busy neighbourhood shopping parade near Arcadia and Cranborne.",
+      "lat": -17.847,
+      "lon": 31.069,
+      "world_pos": [
+        1780.36,
+        0.5,
+        1968.22
+      ],
+      "safe_spawn_pos": [
+        1786.36,
+        0.5,
+        1974.22
+      ],
+      "map_uv": [
+        0.5223,
+        0.47354
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "rgm_airport",
+      "name": "RGM International Airport",
+      "district": "Waterfalls & Airport Road",
+      "region": "South/Mbare",
+      "category": "transport",
+      "map_task": "MAP-65",
+      "description": "Robert Gabriel Mugabe International Airport — Zimbabwe's flagship international aviation gateway and iconic control tower.",
+      "lat": -17.9318,
+      "lon": 31.0928,
+      "world_pos": [
+        4302.53,
+        0.5,
+        11344.89
+      ],
+      "safe_spawn_pos": [
+        4308.53,
+        0.5,
+        11350.89
+      ],
+      "map_uv": [
+        0.59436,
+        0.71397
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/waterfalls_airport_road/rgm_airport_control_tower.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "airport_welcome_arch",
+      "name": "Airport Road Welcome Arch",
+      "district": "Waterfalls & Airport Road",
+      "region": "South/Mbare",
+      "category": "landmark",
+      "map_task": "MAP-65",
+      "description": "Ceremonial Joshua Mqabuko Nkomo Expressway gateway arch welcoming arrivals to Harare.",
+      "lat": -17.8965,
+      "lon": 31.0845,
+      "world_pos": [
+        3422.95,
+        0.5,
+        7441.63
+      ],
+      "safe_spawn_pos": [
+        3428.95,
+        0.5,
+        7447.63
+      ],
+      "map_uv": [
+        0.56923,
+        0.61389
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/waterfalls_airport_road/airport_road_welcome_arch.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "waterfalls_parktown",
+      "name": "Waterfalls (Parktown Shopping Centre)",
+      "district": "Waterfalls & Airport Road",
+      "region": "South/Mbare",
+      "category": "district",
+      "map_task": "MAP-65",
+      "description": "Southern suburb commercial centre along Simon Mazorodze Road.",
+      "lat": -17.8945,
+      "lon": 31.0315,
+      "world_pos": [
+        -2193.66,
+        0.5,
+        7220.48
+      ],
+      "safe_spawn_pos": [
+        -2187.66,
+        0.5,
+        7226.48
+      ],
+      "map_uv": [
+        0.40875,
+        0.60822
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "zindoga_shops",
+      "name": "Zindoga Shopping Centre",
+      "district": "Waterfalls & Airport Road",
+      "region": "South/Mbare",
+      "category": "shopping",
+      "map_task": "MAP-65",
+      "description": "Bustling southern-corridor shopping strip and braai hangout.",
+      "lat": -17.8835,
+      "lon": 31.0375,
+      "world_pos": [
+        -1557.81,
+        0.5,
+        6004.17
+      ],
+      "safe_spawn_pos": [
+        -1551.81,
+        0.5,
+        6010.17
+      ],
+      "map_uv": [
+        0.42692,
+        0.57703
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "mabelreign_stortford",
+      "name": "Mabelreign (Stortford Parade)",
+      "district": "Mabelreign & Marlborough",
+      "region": "West",
+      "category": "district",
+      "map_task": "MAP-61",
+      "description": "Classic northwestern garden suburb centred on Stortford Parade arcade.",
+      "lat": -17.7885,
+      "lon": 31.0025,
+      "world_pos": [
+        -5266.89,
+        0.5,
+        -4500.36
+      ],
+      "safe_spawn_pos": [
+        -5260.89,
+        0.5,
+        -4494.36
+      ],
+      "map_uv": [
+        0.32095,
+        0.30768
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/mabelreign_marlborough/stortford_parade_arcade.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "marlborough_water_tower",
+      "name": "Marlborough Water Tower",
+      "district": "Mabelreign & Marlborough",
+      "region": "West",
+      "category": "landmark",
+      "map_task": "MAP-61",
+      "description": "Distinctive elevated concrete landmark overlooking Marlborough and Emerald Hill.",
+      "lat": -17.7645,
+      "lon": 31.0135,
+      "world_pos": [
+        -4101.18,
+        0.5,
+        -7154.14
+      ],
+      "safe_spawn_pos": [
+        -4095.18,
+        0.5,
+        -7148.14
+      ],
+      "map_uv": [
+        0.35425,
+        0.23964
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/mabelreign_marlborough/marlborough_water_tower.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "chisipite_village",
+      "name": "Chisipite Shopping Centre",
+      "district": "Chisipite & Glen Lorne",
+      "region": "North",
+      "category": "district",
+      "map_task": "MAP-55",
+      "description": "Leafy northeastern retail courtyard along Enterprise Road.",
+      "lat": -17.7855,
+      "lon": 31.1245,
+      "world_pos": [
+        7661.9,
+        0.5,
+        -4832.08
+      ],
+      "safe_spawn_pos": [
+        7667.9,
+        0.5,
+        -4826.08
+      ],
+      "map_uv": [
+        0.69034,
+        0.29918
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/chisipite_glen_lorne/chisipite_courtyard_pavilion.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "glen_lorne_gatehouse",
+      "name": "Glen Lorne Estate Gatehouse",
+      "district": "Chisipite & Glen Lorne",
+      "region": "North",
+      "category": "landmark",
+      "map_task": "MAP-55",
+      "description": "Hillside granite-kopje residential enclave overlooking northeastern Harare.",
+      "lat": -17.7675,
+      "lon": 31.1435,
+      "world_pos": [
+        9675.4,
+        0.5,
+        -6822.42
+      ],
+      "safe_spawn_pos": [
+        9681.4,
+        0.5,
+        -6816.42
+      ],
+      "map_uv": [
+        0.74787,
+        0.24814
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/chisipite_glen_lorne/glen_lorne_estate_gatehouse.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "highfield_machipisa",
+      "name": "Highfield (Machipisa Shopping Centre)",
+      "district": "Highfield & Glen Norah",
+      "region": "South/Mbare",
+      "category": "district",
+      "map_task": "MAP-59",
+      "description": "Historic nationalist hub and bustling Machipisa market hall in Highfield.",
+      "lat": -17.8875,
+      "lon": 30.9955,
+      "world_pos": [
+        -6008.71,
+        0.5,
+        6446.46
+      ],
+      "safe_spawn_pos": [
+        -6002.71,
+        0.5,
+        6452.46
+      ],
+      "map_uv": [
+        0.29975,
+        0.58837
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/highfield_glen_norah/machipisa_market_hall.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "gwanzura_stadium",
+      "name": "Gwanzura Stadium",
+      "district": "Highfield & Glen Norah",
+      "region": "South/Mbare",
+      "category": "sports",
+      "map_task": "MAP-59",
+      "description": "Beloved Highfield football venue and community grandstand.",
+      "lat": -17.8935,
+      "lon": 31.0035,
+      "world_pos": [
+        -5160.92,
+        0.5,
+        7109.91
+      ],
+      "safe_spawn_pos": [
+        -5154.92,
+        0.5,
+        7115.91
+      ],
+      "map_uv": [
+        0.32397,
+        0.60538
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/highfield_glen_norah/gwanzura_stadium_grandstand.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "southerton_silos",
+      "name": "Southerton Grain Silos",
+      "district": "Southerton & Workington",
+      "region": "South/Mbare",
+      "category": "industrial",
+      "map_task": "MAP-63",
+      "description": "Towering concrete GMB grain silos beside the NRZ rail yards.",
+      "lat": -17.8615,
+      "lon": 31.0185,
+      "world_pos": [
+        -3571.31,
+        0.5,
+        3571.54
+      ],
+      "safe_spawn_pos": [
+        -3565.31,
+        0.5,
+        3577.54
+      ],
+      "map_uv": [
+        0.36939,
+        0.51465
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/southerton_workington/southerton_grain_silos.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "workington_foundry",
+      "name": "Workington Industrial Foundry",
+      "district": "Southerton & Workington",
+      "region": "South/Mbare",
+      "category": "industrial",
+      "map_task": "MAP-63",
+      "description": "Heavy engineering and warehouse belt west of Mbare.",
+      "lat": -17.8505,
+      "lon": 31.0265,
+      "world_pos": [
+        -2723.52,
+        0.5,
+        2355.23
+      ],
+      "safe_spawn_pos": [
+        -2717.52,
+        0.5,
+        2361.23
+      ],
+      "map_uv": [
+        0.39361,
+        0.48347
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/southerton_workington/workington_foundry_hall.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "kuwadzana_terminus",
+      "name": "Kuwadzana Terminus",
+      "district": "Kuwadzana & Dzivarasekwa",
+      "region": "West",
+      "category": "district",
+      "map_task": "MAP-60",
+      "description": "Major western-suburb commuter canopy along Bulawayo Road.",
+      "lat": -17.8325,
+      "lon": 30.9385,
+      "world_pos": [
+        -12049.21,
+        0.5,
+        364.89
+      ],
+      "safe_spawn_pos": [
+        -12043.21,
+        0.5,
+        370.89
+      ],
+      "map_uv": [
+        0.12717,
+        0.43243
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/kuwadzana_dzivarasekwa/kuwadzana_terminus_canopy.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "dzivarasekwa_plaza",
+      "name": "Dzivarasekwa Clock Plaza",
+      "district": "Kuwadzana & Dzivarasekwa",
+      "region": "West",
+      "category": "landmark",
+      "map_task": "MAP-60",
+      "description": "Civic square and market hub in Dzivarasekwa.",
+      "lat": -17.8075,
+      "lon": 30.9525,
+      "world_pos": [
+        -10565.58,
+        0.5,
+        -2399.46
+      ],
+      "safe_spawn_pos": [
+        -10559.58,
+        0.5,
+        -2393.46
+      ],
+      "map_uv": [
+        0.16955,
+        0.36155
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/kuwadzana_dzivarasekwa/dzivarasekwa_clock_plaza.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "glen_view_complex",
+      "name": "Glen View Area 8 Furniture Complex",
+      "district": "Budiriro & Glen View",
+      "region": "South/Mbare",
+      "category": "district",
+      "map_task": "MAP-54",
+      "description": "Renowned southwestern carpentry and home-industry market hall.",
+      "lat": -17.9035,
+      "lon": 30.9595,
+      "world_pos": [
+        -9823.76,
+        0.5,
+        8215.65
+      ],
+      "safe_spawn_pos": [
+        -9817.76,
+        0.5,
+        8221.65
+      ],
+      "map_uv": [
+        0.19075,
+        0.63373
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/budiriro_glen_view/glen_view_complex_hall.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "budiriro_civic_hall",
+      "name": "Budiriro Civic Hall",
+      "district": "Budiriro & Glen View",
+      "region": "South/Mbare",
+      "category": "civic",
+      "map_task": "MAP-54",
+      "description": "Community assembly hall and commercial centre serving Budiriro.",
+      "lat": -17.9075,
+      "lon": 30.9335,
+      "world_pos": [
+        -12579.08,
+        0.5,
+        8657.94
+      ],
+      "safe_spawn_pos": [
+        -12573.08,
+        0.5,
+        8663.94
+      ],
+      "map_uv": [
+        0.11203,
+        0.64508
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/budiriro_glen_view/budiriro_civic_hall.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "pomona_farmers_market",
+      "name": "Pomona Farmers Market",
+      "district": "Vainona & Pomona",
+      "region": "North",
+      "category": "shopping",
+      "map_task": "MAP-64",
+      "description": "Open-air weekend produce, artisanal food, and lifestyle market pavilion.",
+      "lat": -17.7435,
+      "lon": 31.0645,
+      "world_pos": [
+        1303.48,
+        0.5,
+        -9476.19
+      ],
+      "safe_spawn_pos": [
+        1309.48,
+        0.5,
+        -9470.19
+      ],
+      "map_uv": [
+        0.50867,
+        0.1801
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/vainona_pomona/pomona_farmers_market.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "vainona_rotunda",
+      "name": "Vainona Civic Rotunda",
+      "district": "Vainona & Pomona",
+      "region": "North",
+      "category": "district",
+      "map_task": "MAP-64",
+      "description": "Northern residential hub along Alpes Road connecting Borrowdale and Pomona.",
+      "lat": -17.7525,
+      "lon": 31.0725,
+      "world_pos": [
+        2151.27,
+        0.5,
+        -8481.03
+      ],
+      "safe_spawn_pos": [
+        2157.27,
+        0.5,
+        -8475.03
+      ],
+      "map_uv": [
+        0.53289,
+        0.20561
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/vainona_pomona/vainona_civic_rotunda.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "chiremba_balancing_rocks",
+      "name": "Chiremba Balancing Rocks (Epworth)",
+      "district": "Mabvuku, Tafara & Epworth",
+      "region": "East",
+      "category": "culture",
+      "map_task": "MAP-62",
+      "description": "World-famous granite balancing rock formations depicted on Zimbabwean banknotes.",
+      "lat": -17.8895,
+      "lon": 31.1485,
+      "world_pos": [
+        10205.27,
+        0.5,
+        6667.61
+      ],
+      "safe_spawn_pos": [
+        10211.27,
+        0.5,
+        6673.61
+      ],
+      "map_uv": [
+        0.76301,
+        0.59404
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/mabvuku_tafara_epworth/chiremba_balancing_rocks.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "mabvuku_community_hall",
+      "name": "Mabvuku Community Hall",
+      "district": "Mabvuku, Tafara & Epworth",
+      "region": "East",
+      "category": "district",
+      "map_task": "MAP-62",
+      "description": "Historic eastern-suburb civic and cultural centre along Mutare Road.",
+      "lat": -17.8455,
+      "lon": 31.1865,
+      "world_pos": [
+        14232.27,
+        0.5,
+        1802.36
+      ],
+      "safe_spawn_pos": [
+        14238.27,
+        0.5,
+        1808.36
+      ],
+      "map_uv": [
+        0.87806,
+        0.46929
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/mabvuku_tafara_epworth/mabvuku_community_hall.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "chitungwiza_corridor_hub",
+      "name": "Chitungwiza Town Centre",
+      "district": "Chitungwiza Corridor",
+      "region": "Outer/Corridors",
+      "category": "district",
+      "map_task": "MAP-66",
+      "description": "Major southern satellite city commercial core connected to Harare via Seke Road.",
+      "lat": -18.0055,
+      "lon": 31.0765,
+      "world_pos": [
+        2575.16,
+        0.5,
+        19494.2
+      ],
+      "safe_spawn_pos": [
+        2581.16,
+        0.5,
+        19500.2
+      ],
+      "map_uv": [
+        0.545,
+        0.92293
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/chitungwiza_corridor/chitungwiza_town_centre_plaza.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "chitungwiza_makoni",
+      "name": "Makoni Shopping Centre",
+      "district": "Chitungwiza Corridor",
+      "region": "Outer/Corridors",
+      "category": "shopping",
+      "map_task": "MAP-66",
+      "description": "High-energy Chitungwiza retail, kombi rank, and open-air market hub.",
+      "lat": -17.9975,
+      "lon": 31.0895,
+      "world_pos": [
+        3952.82,
+        0.5,
+        18609.6
+      ],
+      "safe_spawn_pos": [
+        3958.82,
+        0.5,
+        18615.6
+      ],
+      "map_uv": [
+        0.58437,
+        0.90025
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "seke_road_manyame_bridge",
+      "name": "Manyame River Bridge (Seke Road)",
+      "district": "Chitungwiza Corridor",
+      "region": "Outer/Corridors",
+      "category": "transport",
+      "map_task": "MAP-66",
+      "description": "Strategic Seke Road crossing linking Hatfield/Airport to Chitungwiza.",
+      "lat": -17.9695,
+      "lon": 31.0715,
+      "world_pos": [
+        2045.29,
+        0.5,
+        15513.53
+      ],
+      "safe_spawn_pos": [
+        2051.29,
+        0.5,
+        15519.53
+      ],
+      "map_uv": [
+        0.52987,
+        0.82086
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "chitungwiza_aquatic_complex",
+      "name": "Chitungwiza Aquatic Complex",
+      "district": "Chitungwiza Corridor",
+      "region": "Outer/Corridors",
+      "category": "sports",
+      "map_task": "MAP-66",
+      "description": "Olympic-size swimming venue and live music amphitheatre.",
+      "lat": -18.0085,
+      "lon": 31.072,
+      "world_pos": [
+        2098.28,
+        0.5,
+        19825.92
+      ],
+      "safe_spawn_pos": [
+        2104.28,
+        0.5,
+        19831.92
+      ],
+      "map_uv": [
+        0.53138,
+        0.93143
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "borrowdale_brooke_hub",
+      "name": "Borrowdale Brooke Estate Gate",
+      "district": "Borrowdale Brooke",
+      "region": "North",
+      "category": "district",
+      "map_task": "MAP-67",
+      "description": "Prestigious gated golf estate nestled in the northern hills of Borrowdale.",
+      "lat": -17.7215,
+      "lon": 31.1185,
+      "world_pos": [
+        7026.06,
+        0.5,
+        -11908.82
+      ],
+      "safe_spawn_pos": [
+        7032.06,
+        0.5,
+        -11902.82
+      ],
+      "map_uv": [
+        0.67217,
+        0.11772
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/borrowdale_brooke/borrowdale_brooke_clubhouse.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "borrowdale_brooke_golf",
+      "name": "Borrowdale Brooke Golf Club",
+      "district": "Borrowdale Brooke",
+      "region": "North",
+      "category": "sports",
+      "map_task": "MAP-67",
+      "description": "Championship Nick Price-designed parkland course and stone clubhouse.",
+      "lat": -17.718,
+      "lon": 31.1235,
+      "world_pos": [
+        7555.92,
+        0.5,
+        -12295.83
+      ],
+      "safe_spawn_pos": [
+        7561.92,
+        0.5,
+        -12289.83
+      ],
+      "map_uv": [
+        0.68731,
+        0.1078
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "brooke_village_shops",
+      "name": "Brooke Village Shops",
+      "district": "Borrowdale Brooke",
+      "region": "North",
+      "category": "shopping",
+      "map_task": "MAP-67",
+      "description": "Boutique neighbourhood plaza just outside the Borrowdale Brooke gate.",
+      "lat": -17.7245,
+      "lon": 31.114,
+      "world_pos": [
+        6549.17,
+        0.5,
+        -11577.1
+      ],
+      "safe_spawn_pos": [
+        6555.17,
+        0.5,
+        -11571.1
+      ],
+      "map_uv": [
+        0.65855,
+        0.12623
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "greystone_park_hub",
+      "name": "Greystone Park",
+      "district": "Greystone Park",
+      "region": "North",
+      "category": "district",
+      "map_task": "MAP-68",
+      "description": "Scenic low-density northern suburb perched among granite ridges and indigenous woodland.",
+      "lat": -17.7465,
+      "lon": 31.1245,
+      "world_pos": [
+        7661.9,
+        0.5,
+        -9144.47
+      ],
+      "safe_spawn_pos": [
+        7667.9,
+        0.5,
+        -9138.47
+      ],
+      "map_uv": [
+        0.69034,
+        0.1886
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "greystone_park_shops",
+      "name": "Greystone Park Shopping Centre",
+      "district": "Greystone Park",
+      "region": "North",
+      "category": "shopping",
+      "map_task": "MAP-68",
+      "description": "Neighbourhood grocery, café, and hardware hub on Gaydon Road.",
+      "lat": -17.7495,
+      "lon": 31.121,
+      "world_pos": [
+        7290.99,
+        0.5,
+        -8812.75
+      ],
+      "safe_spawn_pos": [
+        7296.99,
+        0.5,
+        -8806.75
+      ],
+      "map_uv": [
+        0.67974,
+        0.19711
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "quinington_ridge_overlook",
+      "name": "Quinington & Greystone Overlook",
+      "district": "Greystone Park",
+      "region": "North",
+      "category": "landmark",
+      "map_task": "MAP-68",
+      "description": "Elevated panoramic ridge overlooking Borrowdale and northern Harare.",
+      "lat": -17.7415,
+      "lon": 31.131,
+      "world_pos": [
+        8350.73,
+        0.5,
+        -9697.34
+      ],
+      "safe_spawn_pos": [
+        8356.73,
+        0.5,
+        -9691.34
+      ],
+      "map_uv": [
+        0.71002,
+        0.17443
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "sunningdale_hub",
+      "name": "Sunningdale",
+      "district": "Sunningdale",
+      "region": "South/Mbare",
+      "category": "district",
+      "map_task": "MAP-69",
+      "description": "Tight-knit residential suburb flanking Seke Road between Arcadia and Waterfalls.",
+      "lat": -17.8675,
+      "lon": 31.0575,
+      "world_pos": [
+        561.66,
+        0.5,
+        4234.98
+      ],
+      "safe_spawn_pos": [
+        567.66,
+        0.5,
+        4240.98
+      ],
+      "map_uv": [
+        0.48748,
+        0.53167
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "sunningdale_shops",
+      "name": "Sunningdale 2 Shopping Centre",
+      "district": "Sunningdale",
+      "region": "South/Mbare",
+      "category": "shopping",
+      "map_task": "MAP-69",
+      "description": "Busy local retail strip, butcheries, and commuter stop off Seke Road.",
+      "lat": -17.8705,
+      "lon": 31.059,
+      "world_pos": [
+        720.62,
+        0.5,
+        4566.71
+      ],
+      "safe_spawn_pos": [
+        726.62,
+        0.5,
+        4572.71
+      ],
+      "map_uv": [
+        0.49202,
+        0.54017
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "sunningdale_community_ground",
+      "name": "Sunningdale Community Park",
+      "district": "Sunningdale",
+      "region": "South/Mbare",
+      "category": "sports",
+      "map_task": "MAP-69",
+      "description": "Neighbourhood football pitch and youth gathering space.",
+      "lat": -17.865,
+      "lon": 31.055,
+      "world_pos": [
+        296.73,
+        0.5,
+        3958.55
+      ],
+      "safe_spawn_pos": [
+        302.73,
+        0.5,
+        3964.55
+      ],
+      "map_uv": [
+        0.47991,
+        0.52458
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "arcadia_hub",
+      "name": "Arcadia",
+      "district": "Arcadia",
+      "region": "East",
+      "category": "district",
+      "map_task": "MAP-70",
+      "description": "Historic inner-southeast suburb bordering Seke Road, Braeside, and Graniteside.",
+      "lat": -17.8495,
+      "lon": 31.0595,
+      "world_pos": [
+        773.61,
+        0.5,
+        2244.65
+      ],
+      "safe_spawn_pos": [
+        779.61,
+        0.5,
+        2250.65
+      ],
+      "map_uv": [
+        0.49353,
+        0.48063
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "arcadia_community_hall",
+      "name": "Arcadia Community Centre",
+      "district": "Arcadia",
+      "region": "East",
+      "category": "civic",
+      "map_task": "MAP-70",
+      "description": "Long-standing cultural hall and community sports complex in Arcadia.",
+      "lat": -17.848,
+      "lon": 31.0615,
+      "world_pos": [
+        985.56,
+        0.5,
+        2078.79
+      ],
+      "safe_spawn_pos": [
+        991.56,
+        0.5,
+        2084.79
+      ],
+      "map_uv": [
+        0.49959,
+        0.47638
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "graniteside_gateway",
+      "name": "Graniteside Industrial Strip",
+      "district": "Arcadia",
+      "region": "East",
+      "category": "industrial",
+      "map_task": "MAP-70",
+      "description": "Light manufacturing, auto workshops, and wholesale warehouses along Seke Road.",
+      "lat": -17.8515,
+      "lon": 31.0525,
+      "world_pos": [
+        31.79,
+        0.5,
+        2465.8
+      ],
+      "safe_spawn_pos": [
+        37.79,
+        0.5,
+        2471.8
+      ],
+      "map_uv": [
+        0.47234,
+        0.4863
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "rugare_hub",
+      "name": "Rugare",
+      "district": "Rugare",
+      "region": "West",
+      "category": "district",
+      "map_task": "MAP-71",
+      "description": "Historic railway-workers' suburb hugging the NRZ western main line and Lochinvar yards.",
+      "lat": -17.8495,
+      "lon": 31.0015,
+      "world_pos": [
+        -5372.87,
+        0.5,
+        2244.65
+      ],
+      "safe_spawn_pos": [
+        -5366.87,
+        0.5,
+        2250.65
+      ],
+      "map_uv": [
+        0.31792,
+        0.48063
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "rugare_nrz_depot",
+      "name": "Rugare / Lochinvar NRZ Rail Yard",
+      "district": "Rugare",
+      "region": "West",
+      "category": "transport",
+      "map_task": "MAP-71",
+      "description": "Major National Railways of Zimbabwe marshalling yard and locomotive depot.",
+      "lat": -17.8535,
+      "lon": 31.0065,
+      "world_pos": [
+        -4843.0,
+        0.5,
+        2686.95
+      ],
+      "safe_spawn_pos": [
+        -4837.0,
+        0.5,
+        2692.95
+      ],
+      "map_uv": [
+        0.33306,
+        0.49197
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "rugare_shops",
+      "name": "Rugare Shopping Centre",
+      "district": "Rugare",
+      "region": "West",
+      "category": "shopping",
+      "map_task": "MAP-71",
+      "description": "Neighbourhood market and commuter stop south of Belvedere.",
+      "lat": -17.8475,
+      "lon": 30.9985,
+      "world_pos": [
+        -5690.79,
+        0.5,
+        2023.5
+      ],
+      "safe_spawn_pos": [
+        -5684.79,
+        0.5,
+        2029.5
+      ],
+      "map_uv": [
+        0.30883,
+        0.47496
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "kambuzuma_hub",
+      "name": "Kambuzuma",
+      "district": "Kambuzuma",
+      "region": "West",
+      "category": "district",
+      "map_task": "MAP-72",
+      "description": "Vibrant western high-density suburb spanning Sections 1 through 6.",
+      "lat": -17.8545,
+      "lon": 30.9855,
+      "world_pos": [
+        -7068.44,
+        0.5,
+        2797.52
+      ],
+      "safe_spawn_pos": [
+        -7062.44,
+        0.5,
+        2803.52
+      ],
+      "map_uv": [
+        0.26947,
+        0.49481
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "kambuzuma_section2_shops",
+      "name": "Kambuzuma Section 2 Shops",
+      "district": "Kambuzuma",
+      "region": "West",
+      "category": "shopping",
+      "map_task": "MAP-72",
+      "description": "Bustling central market, hair salons, and taxi rank in Kambuzuma.",
+      "lat": -17.8515,
+      "lon": 30.983,
+      "world_pos": [
+        -7333.38,
+        0.5,
+        2465.8
+      ],
+      "safe_spawn_pos": [
+        -7327.38,
+        0.5,
+        2471.8
+      ],
+      "map_uv": [
+        0.2619,
+        0.4863
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "kambuzuma_council_hall",
+      "name": "Kambuzuma District Hall",
+      "district": "Kambuzuma",
+      "region": "West",
+      "category": "civic",
+      "map_task": "MAP-72",
+      "description": "Municipal district office and community meeting venue.",
+      "lat": -17.8575,
+      "lon": 30.988,
+      "world_pos": [
+        -6803.51,
+        0.5,
+        3129.24
+      ],
+      "safe_spawn_pos": [
+        -6797.51,
+        0.5,
+        3135.24
+      ],
+      "map_uv": [
+        0.27704,
+        0.50331
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "mufakose_hub",
+      "name": "Mufakose",
+      "district": "Mufakose",
+      "region": "West",
+      "category": "district",
+      "map_task": "MAP-73",
+      "description": "Storied southwestern suburb famed for its music heritage and tight-knit streets.",
+      "lat": -17.8665,
+      "lon": 30.9465,
+      "world_pos": [
+        -11201.42,
+        0.5,
+        4124.41
+      ],
+      "safe_spawn_pos": [
+        -11195.42,
+        0.5,
+        4130.41
+      ],
+      "map_uv": [
+        0.15139,
+        0.52883
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "mufakose_magandanga",
+      "name": "Magandanga Shopping Centre",
+      "district": "Mufakose",
+      "region": "West",
+      "category": "shopping",
+      "map_task": "MAP-73",
+      "description": "Main commercial heart of Mufakose with markets, takeaways, and kombi rank.",
+      "lat": -17.8645,
+      "lon": 30.9495,
+      "world_pos": [
+        -10883.5,
+        0.5,
+        3903.26
+      ],
+      "safe_spawn_pos": [
+        -10877.5,
+        0.5,
+        3909.26
+      ],
+      "map_uv": [
+        0.16047,
+        0.52316
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "mufakose_rutendo_hall",
+      "name": "Rutendo Hall (Mufakose)",
+      "district": "Mufakose",
+      "region": "West",
+      "category": "culture",
+      "map_task": "MAP-73",
+      "description": "Iconic live-music and community hall where Sungura legends performed.",
+      "lat": -17.869,
+      "lon": 30.9435,
+      "world_pos": [
+        -11519.34,
+        0.5,
+        4400.85
+      ],
+      "safe_spawn_pos": [
+        -11513.34,
+        0.5,
+        4406.85
+      ],
+      "map_uv": [
+        0.1423,
+        0.53592
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "bluff_hill_hub",
+      "name": "Bluff Hill",
+      "district": "Bluff Hill",
+      "region": "West",
+      "category": "district",
+      "map_task": "MAP-74",
+      "description": "Growing northwestern residential and light-industrial suburb adjacent to Westgate.",
+      "lat": -17.7795,
+      "lon": 30.9875,
+      "world_pos": [
+        -6856.5,
+        0.5,
+        -5495.53
+      ],
+      "safe_spawn_pos": [
+        -6850.5,
+        0.5,
+        -5489.53
+      ],
+      "map_uv": [
+        0.27553,
+        0.28217
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "bluff_hill_industrial",
+      "name": "Bluff Hill Industrial Park",
+      "district": "Bluff Hill",
+      "region": "West",
+      "category": "industrial",
+      "map_task": "MAP-74",
+      "description": "Modern logistics, solar, and commercial warehouse park off Lomagundi Road.",
+      "lat": -17.7835,
+      "lon": 30.9845,
+      "world_pos": [
+        -7174.42,
+        0.5,
+        -5053.23
+      ],
+      "safe_spawn_pos": [
+        -7168.42,
+        0.5,
+        -5047.23
+      ],
+      "map_uv": [
+        0.26645,
+        0.29351
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "bluff_hill_plaza",
+      "name": "Bluff Hill Retail Plaza",
+      "district": "Bluff Hill",
+      "region": "West",
+      "category": "shopping",
+      "map_task": "MAP-74",
+      "description": "Neighbourhood shopping strip serving Bluff Hill and Goodhope.",
+      "lat": -17.7765,
+      "lon": 30.991,
+      "world_pos": [
+        -6485.59,
+        0.5,
+        -5827.25
+      ],
+      "safe_spawn_pos": [
+        -6479.59,
+        0.5,
+        -5821.25
+      ],
+      "map_uv": [
+        0.28613,
+        0.27366
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "gunhill_hub",
+      "name": "Gunhill",
+      "district": "Gunhill",
+      "region": "North",
+      "category": "district",
+      "map_task": "MAP-75",
+      "description": "Elevated, tranquil diplomatic and residential ridge north of Newlands and Borrowdale Rd.",
+      "lat": -17.7855,
+      "lon": 31.0695,
+      "world_pos": [
+        1833.34,
+        0.5,
+        -4832.08
+      ],
+      "safe_spawn_pos": [
+        1839.34,
+        0.5,
+        -4826.08
+      ],
+      "map_uv": [
+        0.52381,
+        0.29918
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "gunhill_diplomatic_ridge",
+      "name": "Gunhill Diplomatic Ridge",
+      "district": "Gunhill",
+      "region": "North",
+      "category": "civic",
+      "map_task": "MAP-75",
+      "description": "Tree-shaded embassies and hillside residences along Churchill and Borrowdale Road.",
+      "lat": -17.783,
+      "lon": 31.0725,
+      "world_pos": [
+        2151.27,
+        0.5,
+        -5108.52
+      ],
+      "safe_spawn_pos": [
+        2157.27,
+        0.5,
+        -5102.52
+      ],
+      "map_uv": [
+        0.53289,
+        0.29209
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "newlands_gunhill_edge",
+      "name": "Newlands Shopping Centre",
+      "district": "Gunhill",
+      "region": "North",
+      "category": "shopping",
+      "map_task": "MAP-75",
+      "description": "Popular commercial plaza on Enterprise Road at the southern foot of Gunhill.",
+      "lat": -17.8045,
+      "lon": 31.0745,
+      "world_pos": [
+        2363.21,
+        0.5,
+        -2731.18
+      ],
+      "safe_spawn_pos": [
+        2369.21,
+        0.5,
+        -2725.18
+      ],
+      "map_uv": [
+        0.53895,
+        0.35305
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "mount_hampden_hub",
+      "name": "Mount Hampden (New City)",
+      "district": "Mount Hampden",
+      "region": "Outer/Corridors",
+      "category": "district",
+      "map_task": "MAP-76",
+      "description": "Zimbabwe's emerging New City administrative capital northwest of Westgate.",
+      "lat": -17.7405,
+      "lon": 30.94,
+      "world_pos": [
+        -11890.25,
+        0.5,
+        -9807.91
+      ],
+      "safe_spawn_pos": [
+        -11884.25,
+        0.5,
+        -9801.91
+      ],
+      "map_uv": [
+        0.13171,
+        0.17159
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "new_parliament_zimbabwe",
+      "name": "New Parliament of Zimbabwe",
+      "district": "Mount Hampden",
+      "region": "Outer/Corridors",
+      "category": "civic",
+      "map_task": "MAP-76",
+      "description": "Monumental six-storey Great Zimbabwe-inspired national Parliament complex crowning Mount Hampden.",
+      "lat": -17.7375,
+      "lon": 30.9355,
+      "world_pos": [
+        -12367.13,
+        0.5,
+        -10139.64
+      ],
+      "safe_spawn_pos": [
+        -12361.13,
+        0.5,
+        -10133.64
+      ],
+      "map_uv": [
+        0.11808,
+        0.16309
+      ],
+      "is_hero_pbr": true,
+      "asset_glb": "res://assets/blender/mount_hampden/new_parliament_zimbabwe.glb",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "charles_prince_airport",
+      "name": "Charles Prince Airport",
+      "district": "Mount Hampden",
+      "region": "Outer/Corridors",
+      "category": "transport",
+      "map_task": "MAP-76",
+      "description": "Harare's primary general-aviation, charter, and flight-school airfield.",
+      "lat": -17.7515,
+      "lon": 30.9245,
+      "world_pos": [
+        -13532.84,
+        0.5,
+        -8591.6
+      ],
+      "safe_spawn_pos": [
+        -13526.84,
+        0.5,
+        -8585.6
+      ],
+      "map_uv": [
+        0.08478,
+        0.20278
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "mount_hampden_junction",
+      "name": "Mount Hampden Brickworks & Junction",
+      "district": "Mount Hampden",
+      "region": "Outer/Corridors",
+      "category": "industrial",
+      "map_task": "MAP-76",
+      "description": "Historic clay-brick kilns and Lomagundi Highway gateway to the New City.",
+      "lat": -17.7485,
+      "lon": 30.9495,
+      "world_pos": [
+        -10883.5,
+        0.5,
+        -8923.32
+      ],
+      "safe_spawn_pos": [
+        -10877.5,
+        0.5,
+        -8917.32
+      ],
+      "map_uv": [
+        0.16047,
+        0.19427
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "national_heroes_acre",
+      "name": "National Heroes Acre",
+      "district": "Belvedere & Warren Park",
+      "region": "West",
+      "category": "culture",
+      "map_task": "MAP-53",
+      "description": "Hilltop national monument and Eternal Flame overlooking western Harare.",
+      "lat": -17.8325,
+      "lon": 30.985,
+      "world_pos": [
+        -7121.43,
+        0.5,
+        364.89
+      ],
+      "safe_spawn_pos": [
+        -7115.43,
+        0.5,
+        370.89
+      ],
+      "map_uv": [
+        0.26796,
+        0.43243
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "national_botanic_gardens",
+      "name": "National Botanic Gardens",
+      "district": "Avondale & Mount Pleasant",
+      "region": "North",
+      "category": "culture",
+      "map_task": "MAP-52",
+      "description": "58-hectare sanctuary showcasing indigenous Zimbabwean woodland and flora.",
+      "lat": -17.8015,
+      "lon": 31.0505,
+      "world_pos": [
+        -180.16,
+        0.5,
+        -3062.9
+      ],
+      "safe_spawn_pos": [
+        -174.16,
+        0.5,
+        -3056.9
+      ],
+      "map_uv": [
+        0.46628,
+        0.34454
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "avondale_flea_market",
+      "name": "Avondale Craft & Flea Market",
+      "district": "Avondale & Mount Pleasant",
+      "region": "North",
+      "category": "shopping",
+      "map_task": "MAP-52",
+      "description": "Open-air stone sculpture, batik, and street-fashion stalls.",
+      "lat": -17.7982,
+      "lon": 31.0388,
+      "world_pos": [
+        -1420.05,
+        0.5,
+        -3427.79
+      ],
+      "safe_spawn_pos": [
+        -1414.05,
+        0.5,
+        -3421.79
+      ],
+      "map_uv": [
+        0.43086,
+        0.33518
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "harare_showgrounds",
+      "name": "Exhibition Park (Harare Showgrounds)",
+      "district": "Belvedere & Warren Park",
+      "region": "West",
+      "category": "culture",
+      "map_task": "MAP-53",
+      "description": "Annual Zimbabwe Agricultural Show grounds along Samora Machel Ave West.",
+      "lat": -17.8268,
+      "lon": 31.0355,
+      "world_pos": [
+        -1769.76,
+        0.5,
+        -265.38
+      ],
+      "safe_spawn_pos": [
+        -1763.76,
+        0.5,
+        -259.38
+      ],
+      "map_uv": [
+        0.42086,
+        0.41627
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "samora_machel_bridge",
+      "name": "Samora Machel / Rekayi Tangwena Interchange",
+      "district": "Central Harare CBD Core",
+      "region": "CBD",
+      "category": "transport",
+      "map_task": "MAP-45",
+      "description": "Key western CBD arterial gateway linking Belvedere to Central Harare.",
+      "lat": -17.8295,
+      "lon": 31.0398,
+      "world_pos": [
+        -1314.07,
+        0.5,
+        33.17
+      ],
+      "safe_spawn_pos": [
+        -1308.07,
+        0.5,
+        39.17
+      ],
+      "map_uv": [
+        0.43388,
+        0.42393
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "msasa_park_shops",
+      "name": "Msasa Park Shopping Centre",
+      "district": "Greendale & Msasa",
+      "region": "East",
+      "category": "shopping",
+      "map_task": "MAP-57",
+      "description": "Eastern residential-industrial retail strip south of Mutare Road.",
+      "lat": -17.8485,
+      "lon": 31.119,
+      "world_pos": [
+        7079.04,
+        0.5,
+        2134.08
+      ],
+      "safe_spawn_pos": [
+        7085.04,
+        0.5,
+        2140.08
+      ],
+      "map_uv": [
+        0.67369,
+        0.4778
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "mbare_stodart_hall",
+      "name": "Stodart Hall (Mbare)",
+      "district": "Mbare / Musika",
+      "region": "South/Mbare",
+      "category": "culture",
+      "map_task": "MAP-49",
+      "description": "Historic civic hall in the heart of Mbare.",
+      "lat": -17.8625,
+      "lon": 31.0365,
+      "world_pos": [
+        -1663.79,
+        0.5,
+        3682.11
+      ],
+      "safe_spawn_pos": [
+        -1657.79,
+        0.5,
+        3688.11
+      ],
+      "map_uv": [
+        0.42389,
+        0.51749
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "hatfield_airport_junction",
+      "name": "Airport Road & Seke Road Interchange",
+      "district": "Hatfield & Cranborne",
+      "region": "East",
+      "category": "transport",
+      "map_task": "MAP-58",
+      "description": "Major southeastern highway interchange linking CBD, Airport, and Chitungwiza.",
+      "lat": -17.878,
+      "lon": 31.074,
+      "world_pos": [
+        2310.23,
+        0.5,
+        5396.01
+      ],
+      "safe_spawn_pos": [
+        2316.23,
+        0.5,
+        5402.01
+      ],
+      "map_uv": [
+        0.53744,
+        0.56144
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "westgate_goodhope",
+      "name": "Goodhope Residential Estate",
+      "district": "Westgate",
+      "region": "West",
+      "category": "district",
+      "map_task": "MAP-51",
+      "description": "Modern northwestern cluster-home estate beside Westgate Mall.",
+      "lat": -17.7615,
+      "lon": 30.9685,
+      "world_pos": [
+        -8870.0,
+        0.5,
+        -7485.86
+      ],
+      "safe_spawn_pos": [
+        -8864.0,
+        0.5,
+        -7479.86
+      ],
+      "map_uv": [
+        0.218,
+        0.23113
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    },
+    {
+      "id": "borrowdale_hellenic",
+      "name": "Borrowdale Village Walk",
+      "district": "Borrowdale",
+      "region": "North",
+      "category": "shopping",
+      "map_task": "MAP-44",
+      "description": "Open-air courtyard promenade and dining strip beside Sam Levy's Village.",
+      "lat": -17.7565,
+      "lon": 31.0935,
+      "world_pos": [
+        4376.71,
+        0.5,
+        -8038.73
+      ],
+      "safe_spawn_pos": [
+        4382.71,
+        0.5,
+        -8032.73
+      ],
+      "map_uv": [
+        0.59648,
+        0.21696
+      ],
+      "is_hero_pbr": false,
+      "asset_glb": "",
+      "enterable": false,
+      "interior_id": ""
+    }
+  ]
+}
