@@ -65,6 +65,7 @@ const SHOP_ENTRANCE_WORLD_POS: Vector3 = Vector3(-547.00, 0.0, 280.30)
 # -----------------------------------------------------------------------------
 const ECONET_SHOP_GLB_PATH: String = "res://assets/blender/joina_city/joina_econet_tech_shop.glb"
 const NPC_VARIANT_SHADER_PATH: String = "res://assets/shaders/npc_variant_pbr.gdshader"
+const ARP_ANIMATOR_PATH: String = "res://scripts/v5/v5_arp_character_animator.gd"
 
 # -----------------------------------------------------------------------------
 # Econet Store Catalog
@@ -104,48 +105,54 @@ const SHOP_NPCS: Array[Dictionary] = [
 		"id": "econet_attendant_tatenda",
 		"name": "Tatenda Moyo",
 		"role": "attendant",
-		"glb": "res://assets/characters/npcs/npc_office_02.glb",
+		"glb": "res://assets/characters/protagonist_streetwear.glb",
+		"use_arp_animator": true,
+		"attire_mode": "econet_staff_male",
 		"local_pos": Vector3(-1.35, FLOOR_SURFACE_Y, -3.92), # Behind white/red Econet counter Bay 2 (Z in [-4.37, -3.47])
 		"yaw_rad": 0.05,
 		"skin_rgb": Vector3(0.24, 0.14, 0.09), # Rich Mahogany
-		"melanin_strength": 0.90,
+		"melanin_strength": 0.94,
 		"cloth_hue_shift": 0.0,
-		"cloth_sat_scale": 1.32,
-		"cloth_val_scale": 0.96,
-		"cloth_tint": Vector3(0.08, 0.34, 0.94), # Econet Royal Blue shirt
+		"cloth_sat_scale": 1.25,
+		"cloth_val_scale": 0.95,
+		"cloth_tint": Vector3(0.06, 0.30, 0.90), # Econet Royal Blue uniform
 		"cloth_tint_mix": 0.48,
-		"phase": 0.0,
+		"phase": 0.4,
 	},
 	{
 		"id": "econet_attendant_rumbidzai",
 		"name": "Rumbidzai Chikwanda",
 		"role": "attendant",
-		"glb": "res://assets/characters/npcs/npc_office_05.glb",
+		"glb": "res://assets/characters/aria_blake.glb",
+		"use_arp_animator": true,
+		"attire_mode": "econet_staff_female",
 		"local_pos": Vector3(1.10, FLOOR_SURFACE_Y, -3.92), # Behind white/red Econet counter Bay 3 (Z in [-4.37, -3.47])
 		"yaw_rad": -0.06,
-		"skin_rgb": Vector3(0.17, 0.10, 0.06), # Deep Espresso
-		"melanin_strength": 0.92,
+		"skin_rgb": Vector3(0.20, 0.12, 0.08), # Deep Espresso
+		"melanin_strength": 0.96,
 		"cloth_hue_shift": 0.0,
-		"cloth_sat_scale": 1.30,
+		"cloth_sat_scale": 1.25,
 		"cloth_val_scale": 0.94,
-		"cloth_tint": Vector3(0.06, 0.31, 0.92), # Econet Royal Blue shirt
+		"cloth_tint": Vector3(0.05, 0.28, 0.88), # Econet Royal Blue blouse + Crimson Red accent
 		"cloth_tint_mix": 0.48,
-		"phase": 1.7,
+		"phase": 2.1,
 	},
 	{
 		"id": "econet_customer_kudzai",
 		"name": "Kudzai Ndlovu",
 		"role": "customer",
 		"glb": "res://assets/characters/npcs/npc_office_07.glb",
+		"use_arp_animator": false,
+		"attire_mode": "shader_variant",
 		"local_pos": Vector3(0.25, FLOOR_SURFACE_Y, 2.10),
 		"yaw_rad": PI * 0.5 - 0.12, # Standing in open aisle facing Island_1 smartphone display
-		"skin_rgb": Vector3(0.34, 0.20, 0.13), # Warm Chestnut
-		"melanin_strength": 0.86,
-		"cloth_hue_shift": 0.06,
+		"skin_rgb": Vector3(0.22, 0.13, 0.09), # Warm Ebony
+		"melanin_strength": 0.96,
+		"cloth_hue_shift": 0.0,
 		"cloth_sat_scale": 1.05,
-		"cloth_val_scale": 0.92,
-		"cloth_tint": Vector3(0.76, 0.80, 0.86),
-		"cloth_tint_mix": 0.18,
+		"cloth_val_scale": 0.90,
+		"cloth_tint": Vector3(0.84, 0.86, 0.90),
+		"cloth_tint_mix": 0.14,
 		"phase": 3.1,
 	},
 	{
@@ -153,15 +160,17 @@ const SHOP_NPCS: Array[Dictionary] = [
 		"name": "Chipo Mutasa",
 		"role": "customer",
 		"glb": "res://assets/characters/npcs/npc_office_09.glb",
+		"use_arp_animator": false,
+		"attire_mode": "shader_variant",
 		"local_pos": Vector3(2.15, FLOOR_SURFACE_Y, 0.65),
 		"yaw_rad": PI + 0.08, # Standing in clear walkway between Island_1 & Island_2
-		"skin_rgb": Vector3(0.42, 0.26, 0.17), # Golden Bronze
-		"melanin_strength": 0.84,
-		"cloth_hue_shift": -0.05,
-		"cloth_sat_scale": 1.10,
-		"cloth_val_scale": 0.95,
-		"cloth_tint": Vector3(0.92, 0.66, 0.52),
-		"cloth_tint_mix": 0.22,
+		"skin_rgb": Vector3(0.29, 0.17, 0.11), # Rich Mahogany
+		"melanin_strength": 0.95,
+		"cloth_hue_shift": 0.0,
+		"cloth_sat_scale": 1.08,
+		"cloth_val_scale": 0.92,
+		"cloth_tint": Vector3(0.92, 0.74, 0.60),
+		"cloth_tint_mix": 0.14,
 		"phase": 4.4,
 	},
 ]
@@ -351,6 +360,7 @@ func open_shop() -> void:
 	_populate_store_menu(true)
 	if _menu_scrim != null:
 		_menu_scrim.visible = true
+	_set_attendants_talking(true)
 
 	shop_opened.emit()
 
@@ -362,6 +372,7 @@ func close_shop() -> void:
 
 	if _menu_scrim != null:
 		_menu_scrim.visible = false
+	_set_attendants_talking(false)
 	_set_player_input_locked(false)
 	shop_closed.emit()
 
@@ -378,7 +389,7 @@ func _process(delta: float) -> void:
 			_auto_discover_timer = 0.0
 			_try_auto_bind_scene_nodes()
 
-	_animate_shop_npcs()
+	_animate_shop_npcs(dt)
 	_update_interior_proximity()
 
 
@@ -542,11 +553,11 @@ func _tune_shop_materials_recursive(root: Node) -> void:
 					if mat is StandardMaterial3D:
 						var sm: StandardMaterial3D = (mat as StandardMaterial3D).duplicate() as StandardMaterial3D
 						var combined: String = sm.resource_name.to_lower() + " " + mname
-						if combined.contains("glass") or combined.contains("window"):
+						if (combined.contains("glass") or combined.contains("window")) and not combined.contains("decal"):
 							sm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-							sm.albedo_color = Color(0.84, 0.93, 0.99, 0.24)
+							sm.albedo_color = Color(0.76, 0.88, 0.94, 0.16)
 							sm.roughness = 0.06
-							sm.metallic = 0.12
+							sm.metallic = 0.08
 							sm.cull_mode = BaseMaterial3D.CULL_DISABLED
 							sm.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 						elif combined.contains("lightbox") or combined.contains("sign") or combined.contains("screen") or combined.contains("logo"):
@@ -554,8 +565,8 @@ func _tune_shop_materials_recursive(root: Node) -> void:
 							sm.emission_enabled = true
 							if sm.albedo_texture != null and sm.emission_texture == null:
 								sm.emission_texture = sm.albedo_texture
-							if sm.emission_energy_multiplier < 0.85:
-								sm.emission_energy_multiplier = 1.15
+							if sm.emission_energy_multiplier < 0.75 or sm.emission_energy_multiplier > 1.05:
+								sm.emission_energy_multiplier = 0.95
 						mi.set_surface_override_material(s, sm)
 		for ch: Node in cur.get_children():
 			stack.append(ch)
@@ -684,15 +695,16 @@ func _build_interior_lights() -> void:
 	_light_count = 0
 
 	var light_y: float = minf(3.25, _shop_height - 0.45)
-	var warm_white := Color(1.0, 0.95, 0.87)
-	var crisp_retail := Color(1.0, 0.97, 0.91)
+	var warm_white := Color(1.0, 0.94, 0.85)
+	var crisp_retail := Color(1.0, 0.95, 0.88)
 
+	# Balanced warm-white interior lighting (0.85-1.05 energy) — prevents ACES clipping on floor/walls
 	# 1. Rear-left service counter, attendants & backlit Econet/EcoCash lightboxes
-	_add_shop_light("EconetLight_CounterLeft", Vector3(-2.60, light_y, -2.60), warm_white, 3.6, 13.0, 0.95)
+	_add_shop_light("EconetLight_CounterLeft", Vector3(-2.60, light_y, -2.60), warm_white, 0.92, 11.5, 1.15)
 	# 2. Rear-right service counter, attendants & SmartBiz lightbox
-	_add_shop_light("EconetLight_CounterRight", Vector3(2.40, light_y, -2.60), warm_white, 3.6, 13.0, 0.95)
+	_add_shop_light("EconetLight_CounterRight", Vector3(2.40, light_y, -2.60), warm_white, 0.92, 11.5, 1.15)
 	# 3. Front display islands, consultation pods & warm doorway spill into NW corridor
-	_add_shop_light("EconetLight_DisplayFront", Vector3(0.0, light_y - 0.05, 1.85), crisp_retail, 4.0, 14.0, 0.90)
+	_add_shop_light("EconetLight_DisplayFront", Vector3(0.0, light_y - 0.05, 1.85), crisp_retail, 1.00, 12.5, 1.10)
 
 
 func _add_shop_light(
@@ -740,6 +752,9 @@ func _spawn_shop_npcs() -> void:
 		var glb_path: String = str(spec.get("glb", "res://assets/characters/npcs/npc_office_01.glb"))
 		var local_pos: Vector3 = spec.get("local_pos", Vector3.ZERO) as Vector3
 		var yaw_rad: float = float(spec.get("yaw_rad", 0.0))
+		var phase: float = float(spec.get("phase", 0.0))
+		var use_arp: bool = bool(spec.get("use_arp_animator", false))
+		var attire_mode: String = str(spec.get("attire_mode", "shader_variant"))
 
 		var holder := Node3D.new()
 		holder.name = npc_id
@@ -748,6 +763,7 @@ func _spawn_shop_npcs() -> void:
 		holder.rotation = Vector3(0.0, yaw_rad, 0.0)
 
 		var visual: Node3D = _load_glb_safe(glb_path)
+		var arp_anim: Node = null
 		if visual == null:
 			visual = _build_fallback_npc_capsule(spec)
 		else:
@@ -755,10 +771,16 @@ func _spawn_shop_npcs() -> void:
 			var bb: AABB = _compute_hierarchy_aabb(visual)
 			if bb.size.y > 0.2:
 				visual.position.y -= bb.position.y
-			_apply_npc_variant_shader(visual, spec)
+			if attire_mode == "econet_staff_male" or attire_mode == "econet_staff_female":
+				_apply_econet_staff_appearance(visual, spec, attire_mode)
+			else:
+				_apply_npc_variant_shader(visual, spec)
 
 		holder.add_child(visual)
 		_npcs_root.add_child(holder)
+
+		if use_arp and visual != null:
+			arp_anim = _attach_arp_animator(visual, phase)
 
 		_spawned_npcs.append({
 			"id": npc_id,
@@ -766,20 +788,145 @@ func _spawn_shop_npcs() -> void:
 			"role": str(spec.get("role", "attendant")),
 			"node": holder,
 			"visual": visual,
+			"arp_animator": arp_anim,
 			"base_yaw": yaw_rad,
 			"base_visual_y": visual.position.y,
-			"phase": float(spec.get("phase", 0.0)),
+			"phase": phase,
 		})
+
+
+func _attach_arp_animator(visual_root: Node3D, phase_offset: float) -> Node:
+	if visual_root == null or not is_instance_valid(visual_root):
+		return null
+	if not ResourceLoader.exists(ARP_ANIMATOR_PATH):
+		return null
+	var skels: Array[Node] = visual_root.find_children("*", "Skeleton3D", true, false)
+	if skels.is_empty():
+		return null
+	var anim_res: Resource = ResourceLoader.load(ARP_ANIMATOR_PATH)
+	if not (anim_res is Script):
+		return null
+	var anim_obj: Variant = (anim_res as Script).new()
+	if not (anim_obj is Node):
+		return null
+	var arp_anim: Node = anim_obj as Node
+	arp_anim.name = "V5ARPCharacterAnimator"
+	arp_anim.set("auto_process", false)
+	arp_anim.set("default_state", "idle")
+	visual_root.add_child(arp_anim)
+	var skel: Skeleton3D = skels[0] as Skeleton3D
+	if arp_anim.has_method("is_bound") and not bool(arp_anim.call("is_bound")):
+		if arp_anim.has_method("bind_skeleton"):
+			arp_anim.call("bind_skeleton", skel, true, visual_root)
+	# Advance idle clock by phase_offset so attendants breathe & shift naturally out of sync
+	if arp_anim.has_method("update_animation"):
+		arp_anim.call("update_animation", phase_offset, "idle", 0.0, 0.0, 0.0, 2.1, 6.2, true)
+	return arp_anim
+
+
+func _set_attendants_talking(talking: bool) -> void:
+	for entry: Dictionary in _spawned_npcs:
+		if str(entry.get("role", "")) != "attendant":
+			continue
+		var arp_anim: Variant = entry.get("arp_animator", null)
+		if arp_anim is Node and is_instance_valid(arp_anim):
+			var anim_node: Node = arp_anim as Node
+			if anim_node.has_method("set_talking"):
+				anim_node.call("set_talking", talking, 0.78 if talking else 1.0)
+
+
+func _apply_econet_staff_appearance(visual_root: Node3D, spec: Dictionary, attire_mode: String) -> void:
+	## Applies authentic Black Zimbabwean skin tones and Econet Royal Blue / Crimson Red
+	## retail staff attire directly to separated ARP character materials.
+	var econet_blue := Color(0.05, 0.27, 0.84, 1.0)
+	var econet_red := Color(0.84, 0.11, 0.17, 1.0)
+	var staff_trousers := Color(0.10, 0.12, 0.17, 1.0)
+	var dark_hair := Color(0.055, 0.045, 0.042, 1.0)
+	var skin_rgb: Vector3 = spec.get("skin_rgb", Vector3(0.22, 0.13, 0.08)) as Vector3
+
+	var stack: Array[Node] = [visual_root]
+	while not stack.is_empty():
+		var cur: Node = stack.pop_back()
+		if cur is MeshInstance3D:
+			var mi: MeshInstance3D = cur as MeshInstance3D
+			var mname: String = mi.name.to_lower()
+			# Hide tactical holster mesh on female Econet retail attendant
+			if attire_mode == "econet_staff_female" and mname.contains("holster"):
+				mi.visible = false
+				continue
+			if mi.mesh != null:
+				for s: int in range(mi.mesh.get_surface_count()):
+					var base_mat: Material = mi.get_surface_override_material(s)
+					if base_mat == null:
+						base_mat = mi.mesh.surface_get_material(s)
+					if not (base_mat is StandardMaterial3D):
+						continue
+					var sm: StandardMaterial3D = (base_mat as StandardMaterial3D).duplicate() as StandardMaterial3D
+					var rname: String = sm.resource_name.to_lower()
+
+					if attire_mode == "econet_staff_male":
+						# protagonist_streetwear.glb: already authentic Black Zimbabwean skin & afro fade
+						if rname.contains("skin"):
+							sm.albedo_color = Color(0.92, 0.87, 0.83, 1.0)
+							sm.roughness = 0.45
+							sm.metallic_specular = 0.54
+							sm.emission_enabled = true
+							sm.emission = Color(skin_rgb.x * 0.14, skin_rgb.y * 0.13, skin_rgb.z * 0.11, 1.0)
+							sm.emission_energy_multiplier = 0.45
+						elif rname.contains("overshirt"):
+							sm.albedo_texture = null
+							sm.albedo_color = econet_blue
+							sm.roughness = 0.68
+							sm.metallic = 0.0
+						elif rname.contains("tee"):
+							sm.albedo_texture = null
+							sm.albedo_color = econet_red
+							sm.roughness = 0.78
+						elif rname.contains("pants") or rname.contains("denim"):
+							sm.albedo_texture = null
+							sm.albedo_color = staff_trousers
+							sm.roughness = 0.82
+						elif rname.contains("olive_accent"):
+							sm.albedo_color = econet_blue
+					else:
+						# aria_blake.glb -> Rumbidzai Chikwanda (Deep Espresso Black Zimbabwean skin + Econet Blue/Red uniform)
+						if rname.contains("std_skin") or rname.contains("std_nails"):
+							sm.albedo_color = Color(0.25, 0.16, 0.11, 1.0)
+							sm.roughness = 0.45
+							sm.metallic_specular = 0.54
+							sm.emission_enabled = true
+							sm.emission = Color(skin_rgb.x * 0.18, skin_rgb.y * 0.16, skin_rgb.z * 0.14, 1.0)
+							sm.emission_energy_multiplier = 0.55
+						elif rname.contains("hair") or rname.contains("scalp") or rname.contains("eyelash"):
+							sm.albedo_color = dark_hair
+							sm.roughness = 0.62
+						elif rname == "shirt" or rname.contains("shirt"):
+							sm.albedo_texture = null
+							sm.albedo_color = econet_blue
+							sm.roughness = 0.66
+							sm.metallic = 0.0
+						elif rname.contains("belt"):
+							sm.albedo_texture = null
+							sm.albedo_color = econet_red
+							sm.roughness = 0.44
+						elif rname == "pant" or rname.contains("pant") or rname.contains("pocket"):
+							sm.albedo_texture = null
+							sm.albedo_color = staff_trousers
+							sm.roughness = 0.80
+
+					mi.set_surface_override_material(s, sm)
+		for ch: Node in cur.get_children():
+			stack.append(ch)
 
 
 func _apply_npc_variant_shader(visual_root: Node3D, spec: Dictionary) -> void:
 	var skin_rgb: Vector3 = spec.get("skin_rgb", Vector3(0.24, 0.14, 0.09)) as Vector3
-	var melanin: float = float(spec.get("melanin_strength", 0.88))
+	var melanin: float = float(spec.get("melanin_strength", 0.94))
 	var hue_shift: float = float(spec.get("cloth_hue_shift", 0.0))
 	var sat_scale: float = float(spec.get("cloth_sat_scale", 1.0))
 	var val_scale: float = float(spec.get("cloth_val_scale", 1.0))
 	var cloth_tint: Vector3 = spec.get("cloth_tint", Vector3.ONE) as Vector3
-	var cloth_tint_mix: float = float(spec.get("cloth_tint_mix", 0.25))
+	var cloth_tint_mix: float = float(spec.get("cloth_tint_mix", 0.18))
 
 	var stack: Array[Node] = [visual_root]
 	while not stack.is_empty():
@@ -830,6 +977,10 @@ func _create_npc_surface_material(
 		sh_mat.set_shader_parameter("base_color_factor", base_color)
 		sh_mat.set_shader_parameter("skin_target_rgb", Color(skin_rgb.x, skin_rgb.y, skin_rgb.z, 1.0))
 		sh_mat.set_shader_parameter("skin_melanin_strength", melanin)
+		sh_mat.set_shader_parameter("skin_ref_luma", 0.62)
+		sh_mat.set_shader_parameter("skin_roughness_override", 0.45)
+		sh_mat.set_shader_parameter("skin_specular", 0.54)
+		sh_mat.set_shader_parameter("skin_ambient_floor", 0.44)
 		sh_mat.set_shader_parameter("cloth_hue_shift", hue_shift)
 		sh_mat.set_shader_parameter("cloth_sat_scale", sat_scale)
 		sh_mat.set_shader_parameter("cloth_val_scale", val_scale)
@@ -870,18 +1021,27 @@ func _build_fallback_npc_capsule(spec: Dictionary) -> Node3D:
 	return holder
 
 
-func _animate_shop_npcs() -> void:
+func _animate_shop_npcs(dt: float) -> void:
 	for entry: Dictionary in _spawned_npcs:
 		var holder: Node3D = entry.get("node", null) as Node3D
-		var visual: Node3D = entry.get("visual", null) as Node3D
 		if holder == null or not is_instance_valid(holder):
 			continue
 		var phase: float = float(entry.get("phase", 0.0))
 		var base_yaw: float = float(entry.get("base_yaw", 0.0))
-		var role: String = str(entry.get("role", "attendant"))
-		var sway_amp: float = 0.055 if role == "attendant" else 0.09
-		var sway_speed: float = 0.65 if role == "attendant" else 0.50
-		holder.rotation.y = base_yaw + sin(_sim_time * sway_speed + phase) * sway_amp
+		var arp_anim: Variant = entry.get("arp_animator", null)
+		if arp_anim is Node and is_instance_valid(arp_anim):
+			var anim_node: Node = arp_anim as Node
+			var look_yaw: float = sin(_sim_time * 0.45 + phase) * 0.14
+			if anim_node.has_method("set_motion_context"):
+				anim_node.call("set_motion_context", look_yaw)
+			if anim_node.has_method("update_animation"):
+				var state_name: String = "talk" if _is_menu_open else "idle"
+				anim_node.call("update_animation", dt, state_name, 0.0, 0.0, 0.0, 2.1, 6.2, false)
+			holder.rotation.y = base_yaw
+		else:
+			var sway_amp: float = 0.075
+			var sway_speed: float = 0.48
+			holder.rotation.y = base_yaw + sin(_sim_time * sway_speed + phase) * sway_amp
 		# Keep feet strictly locked to Y = floor_y (ZERO vertical bobbing / floating)
 
 

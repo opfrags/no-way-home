@@ -64,8 +64,17 @@ const DEFAULT_HERO_WALK_START: Vector3 = Vector3(-546.20, 0.0, 280.60)
 const DEFAULT_HERO_WALK_END: Vector3 = Vector3(-517.90, 0.0, 264.60)
 ## Elevated Front Precinct establishing start: frames Centenary Footbridge, Jason Moyo Ave &
 ## Julius Nyerere Way Harare traffic, ordered sidewalk pedestrians, and NW Entrance portal.
-const DEFAULT_FOOTBRIDGE_SWEEP_START: Vector3 = Vector3(-569.50, 5.40, 269.50)
-const DEFAULT_FOOTBRIDGE_SWEEP_END: Vector3 = Vector3(-548.50, 2.05, 281.20)
+## V11 Elevated Front Precinct establishing start: frames Centenary Footbridge,
+## towering Julius Nyerere Way Royal Palms, surrounding Harare CBD buildings,
+## Jason Moyo Ave AAA traffic, and sweeps into the glowing Econet & Joina Atrium.
+const DEFAULT_FOOTBRIDGE_SWEEP_START: Vector3 = Vector3(-572.00, 7.60, 256.00)
+const DEFAULT_FOOTBRIDGE_SWEEP_END: Vector3 = Vector3(-546.80, 2.05, 282.40)
+
+# V11 Harare Highveld Cutscene Atmosphere Constants
+const HIGHVELD_EXPOSURE: float = 0.88
+const HIGHVELD_FOG_COLOR := Color(0.86, 0.75, 0.62, 1.0)
+const HIGHVELD_FOG_DENSITY: float = 0.0018
+const HIGHVELD_FOG_SKY_AFFECT: float = 0.30
 
 # -----------------------------------------------------------------------------
 # Harare Cinema Palette
@@ -122,6 +131,10 @@ var _aria_initial_yaw: float = 0.0
 var _aria_arp_animator: Node = null
 var _player_anim_driver: Node = null
 var _player_arp_animator: Node = null
+var _last_hero_pos: Vector3 = DEFAULT_HERO_WALK_START
+var _cove_lights_root: Node3D = null
+var _cached_world_env: Environment = null
+var _saved_env_state: Dictionary = {}
 
 # -----------------------------------------------------------------------------
 # Cinema Overlay UI Nodes (CanvasLayer)
@@ -226,7 +239,11 @@ func play_cutscene() -> void:
 	if _crowd_manager != null and is_instance_valid(_crowd_manager) and _crowd_manager.has_method("clear_talking_npc"):
 		_crowd_manager.call("clear_talking_npc")
 
-	# 4. Spawn & activate cinema Camera3D
+	# 4. Apply V11 Harare Highveld atmosphere & warm interior mall cove fill lights
+	_last_hero_pos = _hero_start_pos
+	_apply_highveld_cutscene_atmosphere()
+
+	# 5. Spawn & activate cinema Camera3D
 	_spawn_cutscene_camera()
 
 	# 5. Show cinema UI overlay with bars retracted at t=0
@@ -272,6 +289,9 @@ func stop_cutscene() -> void:
 		_player.set_physics_process(_previous_player_physics)
 		if _player.has_method("set_input_locked"):
 			_player.call("set_input_locked", false)
+
+	# 2b. Restore original WorldEnvironment & remove temporary V11 cutscene cove lights
+	_restore_highveld_cutscene_atmosphere()
 
 	# 3. Restore gameplay camera & dispose cutscene camera
 	if _previous_camera != null and is_instance_valid(_previous_camera):
@@ -411,6 +431,7 @@ func _enter_shot(shot_idx: int) -> void:
 				_face_node_toward(_player, _hero_stop_pos, 1.0)
 		1:
 			# Snap protagonist to walk start so the low-angle hero walk-in starts cleanly
+			_last_hero_pos = _hero_start_pos
 			if _player != null and is_instance_valid(_player):
 				_player.global_position = _hero_start_pos
 				_face_node_toward(_player, _hero_stop_pos, 1.0)
@@ -443,29 +464,28 @@ func _enter_shot(shot_idx: int) -> void:
 # -----------------------------------------------------------------------------
 func _apply_shot_1(u: float, dt: float) -> void:
 	var t: float = _ease_in_out_cubic(clampf(u, 0.0, 1.0))
-	# Quadratic Bezier through the open NW Entrance portal so we sweep cleanly from the upgraded
-	# Front Precinct (Centenary Footbridge, Jason Moyo / Julius Nyerere traffic & ordered sidewalk
-	# pedestrians) straight through the NW doorway past the glowing Econet Tech Shop!
+	# V11 Quadratic Bezier from elevated Julius Nyerere Royal Palms & Centenary Footbridge
+	# straight through the NW Entrance portal past the glowing Econet Tech Shop into Joina Atrium.
 	var p0: Vector3 = _sweep_start_pos
-	var p1: Vector3 = NW_ENTRANCE_PORTAL_POS + Vector3(-1.5, 0.35, 0.0)
+	var p1: Vector3 = NW_ENTRANCE_PORTAL_POS + Vector3(-1.8, 0.45, -1.2)
 	var p2: Vector3 = _sweep_end_pos
 	var omt: float = 1.0 - t
 	var cam_pos: Vector3 = p0 * (omt * omt) + p1 * (2.0 * omt * t) + p2 * (t * t)
 
-	# Look first across Centenary Footbridge + NW Entrance + traffic, then lock onto glowing Econet storefront
-	var look_start: Vector3 = Vector3(-553.20, 2.40, 282.50)
-	var look_mid: Vector3 = _econet_anchor + Vector3(0.0, 0.35, 4.2)
-	var look_end: Vector3 = _econet_anchor + Vector3(0.4, 0.15, 2.0)
-	var look_target: Vector3 = look_start.lerp(look_mid, clampf(t * 1.4, 0.0, 1.0)).lerp(look_end, clampf((t - 0.35) / 0.65, 0.0, 1.0))
+	# Frame Joina City curved tower + Royal Palms + Centenary Footbridge, then lock onto Econet & Atrium
+	var look_start: Vector3 = Vector3(-538.00, 6.20, 279.00)
+	var look_mid: Vector3 = _econet_anchor + Vector3(0.6, 0.35, 3.6)
+	var look_end: Vector3 = JOINA_WORLD_ORIGIN.lerp(_econet_anchor, 0.55) + Vector3(0.0, 2.10, 0.0)
+	var look_target: Vector3 = look_start.lerp(look_mid, clampf(t * 1.35, 0.0, 1.0)).lerp(look_end, clampf((t - 0.42) / 0.58, 0.0, 1.0))
 
-	_apply_camera_pose(cam_pos, look_target, lerpf(56.0, 46.0, t), 0.010)
+	_apply_camera_pose(cam_pos, look_target, lerpf(54.0, 46.0, t), 0.008)
 	_drive_protagonist_animation(dt, "idle", 0.0, false)
 
 
 # -----------------------------------------------------------------------------
-# Shot 2 (3.5s–7.0s): Protagonist Hero Walk-In
-# Low-angle tracking shot of the athletic Streetwear Protagonist walking
-# confidently past the Econet storefront into Joina City Atrium (ARP walk).
+# Shot 2 (3.5s–7.0s): Protagonist V5 Hero Walk-In
+# Low-angle hero tracking shot showcasing Protagonist V5's fitted streetwear
+# jersey with exact 1:1 stride-matched locomotion past Econet into Joina Atrium.
 # -----------------------------------------------------------------------------
 func _apply_shot_2(u: float, dt: float) -> void:
 	var clamped_u: float = clampf(u, 0.0, 1.0)
@@ -477,23 +497,26 @@ func _apply_shot_2(u: float, dt: float) -> void:
 	var fwd: Vector3 = walk_dir.normalized() if walk_dist > 0.01 else Vector3(0.7, 0.0, 0.7).normalized()
 	var right: Vector3 = Vector3(-fwd.z, 0.0, fwd.x).normalized()
 
+	# Exact per-frame displacement speed so foot strides match ground translation 1:1 (zero gliding)
+	var planar_disp: Vector3 = hero_pos - _last_hero_pos
+	planar_disp.y = 0.0
+	var actual_speed: float = planar_disp.length() / maxf(dt, 0.004)
+	_last_hero_pos = hero_pos
+
 	if _player != null and is_instance_valid(_player):
 		_player.global_position = hero_pos
 		_face_node_toward(_player, _hero_stop_pos, minf(1.0, dt * 10.0))
 
-	# Smoothly decelerate into idle in the final 0.35s so Shot 3 cut is grounded
-	var walk_speed_mps: float = clampf(walk_dist / (SHOT_2_END - SHOT_2_START), 1.55, 2.25)
-	if clamped_u < 0.90:
-		_drive_protagonist_animation(dt, "walk", walk_speed_mps, false)
+	if clamped_u < 0.92 and actual_speed > 0.08:
+		_drive_protagonist_animation(dt, "walk", actual_speed, false)
 	else:
-		var decel: float = clampf((1.0 - clamped_u) / 0.10, 0.0, 1.0)
-		_drive_protagonist_animation(dt, "walk" if decel > 0.25 else "idle", walk_speed_mps * decel, false)
+		_drive_protagonist_animation(dt, "idle", 0.0, false)
 
-	# Low-angle tracking camera ahead-and-left of protagonist, keeping Econet shop visible behind
-	var lead_offset: Vector3 = fwd * lerpf(3.4, 2.35, walk_t) - right * lerpf(1.75, 1.15, walk_t)
-	var cam_pos: Vector3 = hero_pos + lead_offset + Vector3(0.0, lerpf(0.92, 1.24, walk_t), 0.0)
-	var look_target: Vector3 = hero_pos + Vector3(0.0, 1.32, 0.0) + fwd * 0.35
-	_apply_camera_pose(cam_pos, look_target, lerpf(44.0, 39.0, walk_t), 0.016)
+	# Hero 3/4 tracking camera ahead-and-left, framing fitted jersey & glowing Econet behind
+	var lead_offset: Vector3 = fwd * lerpf(3.35, 2.45, walk_t) - right * lerpf(1.70, 1.15, walk_t)
+	var cam_pos: Vector3 = hero_pos + lead_offset + Vector3(0.0, lerpf(1.02, 1.28, walk_t), 0.0)
+	var look_target: Vector3 = hero_pos + Vector3(0.0, 1.22, 0.0) + fwd * 0.25
+	_apply_camera_pose(cam_pos, look_target, lerpf(42.0, 38.0, walk_t), 0.012)
 
 
 # -----------------------------------------------------------------------------
@@ -751,7 +774,9 @@ func _drive_protagonist_animation(delta: float, state: String, planar_speed: flo
 			_player_anim_driver.call("update_locomotion", delta, state, planar_speed, 0.0, 0.0, 2.1, 6.2)
 			return
 	if _player_arp_animator != null and is_instance_valid(_player_arp_animator):
-		if _player_arp_animator.has_method("update_animation"):
+		if _player_arp_animator.has_method("update_locomotion") and state != "talk":
+			_player_arp_animator.call("update_locomotion", delta, planar_speed, planar_speed > 0.05, false)
+		elif _player_arp_animator.has_method("update_animation"):
 			_player_arp_animator.call("update_animation", delta, state, planar_speed, 0.0, 0.0, 2.1, 6.2, snap_now)
 
 
@@ -787,6 +812,76 @@ func _activate_mission_1() -> void:
 			var cur_id: String = str(_missions_manager.call("get_active_mission_id"))
 			if cur_id.is_empty():
 				_missions_manager.call("set_active_mission", "missing_manifest")
+
+
+# =============================================================================
+# V11 HARARE HIGHVELD CUTSCENE ATMOSPHERE & WARM INTERIOR COVE FILL RIG
+# =============================================================================
+
+func _apply_highveld_cutscene_atmosphere() -> void:
+	_restore_highveld_cutscene_atmosphere()
+	var tree: SceneTree = get_tree()
+	if tree == null or tree.root == null:
+		return
+
+	# Gently calibrate active WorldEnvironment to ACES 0.88 + subtle Highveld horizon haze
+	# (cached and restored 100% cleanly on stop_cutscene() so gameplay lighting is untouched)
+	for node: Node in tree.root.find_children("*", "WorldEnvironment", true, false):
+		if node is WorldEnvironment:
+			var we: WorldEnvironment = node as WorldEnvironment
+			if we.environment != null:
+				var env: Environment = we.environment
+				_cached_world_env = env
+				_saved_env_state = {
+					"tonemap_mode": env.tonemap_mode,
+					"tonemap_exposure": env.tonemap_exposure,
+					"fog_enabled": env.fog_enabled,
+					"fog_light_color": env.fog_light_color,
+					"fog_density": env.fog_density,
+					"fog_sky_affect": env.fog_sky_affect,
+				}
+				env.tonemap_mode = Environment.TONE_MAPPER_ACES
+				env.tonemap_exposure = minf(env.tonemap_exposure, HIGHVELD_EXPOSURE)
+				env.fog_enabled = true
+				env.fog_light_color = HIGHVELD_FOG_COLOR
+				env.fog_density = HIGHVELD_FOG_DENSITY
+				env.fog_sky_affect = HIGHVELD_FOG_SKY_AFFECT
+				break
+
+	# Warm balanced interior mall cove fill lights for Joina Atrium & Econet corridor
+	_cove_lights_root = Node3D.new()
+	_cove_lights_root.name = "V11CutsceneCoveLights"
+	add_child(_cove_lights_root)
+
+	var cove_specs: Array[Dictionary] = [
+		{"pos": JOINA_WORLD_ORIGIN + Vector3(0.0, 4.2, 0.0), "color": Color(1.0, 0.94, 0.84), "energy": 0.65, "range": 22.0},
+		{"pos": _econet_anchor + Vector3(0.0, 2.2, 3.2), "color": Color(0.96, 0.95, 0.92), "energy": 0.55, "range": 12.0},
+		{"pos": _aria_anchor + Vector3(-1.2, 3.0, 0.8), "color": Color(1.0, 0.94, 0.85), "energy": 0.58, "range": 13.0},
+	]
+	for cs: Dictionary in cove_specs:
+		var l := OmniLight3D.new()
+		l.position = cs["pos"] as Vector3
+		l.light_color = cs["color"] as Color
+		l.light_energy = float(cs["energy"])
+		l.omni_range = float(cs["range"])
+		l.shadow_enabled = false
+		_cove_lights_root.add_child(l)
+
+
+func _restore_highveld_cutscene_atmosphere() -> void:
+	if _cove_lights_root != null and is_instance_valid(_cove_lights_root):
+		_cove_lights_root.queue_free()
+	_cove_lights_root = null
+
+	if _cached_world_env != null and not _saved_env_state.is_empty():
+		_cached_world_env.tonemap_mode = int(_saved_env_state["tonemap_mode"]) as Environment.ToneMapper
+		_cached_world_env.tonemap_exposure = float(_saved_env_state["tonemap_exposure"])
+		_cached_world_env.fog_enabled = bool(_saved_env_state["fog_enabled"])
+		_cached_world_env.fog_light_color = _saved_env_state["fog_light_color"] as Color
+		_cached_world_env.fog_density = float(_saved_env_state["fog_density"])
+		_cached_world_env.fog_sky_affect = float(_saved_env_state["fog_sky_affect"])
+	_cached_world_env = null
+	_saved_env_state.clear()
 
 
 # =============================================================================

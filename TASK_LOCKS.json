@@ -1,6 +1,6 @@
 {
   "schema_version": "v5_full_city_harare_taskboard",
-  "updated_at": "2026-12-17T22:15:00Z",
+  "updated_at": "2026-12-17T22:34:00Z",
   "policy": {
     "active_phase": "V5_FULL_CITY_HARARE_AND_GAMEPLAY",
     "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT_4_3_OPENGL3",
@@ -1055,7 +1055,7 @@
     },
     {
       "id": "V13-04",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "owner": "gemini-v13-agent-04",
       "claimed_at": "2026-12-17T22:15:00Z",
       "locked_paths": [
@@ -1075,7 +1075,7 @@
     },
     {
       "id": "V13-06",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "owner": "gemini-v13-agent-06",
       "claimed_at": "2026-12-17T22:15:00Z",
       "locked_paths": [
@@ -1085,7 +1085,7 @@
     },
     {
       "id": "V13-07",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "owner": "gemini-v13-agent-07",
       "claimed_at": "2026-12-17T22:15:00Z",
       "locked_paths": [
@@ -1095,7 +1095,7 @@
     },
     {
       "id": "V13-08",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "owner": "gemini-v13-agent-08",
       "claimed_at": "2026-12-17T22:15:00Z",
       "locked_paths": [
@@ -1106,7 +1106,7 @@
     },
     {
       "id": "V13-09",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "owner": "gemini-v13-agent-09",
       "claimed_at": "2026-12-17T22:15:00Z",
       "locked_paths": [

@@ -3,18 +3,22 @@ extends Node3D
 ## =============================================================================
 ## No Way Home (V5/V8) — Harare CBD Highveld Atmosphere & Dual-Tier Lighting
 ## -----------------------------------------------------------------------------
-## Warm, dusty Harare Highveld atmosphere (~1,490m elevation) calibrated for
-## both Forward+ (PC Vulkan/D3D12) and OpenGL3 Compatibility (gl_compatibility):
+## Authentic Harare Highveld (1,490m altitude) atmosphere calibrated for both
+## Forward+ (PC Vulkan/D3D12) and OpenGL3 Compatibility (gl_compatibility):
 ##   - Safe Godot 4.3 renderer detection (CLI --rendering-method +
 ##     ProjectSettings.get_setting_with_override; never calls Godot 4.4-only
 ##     RenderingServer.get_current_rendering_method()).
-##   - Warm Dusty Highveld Atmospheric Fog (EXPONENTIAL, Color(0.84, 0.76, 0.65),
-##     light_energy 0.85, density 0.0028, sky_affect 0.35, sun_scatter 0.45,
-##     aerial_perspective 0.55).
-##   - Forward+ Only Enhancements (safely gated): SSAO (r=1.6, i=1.8),
-##     SSIL (r=3.5, i=0.65), Volumetric Fog (density=0.008, anisotropy=0.65).
-##   - Calibrated ACES Exposure & Bloom: exposure=0.82, glow_intensity=0.42,
-##     glow_bloom=0.08, glow_hdr_threshold=1.25, contrast=1.10, saturation=0.96.
+##   - Crisp Zimbabwean Highveld Sky: deep cerulean-cobalt zenith
+##     Color(0.14, 0.34, 0.68), warm sunlit horizon (Color(0.86, 0.78, 0.68) at
+##     midday; Color(0.95, 0.68, 0.42) at golden hour), and warm African
+##     earth/terracotta ground bounce Color(0.36, 0.28, 0.22).
+##   - Zero-Overexposure ACES Filmic Grading: TONE_MAPPER_ACES,
+##     tonemap_exposure = 0.88, tonemap_white = 6.0, adjustment_contrast = 1.08,
+##     adjustment_saturation = 1.12.
+##   - Subtle Warm Dusty-Amber Highveld Depth Haze: FOG_MODE_EXPONENTIAL,
+##     fog_density = 0.0014, fog_aerial_perspective = 0.35.
+##   - Balanced Sunlight & Cool-Sky Bounce: sun_energy = 1.75, warm #FFF0D6
+##     sunlight, ambient_light_energy = 0.58.
 ## =============================================================================
 
 signal lighting_ready(summary: Dictionary)
@@ -22,18 +26,18 @@ signal lighting_ready(summary: Dictionary)
 const GOLDEN_SUNSET_SKY_SHADER_CODE: String = """
 shader_type sky;
 
-uniform vec3 sky_top_color : source_color = vec3(0.24, 0.36, 0.56);
-uniform vec3 sky_mid_color : source_color = vec3(0.84, 0.56, 0.44);
-uniform vec3 sky_horizon_color : source_color = vec3(0.95, 0.62, 0.30);
-uniform vec3 ground_horizon_color : source_color = vec3(0.64, 0.46, 0.34);
-uniform vec3 ground_bottom_color : source_color = vec3(0.20, 0.17, 0.18);
-uniform vec3 sun_core_color : source_color = vec3(1.0, 0.96, 0.78);
-uniform vec3 sun_halo_color : source_color = vec3(1.0, 0.74, 0.32);
-uniform vec3 cloud_lit_color : source_color = vec3(0.98, 0.70, 0.42);
-uniform vec3 cloud_shadow_color : source_color = vec3(0.38, 0.31, 0.38);
-uniform float cloud_coverage : hint_range(0.0, 1.0) = 0.44;
-uniform float sun_disc_size : hint_range(0.005, 0.08) = 0.022;
-uniform float sky_energy : hint_range(0.2, 3.0) = 1.02;
+uniform vec3 sky_top_color : source_color = vec3(0.14, 0.34, 0.68);
+uniform vec3 sky_mid_color : source_color = vec3(0.68, 0.58, 0.56);
+uniform vec3 sky_horizon_color : source_color = vec3(0.95, 0.68, 0.42);
+uniform vec3 ground_horizon_color : source_color = vec3(0.68, 0.50, 0.36);
+uniform vec3 ground_bottom_color : source_color = vec3(0.36, 0.28, 0.22);
+uniform vec3 sun_core_color : source_color = vec3(1.0, 0.941, 0.839);
+uniform vec3 sun_halo_color : source_color = vec3(1.0, 0.76, 0.40);
+uniform vec3 cloud_lit_color : source_color = vec3(0.98, 0.78, 0.54);
+uniform vec3 cloud_shadow_color : source_color = vec3(0.34, 0.34, 0.44);
+uniform float cloud_coverage : hint_range(0.0, 1.0) = 0.38;
+uniform float sun_disc_size : hint_range(0.005, 0.08) = 0.020;
+uniform float sky_energy : hint_range(0.2, 3.0) = 1.00;
 
 float hash21(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
@@ -68,21 +72,21 @@ void sky() {
 	vec3 dir = normalize(EYEDIR);
 	float y = dir.y;
 
-	vec3 sun_dir = LIGHT0_ENABLED ? normalize(LIGHT0_DIRECTION) : normalize(vec3(-0.92, 0.24, -0.30));
+	vec3 sun_dir = LIGHT0_ENABLED ? normalize(LIGHT0_DIRECTION) : normalize(vec3(-0.84, 0.37, -0.40));
 	float sun_dot = max(dot(dir, sun_dir), 0.0);
 
-	// 3-stop Golden-Hour Harare sunset gradient: apricot horizon -> peach-pink mid -> dusty slate-blue zenith
-	float h_mid = smoothstep(0.0, 0.16, max(y, 0.0));
-	float h_top = smoothstep(0.11, 0.48, max(y, 0.0));
+	// 3-stop Harare Highveld sky gradient: warm sunlit horizon -> soft mid -> deep cerulean-cobalt zenith
+	float h_mid = smoothstep(0.0, 0.18, max(y, 0.0));
+	float h_top = smoothstep(0.12, 0.50, max(y, 0.0));
 	vec3 sky_col = mix(sky_horizon_color, sky_mid_color, h_mid);
 	sky_col = mix(sky_col, sky_top_color, h_top);
 
-	// Broad warm golden-amber solar scatter band along the horizon near the sun
-	float horizon_band = exp(-abs(y) * 4.6);
-	float wide_glow = pow(sun_dot, 3.5) * 0.52 + pow(sun_dot, 14.0) * 0.72;
-	sky_col += sun_halo_color * wide_glow * (0.40 + 0.60 * horizon_band);
+	// Restrained warm golden-amber solar scatter along the horizon near the sun
+	float horizon_band = exp(-abs(y) * 5.0);
+	float wide_glow = pow(sun_dot, 3.8) * 0.42 + pow(sun_dot, 14.0) * 0.56;
+	sky_col += sun_halo_color * wide_glow * (0.35 + 0.65 * horizon_band);
 
-	// Wispy high-altitude sunset clouds (skip heavy FBM during low-res cubemap bake)
+	// High-altitude Zimbabwean dry-season clouds (skip heavy FBM during low-res cubemap bake)
 	if (y > 0.02 && !AT_CUBEMAP_PASS) {
 		vec2 uv = dir.xz / (y + 0.14) * 0.48;
 		uv.y *= 0.58;
@@ -91,22 +95,22 @@ void sky() {
 		float combined = n1 * 0.68 + n2 * 0.32;
 		float density = smoothstep(1.0 - cloud_coverage - 0.10, 0.72, combined);
 		float horizon_fade = smoothstep(0.02, 0.11, y) * (1.0 - smoothstep(0.55, 0.90, y));
-		float cloud_mask = density * horizon_fade * 0.78;
+		float cloud_mask = density * horizon_fade * 0.74;
 
 		float rim = clamp(pow(sun_dot, 2.0) * 0.78 + (1.0 - density) * 0.32, 0.0, 1.0);
 		vec3 cloud_col = mix(cloud_shadow_color, cloud_lit_color, rim);
-		cloud_col += sun_core_color * pow(sun_dot, 9.0) * 0.40;
+		cloud_col += sun_core_color * pow(sun_dot, 9.0) * 0.32;
 		sky_col = mix(sky_col, cloud_col, cloud_mask);
 	}
 
-	// Luminous low golden-yellow sun disc + soft solar corona
+	// Crisp Highveld sun disc + soft solar corona (controlled HDR peak to avoid whiteout)
 	float sun_angle = acos(clamp(dot(dir, sun_dir), -1.0, 1.0));
-	float corona = exp(-sun_angle / (sun_disc_size * 3.8)) * 0.85;
+	float corona = exp(-sun_angle / (sun_disc_size * 3.6)) * 0.68;
 	float disc = smoothstep(sun_disc_size * 1.25, sun_disc_size * 0.55, sun_angle);
 	sky_col += sun_halo_color * corona;
-	sky_col = mix(sky_col, sun_core_color * 2.4, disc * smoothstep(-0.02, 0.02, y));
+	sky_col = mix(sky_col, sun_core_color * 2.0, disc * smoothstep(-0.02, 0.02, y));
 
-	// Ground hemisphere (warm dusty red-brown urban bounce)
+	// Ground hemisphere (warm African red-earth / terracotta bounce instead of sterile grey)
 	float g_blend = smoothstep(0.0, -0.28, y);
 	vec3 ground_col = mix(ground_horizon_color, ground_bottom_color, g_blend);
 	float horizon_mix = smoothstep(-0.02, 0.02, y);
@@ -116,88 +120,88 @@ void sky() {
 
 const PRESETS: Dictionary = {
 	"golden_hour": {
-		"sun_rot_deg": Vector3(-16.0, -68.0, 0.0),
-		"sun_energy": 1.85,
-		"sun_color": Color(1.0, 0.82, 0.56),
-		"sun_angular_distance": 0.85,
-		"ambient_color": Color(0.48, 0.56, 0.70),
-		"ambient_energy": 0.56,
+		"sun_rot_deg": Vector3(-22.0, -64.0, 0.0),
+		"sun_energy": 1.75,
+		"sun_color": Color(1.0, 0.941, 0.839), # #FFF0D6 warm Harare sunlight
+		"sun_angular_distance": 0.75,
+		"ambient_color": Color(0.52, 0.64, 0.84), # Subtle cool Highveld sky bounce
+		"ambient_energy": 0.58,
 		"ambient_sky_contribution": 0.65,
-		"exposure": 0.86,
+		"exposure": 0.88,
 		"tonemap_white": 6.0,
-		"adjustment_contrast": 1.10,
-		"adjustment_saturation": 0.96,
-		"glow_intensity": 0.42,
-		"glow_bloom": 0.08,
-		"glow_hdr_threshold": 1.25,
-		"fog_color": Color(0.84, 0.76, 0.65),
-		"fog_light_energy": 0.85,
-		"fog_density": 0.0028,
+		"adjustment_contrast": 1.08,
+		"adjustment_saturation": 1.12,
+		"glow_intensity": 0.32,
+		"glow_bloom": 0.05,
+		"glow_hdr_threshold": 1.35,
+		"fog_color": Color(0.88, 0.77, 0.62), # Warm dusty-amber Highveld haze
+		"fog_light_energy": 0.82,
+		"fog_density": 0.0014,
 		"fog_sun_scatter": 0.45,
-		"fog_sky_affect": 0.35,
-		"fog_aerial_perspective": 0.55,
+		"fog_sky_affect": 0.28,
+		"fog_aerial_perspective": 0.35,
 		"sky_mode": "sunset_shader",
-		"sky_top": Color(0.24, 0.36, 0.56),
-		"sky_mid": Color(0.84, 0.56, 0.44),
-		"sky_horizon": Color(0.95, 0.62, 0.30),
-		"ground_bottom": Color(0.20, 0.17, 0.18),
-		"ground_horizon": Color(0.64, 0.46, 0.34),
+		"sky_top": Color(0.14, 0.34, 0.68), # Deep cerulean-cobalt Highveld zenith
+		"sky_mid": Color(0.68, 0.58, 0.56),
+		"sky_horizon": Color(0.95, 0.68, 0.42), # Warm sunlit golden-hour horizon
+		"ground_bottom": Color(0.36, 0.28, 0.22), # Warm African earth/terracotta bounce
+		"ground_horizon": Color(0.68, 0.50, 0.36),
 		"shadow_max_distance": 220.0,
 	},
 	"afternoon": {
 		"sun_rot_deg": Vector3(-36.0, -48.0, 0.0),
-		"sun_energy": 1.65,
-		"sun_color": Color(1.0, 0.91, 0.76),
+		"sun_energy": 1.75,
+		"sun_color": Color(1.0, 0.941, 0.839), # #FFF0D6 warm Harare sunlight
 		"sun_angular_distance": 0.65,
-		"ambient_color": Color(0.72, 0.78, 0.86),
-		"ambient_energy": 0.52,
-		"ambient_sky_contribution": 0.72,
-		"exposure": 0.82,
+		"ambient_color": Color(0.56, 0.68, 0.86),
+		"ambient_energy": 0.58,
+		"ambient_sky_contribution": 0.70,
+		"exposure": 0.88,
 		"tonemap_white": 6.0,
-		"adjustment_contrast": 1.10,
-		"adjustment_saturation": 0.96,
-		"glow_intensity": 0.42,
-		"glow_bloom": 0.08,
-		"glow_hdr_threshold": 1.30,
-		"fog_color": Color(0.84, 0.76, 0.65),
-		"fog_light_energy": 0.85,
-		"fog_density": 0.0028,
-		"fog_sun_scatter": 0.45,
-		"fog_sky_affect": 0.35,
-		"fog_aerial_perspective": 0.55,
+		"adjustment_contrast": 1.08,
+		"adjustment_saturation": 1.12,
+		"glow_intensity": 0.30,
+		"glow_bloom": 0.05,
+		"glow_hdr_threshold": 1.40,
+		"fog_color": Color(0.86, 0.78, 0.66), # Warm dusty-amber Highveld haze
+		"fog_light_energy": 0.82,
+		"fog_density": 0.0014,
+		"fog_sun_scatter": 0.40,
+		"fog_sky_affect": 0.26,
+		"fog_aerial_perspective": 0.35,
 		"sky_mode": "procedural",
-		"sky_top": Color(0.20, 0.42, 0.72),
-		"sky_horizon": Color(0.84, 0.76, 0.65),
-		"ground_bottom": Color(0.24, 0.20, 0.16),
-		"ground_horizon": Color(0.68, 0.61, 0.52),
+		"sky_top": Color(0.14, 0.34, 0.68), # Deep cerulean-cobalt Highveld zenith
+		"sky_horizon": Color(0.86, 0.78, 0.68), # Warm sunlit Highveld horizon
+		"ground_bottom": Color(0.36, 0.28, 0.22), # Warm African earth/terracotta bounce
+		"ground_horizon": Color(0.66, 0.52, 0.38),
 		"shadow_max_distance": 220.0,
 	},
 	"noon": {
 		"sun_rot_deg": Vector3(-56.0, -34.0, 0.0),
 		"sun_energy": 1.75,
-		"sun_color": Color(1.0, 0.95, 0.86),
+		"sun_color": Color(1.0, 0.941, 0.839), # #FFF0D6 warm Harare sunlight
 		"sun_angular_distance": 0.55,
-		"ambient_color": Color(0.74, 0.80, 0.88),
-		"ambient_energy": 0.54,
-		"ambient_sky_contribution": 0.72,
-		"exposure": 0.82,
+		"ambient_color": Color(0.56, 0.70, 0.88),
+		"ambient_energy": 0.58,
+		"ambient_sky_contribution": 0.70,
+		"exposure": 0.88,
 		"tonemap_white": 6.0,
-		"adjustment_contrast": 1.10,
-		"adjustment_saturation": 0.96,
-		"glow_intensity": 0.40,
-		"glow_bloom": 0.08,
-		"glow_hdr_threshold": 1.35,
-		"fog_color": Color(0.84, 0.76, 0.65),
-		"fog_light_energy": 0.85,
-		"fog_density": 0.0028,
-		"fog_sun_scatter": 0.45,
-		"fog_sky_affect": 0.35,
-		"fog_aerial_perspective": 0.55,
+		"adjustment_contrast": 1.08,
+		"adjustment_saturation": 1.12,
+		"glow_intensity": 0.28,
+		"glow_bloom": 0.04,
+		"glow_hdr_threshold": 1.42,
+		"fog_color": Color(0.86, 0.78, 0.66), # Warm dusty-amber Highveld haze
+		"fog_light_energy": 0.82,
+		"fog_density": 0.0014,
+		"fog_sun_scatter": 0.35,
+		"fog_sky_affect": 0.25,
+		"fog_aerial_perspective": 0.35,
 		"sky_mode": "procedural",
-		"sky_top": Color(0.18, 0.40, 0.74),
-		"sky_horizon": Color(0.82, 0.77, 0.68),
-		"ground_bottom": Color(0.26, 0.22, 0.18),
-		"ground_horizon": Color(0.66, 0.60, 0.52),
+		"sky_top": Color(0.14, 0.34, 0.68), # Deep cerulean-cobalt Highveld zenith
+		"sky_horizon": Color(0.86, 0.78, 0.68), # Warm sunlit midday horizon
+		"ground_bottom": Color(0.36, 0.28, 0.22), # Warm African earth/terracotta bounce
+		"ground_horizon": Color(0.64, 0.52, 0.40),
 		"shadow_max_distance": 220.0,
 	},
 }
@@ -331,26 +335,27 @@ func _on_showcase_time_of_day_changed(_preset_name: String, preset_index: int) -
 			proc.sun_angle_max = 2.0
 			proc.sun_curve = 0.04
 		env.tonemap_mode = Environment.TONE_MAPPER_ACES
-		env.tonemap_exposure = 0.82
+		env.tonemap_exposure = 0.88
 		env.tonemap_white = 6.0
 		env.ambient_light_sky_contribution = 0.65
+		env.ambient_light_energy = 0.58
 		env.glow_enabled = true
-		env.glow_intensity = 0.42
-		env.glow_bloom = 0.08
-		env.glow_hdr_threshold = 1.25
+		env.glow_intensity = 0.32
+		env.glow_bloom = 0.05
+		env.glow_hdr_threshold = 1.35
 		env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SOFTLIGHT
 		env.adjustment_enabled = true
 		env.adjustment_brightness = 1.0
-		env.adjustment_contrast = 1.10
-		env.adjustment_saturation = 0.96
+		env.adjustment_contrast = 1.08
+		env.adjustment_saturation = 1.12
 		env.fog_enabled = true
 		env.fog_mode = Environment.FOG_MODE_EXPONENTIAL
-		env.fog_light_color = Color(0.84, 0.76, 0.65)
-		env.fog_light_energy = 0.85
-		env.fog_density = 0.0028
-		env.fog_sky_affect = 0.35
+		env.fog_light_color = Color(0.88, 0.77, 0.62)
+		env.fog_light_energy = 0.82
+		env.fog_density = 0.0014
+		env.fog_sky_affect = 0.28
 		env.fog_sun_scatter = 0.45
-		env.fog_aerial_perspective = 0.55
+		env.fog_aerial_perspective = 0.35
 		_apply_renderer_safety_guards(env)
 		environment_res = env
 		_refresh_summary()
@@ -369,7 +374,7 @@ func _ensure_sun_light(cfg: Dictionary) -> void:
 	sun_light.rotation_degrees = cfg["sun_rot_deg"] as Vector3
 	sun_light.light_energy = float(cfg["sun_energy"])
 	sun_light.light_color = cfg["sun_color"] as Color
-	sun_light.light_angular_distance = float(cfg.get("sun_angular_distance", 0.85))
+	sun_light.light_angular_distance = float(cfg.get("sun_angular_distance", 0.75))
 	_apply_sun_shadow_calibration(sun_light, float(cfg.get("shadow_max_distance", 220.0)))
 
 
@@ -378,8 +383,8 @@ func _apply_sun_shadow_calibration(light: DirectionalLight3D, max_dist: float) -
 	light.shadow_enabled = true
 	light.shadow_bias = 0.045
 	light.shadow_normal_bias = 1.0
-	light.shadow_blur = 1.85
-	light.shadow_opacity = 0.80
+	light.shadow_blur = 1.5
+	light.shadow_opacity = 0.78
 	light.directional_shadow_mode = (
 		DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if compat
 		else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
@@ -408,38 +413,38 @@ func _ensure_world_environment(cfg: Dictionary) -> void:
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky_res
 
-	# Calibrated ACES Filmic tonemapping + grit-restoring grading (Forward+ & OpenGL3 safe)
+	# Zero-overexposure ACES Filmic tonemapping + rich filmic Harare color grading
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_exposure = float(cfg.get("exposure", 0.82))
+	env.tonemap_exposure = float(cfg.get("exposure", 0.88))
 	env.tonemap_white = float(cfg.get("tonemap_white", 6.0))
 	env.adjustment_enabled = true
 	env.adjustment_brightness = 1.0
-	env.adjustment_contrast = float(cfg.get("adjustment_contrast", 1.10))
-	env.adjustment_saturation = float(cfg.get("adjustment_saturation", 0.96))
+	env.adjustment_contrast = float(cfg.get("adjustment_contrast", 1.08))
+	env.adjustment_saturation = float(cfg.get("adjustment_saturation", 1.12))
 
-	# Cool slate-blue sky ambient so shadowed facades keep depth against warm dusty sunlight
+	# Subtle cool-sky ambient bounce paired with warm terracotta ground bounce for sunlit vs shaded contrast
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_color = cfg.get("ambient_color", Color(0.48, 0.56, 0.70)) as Color
+	env.ambient_light_color = cfg.get("ambient_color", Color(0.52, 0.64, 0.84)) as Color
 	env.ambient_light_sky_contribution = float(cfg.get("ambient_sky_contribution", 0.65))
-	env.ambient_light_energy = float(cfg.get("ambient_energy", 0.48))
+	env.ambient_light_energy = float(cfg.get("ambient_energy", 0.58))
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 
-	# Restrained bloom so sunlit concrete/pavers stay crisp while LEDs/sun bloom cleanly
+	# Restrained bloom so sunlit tiles/stone never blow out to white
 	env.glow_enabled = true
-	env.glow_intensity = float(cfg.get("glow_intensity", 0.42))
-	env.glow_bloom = float(cfg.get("glow_bloom", 0.08))
-	env.glow_hdr_threshold = float(cfg.get("glow_hdr_threshold", 1.25))
+	env.glow_intensity = float(cfg.get("glow_intensity", 0.32))
+	env.glow_bloom = float(cfg.get("glow_bloom", 0.05))
+	env.glow_hdr_threshold = float(cfg.get("glow_hdr_threshold", 1.35))
 	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SOFTLIGHT
 
-	# Warm Dusty Harare Highveld Atmospheric Fog (Exponential — Forward+ & Compatibility)
+	# Subtle Warm Dusty-Amber Highveld Depth Haze (Exponential — Forward+ & Compatibility)
 	env.fog_enabled = true
 	env.fog_mode = Environment.FOG_MODE_EXPONENTIAL
-	env.fog_light_color = cfg.get("fog_color", Color(0.84, 0.76, 0.65)) as Color
-	env.fog_light_energy = float(cfg.get("fog_light_energy", 0.85))
-	env.fog_density = float(cfg.get("fog_density", 0.0028))
-	env.fog_sky_affect = float(cfg.get("fog_sky_affect", 0.35))
+	env.fog_light_color = cfg.get("fog_color", Color(0.88, 0.77, 0.62)) as Color
+	env.fog_light_energy = float(cfg.get("fog_light_energy", 0.82))
+	env.fog_density = float(cfg.get("fog_density", 0.0014))
+	env.fog_sky_affect = float(cfg.get("fog_sky_affect", 0.28))
 	env.fog_sun_scatter = float(cfg.get("fog_sun_scatter", 0.45))
-	env.fog_aerial_perspective = float(cfg.get("fog_aerial_perspective", 0.55))
+	env.fog_aerial_perspective = float(cfg.get("fog_aerial_perspective", 0.35))
 
 	_apply_renderer_safety_guards(env)
 
@@ -458,14 +463,14 @@ func _apply_renderer_safety_guards(env: Environment) -> void:
 		env.ssil_enabled = false
 		env.volumetric_fog_enabled = false
 	else:
-		# Forward+ only: architectural contact AO, warm indirect bounce, and dusty sunbeam fog
+		# Forward+ only: architectural contact AO, warm indirect bounce, and subtle dusty sunbeam fog
 		env.ssao_enabled = true
 		env.ssao_radius = 1.6
-		env.ssao_intensity = 1.8
+		env.ssao_intensity = 1.65
 		env.ssao_power = 1.5
 		env.ssao_detail = 0.5
 		env.ssao_horizon = 0.06
-		env.ssao_light_affect = 0.25
+		env.ssao_light_affect = 0.22
 
 		env.ssil_enabled = true
 		env.ssil_radius = 3.5
@@ -474,15 +479,15 @@ func _apply_renderer_safety_guards(env: Environment) -> void:
 		env.ssil_normal_rejection = 1.0
 
 		env.volumetric_fog_enabled = true
-		env.volumetric_fog_density = 0.008
-		env.volumetric_fog_anisotropy = 0.65
-		env.volumetric_fog_albedo = Color(0.92, 0.84, 0.72)
-		env.volumetric_fog_emission = Color(0.18, 0.14, 0.09)
-		env.volumetric_fog_emission_energy = 0.05
-		env.volumetric_fog_length = 96.0
+		env.volumetric_fog_density = 0.0040
+		env.volumetric_fog_anisotropy = 0.62
+		env.volumetric_fog_albedo = Color(0.90, 0.80, 0.66)
+		env.volumetric_fog_emission = Color(0.16, 0.12, 0.08)
+		env.volumetric_fog_emission_energy = 0.04
+		env.volumetric_fog_length = 110.0
 		env.volumetric_fog_detail_spread = 2.0
-		env.volumetric_fog_ambient_inject = 0.15
-		env.volumetric_fog_sky_affect = 0.22
+		env.volumetric_fog_ambient_inject = 0.12
+		env.volumetric_fog_sky_affect = 0.18
 		env.volumetric_fog_temporal_reprojection_enabled = true
 		env.volumetric_fog_temporal_reprojection_amount = 0.9
 
@@ -495,7 +500,7 @@ func _build_sky_material(cfg: Dictionary) -> Material:
 		var smat := ShaderMaterial.new()
 		smat.shader = _sunset_shader
 		smat.set_shader_parameter("sky_top_color", cfg["sky_top"] as Color)
-		smat.set_shader_parameter("sky_mid_color", cfg.get("sky_mid", Color(0.84, 0.56, 0.44)) as Color)
+		smat.set_shader_parameter("sky_mid_color", cfg.get("sky_mid", Color(0.68, 0.58, 0.56)) as Color)
 		smat.set_shader_parameter("sky_horizon_color", cfg["sky_horizon"] as Color)
 		smat.set_shader_parameter("ground_horizon_color", cfg["ground_horizon"] as Color)
 		smat.set_shader_parameter("ground_bottom_color", cfg["ground_bottom"] as Color)
@@ -531,28 +536,28 @@ func _refresh_summary() -> void:
 			sun_light.directional_shadow_max_distance if is_instance_valid(sun_light) else 0.0
 		),
 		"tonemap_mode": "ACES",
-		"tonemap_exposure": environment_res.tonemap_exposure if environment_res != null else 0.82,
+		"tonemap_exposure": environment_res.tonemap_exposure if environment_res != null else 0.88,
 		"tonemap_white": environment_res.tonemap_white if environment_res != null else 6.0,
 		"adjustment_enabled": environment_res.adjustment_enabled if environment_res != null else false,
-		"adjustment_contrast": environment_res.adjustment_contrast if environment_res != null else 1.10,
-		"adjustment_saturation": environment_res.adjustment_saturation if environment_res != null else 0.96,
+		"adjustment_contrast": environment_res.adjustment_contrast if environment_res != null else 1.08,
+		"adjustment_saturation": environment_res.adjustment_saturation if environment_res != null else 1.12,
 		"glow_enabled": environment_res.glow_enabled if environment_res != null else false,
-		"glow_bloom": environment_res.glow_bloom if environment_res != null else 0.08,
-		"glow_intensity": environment_res.glow_intensity if environment_res != null else 0.42,
+		"glow_bloom": environment_res.glow_bloom if environment_res != null else 0.05,
+		"glow_intensity": environment_res.glow_intensity if environment_res != null else 0.32,
 		"ambient_sky_contribution": (
 			environment_res.ambient_light_sky_contribution if environment_res != null else 0.65
 		),
 		"ambient_light_energy": (
-			environment_res.ambient_light_energy if environment_res != null else 0.48
+			environment_res.ambient_light_energy if environment_res != null else 0.58
 		),
 		"fog_enabled": environment_res.fog_enabled if environment_res != null else false,
 		"fog_mode": "EXPONENTIAL",
-		"fog_light_color": environment_res.fog_light_color if environment_res != null else Color(0.84, 0.76, 0.65),
-		"fog_light_energy": environment_res.fog_light_energy if environment_res != null else 0.85,
-		"fog_density": environment_res.fog_density if environment_res != null else 0.0028,
-		"fog_sky_affect": environment_res.fog_sky_affect if environment_res != null else 0.35,
+		"fog_light_color": environment_res.fog_light_color if environment_res != null else Color(0.88, 0.77, 0.62),
+		"fog_light_energy": environment_res.fog_light_energy if environment_res != null else 0.82,
+		"fog_density": environment_res.fog_density if environment_res != null else 0.0014,
+		"fog_sky_affect": environment_res.fog_sky_affect if environment_res != null else 0.28,
 		"fog_sun_scatter": environment_res.fog_sun_scatter if environment_res != null else 0.45,
-		"fog_aerial_perspective": environment_res.fog_aerial_perspective if environment_res != null else 0.55,
+		"fog_aerial_perspective": environment_res.fog_aerial_perspective if environment_res != null else 0.35,
 		"ssao_enabled": environment_res.ssao_enabled if environment_res != null else false,
 		"ssil_enabled": environment_res.ssil_enabled if environment_res != null else false,
 		"volumetric_fog_enabled": environment_res.volumetric_fog_enabled if environment_res != null else false,

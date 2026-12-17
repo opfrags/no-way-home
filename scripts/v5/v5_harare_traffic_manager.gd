@@ -46,70 +46,134 @@ const BRAKE_HARD_STOP_DIST_M: float = 3.6
 const BRAKE_LATERAL_HALF_W_M: float = 2.35
 const BRAKE_FORWARD_DOT_MIN: float = 0.72
 
-## Available Harare vehicle GLB catalog in res://assets/vehicles/ (all face local +Z).
+## Available Harare vehicle GLB catalog in res://assets/vehicles/ (all normalized real 3D cars facing Godot -Z forward).
 const VEHICLE_SPECS: Array[Dictionary] = [
 	{
 		"key": "harare_kombi",
-		"label": "Harare Kombi",
+		"label": "Harare Kombi (Mitsubishi Delica)",
 		"path": "res://assets/vehicles/harare_kombi.glb",
 		"cruise_speed": 10.8,
-		"length_m": 4.98,
-		"width_m": 2.18,
-		"headlight_y": 0.74,
-		"headlight_x": 0.68,
-		"headlight_z": 2.50,
-		"taillight_y": 0.88,
-		"taillight_x": 0.72,
-		"taillight_z": -2.38,
-		"paint_mat": "mat_paint_kombi_blue",
+		"length_m": 4.65,
+		"width_m": 2.01,
+		"headlight_y": 0.72,
+		"headlight_x": 0.64,
+		"headlight_z": -2.33,
+		"taillight_y": 0.82,
+		"taillight_x": 0.68,
+		"taillight_z": 2.33,
+		"paint_mat": "mat_car_paint",
 		"is_police": false,
 	},
 	{
 		"key": "mushikashika_sedan",
-		"label": "Mushikashika Sedan",
+		"label": "Mushikashika Sedan (BMW M5)",
 		"path": "res://assets/vehicles/mushikashika_sedan.glb",
-		"cruise_speed": 11.8,
-		"length_m": 4.42,
-		"width_m": 2.12,
+		"cruise_speed": 12.2,
+		"length_m": 4.92,
+		"width_m": 2.11,
 		"headlight_y": 0.64,
-		"headlight_x": 0.62,
-		"headlight_z": 2.18,
-		"taillight_y": 0.82,
-		"taillight_x": 0.66,
-		"taillight_z": -2.08,
-		"paint_mat": "mat_paint_sedan_silver",
+		"headlight_x": 0.68,
+		"headlight_z": -2.47,
+		"taillight_y": 0.80,
+		"taillight_x": 0.70,
+		"taillight_z": 2.47,
+		"paint_mat": "mat_car_paint",
 		"is_police": false,
 	},
 	{
 		"key": "zrp_patrol_van",
-		"label": "ZRP Patrol Van",
+		"label": "ZRP Patrol Van (Mercedes Sprinter)",
 		"path": "res://assets/vehicles/zrp_patrol_van.glb",
-		"cruise_speed": 10.2,
-		"length_m": 5.40,
-		"width_m": 2.25,
-		"headlight_y": 0.94,
-		"headlight_x": 0.68,
-		"headlight_z": 2.68,
-		"taillight_y": 0.96,
-		"taillight_x": 0.76,
-		"taillight_z": -2.54,
+		"cruise_speed": 10.4,
+		"length_m": 5.15,
+		"width_m": 2.02,
+		"headlight_y": 0.86,
+		"headlight_x": 0.66,
+		"headlight_z": -2.58,
+		"taillight_y": 0.94,
+		"taillight_x": 0.74,
+		"taillight_z": 2.58,
 		"paint_mat": "",
 		"is_police": true,
 	},
 	{
 		"key": "harare_hilux_bakkie",
-		"label": "Harare Hilux Bakkie",
+		"label": "Harare 4x4 Bakkie (GMC Hummer)",
 		"path": "res://assets/vehicles/harare_hilux_bakkie.glb",
 		"cruise_speed": 11.4,
-		"length_m": 5.37,
-		"width_m": 2.14,
-		"headlight_y": 0.94,
+		"length_m": 5.00,
+		"width_m": 2.17,
+		"headlight_y": 0.92,
+		"headlight_x": 0.72,
+		"headlight_z": -2.51,
+		"taillight_y": 0.96,
+		"taillight_x": 0.78,
+		"taillight_z": 2.51,
+		"paint_mat": "mat_car_paint",
+		"is_police": false,
+	},
+	{
+		"key": "harare_bmw_x4",
+		"label": "BMW X4 Sportback SUV",
+		"path": "res://assets/vehicles/harare_bmw_x4.glb",
+		"cruise_speed": 11.8,
+		"length_m": 4.67,
+		"width_m": 2.06,
+		"headlight_y": 0.74,
 		"headlight_x": 0.66,
-		"headlight_z": 2.58,
-		"taillight_y": 0.94,
-		"taillight_x": 0.84,
-		"taillight_z": -2.56,
-		"paint_mat": "mat_paint_bakkie_white",
+		"headlight_z": -2.34,
+		"taillight_y": 0.88,
+		"taillight_x": 0.68,
+		"taillight_z": 2.34,
+		"paint_mat": "mat_car_paint",
+		"is_police": false,
+	},
+	{
+		"key": "harare_suv_landcruiser",
+		"label": "Toyota Land Cruiser 250",
+		"path": "res://assets/vehicles/harare_suv_landcruiser.glb",
+		"cruise_speed": 11.2,
+		"length_m": 4.93,
+		"width_m": 2.11,
+		"headlight_y": 0.92,
+		"headlight_x": 0.68,
+		"headlight_z": -2.47,
+		"taillight_y": 0.98,
+		"taillight_x": 0.74,
+		"taillight_z": 2.47,
+		"paint_mat": "mat_car_paint",
+		"is_police": false,
+	},
+	{
+		"key": "harare_suv_tucson",
+		"label": "Hyundai Tucson SUV",
+		"path": "res://assets/vehicles/harare_suv_tucson.glb",
+		"cruise_speed": 11.5,
+		"length_m": 4.48,
+		"width_m": 2.05,
+		"headlight_y": 0.76,
+		"headlight_x": 0.64,
+		"headlight_z": -2.25,
+		"taillight_y": 0.88,
+		"taillight_x": 0.66,
+		"taillight_z": 2.25,
+		"paint_mat": "mat_car_paint",
+		"is_police": false,
+	},
+	{
+		"key": "harare_suv_q7",
+		"label": "Audi Q7 Executive SUV",
+		"path": "res://assets/vehicles/harare_suv_q7.glb",
+		"cruise_speed": 11.6,
+		"length_m": 5.00,
+		"width_m": 2.23,
+		"headlight_y": 0.82,
+		"headlight_x": 0.70,
+		"headlight_z": -2.51,
+		"taillight_y": 0.92,
+		"taillight_x": 0.72,
+		"taillight_z": 2.51,
+		"paint_mat": "mat_car_paint",
 		"is_police": false,
 	},
 ]
@@ -278,29 +342,29 @@ const RAW_LOOP_DEFS: Array[Dictionary] = [
 	},
 ]
 
-## Curated 16-vehicle Harare CBD fleet distribution across all 4 loops.
-## (5x Harare Kombis, 5x Mushikashika Sedans/Taxis, 4x Harare Hilux Bakkies, 2x ZRP Patrol Vans)
+## Curated 16-vehicle Harare CBD fleet distribution across all 4 loops (100% real downloaded 3D cars).
+## (3x Harare Kombi, 3x BMW M5 Sedan, 2x Toyota Land Cruiser 250, 2x GMC 4x4 Bakkie, 2x ZRP Sprinter, 2x Hyundai Tucson, 1x BMW X4, 1x Audi Q7)
 const FLEET_ASSIGNMENTS: Array[Dictionary] = [
 	# Loop 1 — Grand CBD Core CCW (5 vehicles)
 	{"loop_idx": 0, "spec_idx": 0, "frac": 0.04, "speed_mul": 1.00, "color_idx": 0},
-	{"loop_idx": 0, "spec_idx": 3, "frac": 0.24, "speed_mul": 1.04, "color_idx": 0},
-	{"loop_idx": 0, "spec_idx": 0, "frac": 0.45, "speed_mul": 0.96, "color_idx": 1},
+	{"loop_idx": 0, "spec_idx": 5, "frac": 0.24, "speed_mul": 1.04, "color_idx": 0},
+	{"loop_idx": 0, "spec_idx": 1, "frac": 0.45, "speed_mul": 0.98, "color_idx": 0},
 	{"loop_idx": 0, "spec_idx": 2, "frac": 0.66, "speed_mul": 0.98, "color_idx": 0},
-	{"loop_idx": 0, "spec_idx": 1, "frac": 0.85, "speed_mul": 1.02, "color_idx": 2},
+	{"loop_idx": 0, "spec_idx": 6, "frac": 0.85, "speed_mul": 1.02, "color_idx": 4},
 	# Loop 2 — Grand CBD Core CW (5 vehicles)
-	{"loop_idx": 1, "spec_idx": 0, "frac": 0.08, "speed_mul": 1.02, "color_idx": 2},
-	{"loop_idx": 1, "spec_idx": 1, "frac": 0.28, "speed_mul": 1.06, "color_idx": 1},
-	{"loop_idx": 1, "spec_idx": 3, "frac": 0.49, "speed_mul": 0.99, "color_idx": 1},
-	{"loop_idx": 1, "spec_idx": 1, "frac": 0.69, "speed_mul": 1.00, "color_idx": 3},
+	{"loop_idx": 1, "spec_idx": 0, "frac": 0.08, "speed_mul": 1.02, "color_idx": 1},
+	{"loop_idx": 1, "spec_idx": 4, "frac": 0.28, "speed_mul": 1.06, "color_idx": 3},
+	{"loop_idx": 1, "spec_idx": 3, "frac": 0.49, "speed_mul": 0.99, "color_idx": 0},
+	{"loop_idx": 1, "spec_idx": 1, "frac": 0.69, "speed_mul": 1.00, "color_idx": 1},
 	{"loop_idx": 1, "spec_idx": 2, "frac": 0.89, "speed_mul": 0.97, "color_idx": 0},
 	# Loop 3 — Joina City / Speke Ave / Robert Mugabe (3 vehicles)
-	{"loop_idx": 2, "spec_idx": 0, "frac": 0.12, "speed_mul": 0.92, "color_idx": 0},
-	{"loop_idx": 2, "spec_idx": 3, "frac": 0.46, "speed_mul": 0.97, "color_idx": 2},
-	{"loop_idx": 2, "spec_idx": 1, "frac": 0.79, "speed_mul": 0.94, "color_idx": 4},
+	{"loop_idx": 2, "spec_idx": 5, "frac": 0.12, "speed_mul": 0.94, "color_idx": 1},
+	{"loop_idx": 2, "spec_idx": 7, "frac": 0.46, "speed_mul": 0.97, "color_idx": 5},
+	{"loop_idx": 2, "spec_idx": 1, "frac": 0.79, "speed_mul": 0.95, "color_idx": 2},
 	# Loop 4 — West CBD / Leopold Takawira / Julius Nyerere (3 vehicles)
-	{"loop_idx": 3, "spec_idx": 0, "frac": 0.15, "speed_mul": 0.98, "color_idx": 3},
-	{"loop_idx": 3, "spec_idx": 1, "frac": 0.48, "speed_mul": 1.04, "color_idx": 5},
-	{"loop_idx": 3, "spec_idx": 3, "frac": 0.82, "speed_mul": 1.01, "color_idx": 3},
+	{"loop_idx": 3, "spec_idx": 0, "frac": 0.15, "speed_mul": 0.98, "color_idx": 0},
+	{"loop_idx": 3, "spec_idx": 6, "frac": 0.48, "speed_mul": 1.04, "color_idx": 3},
+	{"loop_idx": 3, "spec_idx": 3, "frac": 0.82, "speed_mul": 1.01, "color_idx": 2},
 ]
 
 @export var auto_build_on_ready: bool = true
@@ -796,6 +860,7 @@ func _spawn_fleet() -> void:
 		var local_aabb: AABB = _compute_hierarchy_aabb(visual)
 		var visual_base_y: float = -local_aabb.position.y if local_aabb.size.length_squared() > 0.001 else 0.0
 		visual.position = Vector3(0.0, visual_base_y, 0.0)
+		visual.rotation.y = PI  # Align -Z-forward normalized GLB with vehicle_root +Z forward
 		vehicle_root.add_child(visual)
 
 		# Apply Harare livery tint & emissive lamp material overrides
@@ -858,11 +923,13 @@ func _configure_vehicle_materials(visual: Node3D, spec: Dictionary, color_idx: i
 					if not paint_mat_name.is_empty() and mname == paint_mat_name:
 						var dup_paint: StandardMaterial3D = sm.duplicate() as StandardMaterial3D
 						if is_kombi:
-							dup_paint.albedo_color = KOMBI_STRIPE_COLORS[color_idx % KOMBI_STRIPE_COLORS.size()]
+							dup_paint.albedo_color = BAKKIE_BODY_COLORS[color_idx % 2]  # Authentic white/silver Harare Kombi
 						elif is_sedan:
 							dup_paint.albedo_color = SEDAN_BODY_COLORS[color_idx % SEDAN_BODY_COLORS.size()]
 						elif is_bakkie:
 							dup_paint.albedo_color = BAKKIE_BODY_COLORS[color_idx % BAKKIE_BODY_COLORS.size()]
+						else:
+							dup_paint.albedo_color = SEDAN_BODY_COLORS[color_idx % SEDAN_BODY_COLORS.size()]
 						mi.set_surface_override_material(s_idx, dup_paint)
 					elif enable_lights and mname == "mat_headlight_lens":
 						var dup_hl: StandardMaterial3D = sm.duplicate() as StandardMaterial3D
@@ -912,6 +979,7 @@ func _attach_vehicle_light_quads(visual: Node3D, spec: Dictionary) -> Array[Mesh
 		hl.material_override = _headlight_mat
 		hl.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		hl.position = Vector3(side * hl_x, hl_y, hl_z)
+		hl.rotation.y = PI  # Face -Z (front of normalized GLB)
 		visual.add_child(hl)
 
 		var tl := MeshInstance3D.new()
@@ -920,7 +988,7 @@ func _attach_vehicle_light_quads(visual: Node3D, spec: Dictionary) -> Array[Mesh
 		tl.material_override = _taillight_cruise_mat
 		tl.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		tl.position = Vector3(side * tl_x, tl_y, tl_z)
-		tl.rotation.y = PI
+		tl.rotation.y = 0.0  # Face +Z (rear of normalized GLB)
 		visual.add_child(tl)
 		tail_quads.append(tl)
 

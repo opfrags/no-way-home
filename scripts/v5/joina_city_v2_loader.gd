@@ -30,7 +30,14 @@ const SHADER_FILES: Dictionary = {
 	"foliage_leaf": "joina_foliage_leaf.gdshader",
 }
 const GLB_MODULES: Array[Dictionary] = [
-	{"id": "exterior_shell", "file": "joina_city_exterior_shell.glb"},
+	{
+		"id": "exterior_shell",
+		"file": "joina_city_exterior_shell.glb",
+		"paths": [
+			"res://assets/joina_city/joina_city_exterior_shell.glb",
+			"res://assets/blender/joina_city/joina_city_exterior_shell.glb",
+		],
+	},
 	{"id": "ground_arcade", "file": "joina_city_ground_arcade.glb"},
 	{"id": "atrium_verticals", "file": "joina_city_atrium_verticals.glb"},
 	{"id": "ground_retail", "file": "joina_city_ground_retail.glb"},
@@ -44,6 +51,15 @@ const GLB_MODULES: Array[Dictionary] = [
 	{"id": "neighbors_harare", "file": "joina_neighbors_harare.glb", "optional": true},
 	{"id": "harare_street_life", "file": "joina_harare_street_life.glb", "optional": true},
 	{"id": "front_precinct_hero", "file": "joina_city_front_precinct_hero.glb", "optional": true},
+	{
+		"id": "entrance_forecourt",
+		"file": "joina_city_entrance_forecourt.glb",
+		"paths": [
+			"res://assets/joina_city/joina_city_entrance_forecourt.glb",
+			"res://assets/blender/joina_city/joina_city_entrance_forecourt.glb",
+		],
+		"optional": true,
+	},
 ]
 
 const PODIUM_HALF_X: float = 34.0
@@ -72,6 +88,7 @@ const RAMP_Y_START: float = -0.10
 @export var enable_interior_lights: bool = true
 @export var enable_reflection_probes: bool = true
 @export var enable_occluders: bool = true
+@export var exterior_only_mode: bool = false
 @export var collision_layer_bits: int = 1
 @export var collision_mask_bits: int = 1
 
@@ -155,12 +172,29 @@ func build_joina_city() -> Dictionary:
 			vp.use_occlusion_culling = true
 
 	# 1. Load & instance all modular GLBs at local (0, 0, 0), skipping missing files cleanly
+	var interior_only_ids: PackedStringArray = PackedStringArray([
+		"ground_arcade", "atrium_verticals", "ground_retail",
+		"floor1", "foodcourt", "ster_kinekor", "floor2_skylight", "basement_parking",
+	])
 	for mod_def: Dictionary in GLB_MODULES:
 		var mod_id: String = str(mod_def["id"])
+		if exterior_only_mode and interior_only_ids.has(mod_id):
+			continue
 		var mod_file: String = str(mod_def["file"])
 		var is_optional: bool = bool(mod_def.get("optional", false))
-		var mod_path: String = GLB_DIR.path_join(mod_file)
-		var inst: Node3D = _load_glb(mod_path)
+		var candidate_paths: Array = []
+		if mod_def.has("paths") and mod_def["paths"] is Array:
+			candidate_paths = mod_def["paths"] as Array
+		else:
+			candidate_paths = [GLB_DIR.path_join(mod_file)]
+		var mod_path: String = str(candidate_paths[0])
+		var inst: Node3D = null
+		for cand: Variant in candidate_paths:
+			var cp: String = str(cand)
+			inst = _load_glb(cp)
+			if inst != null:
+				mod_path = cp
+				break
 		if inst == null:
 			if is_optional:
 				_missing_optional_modules.append(mod_path)
@@ -176,11 +210,13 @@ func build_joina_city() -> Dictionary:
 		_tune_materials_recursive(inst, mod_id)
 		_loaded_modules[mod_id] = inst
 
-		# V8 optional module post-wiring (collision + occluders)
+		# V8 / V12 optional module post-wiring (collision + occluders + PBR polish)
 		if mod_id == "neighbors_harare":
 			_wire_neighbors_harare_module(inst)
 		elif mod_id == "harare_street_life":
 			_wire_harare_street_life_module(inst)
+		elif mod_id == "entrance_forecourt":
+			_wire_entrance_forecourt_module(inst)
 
 	# 2. Build exact walkable & drivable StaticBody3D physics collision
 	_build_basement_parking_collision()
@@ -413,7 +449,11 @@ func _classify_shader_spec(src_sm: StandardMaterial3D, mesh_name: String, module
 	if (
 		combined.contains("reflectiveglass") or combined.contains("reflective_glass")
 		or combined.contains("drum_curtain") or combined.contains("drumcurtain")
+		or combined.contains("curtainglass") or combined.contains("curtain_glass")
 		or combined.contains("door_glass") or combined.contains("doorglass")
+		or combined.contains("canopy_glass") or combined.contains("canopyglass")
+		or combined.contains("sliding_glass") or combined.contains("entrance_glass")
+		or combined.contains("lobby_glass") or combined.contains("tinted_glass") or combined.contains("shopfront_glass")
 		or combined.contains("clear_glass") or combined.contains("glasstemperedclear")
 		or combined.contains("glass_cleararch") or combined.contains("windshield")
 		or combined.contains("car_glass") or combined.contains("vehicle_glass")
@@ -421,6 +461,7 @@ func _classify_shader_spec(src_sm: StandardMaterial3D, mesh_name: String, module
 		var is_ext: bool = (
 			combined.contains("reflectiveglass") or combined.contains("reflective_glass")
 			or combined.contains("drum_curtain") or combined.contains("drumcurtain")
+			or combined.contains("curtainglass") or combined.contains("curtain_glass")
 		)
 		return {"shader": "architectural_glass", "variant": "ext" if is_ext else "int"}
 	if (
@@ -499,9 +540,12 @@ func _classify_shader_spec(src_sm: StandardMaterial3D, mesh_name: String, module
 		or combined.contains("dark_mullion") or combined.contains("emblemsilver")
 		or combined.contains("emblem_silver") or combined.contains("robot_pole_grey")
 		or combined.contains("footbridge_white_steel")
+		or combined.contains("alucobond") or combined.contains("acm_panel")
 	):
-		var is_dark_m: bool = combined.contains("dark") or combined.contains("mullion") or combined.contains("anodized")
-		return {"shader": "brushed_metal", "variant": "dark" if is_dark_m else "bright"}
+		var mv: String = "alucobond" if (combined.contains("alucobond") or combined.contains("acm_panel")) else (
+			"dark" if (combined.contains("dark") or combined.contains("mullion") or combined.contains("anodized")) else "bright"
+		)
+		return {"shader": "brushed_metal", "variant": mv}
 	if (
 		combined.contains("speke_ave_pavers") or combined.contains("podiumstone")
 		or combined.contains("podium_stone") or combined.contains("columnconcrete")
@@ -882,7 +926,11 @@ func _build_shader_material(sm: StandardMaterial3D, mesh_name: String, module_id
 	if (
 		combined.contains("reflectiveglass") or combined.contains("reflective_glass")
 		or combined.contains("drum_curtain") or combined.contains("drumcurtain")
+		or combined.contains("curtainglass") or combined.contains("curtain_glass")
 		or combined.contains("door_glass") or combined.contains("doorglass")
+		or combined.contains("canopy_glass") or combined.contains("canopyglass")
+		or combined.contains("sliding_glass") or combined.contains("entrance_glass")
+		or combined.contains("lobby_glass") or combined.contains("tinted_glass") or combined.contains("shopfront_glass")
 		or combined.contains("clear_glass") or combined.contains("glasstemperedclear")
 		or combined.contains("glass_cleararch") or combined.contains("windshield")
 		or combined.contains("car_glass") or combined.contains("vehicle_glass")
@@ -901,6 +949,7 @@ func _build_shader_material(sm: StandardMaterial3D, mesh_name: String, module_id
 		var is_exterior_curtain: bool = (
 			combined.contains("reflectiveglass") or combined.contains("reflective_glass")
 			or combined.contains("drum_curtain") or combined.contains("drumcurtain")
+			or combined.contains("curtainglass") or combined.contains("curtain_glass")
 		)
 		if is_exterior_curtain:
 			mat.set_shader_parameter("glass_tint", Color(0.12, 0.35, 0.44, 1.0))
@@ -1139,6 +1188,7 @@ func _build_shader_material(sm: StandardMaterial3D, mesh_name: String, module_id
 		or combined.contains("dark_mullion") or combined.contains("emblemsilver")
 		or combined.contains("emblem_silver") or combined.contains("robot_pole_grey")
 		or combined.contains("footbridge_white_steel")
+		or combined.contains("alucobond") or combined.contains("acm_panel")
 	):
 		var sh: Shader = _shader_cache.get("brushed_metal", null) as Shader
 		if sh == null:
@@ -1149,7 +1199,11 @@ func _build_shader_material(sm: StandardMaterial3D, mesh_name: String, module_id
 		mat.set_shader_parameter("albedo_color", sm.albedo_color)
 		mat.set_shader_parameter("uv_scale", _uv_scale_vec2(sm))
 		mat.set_shader_parameter("uv_offset", _uv_offset_vec2(sm))
-		if combined.contains("dark") or combined.contains("mullion") or combined.contains("anodized"):
+		if combined.contains("alucobond") or combined.contains("acm_panel"):
+			mat.set_shader_parameter("metallic", 0.72)
+			mat.set_shader_parameter("roughness_min", 0.22)
+			mat.set_shader_parameter("roughness_max", 0.34)
+		elif combined.contains("dark") or combined.contains("mullion") or combined.contains("anodized"):
 			mat.set_shader_parameter("metallic", 0.85)
 			mat.set_shader_parameter("roughness_min", 0.28)
 			mat.set_shader_parameter("roughness_max", 0.44)
@@ -1719,6 +1773,42 @@ func _wire_harare_street_life_module(root: Node3D) -> void:
 					var basis_scale: Vector3 = _approx_scale_to_loader(mi)
 					var box_size: Vector3 = local_aabb.size * basis_scale
 					_add_box_collider("StreetLifeCol_" + mi.name, world_pos, box_size)
+		for ch: Node in cur.get_children():
+			stack.append(ch)
+
+
+func _wire_entrance_forecourt_module(root: Node3D) -> void:
+	var stack: Array[Node] = [root]
+	while not stack.is_empty():
+		var cur: Node = stack.pop_back()
+		if cur is MeshInstance3D:
+			var mi: MeshInstance3D = cur as MeshInstance3D
+			if mi.mesh != null:
+				var nm: String = mi.name.to_lower()
+				# Leave recessed sliding door openings, lights, logos, foliage & glass canopies unobstructed
+				var skip_col: bool = (
+					nm.contains("door") or nm.contains("sliding") or nm.contains("glass")
+					or nm.contains("light") or nm.contains("glow") or nm.contains("led")
+					or nm.contains("letter") or nm.contains("logo") or nm.contains("sign")
+					or nm.contains("leaf") or nm.contains("foliage") or nm.contains("canopy")
+					or nm.contains("mat")
+				)
+				var add_col: bool = (
+					not skip_col and (
+						nm.contains("step") or nm.contains("stair") or nm.contains("plinth")
+						or nm.contains("bollard") or nm.contains("column") or nm.contains("pillar")
+						or nm.contains("planter") or nm.contains("curb") or nm.contains("wall")
+						or nm.contains("drum") or nm.contains("alucobond") or nm.contains("apron")
+						or nm.contains("ramp") or nm.contains("podium") or nm.contains("bench")
+					)
+				)
+				if add_col:
+					var local_aabb: AABB = mi.get_aabb()
+					if local_aabb.size.length() >= 0.25:
+						var world_pos: Vector3 = _transform_point_to_loader(mi, local_aabb.get_center())
+						var basis_scale: Vector3 = _approx_scale_to_loader(mi)
+						var box_size: Vector3 = local_aabb.size * basis_scale
+						_add_box_collider("ForecourtCol_" + mi.name, world_pos, box_size)
 		for ch: Node in cur.get_children():
 			stack.append(ch)
 

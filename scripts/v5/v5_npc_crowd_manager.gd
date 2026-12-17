@@ -118,6 +118,57 @@ const FALLBACK_CHARACTER_GLBS: PackedStringArray = [
 	"res://assets/characters/zrp_officer.glb",
 ]
 
+## Authentic Black Zimbabwean skin tone palette (sRGB, warm caramel-brown to deep mahogany-ebony).
+const ZIMBABWE_SKIN_PALETTE: Array[Vector3] = [
+	Vector3(0.16, 0.095, 0.065), # Deep Ebony
+	Vector3(0.20, 0.12, 0.08),   # Deep Espresso
+	Vector3(0.26, 0.15, 0.095),  # Rich Mahogany
+	Vector3(0.32, 0.19, 0.12),   # Warm Chestnut
+	Vector3(0.38, 0.23, 0.145),  # Warm Umber
+	Vector3(0.45, 0.28, 0.175),  # Warm Caramel-Brown
+]
+
+## Authentic Harare everyday clothing palettes (earth tones, indigo denim, crisp shirts, rich accents).
+const HARARE_CLOTHING_PALETTE: Array[Dictionary] = [
+	{"name": "terracotta_earth", "tint": Vector3(0.72, 0.36, 0.22), "hue": 0.02, "sat": 1.05, "val": 0.94, "mix": 0.42, "rough": 0.84},
+	{"name": "warm_ochre",       "tint": Vector3(0.80, 0.58, 0.22), "hue": 0.04, "sat": 1.08, "val": 0.96, "mix": 0.40, "rough": 0.82},
+	{"name": "indigo_denim",     "tint": Vector3(0.20, 0.31, 0.54), "hue": -0.04, "sat": 1.12, "val": 0.90, "mix": 0.46, "rough": 0.86},
+	{"name": "crisp_white",      "tint": Vector3(0.90, 0.91, 0.90), "hue": 0.0, "sat": 0.65, "val": 1.08, "mix": 0.38, "rough": 0.76},
+	{"name": "light_blue_shirt", "tint": Vector3(0.62, 0.78, 0.92), "hue": -0.02, "sat": 0.95, "val": 1.02, "mix": 0.44, "rough": 0.74},
+	{"name": "maroon_accent",    "tint": Vector3(0.54, 0.14, 0.18), "hue": 0.01, "sat": 1.14, "val": 0.90, "mix": 0.46, "rough": 0.80},
+	{"name": "mustard_gold",     "tint": Vector3(0.82, 0.62, 0.16), "hue": 0.03, "sat": 1.12, "val": 0.96, "mix": 0.42, "rough": 0.82},
+	{"name": "forest_green",     "tint": Vector3(0.16, 0.38, 0.22), "hue": -0.02, "sat": 1.08, "val": 0.90, "mix": 0.46, "rough": 0.84},
+	{"name": "warm_khaki",       "tint": Vector3(0.72, 0.64, 0.48), "hue": 0.01, "sat": 0.88, "val": 0.96, "mix": 0.38, "rough": 0.85},
+	{"name": "slate_navy",       "tint": Vector3(0.22, 0.28, 0.42), "hue": -0.03, "sat": 0.96, "val": 0.88, "mix": 0.44, "rough": 0.78},
+	{"name": "burnt_sienna",     "tint": Vector3(0.60, 0.28, 0.16), "hue": 0.02, "sat": 1.10, "val": 0.92, "mix": 0.44, "rough": 0.84},
+	{"name": "charcoal_cotton",  "tint": Vector3(0.32, 0.33, 0.36), "hue": 0.0, "sat": 0.75, "val": 0.86, "mix": 0.36, "rough": 0.87},
+]
+
+## Econet staff & promo uniform accents (Econet Royal Blue & Red).
+const ECONET_STAFF_PALETTE: Array[Dictionary] = [
+	{"name": "econet_blue", "tint": Vector3(0.07, 0.32, 0.90), "hue": 0.0, "sat": 1.24, "val": 0.96, "mix": 0.54, "rough": 0.76},
+	{"name": "econet_red",  "tint": Vector3(0.82, 0.12, 0.16), "hue": 0.0, "sat": 1.22, "val": 0.95, "mix": 0.52, "rough": 0.78},
+]
+
+## Everyday Harare crowd GLBs (casual, everyday, youth — preferred in mall/shop spaces).
+const HARARE_EVERYDAY_GLBS: PackedStringArray = [
+	"res://assets/characters/npcs/npc_casual_01.glb",
+	"res://assets/characters/npcs/npc_casual_02.glb",
+	"res://assets/characters/npcs/npc_casual_03.glb",
+	"res://assets/characters/npcs/npc_casual_04.glb",
+	"res://assets/characters/npcs/npc_casual_05.glb",
+	"res://assets/characters/npcs/npc_everyday_01.glb",
+	"res://assets/characters/npcs/npc_everyday_02.glb",
+	"res://assets/characters/npcs/npc_everyday_03.glb",
+	"res://assets/characters/npcs/npc_everyday_04.glb",
+	"res://assets/characters/npcs/npc_everyday_05.glb",
+	"res://assets/characters/npcs/npc_youth_01.glb",
+	"res://assets/characters/npcs/npc_youth_02.glb",
+	"res://assets/characters/npcs/npc_youth_03.glb",
+	"res://assets/characters/npcs/npc_youth_04.glb",
+	"res://assets/characters/npcs/npc_youth_05.glb",
+]
+
 const ZONE_ORDER: PackedStringArray = [
 	"joina_plaza",
 	"joina_atrium",
@@ -444,6 +495,7 @@ var _glb_template_cache: Dictionary = {}
 var _variant_shader: Shader = null
 var _shader_uniform_types: Dictionary = {}
 var _white_tex: ImageTexture = null
+var _arp_animator_script: Script = null
 
 var _building_exclusion_aabbs: Array[AABB] = []
 var _physics_warmup_frames: int = 0
@@ -487,6 +539,7 @@ func build_crowd() -> Dictionary:
 	_clear_spawned_nodes()
 	_ensure_white_texture()
 	_load_variant_shader()
+	_load_arp_animator_script()
 	_load_roster_json()
 
 	_spawn_hero_npcs()
@@ -776,6 +829,15 @@ func _load_variant_shader() -> void:
 				_shader_uniform_types[uname] = int(u_info.get("type", TYPE_NIL))
 
 
+func _load_arp_animator_script() -> void:
+	if _arp_animator_script != null:
+		return
+	if ResourceLoader.exists(ARP_ANIMATOR_PATH):
+		var res: Resource = load(ARP_ANIMATOR_PATH)
+		if res is Script:
+			_arp_animator_script = res as Script
+
+
 func _load_roster_json() -> void:
 	_roster.clear()
 	_roster_by_id.clear()
@@ -872,14 +934,31 @@ func _normalize_npc_record(src: Dictionary, idx: int) -> Dictionary:
 	rec["glb"] = glb_path
 	rec["story"] = story
 	rec["dialogue"] = dialogue_lines
+	# Keep Joina City Atrium & everyday Harare shoppers in authentic casual/everyday/youth attire
+	# unless the citizen's role is explicitly corporate/banking/office.
+	var role_low: String = role.to_lower()
+	var is_corporate_role: bool = (
+		role_low.contains("analyst")
+		or role_low.contains("bank")
+		or role_low.contains("accountant")
+		or role_low.contains("lawyer")
+		or role_low.contains("executive")
+		or role_low.contains("manager")
+	)
+	if zone == "joina_atrium" and glb_path.contains("npc_office_") and not is_corporate_role:
+		glb_path = HARARE_EVERYDAY_GLBS[idx % HARARE_EVERYDAY_GLBS.size()]
+		rec["glb"] = glb_path
+
 	rec["is_hero"] = bool(rec.get("is_hero", false))
-	rec["skin_rgb"] = _parse_rgb_vec3(rec.get("skin_rgb", [0.28, 0.17, 0.11]), Vector3(0.28, 0.17, 0.11))
-	rec["melanin_strength"] = float(rec.get("melanin_strength", 0.78))
+	var raw_skin: Vector3 = _parse_rgb_vec3(rec.get("skin_rgb", [0.26, 0.15, 0.095]), Vector3(0.26, 0.15, 0.095))
+	rec["skin_rgb"] = _sanitize_zimbabwe_skin_rgb(raw_skin, idx)
+	rec["melanin_strength"] = clampf(float(rec.get("melanin_strength", 0.93)), 0.88, 0.98)
 	rec["outfit_hue_shift"] = float(rec.get("outfit_hue_shift", 0.0))
 	rec["outfit_sat_scale"] = float(rec.get("outfit_sat_scale", 1.0))
 	rec["outfit_val_scale"] = float(rec.get("outfit_val_scale", 1.0))
 	rec["outfit_tint_rgb"] = _parse_rgb_vec3(rec.get("outfit_tint_rgb", [1.0, 1.0, 1.0]), Vector3(1.0, 1.0, 1.0))
 	rec["height_scale"] = clampf(float(rec.get("height_scale", rec.get("scale", 1.0))), 0.88, 1.12)
+	rec["seed_idx"] = idx
 	return rec
 
 
@@ -1108,13 +1187,65 @@ func _build_fallback_capsule_visual() -> Node3D:
 # SHADER VARIANT APPLICATION (npc_variant_pbr.gdshader + StandardMaterial3D fallback)
 # =============================================================================
 
-func _apply_npc_variant_materials(visual_root: Node3D, rec: Dictionary) -> void:
-	var skin_v3: Vector3 = _parse_rgb_vec3(rec.get("skin_rgb", Vector3(0.28, 0.17, 0.11)), Vector3(0.28, 0.17, 0.11))
-	var melanin: float = float(rec.get("melanin_strength", 0.78))
-	var hue_shift: float = float(rec.get("outfit_hue_shift", 0.0))
-	var sat_scale: float = float(rec.get("outfit_sat_scale", 1.0))
-	var val_scale: float = float(rec.get("outfit_val_scale", 1.0))
-	var tint_v3: Vector3 = _parse_rgb_vec3(rec.get("outfit_tint_rgb", Vector3.ONE), Vector3.ONE)
+func _sanitize_zimbabwe_skin_rgb(raw_rgb: Vector3, seed_idx: int) -> Vector3:
+	var luma: float = raw_rgb.x * 0.299 + raw_rgb.y * 0.587 + raw_rgb.z * 0.114
+	var warmth_rg: float = raw_rgb.x - raw_rgb.y
+	var warmth_rb: float = raw_rgb.x - raw_rgb.z
+	# If pale, washed-out, or greyscale/cool, map deterministically to our authentic Black Zimbabwean palette
+	if luma > 0.42 or luma < 0.08 or warmth_rg < 0.03 or warmth_rb < 0.055:
+		var base_tone: Vector3 = ZIMBABWE_SKIN_PALETTE[abs(seed_idx) % ZIMBABWE_SKIN_PALETTE.size()]
+		var jitter: float = fposmod(float(abs(seed_idx * 17 + 5)), 100.0) / 100.0
+		var scale: float = lerpf(0.94, 1.06, jitter)
+		return Vector3(
+			clampf(base_tone.x * scale, 0.14, 0.48),
+			clampf(base_tone.y * scale, 0.085, 0.30),
+			clampf(base_tone.z * scale, 0.055, 0.19)
+		)
+	return Vector3(
+		clampf(raw_rgb.x, 0.14, 0.48),
+		clampf(raw_rgb.y, 0.085, 0.30),
+		clampf(raw_rgb.z, 0.055, 0.19)
+	)
+
+
+func _resolve_harare_clothing_style(rec: Dictionary, group_tag: String, seed_idx: int) -> Dictionary:
+	var role_low: String = str(rec.get("role", "")).to_lower()
+	var grp_low: String = group_tag.to_lower()
+	var is_econet_staff: bool = (
+		role_low.contains("econet")
+		or role_low.contains("telecom")
+		or role_low.contains("sim ")
+		or role_low.contains("ecocash")
+		or grp_low.contains("atrium_kiosk")
+		or grp_low.contains("econet_staff")
+	)
+	if is_econet_staff:
+		return ECONET_STAFF_PALETTE[abs(seed_idx) % ECONET_STAFF_PALETTE.size()]
+	return HARARE_CLOTHING_PALETTE[abs(seed_idx) % HARARE_CLOTHING_PALETTE.size()]
+
+
+func _is_dedicated_skin_surface(base_mat: Material, mesh_name: String) -> bool:
+	var mat_name: String = base_mat.resource_name.to_lower() if base_mat != null else ""
+	var m_low: String = mesh_name.to_lower()
+	for token: String in ["skin", "face", "head", "hand", "neck", "ear"]:
+		if mat_name.contains(token) or m_low.contains(token):
+			return true
+	return false
+
+
+func _apply_npc_variant_materials(visual_root: Node3D, rec: Dictionary, group_tag: String = "") -> void:
+	var seed_idx: int = int(rec.get("seed_idx", abs(str(rec.get("id", "")).hash())))
+	var raw_skin: Vector3 = _parse_rgb_vec3(rec.get("skin_rgb", Vector3(0.26, 0.15, 0.095)), Vector3(0.26, 0.15, 0.095))
+	var skin_v3: Vector3 = _sanitize_zimbabwe_skin_rgb(raw_skin, seed_idx)
+	var melanin: float = clampf(float(rec.get("melanin_strength", 0.93)), 0.88, 0.98)
+
+	var cloth_style: Dictionary = _resolve_harare_clothing_style(rec, group_tag, seed_idx)
+	var hue_shift: float = float(cloth_style.get("hue", 0.0)) + clampf(float(rec.get("outfit_hue_shift", 0.0)) * 0.12, -0.04, 0.04)
+	var sat_scale: float = clampf(float(cloth_style.get("sat", 1.0)), 0.65, 1.30)
+	var val_scale: float = clampf(float(cloth_style.get("val", 0.95)), 0.82, 1.12)
+	var tint_v3: Vector3 = cloth_style.get("tint", Vector3(0.72, 0.36, 0.22)) as Vector3
+	var tint_mix: float = clampf(float(cloth_style.get("mix", 0.42)), 0.32, 0.58)
+	var cloth_rough: float = clampf(float(cloth_style.get("rough", 0.82)), 0.72, 0.88)
 
 	var stack: Array[Node] = [visual_root]
 	while not stack.is_empty():
@@ -1127,8 +1258,9 @@ func _apply_npc_variant_materials(visual_root: Node3D, rec: Dictionary) -> void:
 					var base_mat: Material = mi.get_surface_override_material(s)
 					if base_mat == null:
 						base_mat = mi.mesh.surface_get_material(s)
+					var force_skin: float = 1.0 if _is_dedicated_skin_surface(base_mat, mi.name) else 0.0
 					var new_mat: Material = _build_variant_surface_material(
-						base_mat, skin_v3, melanin, hue_shift, sat_scale, val_scale, tint_v3
+						base_mat, skin_v3, melanin, force_skin, hue_shift, sat_scale, val_scale, tint_v3, tint_mix, cloth_rough
 					)
 					if new_mat != null:
 						mi.set_surface_override_material(s, new_mat)
@@ -1140,22 +1272,33 @@ func _build_variant_surface_material(
 	base_mat: Material,
 	skin_v3: Vector3,
 	melanin: float,
+	force_skin: float,
 	hue_shift: float,
 	sat_scale: float,
 	val_scale: float,
-	tint_v3: Vector3
+	tint_v3: Vector3,
+	tint_mix: float,
+	cloth_rough: float
 ) -> Material:
 	var albedo_tex: Texture2D = null
 	var normal_tex: Texture2D = null
 	var base_color := Color(1.0, 1.0, 1.0, 1.0)
-	var base_rough: float = 0.78
 	if base_mat is StandardMaterial3D:
 		var sm: StandardMaterial3D = base_mat as StandardMaterial3D
 		albedo_tex = sm.albedo_texture
 		if sm.normal_enabled and sm.normal_texture != null:
 			normal_tex = sm.normal_texture
 		base_color = sm.albedo_color
-		base_rough = sm.roughness
+	elif base_mat is ShaderMaterial:
+		var prev_sh: ShaderMaterial = base_mat as ShaderMaterial
+		var prev_tex: Variant = prev_sh.get_shader_parameter("albedo_tex")
+		if prev_tex is Texture2D:
+			albedo_tex = prev_tex as Texture2D
+		var prev_norm: Variant = prev_sh.get_shader_parameter("normal_tex")
+		if prev_norm is Texture2D:
+			normal_tex = prev_norm as Texture2D
+
+	var safe_cloth_rough: float = clampf(cloth_rough, 0.72, 0.88)
 
 	if _variant_shader != null:
 		var sh_mat := ShaderMaterial.new()
@@ -1167,6 +1310,7 @@ func _build_variant_surface_material(
 		_set_color_or_vec3_uniform(sh_mat, "skin_rgb", skin_v3)
 		_set_shader_param_if_declared(sh_mat, "skin_melanin_strength", melanin)
 		_set_shader_param_if_declared(sh_mat, "melanin_strength", melanin)
+		_set_shader_param_if_declared(sh_mat, "force_skin_override", force_skin)
 		_set_shader_param_if_declared(sh_mat, "cloth_hue_shift", hue_shift)
 		_set_shader_param_if_declared(sh_mat, "outfit_hue_shift", hue_shift)
 		_set_shader_param_if_declared(sh_mat, "cloth_sat_scale", sat_scale)
@@ -1175,6 +1319,9 @@ func _build_variant_surface_material(
 		_set_shader_param_if_declared(sh_mat, "outfit_val_scale", val_scale)
 		_set_color_or_vec3_uniform(sh_mat, "cloth_tint", tint_v3)
 		_set_color_or_vec3_uniform(sh_mat, "outfit_tint_rgb", tint_v3)
+		_set_shader_param_if_declared(sh_mat, "cloth_tint_mix", tint_mix)
+		_set_shader_param_if_declared(sh_mat, "cloth_roughness", safe_cloth_rough)
+		_set_shader_param_if_declared(sh_mat, "metallic", 0.0)
 
 		if normal_tex != null:
 			_set_shader_param_if_declared(sh_mat, "use_normal_map", true)
@@ -1191,7 +1338,8 @@ func _build_variant_surface_material(
 		base_color.a
 	)
 	dup_mat.albedo_color = tint_col
-	dup_mat.roughness = base_rough
+	dup_mat.roughness = safe_cloth_rough
+	dup_mat.metallic = 0.0
 	return dup_mat
 
 
@@ -1232,12 +1380,15 @@ func _spawn_hero_npcs() -> void:
 		var glb_path: String = str(hdef["glb"])
 		var model_node: Node3D = _instantiate_cached_glb(glb_path, i)
 		visual_holder.add_child(model_node)
-		var arp_animator: Node = _attach_arp_animator_to_hero(model_node)
+		var hero_phase: float = float(i) * 1.7 + 0.4
+		var arp_animator: Node = _attach_arp_animator(model_node, hero_phase)
+		var arp_bound: bool = arp_animator != null and arp_animator.has_method("is_bound") and bool(arp_animator.call("is_bound"))
 
 		var slot: Dictionary = {
 			"node": root,
 			"visual": visual_holder,
 			"arp_animator": arp_animator,
+			"arp_bound": arp_bound,
 			"model_path": glb_path,
 			"data": hdef,
 			"zone": str(hdef["zone"]),
@@ -1249,8 +1400,12 @@ func _spawn_hero_npcs() -> void:
 			"wp_dir": 1,
 			"lane_offset": 0.0,
 			"walk_speed": 0.0,
+			"actual_speed": 0.0,
+			"stride_accum": hero_phase,
 			"base_yaw": root.rotation.y,
-			"phase": float(i) * 1.7,
+			"phase": hero_phase,
+			"head_turn_freq": 0.34 + float(i) * 0.07,
+			"head_turn_amp": 0.14,
 			"lod_accum": 0.0,
 			"loop_count": 0,
 			"stuck_timer": 0.0,
@@ -1260,17 +1415,22 @@ func _spawn_hero_npcs() -> void:
 
 
 func _attach_arp_animator_to_hero(model_node: Node3D) -> Node:
+	return _attach_arp_animator(model_node, 0.0)
+
+
+func _attach_arp_animator(model_node: Node3D, initial_phase: float = 0.0) -> Node:
 	if model_node == null or not is_instance_valid(model_node):
 		return null
-	if not ResourceLoader.exists(ARP_ANIMATOR_PATH):
+	if _arp_animator_script == null:
+		_load_arp_animator_script()
+	if _arp_animator_script == null:
 		return null
-	var skels: Array[Node] = model_node.find_children("*", "Skeleton3D", true, false)
-	if skels.is_empty():
-		return null
-	var anim_res: Resource = load(ARP_ANIMATOR_PATH)
-	if not (anim_res is Script):
-		return null
-	var anim_obj: Variant = (anim_res as Script).new()
+
+	var existing: Node = model_node.get_node_or_null("V5ARPCharacterAnimator")
+	if existing != null and is_instance_valid(existing):
+		return existing
+
+	var anim_obj: Variant = _arp_animator_script.new()
 	if not (anim_obj is Node):
 		return null
 	var arp_anim: Node = anim_obj as Node
@@ -1278,10 +1438,17 @@ func _attach_arp_animator_to_hero(model_node: Node3D) -> Node:
 	arp_anim.set("auto_process", false)
 	arp_anim.set("default_state", "idle")
 	model_node.add_child(arp_anim)
-	var skel: Skeleton3D = skels[0] as Skeleton3D
-	if arp_anim.has_method("is_bound") and not bool(arp_anim.call("is_bound")):
-		if arp_anim.has_method("bind_skeleton"):
-			arp_anim.call("bind_skeleton", skel, true, model_node)
+
+	var skels: Array[Node] = model_node.find_children("*", "Skeleton3D", true, false)
+	if not skels.is_empty():
+		var skel: Skeleton3D = skels[0] as Skeleton3D
+		if arp_anim.has_method("is_bound") and not bool(arp_anim.call("is_bound")):
+			if arp_anim.has_method("bind_skeleton"):
+				arp_anim.call("bind_skeleton", skel, true, model_node)
+		# Seed unique idle/breathing phase offset so no two citizens move in lockstep
+		if initial_phase > 0.001 and arp_anim.has_method("update_animation"):
+			var phase_dt: float = fposmod(initial_phase, 0.95)
+			arp_anim.call("update_animation", minf(phase_dt, 0.1), "idle", 0.0, 0.0, 0.0)
 	return arp_anim
 
 
@@ -1387,16 +1554,19 @@ func _create_ordered_crowd_slot(
 		if face_dir.length_squared() > 0.001:
 			spawn_yaw = atan2(face_dir.x, face_dir.z)
 
+		# Natural citizen walking speed variation strictly within 1.12–1.42 m/s
+		var speed_seed: int = abs(str(rec.get("id", "")).hash() + local_idx * 31 + zone_key.hash())
+		var speed_u: float = float(speed_seed % 1000) / 999.0
 		if zone_key == "joina_atrium":
 			assigned_behavior = "browse_mall"
-			walk_speed = 0.90 + float(local_idx % 4) * 0.06
+			walk_speed = lerpf(1.12, 1.26, speed_u)
 			group_tag = "atrium_corridor_%d" % route_idx
 		elif assigned_behavior == "commute_rush":
-			walk_speed = 1.66 + float(local_idx % 3) * 0.09
+			walk_speed = lerpf(1.28, 1.42, speed_u)
 			group_tag = "%s_lane_%d" % [zone_key, route_idx]
 		else:
 			assigned_behavior = "walk_sidewalk"
-			walk_speed = 1.24 + float(local_idx % 4) * 0.07
+			walk_speed = lerpf(1.15, 1.38, speed_u)
 			group_tag = "%s_lane_%d" % [zone_key, route_idx]
 	elif not idles.is_empty():
 		var idle_idx: int = (local_idx - total_walkers_in_zone) % idles.size()
@@ -1404,7 +1574,11 @@ func _create_ordered_crowd_slot(
 			idle_idx = local_idx % idles.size()
 		var idle_cfg: Dictionary = idles[idle_idx] as Dictionary
 		spawn_pos = idle_cfg["pos"] as Vector3
-		spawn_yaw = deg_to_rad(float(idle_cfg.get("yaw_deg", 0.0)))
+		var base_deg: float = float(idle_cfg.get("yaw_deg", 0.0))
+		# Slight organic stance angle offset (+/- 4..9 deg) so conversing pairs & queues look natural
+		var stance_sign: float = 1.0 if (local_idx % 2 == 0) else -1.0
+		var stance_offset_deg: float = stance_sign * (4.0 + float((local_idx * 7) % 6))
+		spawn_yaw = deg_to_rad(base_deg + stance_offset_deg)
 		group_tag = str(idle_cfg.get("group", zone_key + "_station"))
 		assigned_behavior = "hangout_idle"
 		walk_speed = 0.0
@@ -1419,9 +1593,12 @@ func _create_ordered_crowd_slot(
 	root.position = spawn_pos
 	root.rotation.y = spawn_yaw
 
+	var phase_seed: float = fposmod(float(local_idx) * 1.37 + float(abs(zone_key.hash()) % 17) * 0.41, TAU)
 	var slot: Dictionary = {
 		"node": root,
 		"visual": visual_holder,
+		"arp_animator": null,
+		"arp_bound": false,
 		"model_path": "",
 		"data": rec,
 		"zone": zone_key,
@@ -1433,8 +1610,12 @@ func _create_ordered_crowd_slot(
 		"wp_dir": wp_dir,
 		"lane_offset": lane_offset,
 		"walk_speed": walk_speed,
+		"actual_speed": 0.0,
+		"stride_accum": phase_seed,
 		"base_yaw": spawn_yaw,
-		"phase": fmod(float(local_idx) * 1.17, TAU),
+		"phase": phase_seed,
+		"head_turn_freq": 0.28 + fposmod(float(local_idx) * 0.073, 0.24),
+		"head_turn_amp": 0.11 + fposmod(float(local_idx) * 0.037, 0.09),
 		"lod_accum": fmod(float(local_idx) * 0.013, LOD_SLOW_TICK_INTERVAL),
 		"loop_count": 0,
 		"stuck_timer": 0.0,
@@ -1497,11 +1678,20 @@ func _bind_identity_to_slot(slot: Dictionary, rec: Dictionary, fallback_idx: int
 			ch.queue_free()
 		var inst: Node3D = _instantiate_cached_glb(target_glb, fallback_idx)
 		visual_holder.add_child(inst)
+		var arp_anim: Node = _attach_arp_animator(inst, float(slot.get("phase", 0.0)))
+		slot["arp_animator"] = arp_anim
+		slot["arp_bound"] = arp_anim != null and arp_anim.has_method("is_bound") and bool(arp_anim.call("is_bound"))
 		slot["model_path"] = target_glb
+	elif slot.get("arp_animator", null) == null and visual_holder.get_child_count() > 0:
+		var first_child: Node = visual_holder.get_child(0)
+		if first_child is Node3D:
+			var arp_anim2: Node = _attach_arp_animator(first_child as Node3D, float(slot.get("phase", 0.0)))
+			slot["arp_animator"] = arp_anim2
+			slot["arp_bound"] = arp_anim2 != null and arp_anim2.has_method("is_bound") and bool(arp_anim2.call("is_bound"))
 
 	var h_scale: float = float(rec.get("height_scale", 1.0))
 	visual_holder.scale = Vector3.ONE * h_scale
-	_apply_npc_variant_materials(visual_holder, rec)
+	_apply_npc_variant_materials(visual_holder, rec, str(slot.get("group", "")))
 
 
 func _pull_next_identity_for_zone(zone_key: String) -> Dictionary:
@@ -1779,24 +1969,31 @@ func _tick_npc_slot(
 
 	var phase: float = float(slot["phase"])
 	var arp_anim_v: Variant = slot.get("arp_animator", null)
-	var has_arp_anim: bool = (
-		arp_anim_v is Node
-		and is_instance_valid(arp_anim_v)
-		and (arp_anim_v as Node).has_method("update_animation")
-	)
+	var arp_anim: Node = (arp_anim_v as Node) if (arp_anim_v is Node and is_instance_valid(arp_anim_v)) else null
+	var arp_bound: bool = bool(slot.get("arp_bound", false)) and arp_anim != null
+	var start_pos: Vector3 = node_pos
+	var start_yaw: float = node.rotation.y
 
-	# Talking state: pause walking, smoothly turn toward player
+	# Talking state: pause walking, smoothly turn toward player, drive talk gesture
 	if is_talking:
+		var talk_snapped_y: float = _smooth_ground_snap_y(node_pos, node_pos.y, dt, space_state)
+		if absf(talk_snapped_y - node_pos.y) > 0.001:
+			node.global_position.y = talk_snapped_y
 		var to_player: Vector3 = _talking_player_pos - node_pos
 		to_player.y = 0.0
 		if to_player.length_squared() > 0.002:
 			var target_yaw: float = atan2(to_player.x, to_player.z)
 			node.rotation.y = lerp_angle(node.rotation.y, target_yaw, minf(1.0, dt * 6.5))
-		if has_arp_anim:
+		slot["actual_speed"] = 0.0
+		if arp_anim != null:
+			if arp_anim.has_method("update_animation"):
+				arp_anim.call("update_animation", dt, "talk", 0.0, 0.0, 0.0)
+			elif arp_anim.has_method("update_locomotion"):
+				arp_anim.call("update_locomotion", dt, 0.0, false, false)
+		if arp_bound:
 			visual.position.y = lerpf(visual.position.y, 0.0, minf(1.0, dt * 8.0))
 			visual.rotation.x = lerpf(visual.rotation.x, 0.0, minf(1.0, dt * 8.0))
 			visual.rotation.z = lerpf(visual.rotation.z, 0.0, minf(1.0, dt * 8.0))
-			(arp_anim_v as Node).call("update_animation", dt, "talk", 0.0, 0.0, 0.0)
 		else:
 			var talk_t: float = _sim_time * 1.8 + phase
 			visual.position.y = lerpf(visual.position.y, absf(sin(talk_t)) * 0.003, minf(1.0, dt * 8.0))
@@ -1806,6 +2003,7 @@ func _tick_npc_slot(
 
 	var walk_speed: float = float(slot["walk_speed"])
 	var route: Array = slot["route"] as Array
+	var organic_look_yaw: float = 0.0
 
 	if walk_speed > 0.0 and route.size() >= 2:
 		var wp_idx: int = int(slot["wp_idx"])
@@ -1822,6 +2020,9 @@ func _tick_npc_slot(
 				var next_rec: Dictionary = _pull_next_identity_for_zone(str(slot["zone"]))
 				if not next_rec.is_empty():
 					_bind_identity_to_slot(slot, next_rec, wp_idx)
+					arp_anim_v = slot.get("arp_animator", null)
+					arp_anim = (arp_anim_v as Node) if (arp_anim_v is Node and is_instance_valid(arp_anim_v)) else null
+					arp_bound = bool(slot.get("arp_bound", false)) and arp_anim != null
 
 		var prev_pt: Vector3 = route[wp_idx] as Vector3
 		var target_pt: Vector3 = route[next_idx] as Vector3
@@ -1885,18 +2086,6 @@ func _tick_npc_slot(
 			var snapped_y: float = _smooth_ground_snap_y(cur_p, cur_p.y, dt, space_state)
 			if absf(snapped_y - cur_p.y) > 0.001:
 				node.global_position.y = snapped_y
-
-		# Subtle natural stride bob (strictly >= 0.0 and <= 0.018m so feet stay within <= 0.05m of floor)
-		if moved_this_frame:
-			var stride_freq: float = 2.0 * PI * (1.85 + walk_speed * 0.18)
-			var stride_t: float = _sim_time * stride_freq + phase
-			visual.position.y = absf(sin(stride_t * 0.5)) * 0.018
-			visual.rotation.z = sin(stride_t * 0.5) * 0.020
-			visual.rotation.x = 0.022 + sin(stride_t) * 0.008
-		else:
-			visual.position.y = lerpf(visual.position.y, 0.0, minf(1.0, dt * 10.0))
-			visual.rotation.z = lerpf(visual.rotation.z, 0.0, minf(1.0, dt * 10.0))
-			visual.rotation.x = lerpf(visual.rotation.x, 0.0, minf(1.0, dt * 10.0))
 	else:
 		# Stationary / conversational / Econet queue / Hero NPCs: strict ground lock
 		var idle_snapped_y: float = _smooth_ground_snap_y(node_pos, node_pos.y, dt, space_state)
@@ -1904,20 +2093,55 @@ func _tick_npc_slot(
 			node.global_position.y = idle_snapped_y
 
 		var base_yaw: float = float(slot["base_yaw"])
-		if has_arp_anim:
-			visual.position.y = lerpf(visual.position.y, 0.0, minf(1.0, dt * 8.0))
-			visual.rotation.x = lerpf(visual.rotation.x, 0.0, minf(1.0, dt * 8.0))
-			visual.rotation.z = lerpf(visual.rotation.z, 0.0, minf(1.0, dt * 8.0))
-			node.rotation.y = lerp_angle(node.rotation.y, base_yaw, minf(1.0, dt * 3.0))
-			(arp_anim_v as Node).call("update_animation", dt, "idle", 0.0, 0.0, 0.0)
+		var head_freq: float = float(slot.get("head_turn_freq", 0.36))
+		var head_amp: float = float(slot.get("head_turn_amp", 0.14))
+		organic_look_yaw = (
+			sin(_sim_time * head_freq + phase) * head_amp
+			+ sin(_sim_time * head_freq * 0.47 + phase * 1.7) * 0.05
+		)
+		var target_idle_yaw: float = base_yaw + organic_look_yaw * (0.45 if arp_bound else 0.90)
+		node.rotation.y = lerp_angle(node.rotation.y, target_idle_yaw, minf(1.0, dt * 2.4))
+
+	# =========================================================================
+	# ZERO GLIDING — TRUE VELOCITY-DRIVEN ANIMATION LOCK
+	# Measure actual horizontal displacement AFTER wall avoidance & ground-snap
+	# =========================================================================
+	var end_pos: Vector3 = _node_world_pos(node)
+	var horizontal_delta: float = Vector2(end_pos.x - start_pos.x, end_pos.z - start_pos.z).length()
+	var actual_speed: float = horizontal_delta / maxf(dt, 0.001)
+	var is_moving: bool = actual_speed > 0.08
+	slot["actual_speed"] = actual_speed
+	var yaw_delta: float = wrapf(node.rotation.y - start_yaw, -PI, PI)
+	var turn_rate: float = yaw_delta / maxf(dt, 0.001)
+
+	if arp_anim != null:
+		if not is_moving and arp_anim.has_method("set_motion_context"):
+			arp_anim.call("set_motion_context", organic_look_yaw)
+		if arp_anim.has_method("update_locomotion"):
+			arp_anim.call("update_locomotion", dt, actual_speed, is_moving, false)
+		elif arp_anim.has_method("update_animation"):
+			var anim_state: String = "walk" if is_moving else "idle"
+			arp_anim.call("update_animation", dt, anim_state, actual_speed, 0.0, turn_rate)
+
+	if arp_bound:
+		# Skeleton-driven NPC: keep visual wrapper flat so skeleton drives full stride & idle cleanly
+		visual.position.y = lerpf(visual.position.y, 0.0, minf(1.0, dt * 8.0))
+		visual.rotation.x = lerpf(visual.rotation.x, 0.0, minf(1.0, dt * 8.0))
+		visual.rotation.z = lerpf(visual.rotation.z, 0.0, minf(1.0, dt * 8.0))
+	else:
+		# Static photogrammetry fallback: stride phase strictly advances by actual horizontal_delta
+		if is_moving:
+			var stride_acc: float = fposmod(float(slot.get("stride_accum", phase)) + horizontal_delta * 2.85, TAU)
+			slot["stride_accum"] = stride_acc
+			var speed_weight: float = clampf(actual_speed / 1.25, 0.2, 1.15)
+			visual.position.y = absf(sin(stride_acc)) * 0.015 * speed_weight
+			visual.rotation.z = sin(stride_acc) * 0.018 * speed_weight
+			visual.rotation.x = (0.018 + sin(stride_acc * 2.0) * 0.007) * speed_weight
 		else:
-			var idle_t: float = _sim_time * 1.45 + phase
-			var look_t: float = _sim_time * 0.38 + phase * 1.3
-			visual.position.y = absf(sin(idle_t)) * 0.003
-			visual.rotation.z = sin(idle_t * 0.55) * 0.012
-			visual.rotation.x = sin(idle_t * 0.7) * 0.005
-			var target_idle_yaw: float = base_yaw + sin(look_t) * 0.16
-			node.rotation.y = lerp_angle(node.rotation.y, target_idle_yaw, minf(1.0, dt * 2.5))
+			var idle_t: float = _sim_time * (1.35 + fposmod(phase, 0.35)) + phase
+			visual.position.y = lerpf(visual.position.y, absf(sin(idle_t)) * 0.0025, minf(1.0, dt * 8.0))
+			visual.rotation.z = lerpf(visual.rotation.z, sin(idle_t * 0.52) * 0.010, minf(1.0, dt * 6.0))
+			visual.rotation.x = lerpf(visual.rotation.x, sin(idle_t * 0.68) * 0.004, minf(1.0, dt * 6.0))
 
 
 func _compute_collision_safe_direction(
