@@ -1,6 +1,6 @@
 {
   "schema_version": "v5_full_city_harare_taskboard",
-  "updated_at": "2026-12-17T21:27:00Z",
+  "updated_at": "2026-12-17T22:15:00Z",
   "policy": {
     "active_phase": "V5_FULL_CITY_HARARE_AND_GAMEPLAY",
     "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT_4_3_OPENGL3",
@@ -1021,5 +1021,109 @@
     "open_ready_to_claim": 39,
     "v5_core_done": 3
   },
-  "legacy_note": "Previous MAP-01..MAP-78 tasks were consolidated into V5 Concentric Full-City Harare Taskboard (ZONE-00A..ZONE-22 + GAME-01..GAME-04). All 27 READY TO CLAIM tasks are unlocked for immediate pickup."
+  "legacy_note": "Previous MAP-01..MAP-78 tasks were consolidated into V5 Concentric Full-City Harare Taskboard (ZONE-00A..ZONE-22 + GAME-01..GAME-04). All 27 READY TO CLAIM tasks are unlocked for immediate pickup.",
+  "v13_active_locks": [
+    {
+      "id": "V13-01",
+      "status": "IN_PROGRESS",
+      "owner": "gemini-v13-agent-01",
+      "claimed_at": "2026-12-17T22:15:00Z",
+      "locked_paths": [
+        "artifacts/file_generation/ttl=63d/intermediate/v13_downloaded_clothes/"
+      ],
+      "summary": "Harvest real no-login 3D clothing and sneaker meshes (GLB/OBJ/FBX)"
+    },
+    {
+      "id": "V13-02",
+      "status": "IN_PROGRESS",
+      "owner": "gemini-v13-agent-02",
+      "claimed_at": "2026-12-17T22:15:00Z",
+      "locked_paths": [
+        "artifacts/file_generation/ttl=63d/intermediate/v13_character/protagonist_base_fixed.blend"
+      ],
+      "summary": "Fix protagonist arm/hand lengths and natural human standing posture"
+    },
+    {
+      "id": "V13-03",
+      "status": "IN_PROGRESS",
+      "owner": "gemini-v13-agent-03",
+      "claimed_at": "2026-12-17T22:15:00Z",
+      "locked_paths": [
+        "assets/characters/protagonist_streetwear.glb"
+      ],
+      "summary": "Fit and rig downloaded real 3D clothes and sneakers onto fixed protagonist"
+    },
+    {
+      "id": "V13-04",
+      "status": "IN_PROGRESS",
+      "owner": "gemini-v13-agent-04",
+      "claimed_at": "2026-12-17T22:15:00Z",
+      "locked_paths": [
+        "scripts/v5/v5_arp_character_animator.gd"
+      ],
+      "summary": "Natural human standing idle and walk posture in Godot 4.3"
+    },
+    {
+      "id": "V13-05",
+      "status": "IN_PROGRESS",
+      "owner": "gemini-v13-agent-05",
+      "claimed_at": "2026-12-17T22:15:00Z",
+      "locked_paths": [
+        "v11_previews/v13_character_qa_review.md"
+      ],
+      "summary": "Brutal Character Art Director and QA review gate for protagonist"
+    },
+    {
+      "id": "V13-06",
+      "status": "IN_PROGRESS",
+      "owner": "gemini-v13-agent-06",
+      "claimed_at": "2026-12-17T22:15:00Z",
+      "locked_paths": [
+        "artifacts/file_generation/ttl=63d/intermediate/v13_real_cars/sedans/"
+      ],
+      "summary": "Harvest real no-login 3D sedan and hatchback car models"
+    },
+    {
+      "id": "V13-07",
+      "status": "IN_PROGRESS",
+      "owner": "gemini-v13-agent-07",
+      "claimed_at": "2026-12-17T22:15:00Z",
+      "locked_paths": [
+        "artifacts/file_generation/ttl=63d/intermediate/v13_real_cars/suvs_vans/"
+      ],
+      "summary": "Harvest real no-login 3D SUV, pickup, and van/kombi car models"
+    },
+    {
+      "id": "V13-08",
+      "status": "IN_PROGRESS",
+      "owner": "gemini-v13-agent-08",
+      "claimed_at": "2026-12-17T22:15:00Z",
+      "locked_paths": [
+        "assets/vehicles/",
+        "scripts/v5/v5_traffic_manager.gd"
+      ],
+      "summary": "Purge fake low-poly cars and replace with real downloaded 3D cars"
+    },
+    {
+      "id": "V13-09",
+      "status": "IN_PROGRESS",
+      "owner": "gemini-v13-agent-09",
+      "claimed_at": "2026-12-17T22:15:00Z",
+      "locked_paths": [
+        "assets/joina_city/joina_city_entrance_forecourt.glb",
+        "assets/joina_city/joina_city_exterior_shell.glb"
+      ],
+      "summary": "Remove fake cartoonish plants/bushes from Joina City entrance"
+    },
+    {
+      "id": "V13-10",
+      "status": "IN_PROGRESS",
+      "owner": "gemini-v13-agent-10",
+      "claimed_at": "2026-12-17T22:15:00Z",
+      "locked_paths": [
+        "tools/render_v13_showcase.gd"
+      ],
+      "summary": "Godot 4.3 V13 in-game showcase and verification renderer"
+    }
+  ]
 }
