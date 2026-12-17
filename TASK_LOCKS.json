@@ -1,6 +1,6 @@
 {
   "schema_version": "v5_full_city_harare_taskboard",
-  "updated_at": "2026-12-18T00:10:00Z",
+  "updated_at": "2026-12-17T23:39:00Z",
   "policy": {
     "active_phase": "V5_FULL_CITY_HARARE_AND_GAMEPLAY",
     "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT_4_3_OPENGL3",
@@ -1233,7 +1233,7 @@
     {
       "task_id": "LOC-01",
       "taskboard": "MISSION_TASKBOARD.md",
-      "status": "CLAIMED",
+      "status": "DONE",
       "agent_id": "gemini-loc01-coordinator",
       "branch": "agent/gemini/LOC-01",
       "claimed_at": "2026-12-17T23:17:00Z",
@@ -1260,7 +1260,9 @@
         "data/zones/loc01_cbd_*.json",
         "HANDOFFS/LOC01_*.md"
       ],
-      "notes": "Claimed first open task on MISSION_TASKBOARD.md (LOC-01: Harare CBD PBR District, Joina City, Inez Terrace, Samora Machel Ave, First St, Gulf Complex, Copacabana, Market Square, Fourth St Rank, Africa Unity Square, ZESA 12s gensets, Bench Vision, CBD ambience/movement refs) with 10 parallel sub-agents."
+      "notes": "Claimed first open task on MISSION_TASKBOARD.md (LOC-01: Harare CBD PBR District, Joina City, Inez Terrace, Samora Machel Ave, First St, Gulf Complex, Copacabana, Market Square, Fourth St Rank, Africa Unity Square, ZESA 12s gensets, Bench Vision, CBD ambience/movement refs) with 10 parallel sub-agents.",
+      "merged_at": "2026-12-17T23:38:22Z",
+      "merge_commit": "a510ef063c0d4765070565059bf78b3d56559c30"
     },
     {
       "task_id": "SYS-02",
@@ -1275,6 +1277,33 @@
         "HANDOFFS/SYS02_ZESA_GRID.md"
       ],
       "notes": "SYS-02 ZESA Load-Shedding & Diesel Sabotage Controller delivered: dynamic per-district load-shedding windows, exact 12.0 s generator switchover blind spot, 90.0 s extended blackout on contaminated diesel, sabotage API (trigger_zesa_blackout / sabotage_diesel / refuel_genset / sabotage_feeder), streetlight + day-night consumer hooks. Integrated into scenes/v5/v5_harare_cbd.tscn (Z trip feeder, X sabotage feeder+diesel). Headless test SYS02_ZESA_GRID_TEST_OK 31/31."
+    },
+    {
+      "task_id": "LOC-02",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "gemini-loc02-coordinator",
+      "branch": "agent/gemini/LOC-02",
+      "claimed_at": "2026-12-17T23:39:00Z",
+      "subagent_count": 10,
+      "missions_supported": [
+        "M01",
+        "M02",
+        "M11",
+        "M14",
+        "M22",
+        "M27"
+      ],
+      "locked_paths": [
+        "assets/references/LOC-02/",
+        "assets/blender/avenues_loc02/",
+        "assets/models/avenues_loc02/",
+        "scenes/world/zones/avenues_loc02/",
+        "scripts/world/avenues_loc02/",
+        "data/zones/loc02_avenues_*.json",
+        "HANDOFFS/LOC02_*.md"
+      ],
+      "notes": "Claimed next open task on MISSION_TASKBOARD.md (LOC-02: Harare Avenues PBR District \u2014 1950s-70s walk-up blocks, climbable fire escapes, rooftop water tanks, Flat 3B Safehouse interior, King's Cutz Barbershop interior under ZoneRoot_Avenues) with 10 specialized sub-agents."
     }
   ]
 }
