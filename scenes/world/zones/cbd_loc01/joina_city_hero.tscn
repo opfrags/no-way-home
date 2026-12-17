@@ -1,0 +1,51 @@
+[gd_scene load_steps=4 format=3 uid="uid://c3loc01joinacity"]
+
+[ext_resource type="Script" path="res://scripts/world/cbd_loc01/joina_city_interiors.gd" id="1_joina_int"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_podium"]
+size = Vector3(64, 20, 56)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tower"]
+size = Vector3(34, 76, 28)
+
+[node name="JoinaCityHero" type="Node3D" groups=["pbr_landmark", "loc01_mounted"]]
+script = ExtResource("1_joina_int")
+lift_cab_path = NodePath("ServiceLiftCab")
+emergency_lights_root_path = NodePath("ZesaEmergencyLights")
+
+[node name="PodiumCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PodiumCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+shape = SubResource("BoxShape3D_podium")
+
+[node name="TowerCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TowerCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 58, -4)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="SkyRampsAnchor" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 4)
+
+[node name="GlassBoothL2_M01" type="Marker3D" parent="." groups=["bench_vision_hackable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 10, 10)
+metadata/mission_socket_id = &"M01_JOINA_GLASS_BOOTH"
+
+[node name="ServiceLiftCab" type="Node3D" parent="." groups=["bench_vision_zesa"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -8)
+
+[node name="RooftopOverlook" type="Marker3D" parent="." groups=["bench_vision_rf"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 96, -4)
+
+[node name="ZesaEmergencyLights" type="Node3D" parent="."]
+
+[node name="AtriumEmergencyLight" type="OmniLight3D" parent="ZesaEmergencyLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 4)
+visible = false
+light_color = Color(1, 0.72, 0.34, 1)
+omni_range = 30.0

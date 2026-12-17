@@ -1,0 +1,28 @@
+{
+  "precinct": "first_street_africa_unity",
+  "first_street_mall": {
+    "center": [
+      -259.63,
+      0.0,
+      120.23
+    ],
+    "width_m": 24.0,
+    "length_m": 200.0,
+    "kiosks": 3,
+    "planters": 7
+  },
+  "africa_unity_square": {
+    "center": [
+      -18.02,
+      0.0,
+      13.36
+    ],
+    "size_m": 110.0,
+    "fountain_pos": [
+      -18.02,
+      0.0,
+      13.36
+    ],
+    "union_jack_paths": true
+  }
+}

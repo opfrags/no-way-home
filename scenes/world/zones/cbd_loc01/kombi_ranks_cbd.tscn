@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://c7loc01kombiranks"]
+
+[ext_resource type="Script" path="res://scripts/world/cbd_loc01/kombi_rank_dispatch.gd" id="1_dispatch"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_copa"]
+size = Vector3(64, 0.4, 48)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fourth"]
+size = Vector3(92, 0.4, 64)
+
+[node name="KombiRanksCBD" type="Node3D" groups=["pbr_landmark", "loc01_mounted"]]
+
+[node name="CopacabanaRank" type="Node3D" parent="."]
+script = ExtResource("1_dispatch")
+rank_id = "copacabana_rank"
+routes = PackedStringArray("Mbare", "Highfield", "Warren Park", "Avondale", "Westgate")
+
+[node name="ApronCollider" type="StaticBody3D" parent="CopacabanaRank"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CopacabanaRank/ApronCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("BoxShape3D_copa")
+
+[node name="FourthStreetRank" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1261.08, 0, -217.07)
+script = ExtResource("1_dispatch")
+rank_id = "fourth_street_rank"
+routes = PackedStringArray("Msasa", "Mabvuku", "Ruwa", "Chitungwiza", "ZUPCO Express")
+
+[node name="ApronCollider" type="StaticBody3D" parent="FourthStreetRank"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FourthStreetRank/ApronCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("BoxShape3D_fourth")
