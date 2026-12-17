@@ -1,0 +1,32 @@
+{
+  "manifest_id": "LOC-02",
+  "agent_id": "LOC02-A01",
+  "project": "No Way Home",
+  "engine": "Godot 4.3",
+  "zone_root": "ZoneRoot_Avenues",
+  "location": "Harare Avenues, Harare, Zimbabwe",
+  "target_path": "assets/references/LOC-02/loc02_media_manifest.json",
+  "generated_date": "2026-12-18",
+  "verified_photo_references": [
+    {"id": "LOC02-REF-01", "category": "modernist_apartments", "landmark": "Harare Avenues Walk-Up Flats (Uralma Court & Upper Avenues Blocks)", "source_url": "https://www.property.co.zw/flats-apartments-for-sale/harare-cbd/avenues", "pbr_notes": "1950s-70s 3-to-4-story walk-up flats with painted plaster facades, recessed concrete balconies, steel-framed casement windows, and perimeter security walls."},
+    {"id": "LOC02-REF-02", "category": "modernist_apartments", "landmark": "186 Herbert Chitepo Avenue Apartment Block, Harare", "source_url": "https://www.hotel.com.au/harare/r-executive-apartments.htm", "pbr_notes": "Multi-story Herbert Chitepo Ave residential block showing smooth cream/beige stucco walls, horizontal slab banding, and paved courtyard parking."},
+    {"id": "LOC02-REF-03", "category": "modernist_apartments", "landmark": "Baines Avenue Garden & Walk-Up Apartments, Harare Avenues", "source_url": "https://www.airbnb.com/rooms/1700602544570732427", "pbr_notes": "Typical Baines Ave low-rise residential texture cues: warm terracotta/brick trim, tiled interior-to-patio transitions, and mature shady boundary foliage."},
+    {"id": "LOC02-REF-04", "category": "jacaranda_avenues", "landmark": "Jacaranda-Lined Divided Avenue, Harare", "source_url": "https://commons.wikimedia.org/wiki/File:Harare_-_Harare3496.jpg", "pbr_notes": "Full overhead Jacaranda mimosifolia canopy framing wide Harare asphalt boulevards; strong dappled shadow casting and violet-blue bloom scattering."},
+    {"id": "LOC02-REF-05", "category": "jacaranda_avenues", "landmark": "Montagu Ave (Josiah Chinamano Ave) Jacaranda Corridor, Harare", "source_url": "https://commons.wikimedia.org/wiki/File:Jacaranda_trees_in_Montagu_Ave,_Harare,_Zimbabwe_in_1975.jpg", "pbr_notes": "Historic 1970s Avenues streetscape reference showing mature Jacaranda trunk spacing, concrete kerbing, and fallen violet blossom litter along road edges."},
+    {"id": "LOC02-REF-06", "category": "greenwood_park", "landmark": "Greenwood Park Grounds & Miniature Railway, Harare", "source_url": "https://commons.wikimedia.org/wiki/File:PROF_Diesel,_Greenwood_Park,_Harare,_January_2006_(7888616632).jpg", "pbr_notes": "Parkland ground cover mix of patchy kikuyu grass, compacted red-brown Harare earth paths, mature Ficus/Jacaranda shade, and weathered painted metal park fixtures."},
+    {"id": "LOC02-REF-07", "category": "greenwood_park", "landmark": "Greenwood Park (Cnr Herbert Chitepo Ave & 7th St), Harare", "source_url": "https://www.greenwoodpark.co.zw/", "pbr_notes": "Community amusement park reference at the Avenues edge: painted steel play structures, shaded walkways, perimeter fencing, and mature tree canopy."},
+    {"id": "LOC02-REF-08", "category": "steel_fire_escapes", "landmark": "Exterior Steel Fire Escape Staircase on Modernist Facade", "source_url": "https://www.pexels.com/photo/34960780", "pbr_notes": "Open-tread exterior steel fire escape bolted to weathered concrete/stucco masonry; reference for handrail silhouettes, riveted stringers, and rust-streaked anchor plates."},
+    {"id": "LOC02-REF-09", "category": "rooftop_water_tanks", "landmark": "5,000L Cylindrical Ribbed LLDPE JoJo Water Tank", "source_url": "https://www.jojo.co.za/product/5000-litre-low-profile-water-storage-tank/", "pbr_notes": "Horizontal circumferential reinforcing ribs, 480mm top clip-on lid, UV-stabilised matte-satin LLDPE sheen in forest green or black, dust accumulation in rib crevices."},
+    {"id": "LOC02-REF-10", "category": "rooftop_water_tanks", "landmark": "Zimbabwe Elevated Red-Oxide Steel Stand & JoJo Tanks", "source_url": "https://vectorzw.com/services/water-tanks-stands.html", "pbr_notes": "Local Zimbabwe gravity-fed rooftop/courtyard installation: cross-braced angle-iron steel frame primed in matte red-oxide supporting cylindrical tanks above roof parapets."},
+    {"id": "LOC02-REF-11", "category": "zimbabwean_barbershop", "landmark": "Harare Neighborhood Barbershop Interior (GPJ Zimbabwe)", "source_url": "https://globalpressjournal.com/africa/zimbabwe/feature-photo-unique-barber-shop-also-attracts-gamers/index.html", "pbr_notes": "Authentic Harare barbershop dressing: hand-painted or laminated haircut poster boards, scuffed ceramic floor tiles, fluorescent tube lighting, and vinyl barber chairs."},
+    {"id": "LOC02-REF-12", "category": "zimbabwean_barbershop", "landmark": "Barber24 at 55 Fife Avenue, Harare Avenues", "source_url": "https://www.fresha.com/it/a/barber24-harare-55-fife-avenue-nfaatk7n", "pbr_notes": "Fife Avenue storefront barbershop reference featuring framed wall mirrors, dark leatherette grooming chairs, glass-fronted shop entrance, and warm interior accents."}
+  ],
+  "pbr_material_palette": {
+    "terracotta_brick": {"albedo_hex": "#9C523B", "secondary_variation_hex": "#7D3E2D", "roughness": 0.86, "metallic": 0.0, "normal_strength": 1.15, "ao_cavity": 0.65},
+    "weathered_cream_ochre_stucco": {"albedo_hex": "#D8C6A3", "secondary_variation_hex": "#BFA373", "roughness": 0.88, "metallic": 0.0, "normal_strength": 0.8, "ao_cavity": 0.45},
+    "oxidized_steel_fire_escape_iron": {"albedo_hex": "#4B3A33", "secondary_variation_hex": "#7A4329", "roughness": 0.68, "metallic": 0.72, "normal_strength": 0.9, "ao_cavity": 0.55},
+    "polyethylene_jojo_tank": {"albedo_hex": "#2E4D36", "secondary_variation_hex": "#1D1F21", "roughness": 0.42, "metallic": 0.0, "normal_strength": 0.6, "ao_cavity": 0.5},
+    "faded_harare_asphalt": {"albedo_hex": "#4A4B4D", "secondary_variation_hex": "#66625C", "roughness": 0.84, "metallic": 0.0, "normal_strength": 1.0, "ao_cavity": 0.6},
+    "jacaranda_canopy": {"albedo_hex": "#7B68B8", "secondary_variation_hex": "#4E6E3A", "roughness": 0.72, "metallic": 0.0, "normal_strength": 0.45, "subsurface_scatter": 0.35}
+  }
+}
