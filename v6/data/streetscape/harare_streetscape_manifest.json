@@ -1,0 +1,5423 @@
+{
+  "traffic_robots": [
+    {
+      "x": -132.321,
+      "z": -55.797,
+      "yaw_deg": 58.29,
+      "name": "HarareTrafficRobot_000_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -119.684,
+      "z": -76.25,
+      "yaw_deg": -121.71,
+      "name": "HarareTrafficRobot_001_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -83.193,
+      "z": 143.296,
+      "yaw_deg": 62.04,
+      "name": "HarareTrafficRobot_002_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -71.259,
+      "z": 120.81,
+      "yaw_deg": -117.96,
+      "name": "HarareTrafficRobot_003_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -177.126,
+      "z": -341.628,
+      "yaw_deg": -121.24,
+      "name": "HarareTrafficRobot_004_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -169.452,
+      "z": -310.305,
+      "yaw_deg": 148.76,
+      "name": "HarareTrafficRobot_005_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -35.378,
+      "z": 322.168,
+      "yaw_deg": 59.64,
+      "name": "HarareTrafficRobot_006_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -23.225,
+      "z": 301.425,
+      "yaw_deg": -120.36,
+      "name": "HarareTrafficRobot_007_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -573.249,
+      "z": 52.961,
+      "yaw_deg": 33.05,
+      "name": "HarareTrafficRobot_008_Julius_Nyerere_Way"
+    },
+    {
+      "x": -543.853,
+      "z": 33.832,
+      "yaw_deg": -146.95,
+      "name": "HarareTrafficRobot_009_Julius_Nyerere_Way"
+    },
+    {
+      "x": -475.192,
+      "z": -231.666,
+      "yaw_deg": 119.89,
+      "name": "HarareTrafficRobot_010_Julius_Nyerere_Way"
+    },
+    {
+      "x": -493.658,
+      "z": -263.789,
+      "yaw_deg": -60.11,
+      "name": "HarareTrafficRobot_011_Julius_Nyerere_Way"
+    },
+    {
+      "x": 263.337,
+      "z": 59.324,
+      "yaw_deg": 57.96,
+      "name": "HarareTrafficRobot_012_Fourth_Street"
+    },
+    {
+      "x": 257.506,
+      "z": 33.986,
+      "yaw_deg": -32.04,
+      "name": "HarareTrafficRobot_013_Fourth_Street"
+    },
+    {
+      "x": -13.89,
+      "z": 412.95,
+      "yaw_deg": 59.33,
+      "name": "HarareTrafficRobot_014_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -1.625,
+      "z": 392.272,
+      "yaw_deg": -120.67,
+      "name": "HarareTrafficRobot_015_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -570.738,
+      "z": 38.612,
+      "yaw_deg": -136.23,
+      "name": "HarareTrafficRobot_016_Julius_Nyerere_Way"
+    },
+    {
+      "x": -590.755,
+      "z": 57.787,
+      "yaw_deg": 43.77,
+      "name": "HarareTrafficRobot_017_Julius_Nyerere_Way"
+    },
+    {
+      "x": -212.9,
+      "z": -478.692,
+      "yaw_deg": -120.65,
+      "name": "HarareTrafficRobot_018_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": -575.595,
+      "z": 237.067,
+      "yaw_deg": -33.1,
+      "name": "HarareTrafficRobot_019_Jason_Moyo_Avenue"
+    },
+    {
+      "x": -553.084,
+      "z": 251.74,
+      "yaw_deg": 146.9,
+      "name": "HarareTrafficRobot_020_Jason_Moyo_Avenue"
+    },
+    {
+      "x": -593.702,
+      "z": 237.462,
+      "yaw_deg": -43.52,
+      "name": "HarareTrafficRobot_021_Jason_Moyo_Avenue"
+    },
+    {
+      "x": -576.269,
+      "z": 254.017,
+      "yaw_deg": 136.48,
+      "name": "HarareTrafficRobot_022_Jason_Moyo_Avenue"
+    },
+    {
+      "x": 146.984,
+      "z": -421.625,
+      "yaw_deg": -32.2,
+      "name": "HarareTrafficRobot_023_Fourth_Street"
+    },
+    {
+      "x": 333.436,
+      "z": 207.607,
+      "yaw_deg": -121.29,
+      "name": "HarareTrafficRobot_024_Fourth_Street"
+    },
+    {
+      "x": 340.308,
+      "z": 235.781,
+      "yaw_deg": 148.71,
+      "name": "HarareTrafficRobot_025_Fourth_Street"
+    },
+    {
+      "x": 331.718,
+      "z": 330.227,
+      "yaw_deg": 60.39,
+      "name": "HarareTrafficRobot_026_Fourth_Street"
+    },
+    {
+      "x": 324.87,
+      "z": 305.352,
+      "yaw_deg": -29.61,
+      "name": "HarareTrafficRobot_027_Fourth_Street"
+    },
+    {
+      "x": -734.127,
+      "z": 85.42,
+      "yaw_deg": -133.48,
+      "name": "HarareTrafficRobot_028_Leopold_Takawira_S"
+    },
+    {
+      "x": -750.67,
+      "z": 102.866,
+      "yaw_deg": 46.52,
+      "name": "HarareTrafficRobot_029_Leopold_Takawira_S"
+    },
+    {
+      "x": 31.094,
+      "z": 592.367,
+      "yaw_deg": 59.02,
+      "name": "HarareTrafficRobot_030_Sam_Nujoma_Street_"
+    },
+    {
+      "x": 43.47,
+      "z": 571.756,
+      "yaw_deg": -120.98,
+      "name": "HarareTrafficRobot_031_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -604.322,
+      "z": 442.112,
+      "yaw_deg": -30.17,
+      "name": "HarareTrafficRobot_032_Robert_Mugabe_Road"
+    },
+    {
+      "x": 344.915,
+      "z": 377.279,
+      "yaw_deg": -23.29,
+      "name": "HarareTrafficRobot_033_Fourth_Street"
+    },
+    {
+      "x": 362.841,
+      "z": 384.996,
+      "yaw_deg": 156.71,
+      "name": "HarareTrafficRobot_034_Fourth_Street"
+    },
+    {
+      "x": -747.581,
+      "z": 230.985,
+      "yaw_deg": -47.47,
+      "name": "HarareTrafficRobot_035_Jason_Moyo_Avenue"
+    },
+    {
+      "x": -730.373,
+      "z": 249.744,
+      "yaw_deg": 132.53,
+      "name": "HarareTrafficRobot_036_Jason_Moyo_Avenue"
+    },
+    {
+      "x": -591.07,
+      "z": 537.998,
+      "yaw_deg": -31.96,
+      "name": "HarareTrafficRobot_037_Robson_Manyika_Ave"
+    },
+    {
+      "x": -572.352,
+      "z": 549.674,
+      "yaw_deg": 148.04,
+      "name": "HarareTrafficRobot_038_Robson_Manyika_Ave"
+    },
+    {
+      "x": -736.86,
+      "z": 494.527,
+      "yaw_deg": 149.93,
+      "name": "HarareTrafficRobot_039_Robert_Mugabe_Road"
+    },
+    {
+      "x": -757.666,
+      "z": 482.482,
+      "yaw_deg": -30.07,
+      "name": "HarareTrafficRobot_040_Robert_Mugabe_Road"
+    },
+    {
+      "x": -303.764,
+      "z": -832.682,
+      "yaw_deg": 148.28,
+      "name": "HarareTrafficRobot_041_Herbert_Chitepo_Av"
+    },
+    {
+      "x": -324.215,
+      "z": -845.323,
+      "yaw_deg": -31.72,
+      "name": "HarareTrafficRobot_042_Herbert_Chitepo_Av"
+    },
+    {
+      "x": 680.369,
+      "z": -552.389,
+      "yaw_deg": -123.26,
+      "name": "HarareTrafficRobot_043_Liberation_Legacy_"
+    },
+    {
+      "x": 658.878,
+      "z": -546.697,
+      "yaw_deg": -33.26,
+      "name": "HarareTrafficRobot_044_Liberation_Legacy_"
+    },
+    {
+      "x": -109.306,
+      "z": 37.818,
+      "yaw_deg": 59.75,
+      "name": "HarareTrafficRobot_045_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -97.195,
+      "z": 17.049,
+      "yaw_deg": -120.25,
+      "name": "HarareTrafficRobot_046_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -147.537,
+      "z": -198.748,
+      "yaw_deg": -119.18,
+      "name": "HarareTrafficRobot_047_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -159.947,
+      "z": -176.522,
+      "yaw_deg": 60.82,
+      "name": "HarareTrafficRobot_048_Sam_Nujoma_Street_"
+    },
+    {
+      "x": 25.174,
+      "z": -113.06,
+      "yaw_deg": -32.2,
+      "name": "HarareTrafficRobot_049_Nelson_Mandela_Ave"
+    },
+    {
+      "x": 31.753,
+      "z": -90.866,
+      "yaw_deg": 57.8,
+      "name": "HarareTrafficRobot_050_Nelson_Mandela_Ave"
+    },
+    {
+      "x": -58.97,
+      "z": 232.813,
+      "yaw_deg": 59.63,
+      "name": "HarareTrafficRobot_051_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -46.813,
+      "z": 212.071,
+      "yaw_deg": -120.37,
+      "name": "HarareTrafficRobot_052_Sam_Nujoma_Street_"
+    },
+    {
+      "x": 71.79,
+      "z": 77.556,
+      "yaw_deg": -30.41,
+      "name": "HarareTrafficRobot_053_Jason_Moyo_Avenue"
+    },
+    {
+      "x": 103.501,
+      "z": 96.167,
+      "yaw_deg": 149.59,
+      "name": "HarareTrafficRobot_054_Jason_Moyo_Avenue"
+    },
+    {
+      "x": -437.471,
+      "z": 21.046,
+      "yaw_deg": 149.3,
+      "name": "HarareTrafficRobot_055_Nelson_Mandela_Ave"
+    },
+    {
+      "x": -452.793,
+      "z": 11.949,
+      "yaw_deg": -30.7,
+      "name": "HarareTrafficRobot_056_Nelson_Mandela_Ave"
+    },
+    {
+      "x": -407.244,
+      "z": 202.518,
+      "yaw_deg": -32.11,
+      "name": "HarareTrafficRobot_057_Jason_Moyo_Avenue"
+    },
+    {
+      "x": -383.047,
+      "z": 217.702,
+      "yaw_deg": 147.89,
+      "name": "HarareTrafficRobot_058_Jason_Moyo_Avenue"
+    },
+    {
+      "x": -153.677,
+      "z": 350.636,
+      "yaw_deg": 149.03,
+      "name": "HarareTrafficRobot_059_Robert_Mugabe_Road"
+    },
+    {
+      "x": -174.29,
+      "z": 338.262,
+      "yaw_deg": -30.97,
+      "name": "HarareTrafficRobot_060_Robert_Mugabe_Road"
+    },
+    {
+      "x": -342.571,
+      "z": -264.248,
+      "yaw_deg": 149.87,
+      "name": "HarareTrafficRobot_061_Samora_Machel_Aven"
+    },
+    {
+      "x": -370.599,
+      "z": -256.804,
+      "yaw_deg": 59.87,
+      "name": "HarareTrafficRobot_062_Samora_Machel_Aven"
+    },
+    {
+      "x": 54.564,
+      "z": 300.007,
+      "yaw_deg": 148.76,
+      "name": "HarareTrafficRobot_063_Robert_Mugabe_Road"
+    },
+    {
+      "x": 34.008,
+      "z": 287.539,
+      "yaw_deg": -31.24,
+      "name": "HarareTrafficRobot_064_Robert_Mugabe_Road"
+    },
+    {
+      "x": -512.941,
+      "z": 40.719,
+      "yaw_deg": 145.32,
+      "name": "HarareTrafficRobot_065_Nelson_Mandela_Ave"
+    },
+    {
+      "x": -570.2,
+      "z": 437.8,
+      "yaw_deg": 148.0,
+      "name": "HarareTrafficRobot_066_Julius_Nyerere_Robert_Mugabe_NE"
+    },
+    {
+      "x": -571.0,
+      "z": 455.2,
+      "yaw_deg": 45.0,
+      "name": "HarareTrafficRobot_067_Julius_Nyerere_Robert_Mugabe_SE"
+    },
+    {
+      "x": -605.8,
+      "z": 463.0,
+      "yaw_deg": -135.0,
+      "name": "HarareTrafficRobot_068_Julius_Nyerere_Robert_Mugabe_SW"
+    }
+  ],
+  "streetlights": [
+    {
+      "x": 338.145,
+      "z": 352.34,
+      "yaw_deg": 15.39,
+      "name": "HarareStreetlight_000_Fourth_Street"
+    },
+    {
+      "x": 331.124,
+      "z": 273.587,
+      "yaw_deg": -166.29,
+      "name": "HarareStreetlight_001_Fourth_Street"
+    },
+    {
+      "x": 312.43,
+      "z": 251.384,
+      "yaw_deg": 13.71,
+      "name": "HarareStreetlight_002_Fourth_Street"
+    },
+    {
+      "x": 299.557,
+      "z": 201.141,
+      "yaw_deg": 14.88,
+      "name": "HarareStreetlight_003_Fourth_Street"
+    },
+    {
+      "x": 305.565,
+      "z": 172.784,
+      "yaw_deg": -166.31,
+      "name": "HarareStreetlight_004_Fourth_Street"
+    },
+    {
+      "x": 286.354,
+      "z": 150.926,
+      "yaw_deg": 15.53,
+      "name": "HarareStreetlight_005_Fourth_Street"
+    },
+    {
+      "x": 292.107,
+      "z": 122.474,
+      "yaw_deg": -165.58,
+      "name": "HarareStreetlight_006_Fourth_Street"
+    },
+    {
+      "x": 273.137,
+      "z": 100.507,
+      "yaw_deg": 14.42,
+      "name": "HarareStreetlight_007_Fourth_Street"
+    },
+    {
+      "x": 279.677,
+      "z": 72.155,
+      "yaw_deg": -167.04,
+      "name": "HarareStreetlight_008_Fourth_Street"
+    },
+    {
+      "x": 248.869,
+      "z": -0.68,
+      "yaw_deg": 13.88,
+      "name": "HarareStreetlight_009_Fourth_Street"
+    },
+    {
+      "x": 255.284,
+      "z": -29.008,
+      "yaw_deg": -166.46,
+      "name": "HarareStreetlight_010_Fourth_Street"
+    },
+    {
+      "x": 243.168,
+      "z": -79.562,
+      "yaw_deg": -166.59,
+      "name": "HarareStreetlight_011_Fourth_Street"
+    },
+    {
+      "x": 224.59,
+      "z": -101.862,
+      "yaw_deg": 13.41,
+      "name": "HarareStreetlight_012_Fourth_Street"
+    },
+    {
+      "x": 231.109,
+      "z": -130.144,
+      "yaw_deg": -166.59,
+      "name": "HarareStreetlight_013_Fourth_Street"
+    },
+    {
+      "x": 212.462,
+      "z": -152.327,
+      "yaw_deg": 14.27,
+      "name": "HarareStreetlight_014_Fourth_Street"
+    },
+    {
+      "x": 218.555,
+      "z": -180.705,
+      "yaw_deg": -165.73,
+      "name": "HarareStreetlight_015_Fourth_Street"
+    },
+    {
+      "x": 199.643,
+      "z": -202.722,
+      "yaw_deg": 14.27,
+      "name": "HarareStreetlight_016_Fourth_Street"
+    },
+    {
+      "x": 205.711,
+      "z": -231.102,
+      "yaw_deg": -165.66,
+      "name": "HarareStreetlight_017_Fourth_Street"
+    },
+    {
+      "x": 186.772,
+      "z": -253.095,
+      "yaw_deg": 14.34,
+      "name": "HarareStreetlight_018_Fourth_Street"
+    },
+    {
+      "x": 174.632,
+      "z": -303.832,
+      "yaw_deg": 12.8,
+      "name": "HarareStreetlight_019_Fourth_Street"
+    },
+    {
+      "x": 181.45,
+      "z": -332.044,
+      "yaw_deg": -167.2,
+      "name": "HarareStreetlight_020_Fourth_Street"
+    },
+    {
+      "x": 163.109,
+      "z": -354.539,
+      "yaw_deg": 12.8,
+      "name": "HarareStreetlight_021_Fourth_Street"
+    },
+    {
+      "x": 169.927,
+      "z": -382.752,
+      "yaw_deg": -167.2,
+      "name": "HarareStreetlight_022_Fourth_Street"
+    },
+    {
+      "x": 151.481,
+      "z": -458.676,
+      "yaw_deg": -165.99,
+      "name": "HarareStreetlight_023_Fourth_Street"
+    },
+    {
+      "x": 145.187,
+      "z": -483.903,
+      "yaw_deg": -165.99,
+      "name": "HarareStreetlight_024_Fourth_Street"
+    },
+    {
+      "x": 126.384,
+      "z": -506.01,
+      "yaw_deg": 13.99,
+      "name": "HarareStreetlight_025_Fourth_Street"
+    },
+    {
+      "x": 132.614,
+      "z": -534.358,
+      "yaw_deg": -166.01,
+      "name": "HarareStreetlight_026_Fourth_Street"
+    },
+    {
+      "x": 119.122,
+      "z": -584.814,
+      "yaw_deg": -163.85,
+      "name": "HarareStreetlight_027_Fourth_Street"
+    },
+    {
+      "x": 99.499,
+      "z": -606.2,
+      "yaw_deg": 16.15,
+      "name": "HarareStreetlight_028_Fourth_Street"
+    },
+    {
+      "x": 104.655,
+      "z": -634.762,
+      "yaw_deg": -163.84,
+      "name": "HarareStreetlight_029_Fourth_Street"
+    },
+    {
+      "x": 85.028,
+      "z": -656.145,
+      "yaw_deg": 16.16,
+      "name": "HarareStreetlight_030_Fourth_Street"
+    },
+    {
+      "x": 90.535,
+      "z": -684.449,
+      "yaw_deg": -166.86,
+      "name": "HarareStreetlight_031_Fourth_Street"
+    },
+    {
+      "x": 72.061,
+      "z": -706.835,
+      "yaw_deg": 13.14,
+      "name": "HarareStreetlight_032_Fourth_Street"
+    },
+    {
+      "x": 78.711,
+      "z": -735.087,
+      "yaw_deg": -166.86,
+      "name": "HarareStreetlight_033_Fourth_Street"
+    },
+    {
+      "x": 60.237,
+      "z": -757.472,
+      "yaw_deg": 13.14,
+      "name": "HarareStreetlight_034_Fourth_Street"
+    },
+    {
+      "x": 66.887,
+      "z": -785.725,
+      "yaw_deg": -166.86,
+      "name": "HarareStreetlight_035_Fourth_Street"
+    },
+    {
+      "x": 48.413,
+      "z": -808.111,
+      "yaw_deg": 13.14,
+      "name": "HarareStreetlight_036_Fourth_Street"
+    },
+    {
+      "x": 55.064,
+      "z": -836.363,
+      "yaw_deg": -166.86,
+      "name": "HarareStreetlight_037_Fourth_Street"
+    },
+    {
+      "x": 36.591,
+      "z": -858.749,
+      "yaw_deg": 13.14,
+      "name": "HarareStreetlight_038_Fourth_Street"
+    },
+    {
+      "x": 43.241,
+      "z": -887.001,
+      "yaw_deg": -166.86,
+      "name": "HarareStreetlight_039_Fourth_Street"
+    },
+    {
+      "x": 24.768,
+      "z": -909.387,
+      "yaw_deg": 13.14,
+      "name": "HarareStreetlight_040_Fourth_Street"
+    },
+    {
+      "x": 30.919,
+      "z": -937.742,
+      "yaw_deg": -164.89,
+      "name": "HarareStreetlight_041_Fourth_Street"
+    },
+    {
+      "x": 11.688,
+      "z": -959.48,
+      "yaw_deg": 15.11,
+      "name": "HarareStreetlight_042_Fourth_Street"
+    },
+    {
+      "x": -169.869,
+      "z": -216.842,
+      "yaw_deg": 15.84,
+      "name": "HarareStreetlight_043_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -161.477,
+      "z": -246.249,
+      "yaw_deg": -164.16,
+      "name": "HarareStreetlight_044_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -183.383,
+      "z": -267.348,
+      "yaw_deg": 13.76,
+      "name": "HarareStreetlight_045_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -189.569,
+      "z": -292.602,
+      "yaw_deg": 13.76,
+      "name": "HarareStreetlight_046_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -174.779,
+      "z": -969.344,
+      "yaw_deg": 14.18,
+      "name": "HarareStreetlight_047_Patrice_Lumumba_St"
+    },
+    {
+      "x": -158.42,
+      "z": -946.675,
+      "yaw_deg": -165.66,
+      "name": "HarareStreetlight_048_Patrice_Lumumba_St"
+    },
+    {
+      "x": -161.946,
+      "z": -918.934,
+      "yaw_deg": 14.37,
+      "name": "HarareStreetlight_049_Patrice_Lumumba_St"
+    },
+    {
+      "x": -145.515,
+      "z": -896.304,
+      "yaw_deg": -165.63,
+      "name": "HarareStreetlight_050_Patrice_Lumumba_St"
+    },
+    {
+      "x": -149.365,
+      "z": -868.6,
+      "yaw_deg": 13.09,
+      "name": "HarareStreetlight_051_Patrice_Lumumba_St"
+    },
+    {
+      "x": -133.444,
+      "z": -845.609,
+      "yaw_deg": -166.91,
+      "name": "HarareStreetlight_052_Patrice_Lumumba_St"
+    },
+    {
+      "x": -137.587,
+      "z": -817.951,
+      "yaw_deg": 13.09,
+      "name": "HarareStreetlight_053_Patrice_Lumumba_St"
+    },
+    {
+      "x": -121.665,
+      "z": -794.96,
+      "yaw_deg": -166.91,
+      "name": "HarareStreetlight_054_Patrice_Lumumba_St"
+    },
+    {
+      "x": -125.808,
+      "z": -767.303,
+      "yaw_deg": 13.09,
+      "name": "HarareStreetlight_055_Patrice_Lumumba_St"
+    },
+    {
+      "x": -109.61,
+      "z": -744.487,
+      "yaw_deg": -165.74,
+      "name": "HarareStreetlight_056_Patrice_Lumumba_St"
+    },
+    {
+      "x": -113.19,
+      "z": -716.751,
+      "yaw_deg": 14.26,
+      "name": "HarareStreetlight_057_Patrice_Lumumba_St"
+    },
+    {
+      "x": -96.803,
+      "z": -694.089,
+      "yaw_deg": -165.74,
+      "name": "HarareStreetlight_058_Patrice_Lumumba_St"
+    },
+    {
+      "x": -100.383,
+      "z": -666.353,
+      "yaw_deg": 14.26,
+      "name": "HarareStreetlight_059_Patrice_Lumumba_St"
+    },
+    {
+      "x": -83.996,
+      "z": -643.69,
+      "yaw_deg": -165.74,
+      "name": "HarareStreetlight_060_Patrice_Lumumba_St"
+    },
+    {
+      "x": -87.236,
+      "z": -615.952,
+      "yaw_deg": 15.25,
+      "name": "HarareStreetlight_061_Patrice_Lumumba_St"
+    },
+    {
+      "x": -70.459,
+      "z": -593.577,
+      "yaw_deg": -164.75,
+      "name": "HarareStreetlight_062_Patrice_Lumumba_St"
+    },
+    {
+      "x": -73.831,
+      "z": -565.901,
+      "yaw_deg": 13.23,
+      "name": "HarareStreetlight_063_Patrice_Lumumba_St"
+    },
+    {
+      "x": -57.856,
+      "z": -542.947,
+      "yaw_deg": -166.77,
+      "name": "HarareStreetlight_064_Patrice_Lumumba_St"
+    },
+    {
+      "x": 111.778,
+      "z": -532.134,
+      "yaw_deg": 104.36,
+      "name": "HarareStreetlight_065_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 83.689,
+      "z": -537.02,
+      "yaw_deg": -75.64,
+      "name": "HarareStreetlight_066_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 61.403,
+      "z": -519.237,
+      "yaw_deg": 104.36,
+      "name": "HarareStreetlight_067_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 33.314,
+      "z": -524.122,
+      "yaw_deg": -75.64,
+      "name": "HarareStreetlight_068_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 11.028,
+      "z": -506.339,
+      "yaw_deg": 104.36,
+      "name": "HarareStreetlight_069_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": -17.061,
+      "z": -511.225,
+      "yaw_deg": -75.64,
+      "name": "HarareStreetlight_070_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": -39.347,
+      "z": -493.441,
+      "yaw_deg": 104.36,
+      "name": "HarareStreetlight_071_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": -89.395,
+      "z": -479.454,
+      "yaw_deg": 104.35,
+      "name": "HarareStreetlight_072_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": -117.483,
+      "z": -484.347,
+      "yaw_deg": -75.65,
+      "name": "HarareStreetlight_073_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": -139.773,
+      "z": -466.569,
+      "yaw_deg": 104.35,
+      "name": "HarareStreetlight_074_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": -167.861,
+      "z": -471.462,
+      "yaw_deg": -75.65,
+      "name": "HarareStreetlight_075_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": -190.151,
+      "z": -453.685,
+      "yaw_deg": 104.35,
+      "name": "HarareStreetlight_076_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": -49.192,
+      "z": -509.774,
+      "yaw_deg": 103.17,
+      "name": "HarareStreetlight_077_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": -26.542,
+      "z": -527.09,
+      "yaw_deg": -76.83,
+      "name": "HarareStreetlight_078_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 1.44,
+      "z": -521.622,
+      "yaw_deg": 103.17,
+      "name": "HarareStreetlight_079_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 23.931,
+      "z": -539.62,
+      "yaw_deg": -76.83,
+      "name": "HarareStreetlight_080_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 49.406,
+      "z": -544.863,
+      "yaw_deg": -76.83,
+      "name": "HarareStreetlight_081_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 100.038,
+      "z": -556.711,
+      "yaw_deg": -76.83,
+      "name": "HarareStreetlight_082_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 125.661,
+      "z": -562.431,
+      "yaw_deg": -79.36,
+      "name": "HarareStreetlight_083_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": -738.614,
+      "z": -38.248,
+      "yaw_deg": 103.52,
+      "name": "HarareStreetlight_084_Kwame_Nkrumah_(Uni"
+    },
+    {
+      "x": -715.743,
+      "z": -54.342,
+      "yaw_deg": -76.48,
+      "name": "HarareStreetlight_085_Kwame_Nkrumah_(Uni"
+    },
+    {
+      "x": -688.056,
+      "z": -50.407,
+      "yaw_deg": 103.52,
+      "name": "HarareStreetlight_086_Kwame_Nkrumah_(Uni"
+    },
+    {
+      "x": -665.185,
+      "z": -66.5,
+      "yaw_deg": -76.48,
+      "name": "HarareStreetlight_087_Kwame_Nkrumah_(Uni"
+    },
+    {
+      "x": -637.497,
+      "z": -62.565,
+      "yaw_deg": 103.52,
+      "name": "HarareStreetlight_088_Kwame_Nkrumah_(Uni"
+    },
+    {
+      "x": -614.626,
+      "z": -78.659,
+      "yaw_deg": -76.48,
+      "name": "HarareStreetlight_089_Kwame_Nkrumah_(Uni"
+    },
+    {
+      "x": -586.939,
+      "z": -74.724,
+      "yaw_deg": 103.52,
+      "name": "HarareStreetlight_090_Kwame_Nkrumah_(Uni"
+    },
+    {
+      "x": -564.068,
+      "z": -90.818,
+      "yaw_deg": -76.48,
+      "name": "HarareStreetlight_091_Kwame_Nkrumah_(Uni"
+    },
+    {
+      "x": -536.322,
+      "z": -87.168,
+      "yaw_deg": 104.92,
+      "name": "HarareStreetlight_092_Kwame_Nkrumah_(Uni"
+    },
+    {
+      "x": -513.604,
+      "z": -103.492,
+      "yaw_deg": -76.88,
+      "name": "HarareStreetlight_093_Kwame_Nkrumah_(Uni"
+    },
+    {
+      "x": -485.945,
+      "z": -99.364,
+      "yaw_deg": 103.12,
+      "name": "HarareStreetlight_094_Kwame_Nkrumah_(Uni"
+    },
+    {
+      "x": -463.233,
+      "z": -115.707,
+      "yaw_deg": -75.06,
+      "name": "HarareStreetlight_095_Kwame_Nkrumah_(Uni"
+    },
+    {
+      "x": -435.456,
+      "z": -112.46,
+      "yaw_deg": 104.94,
+      "name": "HarareStreetlight_096_Kwame_Nkrumah_(Uni"
+    },
+    {
+      "x": 69.257,
+      "z": -6.35,
+      "yaw_deg": 13.04,
+      "name": "HarareStreetlight_097_Patrice_Lumumba_St"
+    },
+    {
+      "x": 85.159,
+      "z": 16.655,
+      "yaw_deg": -166.96,
+      "name": "HarareStreetlight_098_Patrice_Lumumba_St"
+    },
+    {
+      "x": 80.992,
+      "z": 44.309,
+      "yaw_deg": 13.04,
+      "name": "HarareStreetlight_099_Patrice_Lumumba_St"
+    },
+    {
+      "x": 96.893,
+      "z": 67.314,
+      "yaw_deg": -166.96,
+      "name": "HarareStreetlight_100_Patrice_Lumumba_St"
+    },
+    {
+      "x": 108.366,
+      "z": 118.073,
+      "yaw_deg": -167.41,
+      "name": "HarareStreetlight_101_Patrice_Lumumba_St"
+    },
+    {
+      "x": 103.982,
+      "z": 145.693,
+      "yaw_deg": 12.59,
+      "name": "HarareStreetlight_102_Patrice_Lumumba_St"
+    },
+    {
+      "x": -259.562,
+      "z": 269.981,
+      "yaw_deg": -76.82,
+      "name": "HarareStreetlight_103_Agostinho_Neto_Ave"
+    },
+    {
+      "x": -282.528,
+      "z": 285.94,
+      "yaw_deg": 103.18,
+      "name": "HarareStreetlight_104_Agostinho_Neto_Ave"
+    },
+    {
+      "x": -310.192,
+      "z": 281.842,
+      "yaw_deg": -76.82,
+      "name": "HarareStreetlight_105_Agostinho_Neto_Ave"
+    },
+    {
+      "x": -333.157,
+      "z": 297.801,
+      "yaw_deg": 103.18,
+      "name": "HarareStreetlight_106_Agostinho_Neto_Ave"
+    },
+    {
+      "x": -360.821,
+      "z": 293.703,
+      "yaw_deg": -76.82,
+      "name": "HarareStreetlight_107_Agostinho_Neto_Ave"
+    },
+    {
+      "x": -383.616,
+      "z": 309.847,
+      "yaw_deg": 104.53,
+      "name": "HarareStreetlight_108_Agostinho_Neto_Ave"
+    },
+    {
+      "x": -411.368,
+      "z": 306.399,
+      "yaw_deg": -75.47,
+      "name": "HarareStreetlight_109_Agostinho_Neto_Ave"
+    },
+    {
+      "x": -433.953,
+      "z": 322.892,
+      "yaw_deg": 104.53,
+      "name": "HarareStreetlight_110_Agostinho_Neto_Ave"
+    },
+    {
+      "x": -461.708,
+      "z": 319.516,
+      "yaw_deg": -75.24,
+      "name": "HarareStreetlight_111_Agostinho_Neto_Ave"
+    },
+    {
+      "x": -484.226,
+      "z": 336.101,
+      "yaw_deg": 104.76,
+      "name": "HarareStreetlight_112_Agostinho_Neto_Ave"
+    },
+    {
+      "x": 102.816,
+      "z": -25.878,
+      "yaw_deg": -76.42,
+      "name": "HarareStreetlight_113_George_Silundika_A"
+    },
+    {
+      "x": 130.508,
+      "z": -21.971,
+      "yaw_deg": 103.58,
+      "name": "HarareStreetlight_114_George_Silundika_A"
+    },
+    {
+      "x": 153.362,
+      "z": -38.088,
+      "yaw_deg": -76.42,
+      "name": "HarareStreetlight_115_George_Silundika_A"
+    },
+    {
+      "x": 181.054,
+      "z": -34.181,
+      "yaw_deg": 103.58,
+      "name": "HarareStreetlight_116_George_Silundika_A"
+    },
+    {
+      "x": 203.908,
+      "z": -50.299,
+      "yaw_deg": -76.42,
+      "name": "HarareStreetlight_117_George_Silundika_A"
+    },
+    {
+      "x": 231.6,
+      "z": -46.392,
+      "yaw_deg": 103.58,
+      "name": "HarareStreetlight_118_George_Silundika_A"
+    },
+    {
+      "x": 282.168,
+      "z": -58.742,
+      "yaw_deg": 104.2,
+      "name": "HarareStreetlight_119_George_Silundika_A"
+    },
+    {
+      "x": 304.847,
+      "z": -75.106,
+      "yaw_deg": -75.8,
+      "name": "HarareStreetlight_120_George_Silundika_A"
+    },
+    {
+      "x": 332.579,
+      "z": -71.499,
+      "yaw_deg": 104.2,
+      "name": "HarareStreetlight_121_George_Silundika_A"
+    },
+    {
+      "x": 355.233,
+      "z": -87.9,
+      "yaw_deg": -75.64,
+      "name": "HarareStreetlight_122_George_Silundika_A"
+    },
+    {
+      "x": 382.976,
+      "z": -84.372,
+      "yaw_deg": 104.36,
+      "name": "HarareStreetlight_123_George_Silundika_A"
+    },
+    {
+      "x": 405.608,
+      "z": -100.799,
+      "yaw_deg": -75.64,
+      "name": "HarareStreetlight_124_George_Silundika_A"
+    },
+    {
+      "x": 433.348,
+      "z": -97.007,
+      "yaw_deg": 103.63,
+      "name": "HarareStreetlight_125_George_Silundika_A"
+    },
+    {
+      "x": 456.189,
+      "z": -113.143,
+      "yaw_deg": -76.37,
+      "name": "HarareStreetlight_126_George_Silundika_A"
+    },
+    {
+      "x": 483.892,
+      "z": -109.299,
+      "yaw_deg": 103.82,
+      "name": "HarareStreetlight_127_George_Silundika_A"
+    },
+    {
+      "x": 506.68,
+      "z": -125.51,
+      "yaw_deg": -76.18,
+      "name": "HarareStreetlight_128_George_Silundika_A"
+    },
+    {
+      "x": 534.387,
+      "z": -121.717,
+      "yaw_deg": 103.82,
+      "name": "HarareStreetlight_129_George_Silundika_A"
+    },
+    {
+      "x": 557.175,
+      "z": -137.928,
+      "yaw_deg": -76.18,
+      "name": "HarareStreetlight_130_George_Silundika_A"
+    },
+    {
+      "x": 584.883,
+      "z": -134.135,
+      "yaw_deg": 103.82,
+      "name": "HarareStreetlight_131_George_Silundika_A"
+    },
+    {
+      "x": 607.543,
+      "z": -150.606,
+      "yaw_deg": -75.52,
+      "name": "HarareStreetlight_132_George_Silundika_A"
+    },
+    {
+      "x": 635.293,
+      "z": -147.136,
+      "yaw_deg": 104.48,
+      "name": "HarareStreetlight_133_George_Silundika_A"
+    },
+    {
+      "x": 657.891,
+      "z": -163.611,
+      "yaw_deg": -75.52,
+      "name": "HarareStreetlight_134_George_Silundika_A"
+    },
+    {
+      "x": 685.641,
+      "z": -160.141,
+      "yaw_deg": 104.48,
+      "name": "HarareStreetlight_135_George_Silundika_A"
+    },
+    {
+      "x": 708.238,
+      "z": -176.616,
+      "yaw_deg": -75.52,
+      "name": "HarareStreetlight_136_George_Silundika_A"
+    },
+    {
+      "x": 735.988,
+      "z": -173.146,
+      "yaw_deg": 104.48,
+      "name": "HarareStreetlight_137_George_Silundika_A"
+    },
+    {
+      "x": 758.585,
+      "z": -189.622,
+      "yaw_deg": -75.51,
+      "name": "HarareStreetlight_138_George_Silundika_A"
+    },
+    {
+      "x": 786.335,
+      "z": -186.153,
+      "yaw_deg": 104.49,
+      "name": "HarareStreetlight_139_George_Silundika_A"
+    },
+    {
+      "x": 809.745,
+      "z": -201.713,
+      "yaw_deg": -82.45,
+      "name": "HarareStreetlight_140_George_Silundika_A"
+    },
+    {
+      "x": 827.228,
+      "z": -213.577,
+      "yaw_deg": 171.38,
+      "name": "HarareStreetlight_141_George_Silundika_A"
+    },
+    {
+      "x": 820.941,
+      "z": -240.827,
+      "yaw_deg": -8.62,
+      "name": "HarareStreetlight_142_George_Silundika_A"
+    },
+    {
+      "x": 835.02,
+      "z": -264.99,
+      "yaw_deg": 171.38,
+      "name": "HarareStreetlight_143_George_Silundika_A"
+    },
+    {
+      "x": 827.595,
+      "z": -291.967,
+      "yaw_deg": -4.19,
+      "name": "HarareStreetlight_144_George_Silundika_A"
+    },
+    {
+      "x": -132.852,
+      "z": 40.633,
+      "yaw_deg": 104.89,
+      "name": "HarareStreetlight_145_George_Silundika_D"
+    },
+    {
+      "x": -160.626,
+      "z": 37.36,
+      "yaw_deg": -75.11,
+      "name": "HarareStreetlight_146_George_Silundika_D"
+    },
+    {
+      "x": -183.106,
+      "z": 53.995,
+      "yaw_deg": 104.89,
+      "name": "HarareStreetlight_147_George_Silundika_D"
+    },
+    {
+      "x": -210.88,
+      "z": 50.722,
+      "yaw_deg": -75.11,
+      "name": "HarareStreetlight_148_George_Silundika_D"
+    },
+    {
+      "x": -138.868,
+      "z": -158.626,
+      "yaw_deg": -168.0,
+      "name": "HarareStreetlight_149_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -149.21,
+      "z": -129.846,
+      "yaw_deg": 12.0,
+      "name": "HarareStreetlight_150_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -127.656,
+      "z": -108.038,
+      "yaw_deg": -166.71,
+      "name": "HarareStreetlight_151_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -125.819,
+      "z": -28.362,
+      "yaw_deg": 13.06,
+      "name": "HarareStreetlight_152_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -103.988,
+      "z": -6.985,
+      "yaw_deg": -165.25,
+      "name": "HarareStreetlight_153_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -91.153,
+      "z": 43.613,
+      "yaw_deg": -166.7,
+      "name": "HarareStreetlight_154_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -100.839,
+      "z": 72.62,
+      "yaw_deg": 13.3,
+      "name": "HarareStreetlight_155_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -79.078,
+      "z": 94.136,
+      "yaw_deg": -166.32,
+      "name": "HarareStreetlight_156_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -65.032,
+      "z": 144.041,
+      "yaw_deg": -165.37,
+      "name": "HarareStreetlight_157_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -74.045,
+      "z": 173.264,
+      "yaw_deg": 14.63,
+      "name": "HarareStreetlight_158_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -51.901,
+      "z": 194.356,
+      "yaw_deg": -165.37,
+      "name": "HarareStreetlight_159_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -38.648,
+      "z": 244.592,
+      "yaw_deg": -165.06,
+      "name": "HarareStreetlight_160_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -47.536,
+      "z": 273.83,
+      "yaw_deg": 14.64,
+      "name": "HarareStreetlight_161_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -41.257,
+      "z": 299.062,
+      "yaw_deg": 14.64,
+      "name": "HarareStreetlight_162_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -13.558,
+      "z": 345.866,
+      "yaw_deg": -167.58,
+      "name": "HarareStreetlight_163_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -23.15,
+      "z": 374.867,
+      "yaw_deg": 14.33,
+      "name": "HarareStreetlight_164_Sam_Nujoma_Street_"
+    },
+    {
+      "x": 5.183,
+      "z": 421.359,
+      "yaw_deg": -166.08,
+      "name": "HarareStreetlight_165_Sam_Nujoma_Street_"
+    },
+    {
+      "x": 11.423,
+      "z": 446.5,
+      "yaw_deg": -165.4,
+      "name": "HarareStreetlight_166_Sam_Nujoma_Street_"
+    },
+    {
+      "x": 2.397,
+      "z": 475.719,
+      "yaw_deg": 14.6,
+      "name": "HarareStreetlight_167_Sam_Nujoma_Street_"
+    },
+    {
+      "x": 24.492,
+      "z": 496.948,
+      "yaw_deg": -166.21,
+      "name": "HarareStreetlight_168_Sam_Nujoma_Street_"
+    },
+    {
+      "x": 15.054,
+      "z": 526.036,
+      "yaw_deg": 13.79,
+      "name": "HarareStreetlight_169_Sam_Nujoma_Street_"
+    },
+    {
+      "x": 36.927,
+      "z": 547.407,
+      "yaw_deg": -165.98,
+      "name": "HarareStreetlight_170_Sam_Nujoma_Street_"
+    },
+    {
+      "x": 939.29,
+      "z": 89.359,
+      "yaw_deg": -89.09,
+      "name": "HarareStreetlight_171_Robson_Manyika_Ave"
+    },
+    {
+      "x": 913.498,
+      "z": 102.67,
+      "yaw_deg": 90.91,
+      "name": "HarareStreetlight_172_Robson_Manyika_Ave"
+    },
+    {
+      "x": 887.134,
+      "z": 90.629,
+      "yaw_deg": -87.53,
+      "name": "HarareStreetlight_173_Robson_Manyika_Ave"
+    },
+    {
+      "x": 862.325,
+      "z": 105.128,
+      "yaw_deg": 97.5,
+      "name": "HarareStreetlight_174_Robson_Manyika_Ave"
+    },
+    {
+      "x": 834.863,
+      "z": 95.731,
+      "yaw_deg": -82.5,
+      "name": "HarareStreetlight_175_Robson_Manyika_Ave"
+    },
+    {
+      "x": 812.647,
+      "z": 115.776,
+      "yaw_deg": 106.42,
+      "name": "HarareStreetlight_176_Robson_Manyika_Ave"
+    },
+    {
+      "x": 783.817,
+      "z": 112.98,
+      "yaw_deg": -64.98,
+      "name": "HarareStreetlight_177_Robson_Manyika_Ave"
+    },
+    {
+      "x": 766.138,
+      "z": 136.062,
+      "yaw_deg": 116.87,
+      "name": "HarareStreetlight_178_Robson_Manyika_Ave"
+    },
+    {
+      "x": 736.678,
+      "z": 137.02,
+      "yaw_deg": -56.59,
+      "name": "HarareStreetlight_179_Robson_Manyika_Ave"
+    },
+    {
+      "x": 722.077,
+      "z": 162.104,
+      "yaw_deg": 123.41,
+      "name": "HarareStreetlight_180_Robson_Manyika_Ave"
+    },
+    {
+      "x": 693.27,
+      "z": 165.652,
+      "yaw_deg": -56.59,
+      "name": "HarareStreetlight_181_Robson_Manyika_Ave"
+    },
+    {
+      "x": 678.658,
+      "z": 190.736,
+      "yaw_deg": 123.33,
+      "name": "HarareStreetlight_182_Robson_Manyika_Ave"
+    },
+    {
+      "x": 649.847,
+      "z": 194.242,
+      "yaw_deg": -56.67,
+      "name": "HarareStreetlight_183_Robson_Manyika_Ave"
+    },
+    {
+      "x": 635.209,
+      "z": 219.305,
+      "yaw_deg": 123.33,
+      "name": "HarareStreetlight_184_Robson_Manyika_Ave"
+    },
+    {
+      "x": 606.397,
+      "z": 222.81,
+      "yaw_deg": -56.67,
+      "name": "HarareStreetlight_185_Robson_Manyika_Ave"
+    },
+    {
+      "x": 590.275,
+      "z": 246.706,
+      "yaw_deg": 117.14,
+      "name": "HarareStreetlight_186_Robson_Manyika_Ave"
+    },
+    {
+      "x": 561.329,
+      "z": 245.851,
+      "yaw_deg": -68.04,
+      "name": "HarareStreetlight_187_Robson_Manyika_Ave"
+    },
+    {
+      "x": 542.039,
+      "z": 267.538,
+      "yaw_deg": 111.96,
+      "name": "HarareStreetlight_188_Robson_Manyika_Ave"
+    },
+    {
+      "x": 512.975,
+      "z": 262.779,
+      "yaw_deg": -74.22,
+      "name": "HarareStreetlight_189_Robson_Manyika_Ave"
+    },
+    {
+      "x": 491.465,
+      "z": 282.265,
+      "yaw_deg": 105.78,
+      "name": "HarareStreetlight_190_Robson_Manyika_Ave"
+    },
+    {
+      "x": 462.936,
+      "z": 276.924,
+      "yaw_deg": -74.22,
+      "name": "HarareStreetlight_191_Robson_Manyika_Ave"
+    },
+    {
+      "x": 441.129,
+      "z": 296.042,
+      "yaw_deg": 104.08,
+      "name": "HarareStreetlight_192_Robson_Manyika_Ave"
+    },
+    {
+      "x": 412.772,
+      "z": 289.854,
+      "yaw_deg": -75.92,
+      "name": "HarareStreetlight_193_Robson_Manyika_Ave"
+    },
+    {
+      "x": 390.691,
+      "z": 308.691,
+      "yaw_deg": 104.08,
+      "name": "HarareStreetlight_194_Robson_Manyika_Ave"
+    },
+    {
+      "x": 362.334,
+      "z": 302.503,
+      "yaw_deg": -75.92,
+      "name": "HarareStreetlight_195_Robson_Manyika_Ave"
+    },
+    {
+      "x": -967.543,
+      "z": 147.726,
+      "yaw_deg": -88.9,
+      "name": "HarareStreetlight_196_Nelson_Mandela_Ave"
+    },
+    {
+      "x": -940.148,
+      "z": 156.344,
+      "yaw_deg": 106.37,
+      "name": "HarareStreetlight_197_Nelson_Mandela_Ave"
+    },
+    {
+      "x": -918.104,
+      "z": 139.136,
+      "yaw_deg": -73.63,
+      "name": "HarareStreetlight_198_Nelson_Mandela_Ave"
+    },
+    {
+      "x": -890.255,
+      "z": 141.692,
+      "yaw_deg": 106.37,
+      "name": "HarareStreetlight_199_Nelson_Mandela_Ave"
+    },
+    {
+      "x": -868.21,
+      "z": 124.485,
+      "yaw_deg": -73.64,
+      "name": "HarareStreetlight_200_Nelson_Mandela_Ave"
+    },
+    {
+      "x": -840.361,
+      "z": 127.043,
+      "yaw_deg": 106.36,
+      "name": "HarareStreetlight_201_Nelson_Mandela_Ave"
+    },
+    {
+      "x": -818.234,
+      "z": 109.848,
+      "yaw_deg": -74.48,
+      "name": "HarareStreetlight_202_Nelson_Mandela_Ave"
+    },
+    {
+      "x": -790.426,
+      "z": 112.816,
+      "yaw_deg": 105.52,
+      "name": "HarareStreetlight_203_Nelson_Mandela_Ave"
+    },
+    {
+      "x": -768.128,
+      "z": 95.938,
+      "yaw_deg": -74.49,
+      "name": "HarareStreetlight_204_Nelson_Mandela_Ave"
+    },
+    {
+      "x": -860.439,
+      "z": -8.348,
+      "yaw_deg": 105.48,
+      "name": "HarareStreetlight_205_Kwame_Nkrumah_(Uni"
+    },
+    {
+      "x": -837.855,
+      "z": -24.781,
+      "yaw_deg": -76.28,
+      "name": "HarareStreetlight_206_Kwame_Nkrumah_(Uni"
+    },
+    {
+      "x": -810.154,
+      "z": -20.943,
+      "yaw_deg": 103.72,
+      "name": "HarareStreetlight_207_Kwame_Nkrumah_(Uni"
+    },
+    {
+      "x": -787.34,
+      "z": -37.117,
+      "yaw_deg": -76.28,
+      "name": "HarareStreetlight_208_Kwame_Nkrumah_(Uni"
+    },
+    {
+      "x": -353.912,
+      "z": -228.825,
+      "yaw_deg": 14.39,
+      "name": "HarareStreetlight_209_First_Street"
+    },
+    {
+      "x": -337.446,
+      "z": -206.232,
+      "yaw_deg": -165.35,
+      "name": "HarareStreetlight_210_First_Street"
+    },
+    {
+      "x": -330.87,
+      "z": -181.078,
+      "yaw_deg": -165.35,
+      "name": "HarareStreetlight_211_First_Street"
+    },
+    {
+      "x": -324.294,
+      "z": -155.923,
+      "yaw_deg": -165.35,
+      "name": "HarareStreetlight_212_First_Street"
+    },
+    {
+      "x": -414.948,
+      "z": 414.473,
+      "yaw_deg": 104.11,
+      "name": "HarareStreetlight_213_Robert_Mugabe_Road"
+    },
+    {
+      "x": -393.656,
+      "z": 392.521,
+      "yaw_deg": -75.89,
+      "name": "HarareStreetlight_214_Robert_Mugabe_Road"
+    },
+    {
+      "x": -364.516,
+      "z": 401.798,
+      "yaw_deg": 104.11,
+      "name": "HarareStreetlight_215_Robert_Mugabe_Road"
+    },
+    {
+      "x": -343.15,
+      "z": 379.935,
+      "yaw_deg": -76.26,
+      "name": "HarareStreetlight_216_Robert_Mugabe_Road"
+    },
+    {
+      "x": -314.07,
+      "z": 389.398,
+      "yaw_deg": 103.74,
+      "name": "HarareStreetlight_217_Robert_Mugabe_Road"
+    },
+    {
+      "x": -292.638,
+      "z": 367.582,
+      "yaw_deg": -76.26,
+      "name": "HarareStreetlight_218_Robert_Mugabe_Road"
+    },
+    {
+      "x": -263.558,
+      "z": 377.045,
+      "yaw_deg": 103.74,
+      "name": "HarareStreetlight_219_Robert_Mugabe_Road"
+    },
+    {
+      "x": -242.127,
+      "z": 355.23,
+      "yaw_deg": -76.26,
+      "name": "HarareStreetlight_220_Robert_Mugabe_Road"
+    },
+    {
+      "x": -213.047,
+      "z": 364.693,
+      "yaw_deg": 103.74,
+      "name": "HarareStreetlight_221_Robert_Mugabe_Road"
+    },
+    {
+      "x": -187.796,
+      "z": 358.531,
+      "yaw_deg": 103.68,
+      "name": "HarareStreetlight_222_Robert_Mugabe_Road"
+    },
+    {
+      "x": -141.163,
+      "z": 330.451,
+      "yaw_deg": -75.97,
+      "name": "HarareStreetlight_223_Robert_Mugabe_Road"
+    },
+    {
+      "x": -112.036,
+      "z": 339.77,
+      "yaw_deg": 104.03,
+      "name": "HarareStreetlight_224_Robert_Mugabe_Road"
+    },
+    {
+      "x": -90.713,
+      "z": 317.849,
+      "yaw_deg": -75.97,
+      "name": "HarareStreetlight_225_Robert_Mugabe_Road"
+    },
+    {
+      "x": -61.655,
+      "z": 327.513,
+      "yaw_deg": 102.98,
+      "name": "HarareStreetlight_226_Robert_Mugabe_Road"
+    },
+    {
+      "x": -10.93,
+      "z": 315.585,
+      "yaw_deg": 103.76,
+      "name": "HarareStreetlight_227_Robert_Mugabe_Road"
+    },
+    {
+      "x": 10.494,
+      "z": 293.762,
+      "yaw_deg": -76.24,
+      "name": "HarareStreetlight_228_Robert_Mugabe_Road"
+    },
+    {
+      "x": 61.043,
+      "z": 281.448,
+      "yaw_deg": -76.43,
+      "name": "HarareStreetlight_229_Robert_Mugabe_Road"
+    },
+    {
+      "x": 90.094,
+      "z": 290.998,
+      "yaw_deg": 103.57,
+      "name": "HarareStreetlight_230_Robert_Mugabe_Road"
+    },
+    {
+      "x": 111.591,
+      "z": 269.248,
+      "yaw_deg": -76.43,
+      "name": "HarareStreetlight_231_Robert_Mugabe_Road"
+    },
+    {
+      "x": 140.708,
+      "z": 278.585,
+      "yaw_deg": 104.38,
+      "name": "HarareStreetlight_232_Robert_Mugabe_Road"
+    },
+    {
+      "x": 162.033,
+      "z": 256.749,
+      "yaw_deg": -76.2,
+      "name": "HarareStreetlight_233_Robert_Mugabe_Road"
+    },
+    {
+      "x": 191.123,
+      "z": 266.182,
+      "yaw_deg": 103.8,
+      "name": "HarareStreetlight_234_Robert_Mugabe_Road"
+    },
+    {
+      "x": 212.532,
+      "z": 244.345,
+      "yaw_deg": -76.2,
+      "name": "HarareStreetlight_235_Robert_Mugabe_Road"
+    },
+    {
+      "x": 241.613,
+      "z": 253.807,
+      "yaw_deg": 103.69,
+      "name": "HarareStreetlight_236_Robert_Mugabe_Road"
+    },
+    {
+      "x": 263.063,
+      "z": 232.01,
+      "yaw_deg": -76.31,
+      "name": "HarareStreetlight_237_Robert_Mugabe_Road"
+    },
+    {
+      "x": 292.135,
+      "z": 241.497,
+      "yaw_deg": 103.69,
+      "name": "HarareStreetlight_238_Robert_Mugabe_Road"
+    },
+    {
+      "x": 363.489,
+      "z": 205.704,
+      "yaw_deg": -75.15,
+      "name": "HarareStreetlight_239_Robert_Mugabe_Road"
+    },
+    {
+      "x": 392.746,
+      "z": 214.606,
+      "yaw_deg": 104.84,
+      "name": "HarareStreetlight_240_Robert_Mugabe_Road"
+    },
+    {
+      "x": 413.755,
+      "z": 192.384,
+      "yaw_deg": -75.16,
+      "name": "HarareStreetlight_241_Robert_Mugabe_Road"
+    },
+    {
+      "x": 443.011,
+      "z": 201.287,
+      "yaw_deg": 104.84,
+      "name": "HarareStreetlight_242_Robert_Mugabe_Road"
+    },
+    {
+      "x": 464.02,
+      "z": 179.065,
+      "yaw_deg": -75.16,
+      "name": "HarareStreetlight_243_Robert_Mugabe_Road"
+    },
+    {
+      "x": 488.302,
+      "z": 171.985,
+      "yaw_deg": -70.26,
+      "name": "HarareStreetlight_244_Robert_Mugabe_Road"
+    },
+    {
+      "x": 512.29,
+      "z": 163.363,
+      "yaw_deg": -66.65,
+      "name": "HarareStreetlight_245_Robert_Mugabe_Road"
+    },
+    {
+      "x": 542.543,
+      "z": 167.837,
+      "yaw_deg": 113.35,
+      "name": "HarareStreetlight_246_Robert_Mugabe_Road"
+    },
+    {
+      "x": 566.412,
+      "z": 157.53,
+      "yaw_deg": 113.35,
+      "name": "HarareStreetlight_247_Robert_Mugabe_Road"
+    },
+    {
+      "x": 590.283,
+      "z": 147.227,
+      "yaw_deg": 113.35,
+      "name": "HarareStreetlight_248_Robert_Mugabe_Road"
+    },
+    {
+      "x": 607.773,
+      "z": 122.141,
+      "yaw_deg": -66.65,
+      "name": "HarareStreetlight_249_Robert_Mugabe_Road"
+    },
+    {
+      "x": 638.025,
+      "z": 126.619,
+      "yaw_deg": 113.35,
+      "name": "HarareStreetlight_250_Robert_Mugabe_Road"
+    },
+    {
+      "x": 656.595,
+      "z": 102.712,
+      "yaw_deg": -70.77,
+      "name": "HarareStreetlight_251_Robert_Mugabe_Road"
+    },
+    {
+      "x": 686.447,
+      "z": 109.343,
+      "yaw_deg": 109.25,
+      "name": "HarareStreetlight_252_Robert_Mugabe_Road"
+    },
+    {
+      "x": 707.305,
+      "z": 87.73,
+      "yaw_deg": -77.66,
+      "name": "HarareStreetlight_253_Robert_Mugabe_Road"
+    },
+    {
+      "x": 735.913,
+      "z": 98.396,
+      "yaw_deg": 100.03,
+      "name": "HarareStreetlight_254_Robert_Mugabe_Road"
+    },
+    {
+      "x": 758.71,
+      "z": 78.012,
+      "yaw_deg": -79.97,
+      "name": "HarareStreetlight_255_Robert_Mugabe_Road"
+    },
+    {
+      "x": 786.121,
+      "z": 91.651,
+      "yaw_deg": 90.94,
+      "name": "HarareStreetlight_256_Robert_Mugabe_Road"
+    },
+    {
+      "x": 811.484,
+      "z": 74.842,
+      "yaw_deg": -86.51,
+      "name": "HarareStreetlight_257_Robert_Mugabe_Road"
+    },
+    {
+      "x": 837.435,
+      "z": 73.258,
+      "yaw_deg": -86.51,
+      "name": "HarareStreetlight_258_Robert_Mugabe_Road"
+    },
+    {
+      "x": -317.677,
+      "z": 77.476,
+      "yaw_deg": -76.33,
+      "name": "HarareStreetlight_259_George_Silundika_D"
+    },
+    {
+      "x": -340.506,
+      "z": 93.63,
+      "yaw_deg": 103.67,
+      "name": "HarareStreetlight_260_George_Silundika_D"
+    },
+    {
+      "x": -368.204,
+      "z": 89.767,
+      "yaw_deg": -76.33,
+      "name": "HarareStreetlight_261_George_Silundika_D"
+    },
+    {
+      "x": -391.032,
+      "z": 105.921,
+      "yaw_deg": 103.67,
+      "name": "HarareStreetlight_262_George_Silundika_D"
+    },
+    {
+      "x": -443.992,
+      "z": 108.423,
+      "yaw_deg": -75.75,
+      "name": "HarareStreetlight_263_George_Silundika_D"
+    },
+    {
+      "x": -469.193,
+      "z": 114.823,
+      "yaw_deg": -75.75,
+      "name": "HarareStreetlight_264_George_Silundika_D"
+    },
+    {
+      "x": -9.749,
+      "z": -331.112,
+      "yaw_deg": 13.35,
+      "name": "HarareStreetlight_265_Patrice_Lumumba_St"
+    },
+    {
+      "x": 5.596,
+      "z": -308.032,
+      "yaw_deg": -166.65,
+      "name": "HarareStreetlight_266_Patrice_Lumumba_St"
+    },
+    {
+      "x": 11.683,
+      "z": -282.79,
+      "yaw_deg": -166.23,
+      "name": "HarareStreetlight_267_Patrice_Lumumba_St"
+    },
+    {
+      "x": 17.87,
+      "z": -257.537,
+      "yaw_deg": -166.23,
+      "name": "HarareStreetlight_268_Patrice_Lumumba_St"
+    },
+    {
+      "x": -297.456,
+      "z": -159.916,
+      "yaw_deg": -76.86,
+      "name": "HarareStreetlight_269_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": -269.796,
+      "z": -155.795,
+      "yaw_deg": 103.14,
+      "name": "HarareStreetlight_270_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": -246.817,
+      "z": -171.735,
+      "yaw_deg": -76.86,
+      "name": "HarareStreetlight_271_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": -219.157,
+      "z": -167.614,
+      "yaw_deg": 103.14,
+      "name": "HarareStreetlight_272_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": -196.178,
+      "z": -183.554,
+      "yaw_deg": -76.86,
+      "name": "HarareStreetlight_273_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": -171.132,
+      "z": -190.633,
+      "yaw_deg": -76.86,
+      "name": "HarareStreetlight_274_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": -117.962,
+      "z": -192.109,
+      "yaw_deg": 104.52,
+      "name": "HarareStreetlight_275_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": -95.374,
+      "z": -208.598,
+      "yaw_deg": -75.48,
+      "name": "HarareStreetlight_276_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": -67.622,
+      "z": -205.143,
+      "yaw_deg": 104.52,
+      "name": "HarareStreetlight_277_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": -45.034,
+      "z": -221.631,
+      "yaw_deg": -75.48,
+      "name": "HarareStreetlight_278_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": -17.282,
+      "z": -218.177,
+      "yaw_deg": 104.52,
+      "name": "HarareStreetlight_279_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 5.338,
+      "z": -234.636,
+      "yaw_deg": -75.74,
+      "name": "HarareStreetlight_280_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 33.077,
+      "z": -231.09,
+      "yaw_deg": 104.38,
+      "name": "HarareStreetlight_281_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 58.262,
+      "z": -237.548,
+      "yaw_deg": 104.38,
+      "name": "HarareStreetlight_282_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 83.447,
+      "z": -244.013,
+      "yaw_deg": 104.4,
+      "name": "HarareStreetlight_283_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 106.071,
+      "z": -260.451,
+      "yaw_deg": -75.61,
+      "name": "HarareStreetlight_284_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 133.815,
+      "z": -256.934,
+      "yaw_deg": 104.39,
+      "name": "HarareStreetlight_285_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 156.441,
+      "z": -273.371,
+      "yaw_deg": -75.61,
+      "name": "HarareStreetlight_286_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 234.653,
+      "z": -282.323,
+      "yaw_deg": 104.27,
+      "name": "HarareStreetlight_287_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 257.313,
+      "z": -298.713,
+      "yaw_deg": -75.73,
+      "name": "HarareStreetlight_288_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 282.512,
+      "z": -305.12,
+      "yaw_deg": -75.74,
+      "name": "HarareStreetlight_289_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 307.71,
+      "z": -311.525,
+      "yaw_deg": -75.74,
+      "name": "HarareStreetlight_290_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 335.446,
+      "z": -307.948,
+      "yaw_deg": 104.26,
+      "name": "HarareStreetlight_291_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 385.865,
+      "z": -320.398,
+      "yaw_deg": 103.52,
+      "name": "HarareStreetlight_292_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 408.735,
+      "z": -336.493,
+      "yaw_deg": -76.48,
+      "name": "HarareStreetlight_293_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 434.014,
+      "z": -342.573,
+      "yaw_deg": -76.48,
+      "name": "HarareStreetlight_294_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 459.293,
+      "z": -348.654,
+      "yaw_deg": -76.47,
+      "name": "HarareStreetlight_295_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 486.981,
+      "z": -344.72,
+      "yaw_deg": 103.53,
+      "name": "HarareStreetlight_296_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 509.851,
+      "z": -360.816,
+      "yaw_deg": -76.47,
+      "name": "HarareStreetlight_297_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 537.545,
+      "z": -356.898,
+      "yaw_deg": 103.64,
+      "name": "HarareStreetlight_298_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 560.383,
+      "z": -373.039,
+      "yaw_deg": -76.36,
+      "name": "HarareStreetlight_299_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 588.079,
+      "z": -369.16,
+      "yaw_deg": 103.64,
+      "name": "HarareStreetlight_300_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 610.917,
+      "z": -385.301,
+      "yaw_deg": -76.36,
+      "name": "HarareStreetlight_301_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 638.612,
+      "z": -381.422,
+      "yaw_deg": 103.64,
+      "name": "HarareStreetlight_302_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 661.45,
+      "z": -397.562,
+      "yaw_deg": -76.36,
+      "name": "HarareStreetlight_303_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 689.146,
+      "z": -393.684,
+      "yaw_deg": 103.64,
+      "name": "HarareStreetlight_304_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 711.743,
+      "z": -410.109,
+      "yaw_deg": -74.56,
+      "name": "HarareStreetlight_305_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 739.547,
+      "z": -407.101,
+      "yaw_deg": 105.44,
+      "name": "HarareStreetlight_306_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 761.868,
+      "z": -423.949,
+      "yaw_deg": -74.56,
+      "name": "HarareStreetlight_307_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 789.671,
+      "z": -420.941,
+      "yaw_deg": 105.44,
+      "name": "HarareStreetlight_308_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 811.992,
+      "z": -437.789,
+      "yaw_deg": -74.56,
+      "name": "HarareStreetlight_309_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": 839.796,
+      "z": -434.781,
+      "yaw_deg": 105.44,
+      "name": "HarareStreetlight_310_Kwame_Nkrumah_Aven"
+    },
+    {
+      "x": -407.524,
+      "z": -119.983,
+      "yaw_deg": 105.56,
+      "name": "HarareStreetlight_311_Kwame_Nkrumah_(Uni"
+    },
+    {
+      "x": -385.24,
+      "z": -136.88,
+      "yaw_deg": -74.44,
+      "name": "HarareStreetlight_312_Kwame_Nkrumah_(Uni"
+    },
+    {
+      "x": -357.43,
+      "z": -133.932,
+      "yaw_deg": 105.56,
+      "name": "HarareStreetlight_313_Kwame_Nkrumah_(Uni"
+    },
+    {
+      "x": -426.459,
+      "z": 223.894,
+      "yaw_deg": 102.89,
+      "name": "HarareStreetlight_314_Jason_Moyo_Avenue"
+    },
+    {
+      "x": -455.396,
+      "z": 214.002,
+      "yaw_deg": -77.11,
+      "name": "HarareStreetlight_315_Jason_Moyo_Avenue"
+    },
+    {
+      "x": -477.332,
+      "z": 235.31,
+      "yaw_deg": 101.9,
+      "name": "HarareStreetlight_316_Jason_Moyo_Avenue"
+    },
+    {
+      "x": -506.093,
+      "z": 224.92,
+      "yaw_deg": -78.1,
+      "name": "HarareStreetlight_317_Jason_Moyo_Avenue"
+    },
+    {
+      "x": -528.213,
+      "z": 246.037,
+      "yaw_deg": 101.9,
+      "name": "HarareStreetlight_318_Jason_Moyo_Avenue"
+    },
+    {
+      "x": -607.24,
+      "z": 253.496,
+      "yaw_deg": 89.24,
+      "name": "HarareStreetlight_319_Jason_Moyo_Avenue"
+    },
+    {
+      "x": -633.237,
+      "z": 253.152,
+      "yaw_deg": 89.24,
+      "name": "HarareStreetlight_320_Jason_Moyo_Avenue"
+    },
+    {
+      "x": -658.767,
+      "z": 236.271,
+      "yaw_deg": -92.49,
+      "name": "HarareStreetlight_321_Jason_Moyo_Avenue"
+    },
+    {
+      "x": -685.439,
+      "z": 251.232,
+      "yaw_deg": 87.53,
+      "name": "HarareStreetlight_322_Jason_Moyo_Avenue"
+    },
+    {
+      "x": -710.721,
+      "z": 234.026,
+      "yaw_deg": -92.47,
+      "name": "HarareStreetlight_323_Jason_Moyo_Avenue"
+    },
+    {
+      "x": -763.485,
+      "z": 247.434,
+      "yaw_deg": 86.53,
+      "name": "HarareStreetlight_324_Jason_Moyo_Avenue"
+    },
+    {
+      "x": -789.437,
+      "z": 245.858,
+      "yaw_deg": 86.53,
+      "name": "HarareStreetlight_325_Jason_Moyo_Avenue"
+    },
+    {
+      "x": -814.501,
+      "z": 228.346,
+      "yaw_deg": -92.91,
+      "name": "HarareStreetlight_326_Jason_Moyo_Avenue"
+    },
+    {
+      "x": -250.351,
+      "z": -436.402,
+      "yaw_deg": 104.93,
+      "name": "HarareStreetlight_327_Julius_Nyerere_Way"
+    },
+    {
+      "x": -279.261,
+      "z": -443.905,
+      "yaw_deg": -75.07,
+      "name": "HarareStreetlight_328_Julius_Nyerere_Way"
+    },
+    {
+      "x": -301.361,
+      "z": -423.217,
+      "yaw_deg": 99.45,
+      "name": "HarareStreetlight_329_Julius_Nyerere_Way"
+    },
+    {
+      "x": -329.735,
+      "z": -432.394,
+      "yaw_deg": -76.52,
+      "name": "HarareStreetlight_330_Julius_Nyerere_Way"
+    },
+    {
+      "x": -351.591,
+      "z": -412.037,
+      "yaw_deg": 103.48,
+      "name": "HarareStreetlight_331_Julius_Nyerere_Way"
+    },
+    {
+      "x": -380.302,
+      "z": -420.269,
+      "yaw_deg": -76.52,
+      "name": "HarareStreetlight_332_Julius_Nyerere_Way"
+    },
+    {
+      "x": -401.076,
+      "z": -399.931,
+      "yaw_deg": 111.54,
+      "name": "HarareStreetlight_333_Julius_Nyerere_Way"
+    },
+    {
+      "x": -430.758,
+      "z": -401.38,
+      "yaw_deg": -58.41,
+      "name": "HarareStreetlight_334_Julius_Nyerere_Way"
+    },
+    {
+      "x": -261.206,
+      "z": -586.878,
+      "yaw_deg": 13.28,
+      "name": "HarareStreetlight_335_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -239.563,
+      "z": -565.273,
+      "yaw_deg": -166.72,
+      "name": "HarareStreetlight_336_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -249.258,
+      "z": -536.27,
+      "yaw_deg": 13.28,
+      "name": "HarareStreetlight_337_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -227.615,
+      "z": -514.664,
+      "yaw_deg": -166.72,
+      "name": "HarareStreetlight_338_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -237.311,
+      "z": -485.661,
+      "yaw_deg": 13.28,
+      "name": "HarareStreetlight_339_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -431.084,
+      "z": -260.287,
+      "yaw_deg": 104.63,
+      "name": "HarareStreetlight_340_Samora_Machel_Aven"
+    },
+    {
+      "x": -409.991,
+      "z": -282.43,
+      "yaw_deg": -75.37,
+      "name": "HarareStreetlight_341_Samora_Machel_Aven"
+    },
+    {
+      "x": -380.769,
+      "z": -273.417,
+      "yaw_deg": 104.63,
+      "name": "HarareStreetlight_342_Samora_Machel_Aven"
+    },
+    {
+      "x": -880.96,
+      "z": -620.37,
+      "yaw_deg": 20.02,
+      "name": "HarareStreetlight_343_Leopold_Takawira_S"
+    },
+    {
+      "x": -860.307,
+      "z": -599.888,
+      "yaw_deg": -162.9,
+      "name": "HarareStreetlight_344_Leopold_Takawira_S"
+    },
+    {
+      "x": -864.458,
+      "z": -571.007,
+      "yaw_deg": 20.63,
+      "name": "HarareStreetlight_345_Leopold_Takawira_S"
+    },
+    {
+      "x": -845.444,
+      "z": -549.689,
+      "yaw_deg": -166.61,
+      "name": "HarareStreetlight_346_Leopold_Takawira_S"
+    },
+    {
+      "x": -851.971,
+      "z": -521.408,
+      "yaw_deg": 13.39,
+      "name": "HarareStreetlight_347_Leopold_Takawira_S"
+    },
+    {
+      "x": -833.262,
+      "z": -499.375,
+      "yaw_deg": -164.57,
+      "name": "HarareStreetlight_348_Leopold_Takawira_S"
+    },
+    {
+      "x": -838.782,
+      "z": -470.88,
+      "yaw_deg": 15.43,
+      "name": "HarareStreetlight_349_Leopold_Takawira_S"
+    },
+    {
+      "x": -819.734,
+      "z": -449.078,
+      "yaw_deg": -165.33,
+      "name": "HarareStreetlight_350_Leopold_Takawira_S"
+    },
+    {
+      "x": -825.63,
+      "z": -420.659,
+      "yaw_deg": 14.67,
+      "name": "HarareStreetlight_351_Leopold_Takawira_S"
+    },
+    {
+      "x": -806.566,
+      "z": -398.773,
+      "yaw_deg": -165.33,
+      "name": "HarareStreetlight_352_Leopold_Takawira_S"
+    },
+    {
+      "x": -812.461,
+      "z": -370.354,
+      "yaw_deg": 14.67,
+      "name": "HarareStreetlight_353_Leopold_Takawira_S"
+    },
+    {
+      "x": -792.911,
+      "z": -348.785,
+      "yaw_deg": -163.77,
+      "name": "HarareStreetlight_354_Leopold_Takawira_S"
+    },
+    {
+      "x": -798.029,
+      "z": -320.215,
+      "yaw_deg": 16.23,
+      "name": "HarareStreetlight_355_Leopold_Takawira_S"
+    },
+    {
+      "x": -778.374,
+      "z": -298.858,
+      "yaw_deg": -163.77,
+      "name": "HarareStreetlight_356_Leopold_Takawira_S"
+    },
+    {
+      "x": -783.491,
+      "z": -270.289,
+      "yaw_deg": 16.23,
+      "name": "HarareStreetlight_357_Leopold_Takawira_S"
+    },
+    {
+      "x": -764.253,
+      "z": -248.489,
+      "yaw_deg": -166.62,
+      "name": "HarareStreetlight_358_Leopold_Takawira_S"
+    },
+    {
+      "x": -770.788,
+      "z": -220.21,
+      "yaw_deg": 13.38,
+      "name": "HarareStreetlight_359_Leopold_Takawira_S"
+    },
+    {
+      "x": 122.527,
+      "z": 180.509,
+      "yaw_deg": -15.13,
+      "name": "HarareStreetlight_360_Agostinho_Neto_Ave"
+    },
+    {
+      "x": 163.06,
+      "z": -553.357,
+      "yaw_deg": 104.33,
+      "name": "HarareStreetlight_361_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 185.701,
+      "z": -569.773,
+      "yaw_deg": -75.67,
+      "name": "HarareStreetlight_362_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 213.442,
+      "z": -566.23,
+      "yaw_deg": 104.33,
+      "name": "HarareStreetlight_363_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 236.083,
+      "z": -582.645,
+      "yaw_deg": -75.67,
+      "name": "HarareStreetlight_364_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 263.824,
+      "z": -579.101,
+      "yaw_deg": 104.33,
+      "name": "HarareStreetlight_365_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 314.222,
+      "z": -591.582,
+      "yaw_deg": 103.47,
+      "name": "HarareStreetlight_366_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 337.107,
+      "z": -607.656,
+      "yaw_deg": -76.53,
+      "name": "HarareStreetlight_367_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 364.791,
+      "z": -603.697,
+      "yaw_deg": 103.47,
+      "name": "HarareStreetlight_368_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 387.676,
+      "z": -619.772,
+      "yaw_deg": -76.53,
+      "name": "HarareStreetlight_369_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 415.36,
+      "z": -615.813,
+      "yaw_deg": 103.47,
+      "name": "HarareStreetlight_370_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 438.245,
+      "z": -631.887,
+      "yaw_deg": -76.53,
+      "name": "HarareStreetlight_371_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 488.765,
+      "z": -644.111,
+      "yaw_deg": -76.28,
+      "name": "HarareStreetlight_372_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 516.466,
+      "z": -640.273,
+      "yaw_deg": 103.72,
+      "name": "HarareStreetlight_373_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 539.28,
+      "z": -656.447,
+      "yaw_deg": -76.28,
+      "name": "HarareStreetlight_374_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 566.981,
+      "z": -652.609,
+      "yaw_deg": 103.72,
+      "name": "HarareStreetlight_375_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 589.796,
+      "z": -668.784,
+      "yaw_deg": -76.28,
+      "name": "HarareStreetlight_376_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 617.497,
+      "z": -664.946,
+      "yaw_deg": 103.72,
+      "name": "HarareStreetlight_377_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 668.013,
+      "z": -677.264,
+      "yaw_deg": 103.69,
+      "name": "HarareStreetlight_378_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 690.838,
+      "z": -693.423,
+      "yaw_deg": -76.31,
+      "name": "HarareStreetlight_379_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 718.537,
+      "z": -689.566,
+      "yaw_deg": 103.69,
+      "name": "HarareStreetlight_380_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 741.362,
+      "z": -705.725,
+      "yaw_deg": -76.31,
+      "name": "HarareStreetlight_381_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 769.061,
+      "z": -701.869,
+      "yaw_deg": 103.69,
+      "name": "HarareStreetlight_382_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 791.886,
+      "z": -718.027,
+      "yaw_deg": -76.31,
+      "name": "HarareStreetlight_383_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 819.601,
+      "z": -714.225,
+      "yaw_deg": 104.01,
+      "name": "HarareStreetlight_384_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 842.334,
+      "z": -730.513,
+      "yaw_deg": -75.99,
+      "name": "HarareStreetlight_385_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 870.055,
+      "z": -726.814,
+      "yaw_deg": 104.01,
+      "name": "HarareStreetlight_386_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 892.788,
+      "z": -743.102,
+      "yaw_deg": -75.99,
+      "name": "HarareStreetlight_387_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 920.508,
+      "z": -739.402,
+      "yaw_deg": 104.01,
+      "name": "HarareStreetlight_388_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 943.241,
+      "z": -755.69,
+      "yaw_deg": -75.99,
+      "name": "HarareStreetlight_389_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 970.961,
+      "z": -751.991,
+      "yaw_deg": 104.01,
+      "name": "HarareStreetlight_390_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": 971.69,
+      "z": -699.166,
+      "yaw_deg": -24.24,
+      "name": "HarareStreetlight_391_Ahmed_Ben_Bella_Av"
+    },
+    {
+      "x": -212.074,
+      "z": -447.851,
+      "yaw_deg": -166.15,
+      "name": "HarareStreetlight_392_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -205.852,
+      "z": -422.607,
+      "yaw_deg": -166.15,
+      "name": "HarareStreetlight_393_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -215.261,
+      "z": -393.509,
+      "yaw_deg": 13.85,
+      "name": "HarareStreetlight_394_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -193.407,
+      "z": -372.118,
+      "yaw_deg": -166.15,
+      "name": "HarareStreetlight_395_Sam_Nujoma_Street_"
+    },
+    {
+      "x": -202.816,
+      "z": -343.02,
+      "yaw_deg": 13.85,
+      "name": "HarareStreetlight_396_Sam_Nujoma_Street_"
+    },
+    {
+      "x": 157.471,
+      "z": 163.565,
+      "yaw_deg": -76.73,
+      "name": "HarareStreetlight_397_Agostinho_Neto_Ave"
+    },
+    {
+      "x": 185.141,
+      "z": 167.622,
+      "yaw_deg": 103.27,
+      "name": "HarareStreetlight_398_Agostinho_Neto_Ave"
+    },
+    {
+      "x": 208.082,
+      "z": 151.628,
+      "yaw_deg": -76.73,
+      "name": "HarareStreetlight_399_Agostinho_Neto_Ave"
+    },
+    {
+      "x": 235.752,
+      "z": 155.685,
+      "yaw_deg": 103.27,
+      "name": "HarareStreetlight_400_Agostinho_Neto_Ave"
+    },
+    {
+      "x": 258.694,
+      "z": 139.691,
+      "yaw_deg": -76.73,
+      "name": "HarareStreetlight_401_Agostinho_Neto_Ave"
+    },
+    {
+      "x": -36.648,
+      "z": -396.431,
+      "yaw_deg": -166.19,
+      "name": "HarareStreetlight_402_Patrice_Lumumba_St"
+    },
+    {
+      "x": -52.857,
+      "z": -419.221,
+      "yaw_deg": 13.81,
+      "name": "HarareStreetlight_403_Patrice_Lumumba_St"
+    },
+    {
+      "x": 68.039,
+      "z": 58.678,
+      "yaw_deg": 11.8,
+      "name": "HarareStreetlight_404_Patrice_Lumumba_St"
+    },
+    {
+      "x": 62.722,
+      "z": 33.228,
+      "yaw_deg": 11.8,
+      "name": "HarareStreetlight_405_Patrice_Lumumba_St"
+    },
+    {
+      "x": 57.404,
+      "z": 7.777,
+      "yaw_deg": 11.8,
+      "name": "HarareStreetlight_406_Patrice_Lumumba_St"
+    },
+    {
+      "x": 51.725,
+      "z": -17.312,
+      "yaw_deg": 14.78,
+      "name": "HarareStreetlight_407_Patrice_Lumumba_St"
+    },
+    {
+      "x": 45.091,
+      "z": -42.451,
+      "yaw_deg": 14.78,
+      "name": "HarareStreetlight_408_Patrice_Lumumba_St"
+    },
+    {
+      "x": 48.415,
+      "z": -70.219,
+      "yaw_deg": -165.22,
+      "name": "HarareStreetlight_409_Patrice_Lumumba_St"
+    },
+    {
+      "x": 116.9,
+      "z": 197.955,
+      "yaw_deg": 13.88,
+      "name": "HarareStreetlight_410_Patrice_Lumumba_St"
+    },
+    {
+      "x": 123.136,
+      "z": 223.196,
+      "yaw_deg": 13.88,
+      "name": "HarareStreetlight_411_Patrice_Lumumba_St"
+    },
+    {
+      "x": 129.615,
+      "z": 248.429,
+      "yaw_deg": 14.46,
+      "name": "HarareStreetlight_412_Patrice_Lumumba_St"
+    },
+    {
+      "x": -970.855,
+      "z": 553.026,
+      "yaw_deg": 103.18,
+      "name": "HarareStreetlight_413_Robert_Mugabe_Road"
+    },
+    {
+      "x": -948.777,
+      "z": 534.132,
+      "yaw_deg": -75.14,
+      "name": "HarareStreetlight_414_Robert_Mugabe_Road"
+    },
+    {
+      "x": -920.44,
+      "z": 540.56,
+      "yaw_deg": 102.67,
+      "name": "HarareStreetlight_415_Robert_Mugabe_Road"
+    },
+    {
+      "x": -897.901,
+      "z": 522.272,
+      "yaw_deg": -77.33,
+      "name": "HarareStreetlight_416_Robert_Mugabe_Road"
+    },
+    {
+      "x": -869.599,
+      "z": 528.213,
+      "yaw_deg": 105.63,
+      "name": "HarareStreetlight_417_Robert_Mugabe_Road"
+    },
+    {
+      "x": -848.037,
+      "z": 508.783,
+      "yaw_deg": -74.37,
+      "name": "HarareStreetlight_418_Robert_Mugabe_Road"
+    },
+    {
+      "x": -819.533,
+      "z": 514.458,
+      "yaw_deg": 104.94,
+      "name": "HarareStreetlight_419_Robert_Mugabe_Road"
+    },
+    {
+      "x": -797.737,
+      "z": 495.291,
+      "yaw_deg": -75.06,
+      "name": "HarareStreetlight_420_Robert_Mugabe_Road"
+    },
+    {
+      "x": -769.291,
+      "z": 501.055,
+      "yaw_deg": 104.93,
+      "name": "HarareStreetlight_421_Robert_Mugabe_Road"
+    },
+    {
+      "x": -719.034,
+      "z": 488.525,
+      "yaw_deg": 103.17,
+      "name": "HarareStreetlight_422_Robert_Mugabe_Road"
+    },
+    {
+      "x": -696.656,
+      "z": 470.042,
+      "yaw_deg": -76.83,
+      "name": "HarareStreetlight_423_Robert_Mugabe_Road"
+    },
+    {
+      "x": -668.401,
+      "z": 476.681,
+      "yaw_deg": 103.17,
+      "name": "HarareStreetlight_424_Robert_Mugabe_Road"
+    },
+    {
+      "x": -646.085,
+      "z": 458.149,
+      "yaw_deg": -76.4,
+      "name": "HarareStreetlight_425_Robert_Mugabe_Road"
+    },
+    {
+      "x": -617.78,
+      "z": 464.572,
+      "yaw_deg": 103.6,
+      "name": "HarareStreetlight_426_Robert_Mugabe_Road"
+    },
+    {
+      "x": -567.18,
+      "z": 451.446,
+      "yaw_deg": 106.1,
+      "name": "HarareStreetlight_427_Robert_Mugabe_Road"
+    },
+    {
+      "x": -545.512,
+      "z": 431.88,
+      "yaw_deg": -76.1,
+      "name": "HarareStreetlight_428_Robert_Mugabe_Road"
+    },
+    {
+      "x": -517.174,
+      "z": 438.154,
+      "yaw_deg": 103.9,
+      "name": "HarareStreetlight_429_Robert_Mugabe_Road"
+    },
+    {
+      "x": -495.036,
+      "z": 419.384,
+      "yaw_deg": -76.1,
+      "name": "HarareStreetlight_430_Robert_Mugabe_Road"
+    },
+    {
+      "x": -466.698,
+      "z": 425.658,
+      "yaw_deg": 103.9,
+      "name": "HarareStreetlight_431_Robert_Mugabe_Road"
+    },
+    {
+      "x": -444.559,
+      "z": 406.888,
+      "yaw_deg": -76.1,
+      "name": "HarareStreetlight_432_Robert_Mugabe_Road"
+    },
+    {
+      "x": -737.812,
+      "z": 454.904,
+      "yaw_deg": 178.22,
+      "name": "HarareStreetlight_433_Leopold_Takawira_S"
+    },
+    {
+      "x": -753.097,
+      "z": 428.417,
+      "yaw_deg": -1.78,
+      "name": "HarareStreetlight_434_Leopold_Takawira_S"
+    },
+    {
+      "x": -736.198,
+      "z": 402.929,
+      "yaw_deg": 178.22,
+      "name": "HarareStreetlight_435_Leopold_Takawira_S"
+    },
+    {
+      "x": -751.483,
+      "z": 376.442,
+      "yaw_deg": -1.78,
+      "name": "HarareStreetlight_436_Leopold_Takawira_S"
+    },
+    {
+      "x": -734.511,
+      "z": 351.311,
+      "yaw_deg": 175.72,
+      "name": "HarareStreetlight_437_Leopold_Takawira_S"
+    },
+    {
+      "x": -749.417,
+      "z": 324.464,
+      "yaw_deg": -1.96,
+      "name": "HarareStreetlight_438_Leopold_Takawira_S"
+    },
+    {
+      "x": -732.436,
+      "z": 299.03,
+      "yaw_deg": 178.04,
+      "name": "HarareStreetlight_439_Leopold_Takawira_S"
+    },
+    {
+      "x": -747.636,
+      "z": 272.494,
+      "yaw_deg": -1.96,
+      "name": "HarareStreetlight_440_Leopold_Takawira_S"
+    },
+    {
+      "x": -730.986,
+      "z": 220.582,
+      "yaw_deg": -178.48,
+      "name": "HarareStreetlight_441_Leopold_Takawira_S"
+    },
+    {
+      "x": -731.676,
+      "z": 194.591,
+      "yaw_deg": -178.48,
+      "name": "HarareStreetlight_442_Leopold_Takawira_S"
+    },
+    {
+      "x": -748.461,
+      "z": 169.028,
+      "yaw_deg": 1.52,
+      "name": "HarareStreetlight_443_Leopold_Takawira_S"
+    },
+    {
+      "x": -733.058,
+      "z": 142.609,
+      "yaw_deg": -178.48,
+      "name": "HarareStreetlight_444_Leopold_Takawira_S"
+    },
+    {
+      "x": -733.749,
+      "z": 116.619,
+      "yaw_deg": -178.48,
+      "name": "HarareStreetlight_445_Leopold_Takawira_S"
+    },
+    {
+      "x": -595.832,
+      "z": 696.02,
+      "yaw_deg": -177.34,
+      "name": "HarareStreetlight_446_Julius_Nyerere_Way"
+    },
+    {
+      "x": -611.723,
+      "z": 670.731,
+      "yaw_deg": 2.66,
+      "name": "HarareStreetlight_447_Julius_Nyerere_Way"
+    },
+    {
+      "x": -596.545,
+      "z": 644.741,
+      "yaw_deg": 177.46,
+      "name": "HarareStreetlight_448_Julius_Nyerere_Way"
+    },
+    {
+      "x": -609.941,
+      "z": 618.035,
+      "yaw_deg": -3.22,
+      "name": "HarareStreetlight_449_Julius_Nyerere_Way"
+    },
+    {
+      "x": -593.803,
+      "z": 592.902,
+      "yaw_deg": 176.78,
+      "name": "HarareStreetlight_450_Julius_Nyerere_Way"
+    },
+    {
+      "x": -607.019,
+      "z": 566.117,
+      "yaw_deg": -3.22,
+      "name": "HarareStreetlight_451_Julius_Nyerere_Way"
+    },
+    {
+      "x": -605.488,
+      "z": 514.48,
+      "yaw_deg": -0.66,
+      "name": "HarareStreetlight_452_Julius_Nyerere_Way"
+    },
+    {
+      "x": -590.489,
+      "z": 488.652,
+      "yaw_deg": 179.34,
+      "name": "HarareStreetlight_453_Julius_Nyerere_Way"
+    },
+    {
+      "x": -590.188,
+      "z": 462.654,
+      "yaw_deg": 179.34,
+      "name": "HarareStreetlight_454_Julius_Nyerere_Way"
+    },
+    {
+      "x": -602.73,
+      "z": 410.266,
+      "yaw_deg": -2.75,
+      "name": "HarareStreetlight_455_Julius_Nyerere_Way"
+    },
+    {
+      "x": -586.799,
+      "z": 385.001,
+      "yaw_deg": 177.25,
+      "name": "HarareStreetlight_456_Julius_Nyerere_Way"
+    },
+    {
+      "x": -600.234,
+      "z": 358.326,
+      "yaw_deg": -2.75,
+      "name": "HarareStreetlight_457_Julius_Nyerere_Way"
+    },
+    {
+      "x": -584.079,
+      "z": 333.272,
+      "yaw_deg": 175.74,
+      "name": "HarareStreetlight_458_Julius_Nyerere_Way"
+    },
+    {
+      "x": -596.824,
+      "z": 306.255,
+      "yaw_deg": -4.22,
+      "name": "HarareStreetlight_459_Julius_Nyerere_Way"
+    },
+    {
+      "x": -580.249,
+      "z": 281.408,
+      "yaw_deg": 175.78,
+      "name": "HarareStreetlight_460_Julius_Nyerere_Way"
+    },
+    {
+      "x": -591.416,
+      "z": 202.815,
+      "yaw_deg": -1.23,
+      "name": "HarareStreetlight_461_Julius_Nyerere_Way"
+    },
+    {
+      "x": -576.162,
+      "z": 177.136,
+      "yaw_deg": 178.77,
+      "name": "HarareStreetlight_462_Julius_Nyerere_Way"
+    },
+    {
+      "x": -590.301,
+      "z": 150.827,
+      "yaw_deg": -1.23,
+      "name": "HarareStreetlight_463_Julius_Nyerere_Way"
+    },
+    {
+      "x": -575.047,
+      "z": 125.148,
+      "yaw_deg": 178.77,
+      "name": "HarareStreetlight_464_Julius_Nyerere_Way"
+    },
+    {
+      "x": -574.489,
+      "z": 99.154,
+      "yaw_deg": 178.77,
+      "name": "HarareStreetlight_465_Julius_Nyerere_Way"
+    },
+    {
+      "x": -573.931,
+      "z": 73.16,
+      "yaw_deg": 178.77,
+      "name": "HarareStreetlight_466_Julius_Nyerere_Way"
+    },
+    {
+      "x": -582.094,
+      "z": 20.065,
+      "yaw_deg": -12.38,
+      "name": "HarareStreetlight_467_Julius_Nyerere_Way"
+    },
+    {
+      "x": -576.518,
+      "z": -5.33,
+      "yaw_deg": -12.38,
+      "name": "HarareStreetlight_468_Julius_Nyerere_Way"
+    },
+    {
+      "x": -556.585,
+      "z": -27.573,
+      "yaw_deg": 167.62,
+      "name": "HarareStreetlight_469_Julius_Nyerere_Way"
+    },
+    {
+      "x": -551.122,
+      "z": -52.487,
+      "yaw_deg": 163.76,
+      "name": "HarareStreetlight_470_Julius_Nyerere_Way"
+    },
+    {
+      "x": -551.337,
+      "z": -106.41,
+      "yaw_deg": -14.08,
+      "name": "HarareStreetlight_471_Julius_Nyerere_Way"
+    },
+    {
+      "x": -530.753,
+      "z": -128.053,
+      "yaw_deg": 165.92,
+      "name": "HarareStreetlight_472_Julius_Nyerere_Way"
+    },
+    {
+      "x": -524.427,
+      "z": -153.271,
+      "yaw_deg": 165.92,
+      "name": "HarareStreetlight_473_Julius_Nyerere_Way"
+    },
+    {
+      "x": -352.513,
+      "z": 689.269,
+      "yaw_deg": 105.82,
+      "name": "HarareStreetlight_474_Kenneth_Kaunda_Ave"
+    },
+    {
+      "x": -331.887,
+      "z": 666.691,
+      "yaw_deg": -74.18,
+      "name": "HarareStreetlight_475_Kenneth_Kaunda_Ave"
+    },
+    {
+      "x": -302.482,
+      "z": 675.093,
+      "yaw_deg": 105.82,
+      "name": "HarareStreetlight_476_Kenneth_Kaunda_Ave"
+    },
+    {
+      "x": -277.673,
+      "z": 668.206,
+      "yaw_deg": 104.04,
+      "name": "HarareStreetlight_477_Kenneth_Kaunda_Ave"
+    },
+    {
+      "x": -252.449,
+      "z": 661.901,
+      "yaw_deg": 104.04,
+      "name": "HarareStreetlight_478_Kenneth_Kaunda_Ave"
+    },
+    {
+      "x": -231.13,
+      "z": 639.975,
+      "yaw_deg": -75.96,
+      "name": "HarareStreetlight_479_Kenneth_Kaunda_Ave"
+    },
+    {
+      "x": -202.002,
+      "z": 649.289,
+      "yaw_deg": 104.04,
+      "name": "HarareStreetlight_480_Kenneth_Kaunda_Ave"
+    },
+    {
+      "x": -180.634,
+      "z": 627.42,
+      "yaw_deg": -76.21,
+      "name": "HarareStreetlight_481_Kenneth_Kaunda_Ave"
+    },
+    {
+      "x": -151.545,
+      "z": 636.857,
+      "yaw_deg": 103.79,
+      "name": "HarareStreetlight_482_Kenneth_Kaunda_Ave"
+    },
+    {
+      "x": -130.133,
+      "z": 615.022,
+      "yaw_deg": -76.21,
+      "name": "HarareStreetlight_483_Kenneth_Kaunda_Ave"
+    },
+    {
+      "x": -101.044,
+      "z": 624.459,
+      "yaw_deg": 103.79,
+      "name": "HarareStreetlight_484_Kenneth_Kaunda_Ave"
+    }
+  ],
+  "median_fences": [
+    {
+      "name": "HarareMedianFence_000_Julius_Nyerere_Way",
+      "x": -514.129,
+      "z": -177.115,
+      "yaw_deg": -105.94,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.53,
+      "int_dist_m": 21.31
+    },
+    {
+      "name": "HarareMedianFence_001_Julius_Nyerere_Way",
+      "x": -515.685,
+      "z": -171.321,
+      "yaw_deg": -104.05,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.61,
+      "int_dist_m": 16.55
+    },
+    {
+      "name": "HarareMedianFence_002_Julius_Nyerere_Way",
+      "x": -523.133,
+      "z": -142.26,
+      "yaw_deg": -104.6,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.23,
+      "int_dist_m": 16.52
+    },
+    {
+      "name": "HarareMedianFence_003_Julius_Nyerere_Way",
+      "x": -524.645,
+      "z": -136.454,
+      "yaw_deg": -104.6,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.18,
+      "int_dist_m": 21.26
+    },
+    {
+      "name": "HarareMedianFence_004_Julius_Nyerere_Way",
+      "x": -526.157,
+      "z": -130.648,
+      "yaw_deg": -104.6,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.12,
+      "int_dist_m": 26.52
+    },
+    {
+      "name": "HarareMedianFence_005_Julius_Nyerere_Way",
+      "x": -527.669,
+      "z": -124.841,
+      "yaw_deg": -104.6,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.07,
+      "int_dist_m": 26.53
+    },
+    {
+      "name": "HarareMedianFence_006_Julius_Nyerere_Way",
+      "x": -529.181,
+      "z": -119.035,
+      "yaw_deg": -104.6,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.02,
+      "int_dist_m": 21.2
+    },
+    {
+      "name": "HarareMedianFence_007_Julius_Nyerere_Way",
+      "x": -530.693,
+      "z": -113.229,
+      "yaw_deg": -104.6,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.96,
+      "int_dist_m": 16.33
+    },
+    {
+      "name": "HarareMedianFence_008_Julius_Nyerere_Way",
+      "x": -543.349,
+      "z": -66.93,
+      "yaw_deg": -105.94,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.77,
+      "int_dist_m": 20.32
+    },
+    {
+      "name": "HarareMedianFence_009_Julius_Nyerere_Way",
+      "x": -544.997,
+      "z": -61.161,
+      "yaw_deg": -105.94,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.8,
+      "int_dist_m": 25.62
+    },
+    {
+      "name": "HarareMedianFence_010_Julius_Nyerere_Way",
+      "x": -546.633,
+      "z": -55.388,
+      "yaw_deg": -104.79,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.85,
+      "int_dist_m": 31.18
+    },
+    {
+      "name": "HarareMedianFence_011_Julius_Nyerere_Way",
+      "x": -548.133,
+      "z": -49.579,
+      "yaw_deg": -104.03,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.73,
+      "int_dist_m": 36.89
+    },
+    {
+      "name": "HarareMedianFence_012_Julius_Nyerere_Way",
+      "x": -549.581,
+      "z": -43.756,
+      "yaw_deg": -102.71,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.66,
+      "int_dist_m": 42.72
+    },
+    {
+      "name": "HarareMedianFence_013_Julius_Nyerere_Way",
+      "x": -550.882,
+      "z": -37.899,
+      "yaw_deg": -102.16,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.71,
+      "int_dist_m": 48.6
+    },
+    {
+      "name": "HarareMedianFence_014_Julius_Nyerere_Way",
+      "x": -552.146,
+      "z": -32.034,
+      "yaw_deg": -102.16,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.73,
+      "int_dist_m": 54.52
+    },
+    {
+      "name": "HarareMedianFence_015_Julius_Nyerere_Way",
+      "x": -553.41,
+      "z": -26.169,
+      "yaw_deg": -102.16,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.75,
+      "int_dist_m": 60.46
+    },
+    {
+      "name": "HarareMedianFence_016_Julius_Nyerere_Way",
+      "x": -554.675,
+      "z": -20.303,
+      "yaw_deg": -102.16,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.77,
+      "int_dist_m": 59.71
+    },
+    {
+      "name": "HarareMedianFence_017_Julius_Nyerere_Way",
+      "x": -555.939,
+      "z": -14.438,
+      "yaw_deg": -102.16,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.8,
+      "int_dist_m": 53.82
+    },
+    {
+      "name": "HarareMedianFence_018_Julius_Nyerere_Way",
+      "x": -557.203,
+      "z": -8.573,
+      "yaw_deg": -102.16,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.82,
+      "int_dist_m": 47.97
+    },
+    {
+      "name": "HarareMedianFence_019_Julius_Nyerere_Way",
+      "x": -558.468,
+      "z": -2.707,
+      "yaw_deg": -102.16,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.84,
+      "int_dist_m": 42.15
+    },
+    {
+      "name": "HarareMedianFence_020_Julius_Nyerere_Way",
+      "x": -559.732,
+      "z": 3.158,
+      "yaw_deg": -102.16,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.87,
+      "int_dist_m": 36.39
+    },
+    {
+      "name": "HarareMedianFence_021_Julius_Nyerere_Way",
+      "x": -560.996,
+      "z": 9.023,
+      "yaw_deg": -102.16,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.89,
+      "int_dist_m": 30.73
+    },
+    {
+      "name": "HarareMedianFence_022_Julius_Nyerere_Way",
+      "x": -562.261,
+      "z": 14.888,
+      "yaw_deg": -102.16,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.91,
+      "int_dist_m": 25.22
+    },
+    {
+      "name": "HarareMedianFence_023_Julius_Nyerere_Way",
+      "x": -563.525,
+      "z": 20.754,
+      "yaw_deg": -102.16,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.93,
+      "int_dist_m": 20.0
+    },
+    {
+      "name": "HarareMedianFence_024_Julius_Nyerere_Way",
+      "x": -569.481,
+      "z": 68.208,
+      "yaw_deg": -91.6,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.69,
+      "int_dist_m": 20.45
+    },
+    {
+      "name": "HarareMedianFence_025_Julius_Nyerere_Way",
+      "x": -569.649,
+      "z": 74.205,
+      "yaw_deg": -91.6,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.65,
+      "int_dist_m": 25.58
+    },
+    {
+      "name": "HarareMedianFence_026_Julius_Nyerere_Way",
+      "x": -569.817,
+      "z": 80.203,
+      "yaw_deg": -91.6,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.61,
+      "int_dist_m": 31.03
+    },
+    {
+      "name": "HarareMedianFence_027_Julius_Nyerere_Way",
+      "x": -569.985,
+      "z": 86.201,
+      "yaw_deg": -91.6,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.57,
+      "int_dist_m": 27.0
+    },
+    {
+      "name": "HarareMedianFence_028_Julius_Nyerere_Way",
+      "x": -570.154,
+      "z": 92.198,
+      "yaw_deg": -91.6,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.53,
+      "int_dist_m": 21.71
+    },
+    {
+      "name": "HarareMedianFence_029_Julius_Nyerere_Way",
+      "x": -570.322,
+      "z": 98.196,
+      "yaw_deg": -91.6,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.49,
+      "int_dist_m": 16.9
+    },
+    {
+      "name": "HarareMedianFence_030_Julius_Nyerere_Way",
+      "x": -571.162,
+      "z": 128.184,
+      "yaw_deg": -91.6,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.3,
+      "int_dist_m": 16.2
+    },
+    {
+      "name": "HarareMedianFence_031_Julius_Nyerere_Way",
+      "x": -571.33,
+      "z": 134.182,
+      "yaw_deg": -91.6,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.26,
+      "int_dist_m": 20.9
+    },
+    {
+      "name": "HarareMedianFence_032_Julius_Nyerere_Way",
+      "x": -571.498,
+      "z": 140.18,
+      "yaw_deg": -91.6,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.22,
+      "int_dist_m": 26.14
+    },
+    {
+      "name": "HarareMedianFence_033_Julius_Nyerere_Way",
+      "x": -571.666,
+      "z": 146.177,
+      "yaw_deg": -91.6,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.18,
+      "int_dist_m": 31.64
+    },
+    {
+      "name": "HarareMedianFence_034_Julius_Nyerere_Way",
+      "x": -571.833,
+      "z": 152.175,
+      "yaw_deg": -91.38,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.14,
+      "int_dist_m": 37.3
+    },
+    {
+      "name": "HarareMedianFence_035_Julius_Nyerere_Way",
+      "x": -571.977,
+      "z": 158.173,
+      "yaw_deg": -91.37,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.13,
+      "int_dist_m": 43.06
+    },
+    {
+      "name": "HarareMedianFence_036_Julius_Nyerere_Way",
+      "x": -572.121,
+      "z": 164.171,
+      "yaw_deg": -91.37,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.11,
+      "int_dist_m": 48.88
+    },
+    {
+      "name": "HarareMedianFence_037_Julius_Nyerere_Way",
+      "x": -572.265,
+      "z": 170.17,
+      "yaw_deg": -91.37,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.1,
+      "int_dist_m": 54.73
+    },
+    {
+      "name": "HarareMedianFence_038_Julius_Nyerere_Way",
+      "x": -572.409,
+      "z": 176.168,
+      "yaw_deg": -91.37,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.08,
+      "int_dist_m": 60.62
+    },
+    {
+      "name": "HarareMedianFence_039_Julius_Nyerere_Way",
+      "x": -572.553,
+      "z": 182.166,
+      "yaw_deg": -91.37,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.07,
+      "int_dist_m": 60.75
+    },
+    {
+      "name": "HarareMedianFence_040_Julius_Nyerere_Way",
+      "x": -572.697,
+      "z": 188.164,
+      "yaw_deg": -91.37,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.05,
+      "int_dist_m": 54.86
+    },
+    {
+      "name": "HarareMedianFence_041_Julius_Nyerere_Way",
+      "x": -572.84,
+      "z": 194.163,
+      "yaw_deg": -91.37,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.03,
+      "int_dist_m": 49.0
+    },
+    {
+      "name": "HarareMedianFence_042_Julius_Nyerere_Way",
+      "x": -572.984,
+      "z": 200.161,
+      "yaw_deg": -91.37,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.02,
+      "int_dist_m": 43.17
+    },
+    {
+      "name": "HarareMedianFence_043_Julius_Nyerere_Way",
+      "x": -573.128,
+      "z": 206.159,
+      "yaw_deg": -91.37,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 5.0,
+      "int_dist_m": 37.39
+    },
+    {
+      "name": "HarareMedianFence_044_Julius_Nyerere_Way",
+      "x": -573.272,
+      "z": 212.158,
+      "yaw_deg": -91.37,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.99,
+      "int_dist_m": 31.7
+    },
+    {
+      "name": "HarareMedianFence_045_Julius_Nyerere_Way",
+      "x": -573.416,
+      "z": 218.156,
+      "yaw_deg": -91.37,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.97,
+      "int_dist_m": 26.15
+    },
+    {
+      "name": "HarareMedianFence_046_Julius_Nyerere_Way",
+      "x": -573.56,
+      "z": 224.154,
+      "yaw_deg": -91.37,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.96,
+      "int_dist_m": 20.85
+    },
+    {
+      "name": "HarareMedianFence_047_Julius_Nyerere_Way",
+      "x": -573.704,
+      "z": 230.152,
+      "yaw_deg": -91.37,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.94,
+      "int_dist_m": 16.04
+    },
+    {
+      "name": "HarareMedianFence_048_Julius_Nyerere_Way",
+      "x": -575.61,
+      "z": 266.092,
+      "yaw_deg": -94.27,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.85,
+      "int_dist_m": 19.84
+    },
+    {
+      "name": "HarareMedianFence_049_Julius_Nyerere_Way",
+      "x": -576.057,
+      "z": 272.075,
+      "yaw_deg": -94.27,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.84,
+      "int_dist_m": 25.07
+    },
+    {
+      "name": "HarareMedianFence_050_Julius_Nyerere_Way",
+      "x": -576.503,
+      "z": 278.059,
+      "yaw_deg": -94.27,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.84,
+      "int_dist_m": 30.59
+    },
+    {
+      "name": "HarareMedianFence_051_Julius_Nyerere_Way",
+      "x": -576.95,
+      "z": 284.042,
+      "yaw_deg": -94.27,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.83,
+      "int_dist_m": 36.26
+    },
+    {
+      "name": "HarareMedianFence_052_Julius_Nyerere_Way",
+      "x": -577.396,
+      "z": 290.025,
+      "yaw_deg": -94.27,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.83,
+      "int_dist_m": 41.47
+    },
+    {
+      "name": "HarareMedianFence_053_Julius_Nyerere_Way",
+      "x": -577.843,
+      "z": 296.009,
+      "yaw_deg": -94.27,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.82,
+      "int_dist_m": 35.71
+    },
+    {
+      "name": "HarareMedianFence_054_Julius_Nyerere_Way",
+      "x": -578.289,
+      "z": 301.992,
+      "yaw_deg": -94.27,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.82,
+      "int_dist_m": 30.05
+    },
+    {
+      "name": "HarareMedianFence_055_Julius_Nyerere_Way",
+      "x": -578.736,
+      "z": 307.975,
+      "yaw_deg": -94.27,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.81,
+      "int_dist_m": 24.54
+    },
+    {
+      "name": "HarareMedianFence_056_Julius_Nyerere_Way",
+      "x": -579.182,
+      "z": 313.959,
+      "yaw_deg": -94.27,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.81,
+      "int_dist_m": 19.33
+    },
+    {
+      "name": "HarareMedianFence_057_Julius_Nyerere_Way",
+      "x": -582.707,
+      "z": 367.84,
+      "yaw_deg": -93.08,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.61,
+      "int_dist_m": 20.6
+    },
+    {
+      "name": "HarareMedianFence_058_Julius_Nyerere_Way",
+      "x": -583.03,
+      "z": 373.831,
+      "yaw_deg": -93.08,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.57,
+      "int_dist_m": 23.77
+    },
+    {
+      "name": "HarareMedianFence_059_Julius_Nyerere_Way",
+      "x": -583.352,
+      "z": 379.823,
+      "yaw_deg": -93.08,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.54,
+      "int_dist_m": 18.57
+    },
+    {
+      "name": "HarareMedianFence_060_Julius_Nyerere_Way",
+      "x": -585.557,
+      "z": 415.754,
+      "yaw_deg": -93.99,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 4.04,
+      "int_dist_m": 18.1
+    },
+    {
+      "name": "HarareMedianFence_061_Julius_Nyerere_Way",
+      "x": -585.975,
+      "z": 421.74,
+      "yaw_deg": -93.99,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 3.91,
+      "int_dist_m": 23.27
+    },
+    {
+      "name": "HarareMedianFence_062_Julius_Nyerere_Way",
+      "x": -586.392,
+      "z": 427.725,
+      "yaw_deg": -93.99,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 3.78,
+      "int_dist_m": 19.1
+    },
+    {
+      "name": "HarareMedianFence_063_Julius_Nyerere_Way",
+      "x": -588.347,
+      "z": 469.669,
+      "yaw_deg": -91.19,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 3.27,
+      "int_dist_m": 16.44
+    },
+    {
+      "name": "HarareMedianFence_064_Julius_Nyerere_Way",
+      "x": -588.471,
+      "z": 475.667,
+      "yaw_deg": -91.19,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 3.21,
+      "int_dist_m": 18.95
+    },
+    {
+      "name": "HarareMedianFence_065_Julius_Nyerere_Way",
+      "x": -589.287,
+      "z": 511.658,
+      "yaw_deg": -91.44,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 2.81,
+      "int_dist_m": 16.15
+    },
+    {
+      "name": "HarareMedianFence_066_Julius_Nyerere_Way",
+      "x": -589.438,
+      "z": 517.656,
+      "yaw_deg": -91.44,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 2.73,
+      "int_dist_m": 21.39
+    },
+    {
+      "name": "HarareMedianFence_067_Julius_Nyerere_Way",
+      "x": -589.588,
+      "z": 523.654,
+      "yaw_deg": -91.44,
+      "street": "Julius_Nyerere_Way",
+      "clearance_m": 2.65,
+      "int_dist_m": 18.93
+    },
+    {
+      "name": "HarareMedianFence_068_Samora_Machel_Ave",
+      "x": -462.084,
+      "z": -252.385,
+      "yaw_deg": 13.57,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.63,
+      "int_dist_m": 16.26
+    },
+    {
+      "name": "HarareMedianFence_069_Samora_Machel_Ave",
+      "x": -456.251,
+      "z": -253.793,
+      "yaw_deg": 13.57,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.63,
+      "int_dist_m": 18.8
+    },
+    {
+      "name": "HarareMedianFence_070_Samora_Machel_Ave",
+      "x": -415.475,
+      "z": -263.855,
+      "yaw_deg": 14.08,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.84,
+      "int_dist_m": 20.82
+    },
+    {
+      "name": "HarareMedianFence_071_Samora_Machel_Ave",
+      "x": -409.655,
+      "z": -265.314,
+      "yaw_deg": 14.08,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.9,
+      "int_dist_m": 26.43
+    },
+    {
+      "name": "HarareMedianFence_072_Samora_Machel_Ave",
+      "x": -403.835,
+      "z": -266.774,
+      "yaw_deg": 14.08,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.95,
+      "int_dist_m": 32.18
+    },
+    {
+      "name": "HarareMedianFence_073_Samora_Machel_Ave",
+      "x": -398.015,
+      "z": -268.233,
+      "yaw_deg": 14.08,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 2.01,
+      "int_dist_m": 36.23
+    },
+    {
+      "name": "HarareMedianFence_074_Samora_Machel_Ave",
+      "x": -392.196,
+      "z": -269.693,
+      "yaw_deg": 14.08,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 2.07,
+      "int_dist_m": 30.46
+    },
+    {
+      "name": "HarareMedianFence_075_Samora_Machel_Ave",
+      "x": -386.376,
+      "z": -271.152,
+      "yaw_deg": 14.08,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 2.13,
+      "int_dist_m": 24.8
+    },
+    {
+      "name": "HarareMedianFence_076_Samora_Machel_Ave",
+      "x": -380.556,
+      "z": -272.612,
+      "yaw_deg": 14.08,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 2.18,
+      "int_dist_m": 19.34
+    },
+    {
+      "name": "HarareMedianFence_077_Samora_Machel_Ave",
+      "x": -339.848,
+      "z": -282.947,
+      "yaw_deg": 14.5,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 2.24,
+      "int_dist_m": 20.94
+    },
+    {
+      "name": "HarareMedianFence_078_Samora_Machel_Ave",
+      "x": -334.039,
+      "z": -284.449,
+      "yaw_deg": 14.5,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 2.2,
+      "int_dist_m": 26.47
+    },
+    {
+      "name": "HarareMedianFence_079_Samora_Machel_Ave",
+      "x": -328.23,
+      "z": -285.951,
+      "yaw_deg": 14.5,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 2.16,
+      "int_dist_m": 32.17
+    },
+    {
+      "name": "HarareMedianFence_080_Samora_Machel_Ave",
+      "x": -322.421,
+      "z": -287.453,
+      "yaw_deg": 14.5,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 2.12,
+      "int_dist_m": 37.97
+    },
+    {
+      "name": "HarareMedianFence_081_Samora_Machel_Ave",
+      "x": -316.612,
+      "z": -288.955,
+      "yaw_deg": 14.5,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 2.08,
+      "int_dist_m": 43.81
+    },
+    {
+      "name": "HarareMedianFence_082_Samora_Machel_Ave",
+      "x": -310.803,
+      "z": -290.457,
+      "yaw_deg": 14.5,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 2.04,
+      "int_dist_m": 49.7
+    },
+    {
+      "name": "HarareMedianFence_083_Samora_Machel_Ave",
+      "x": -304.994,
+      "z": -291.959,
+      "yaw_deg": 14.5,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 2.0,
+      "int_dist_m": 55.61
+    },
+    {
+      "name": "HarareMedianFence_084_Samora_Machel_Ave",
+      "x": -299.185,
+      "z": -293.461,
+      "yaw_deg": 14.5,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.96,
+      "int_dist_m": 61.53
+    },
+    {
+      "name": "HarareMedianFence_085_Samora_Machel_Ave",
+      "x": -293.376,
+      "z": -294.963,
+      "yaw_deg": 14.5,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.92,
+      "int_dist_m": 67.47
+    },
+    {
+      "name": "HarareMedianFence_086_Samora_Machel_Ave",
+      "x": -287.567,
+      "z": -296.465,
+      "yaw_deg": 14.5,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.88,
+      "int_dist_m": 73.42
+    },
+    {
+      "name": "HarareMedianFence_087_Samora_Machel_Ave",
+      "x": -281.758,
+      "z": -297.967,
+      "yaw_deg": 14.5,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.84,
+      "int_dist_m": 79.38
+    },
+    {
+      "name": "HarareMedianFence_088_Samora_Machel_Ave",
+      "x": -275.949,
+      "z": -299.469,
+      "yaw_deg": 14.5,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.8,
+      "int_dist_m": 85.34
+    },
+    {
+      "name": "HarareMedianFence_089_Samora_Machel_Ave",
+      "x": -171.361,
+      "z": -326.392,
+      "yaw_deg": 13.67,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.25,
+      "int_dist_m": 16.73
+    },
+    {
+      "name": "HarareMedianFence_090_Samora_Machel_Ave",
+      "x": -165.531,
+      "z": -327.81,
+      "yaw_deg": 13.67,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.21,
+      "int_dist_m": 22.18
+    },
+    {
+      "name": "HarareMedianFence_091_Samora_Machel_Ave",
+      "x": -159.7,
+      "z": -329.227,
+      "yaw_deg": 13.67,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.18,
+      "int_dist_m": 27.85
+    },
+    {
+      "name": "HarareMedianFence_092_Samora_Machel_Ave",
+      "x": -153.87,
+      "z": -330.645,
+      "yaw_deg": 13.67,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.14,
+      "int_dist_m": 33.64
+    },
+    {
+      "name": "HarareMedianFence_093_Samora_Machel_Ave",
+      "x": -148.04,
+      "z": -332.063,
+      "yaw_deg": 13.67,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.11,
+      "int_dist_m": 39.49
+    },
+    {
+      "name": "HarareMedianFence_094_Samora_Machel_Ave",
+      "x": -142.21,
+      "z": -333.48,
+      "yaw_deg": 13.67,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.07,
+      "int_dist_m": 45.38
+    },
+    {
+      "name": "HarareMedianFence_095_Samora_Machel_Ave",
+      "x": -136.383,
+      "z": -334.91,
+      "yaw_deg": 13.83,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.05,
+      "int_dist_m": 51.3
+    },
+    {
+      "name": "HarareMedianFence_096_Samora_Machel_Ave",
+      "x": -130.557,
+      "z": -336.344,
+      "yaw_deg": 13.83,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.03,
+      "int_dist_m": 57.23
+    },
+    {
+      "name": "HarareMedianFence_097_Samora_Machel_Ave",
+      "x": -124.731,
+      "z": -337.779,
+      "yaw_deg": 13.83,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.01,
+      "int_dist_m": 63.18
+    },
+    {
+      "name": "HarareMedianFence_098_Samora_Machel_Ave",
+      "x": -118.905,
+      "z": -339.213,
+      "yaw_deg": 13.83,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 0.99,
+      "int_dist_m": 69.14
+    },
+    {
+      "name": "HarareMedianFence_099_Samora_Machel_Ave",
+      "x": -113.079,
+      "z": -340.647,
+      "yaw_deg": 13.83,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 0.98,
+      "int_dist_m": 75.1
+    },
+    {
+      "name": "HarareMedianFence_100_Samora_Machel_Ave",
+      "x": -107.253,
+      "z": -342.082,
+      "yaw_deg": 13.83,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 0.96,
+      "int_dist_m": 81.07
+    },
+    {
+      "name": "HarareMedianFence_101_Samora_Machel_Ave",
+      "x": -101.427,
+      "z": -343.516,
+      "yaw_deg": 13.83,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 0.94,
+      "int_dist_m": 87.04
+    },
+    {
+      "name": "HarareMedianFence_102_Samora_Machel_Ave",
+      "x": -95.591,
+      "z": -344.911,
+      "yaw_deg": 12.9,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 0.97,
+      "int_dist_m": 93.02
+    },
+    {
+      "name": "HarareMedianFence_103_Samora_Machel_Ave",
+      "x": -89.743,
+      "z": -346.251,
+      "yaw_deg": 12.9,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.05,
+      "int_dist_m": 98.99
+    },
+    {
+      "name": "HarareMedianFence_104_Samora_Machel_Ave",
+      "x": -83.894,
+      "z": -347.59,
+      "yaw_deg": 12.9,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.13,
+      "int_dist_m": 104.97
+    },
+    {
+      "name": "HarareMedianFence_105_Samora_Machel_Ave",
+      "x": -78.046,
+      "z": -348.93,
+      "yaw_deg": 12.9,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.21,
+      "int_dist_m": 110.94
+    },
+    {
+      "name": "HarareMedianFence_106_Samora_Machel_Ave",
+      "x": -72.197,
+      "z": -350.269,
+      "yaw_deg": 12.9,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.29,
+      "int_dist_m": 116.92
+    },
+    {
+      "name": "HarareMedianFence_107_Samora_Machel_Ave",
+      "x": -66.348,
+      "z": -351.608,
+      "yaw_deg": 12.9,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.37,
+      "int_dist_m": 122.91
+    },
+    {
+      "name": "HarareMedianFence_108_Samora_Machel_Ave",
+      "x": -60.5,
+      "z": -352.948,
+      "yaw_deg": 12.9,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.45,
+      "int_dist_m": 128.89
+    },
+    {
+      "name": "HarareMedianFence_109_Samora_Machel_Ave",
+      "x": -54.651,
+      "z": -354.287,
+      "yaw_deg": 12.9,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.53,
+      "int_dist_m": 134.87
+    },
+    {
+      "name": "HarareMedianFence_110_Samora_Machel_Ave",
+      "x": -48.803,
+      "z": -355.628,
+      "yaw_deg": 13.32,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.61,
+      "int_dist_m": 140.86
+    },
+    {
+      "name": "HarareMedianFence_111_Samora_Machel_Ave",
+      "x": -42.969,
+      "z": -357.031,
+      "yaw_deg": 13.9,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.6,
+      "int_dist_m": 146.85
+    },
+    {
+      "name": "HarareMedianFence_112_Samora_Machel_Ave",
+      "x": -37.145,
+      "z": -358.473,
+      "yaw_deg": 13.9,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.58,
+      "int_dist_m": 152.84
+    },
+    {
+      "name": "HarareMedianFence_113_Samora_Machel_Ave",
+      "x": -31.317,
+      "z": -359.899,
+      "yaw_deg": 13.66,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.54,
+      "int_dist_m": 158.83
+    },
+    {
+      "name": "HarareMedianFence_114_Samora_Machel_Ave",
+      "x": -25.487,
+      "z": -361.316,
+      "yaw_deg": 13.66,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.48,
+      "int_dist_m": 164.83
+    },
+    {
+      "name": "HarareMedianFence_115_Samora_Machel_Ave",
+      "x": -19.659,
+      "z": -362.742,
+      "yaw_deg": 14.07,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.44,
+      "int_dist_m": 170.82
+    },
+    {
+      "name": "HarareMedianFence_116_Samora_Machel_Ave",
+      "x": -13.839,
+      "z": -364.201,
+      "yaw_deg": 14.07,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.43,
+      "int_dist_m": 173.91
+    },
+    {
+      "name": "HarareMedianFence_117_Samora_Machel_Ave",
+      "x": -8.019,
+      "z": -365.66,
+      "yaw_deg": 14.07,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.43,
+      "int_dist_m": 167.92
+    },
+    {
+      "name": "HarareMedianFence_118_Samora_Machel_Ave",
+      "x": -2.199,
+      "z": -367.118,
+      "yaw_deg": 14.05,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.42,
+      "int_dist_m": 161.92
+    },
+    {
+      "name": "HarareMedianFence_119_Samora_Machel_Ave",
+      "x": 3.622,
+      "z": -368.574,
+      "yaw_deg": 14.04,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.42,
+      "int_dist_m": 155.93
+    },
+    {
+      "name": "HarareMedianFence_120_Samora_Machel_Ave",
+      "x": 9.443,
+      "z": -370.03,
+      "yaw_deg": 14.04,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.41,
+      "int_dist_m": 149.94
+    },
+    {
+      "name": "HarareMedianFence_121_Samora_Machel_Ave",
+      "x": 15.263,
+      "z": -371.485,
+      "yaw_deg": 14.04,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.41,
+      "int_dist_m": 143.95
+    },
+    {
+      "name": "HarareMedianFence_122_Samora_Machel_Ave",
+      "x": 21.084,
+      "z": -372.941,
+      "yaw_deg": 14.04,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.4,
+      "int_dist_m": 137.96
+    },
+    {
+      "name": "HarareMedianFence_123_Samora_Machel_Ave",
+      "x": 26.905,
+      "z": -374.397,
+      "yaw_deg": 14.04,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.4,
+      "int_dist_m": 131.97
+    },
+    {
+      "name": "HarareMedianFence_124_Samora_Machel_Ave",
+      "x": 32.725,
+      "z": -375.853,
+      "yaw_deg": 14.04,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.39,
+      "int_dist_m": 125.98
+    },
+    {
+      "name": "HarareMedianFence_125_Samora_Machel_Ave",
+      "x": 38.546,
+      "z": -377.309,
+      "yaw_deg": 14.04,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.39,
+      "int_dist_m": 119.99
+    },
+    {
+      "name": "HarareMedianFence_126_Samora_Machel_Ave",
+      "x": 44.367,
+      "z": -378.764,
+      "yaw_deg": 14.03,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.38,
+      "int_dist_m": 114.01
+    },
+    {
+      "name": "HarareMedianFence_127_Samora_Machel_Ave",
+      "x": 50.186,
+      "z": -380.225,
+      "yaw_deg": 14.14,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.37,
+      "int_dist_m": 108.02
+    },
+    {
+      "name": "HarareMedianFence_128_Samora_Machel_Ave",
+      "x": 56.004,
+      "z": -381.694,
+      "yaw_deg": 14.18,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.38,
+      "int_dist_m": 102.04
+    },
+    {
+      "name": "HarareMedianFence_129_Samora_Machel_Ave",
+      "x": 61.821,
+      "z": -383.164,
+      "yaw_deg": 14.18,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.39,
+      "int_dist_m": 96.06
+    },
+    {
+      "name": "HarareMedianFence_130_Samora_Machel_Ave",
+      "x": 67.638,
+      "z": -384.633,
+      "yaw_deg": 14.18,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.4,
+      "int_dist_m": 90.09
+    },
+    {
+      "name": "HarareMedianFence_131_Samora_Machel_Ave",
+      "x": 73.455,
+      "z": -386.103,
+      "yaw_deg": 14.18,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.41,
+      "int_dist_m": 84.11
+    },
+    {
+      "name": "HarareMedianFence_132_Samora_Machel_Ave",
+      "x": 79.273,
+      "z": -387.573,
+      "yaw_deg": 14.18,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.42,
+      "int_dist_m": 78.14
+    },
+    {
+      "name": "HarareMedianFence_133_Samora_Machel_Ave",
+      "x": 85.09,
+      "z": -389.042,
+      "yaw_deg": 14.18,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.43,
+      "int_dist_m": 72.18
+    },
+    {
+      "name": "HarareMedianFence_134_Samora_Machel_Ave",
+      "x": 90.907,
+      "z": -390.512,
+      "yaw_deg": 14.18,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.44,
+      "int_dist_m": 66.22
+    },
+    {
+      "name": "HarareMedianFence_135_Samora_Machel_Ave",
+      "x": 96.724,
+      "z": -391.982,
+      "yaw_deg": 14.18,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.45,
+      "int_dist_m": 60.28
+    },
+    {
+      "name": "HarareMedianFence_136_Samora_Machel_Ave",
+      "x": 102.541,
+      "z": -393.452,
+      "yaw_deg": 14.18,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.46,
+      "int_dist_m": 54.34
+    },
+    {
+      "name": "HarareMedianFence_137_Samora_Machel_Ave",
+      "x": 108.359,
+      "z": -394.921,
+      "yaw_deg": 14.18,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.47,
+      "int_dist_m": 48.42
+    },
+    {
+      "name": "HarareMedianFence_138_Samora_Machel_Ave",
+      "x": 114.176,
+      "z": -396.391,
+      "yaw_deg": 14.18,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.48,
+      "int_dist_m": 42.52
+    },
+    {
+      "name": "HarareMedianFence_139_Samora_Machel_Ave",
+      "x": 119.993,
+      "z": -397.861,
+      "yaw_deg": 14.18,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.49,
+      "int_dist_m": 36.65
+    },
+    {
+      "name": "HarareMedianFence_140_Samora_Machel_Ave",
+      "x": 125.81,
+      "z": -399.331,
+      "yaw_deg": 14.18,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.5,
+      "int_dist_m": 30.83
+    },
+    {
+      "name": "HarareMedianFence_141_Samora_Machel_Ave",
+      "x": 131.627,
+      "z": -400.8,
+      "yaw_deg": 14.18,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.51,
+      "int_dist_m": 25.1
+    },
+    {
+      "name": "HarareMedianFence_142_Samora_Machel_Ave",
+      "x": 137.445,
+      "z": -402.27,
+      "yaw_deg": 14.18,
+      "street": "Samora_Machel_Ave",
+      "clearance_m": 1.52,
+      "int_dist_m": 19.54
+    }
+  ],
+  "palm_planters": [
+    {
+      "name": "HararePalmPlanter_000_JN_Way_Median",
+      "x": -572.602,
+      "z": 85.0,
+      "yaw_deg": 265,
+      "zone": "JN_Way_Median",
+      "clearance_m": 3.13
+    },
+    {
+      "name": "HararePalmPlanter_001_JN_Way_Median",
+      "x": -574.059,
+      "z": 137.0,
+      "yaw_deg": 29,
+      "zone": "JN_Way_Median",
+      "clearance_m": 2.79
+    },
+    {
+      "name": "HararePalmPlanter_002_JN_Way_Median",
+      "x": -569.443,
+      "z": 163.0,
+      "yaw_deg": 271,
+      "zone": "JN_Way_Median",
+      "clearance_m": 2.66
+    },
+    {
+      "name": "HararePalmPlanter_003_JN_Way_Median",
+      "x": -575.367,
+      "z": 189.0,
+      "yaw_deg": 153,
+      "zone": "JN_Way_Median",
+      "clearance_m": 2.6
+    },
+    {
+      "name": "HararePalmPlanter_004_JN_Way_Median",
+      "x": -570.69,
+      "z": 215.0,
+      "yaw_deg": 35,
+      "zone": "JN_Way_Median",
+      "clearance_m": 2.53
+    },
+    {
+      "name": "HararePalmPlanter_005_JN_Way_Median",
+      "x": -573.028,
+      "z": 267.0,
+      "yaw_deg": 159,
+      "zone": "JN_Way_Median",
+      "clearance_m": 2.4
+    },
+    {
+      "name": "HararePalmPlanter_006_JN_Way_Median",
+      "x": -580.268,
+      "z": 293.0,
+      "yaw_deg": 41,
+      "zone": "JN_Way_Median",
+      "clearance_m": 2.38
+    },
+    {
+      "name": "HararePalmPlanter_007_JN_Way_Median",
+      "x": -580.227,
+      "z": 371.0,
+      "yaw_deg": 47,
+      "zone": "JN_Way_Median",
+      "clearance_m": 2.14
+    },
+    {
+      "name": "HararePalmPlanter_008_Post_Office_Boulevard",
+      "x": -550.204,
+      "z": 115.0,
+      "yaw_deg": 335,
+      "zone": "Post_Office_Boulevard",
+      "clearance_m": 3.39
+    },
+    {
+      "name": "HararePalmPlanter_009_Post_Office_Boulevard",
+      "x": -550.965,
+      "z": 137.0,
+      "yaw_deg": 61,
+      "zone": "Post_Office_Boulevard",
+      "clearance_m": 3.39
+    },
+    {
+      "name": "HararePalmPlanter_010_Post_Office_Boulevard",
+      "x": -551.669,
+      "z": 159.0,
+      "yaw_deg": 147,
+      "zone": "Post_Office_Boulevard",
+      "clearance_m": 3.4
+    },
+    {
+      "name": "HararePalmPlanter_011_Post_Office_Boulevard",
+      "x": -552.253,
+      "z": 181.0,
+      "yaw_deg": 233,
+      "zone": "Post_Office_Boulevard",
+      "clearance_m": 3.4
+    },
+    {
+      "name": "HararePalmPlanter_012_Post_Office_Boulevard",
+      "x": -552.836,
+      "z": 203.0,
+      "yaw_deg": 319,
+      "zone": "Post_Office_Boulevard",
+      "clearance_m": 3.4
+    },
+    {
+      "name": "HararePalmPlanter_013_Post_Office_Boulevard",
+      "x": -553.42,
+      "z": 225.0,
+      "yaw_deg": 45,
+      "zone": "Post_Office_Boulevard",
+      "clearance_m": 3.4
+    },
+    {
+      "name": "HararePalmPlanter_014_Joina_City_Boulevard",
+      "x": -555.752,
+      "z": 269.0,
+      "yaw_deg": 217,
+      "zone": "Joina_City_Boulevard",
+      "clearance_m": 3.37
+    },
+    {
+      "name": "HararePalmPlanter_015_Joina_City_Boulevard",
+      "x": -557.411,
+      "z": 291.0,
+      "yaw_deg": 303,
+      "zone": "Joina_City_Boulevard",
+      "clearance_m": 3.37
+    },
+    {
+      "name": "HararePalmPlanter_016_Joina_City_Boulevard",
+      "x": -559.07,
+      "z": 313.0,
+      "yaw_deg": 29,
+      "zone": "Joina_City_Boulevard",
+      "clearance_m": 3.37
+    },
+    {
+      "name": "HararePalmPlanter_017_Joina_City_Boulevard",
+      "x": -560.73,
+      "z": 335.0,
+      "yaw_deg": 115,
+      "zone": "Joina_City_Boulevard",
+      "clearance_m": 3.37
+    },
+    {
+      "name": "HararePalmPlanter_018_Joina_City_Boulevard",
+      "x": -562.236,
+      "z": 357.0,
+      "yaw_deg": 201,
+      "zone": "Joina_City_Boulevard",
+      "clearance_m": 3.38
+    },
+    {
+      "name": "HararePalmPlanter_019_Joina_City_Boulevard",
+      "x": -563.547,
+      "z": 379.0,
+      "yaw_deg": 287,
+      "zone": "Joina_City_Boulevard",
+      "clearance_m": 3.38
+    },
+    {
+      "name": "HararePalmPlanter_020_Samora_Machel_RBZ",
+      "x": -333.0,
+      "z": -304.017,
+      "yaw_deg": 333,
+      "zone": "Samora_Machel_RBZ",
+      "clearance_m": 3.29
+    },
+    {
+      "name": "HararePalmPlanter_021_Samora_Machel_South",
+      "x": -333.0,
+      "z": -265.418,
+      "yaw_deg": 27,
+      "zone": "Samora_Machel_South",
+      "clearance_m": 3.26
+    },
+    {
+      "name": "HararePalmPlanter_022_Samora_Machel_RBZ",
+      "x": -311.0,
+      "z": -309.552,
+      "yaw_deg": 151,
+      "zone": "Samora_Machel_RBZ",
+      "clearance_m": 3.29
+    },
+    {
+      "name": "HararePalmPlanter_023_Samora_Machel_South",
+      "x": -311.0,
+      "z": -271.261,
+      "yaw_deg": 109,
+      "zone": "Samora_Machel_South",
+      "clearance_m": 3.26
+    },
+    {
+      "name": "HararePalmPlanter_024_Samora_Machel_South",
+      "x": -289.0,
+      "z": -277.104,
+      "yaw_deg": 191,
+      "zone": "Samora_Machel_South",
+      "clearance_m": 3.26
+    },
+    {
+      "name": "HararePalmPlanter_025_Samora_Machel_RBZ",
+      "x": -267.0,
+      "z": -322.247,
+      "yaw_deg": 147,
+      "zone": "Samora_Machel_RBZ",
+      "clearance_m": 3.24
+    },
+    {
+      "name": "HararePalmPlanter_026_Samora_Machel_South",
+      "x": -267.0,
+      "z": -282.947,
+      "yaw_deg": 273,
+      "zone": "Samora_Machel_South",
+      "clearance_m": 3.26
+    },
+    {
+      "name": "HararePalmPlanter_027_Samora_Machel_RBZ",
+      "x": -245.0,
+      "z": -327.867,
+      "yaw_deg": 325,
+      "zone": "Samora_Machel_RBZ",
+      "clearance_m": 3.24
+    },
+    {
+      "name": "HararePalmPlanter_028_Samora_Machel_South",
+      "x": -245.0,
+      "z": -288.79,
+      "yaw_deg": 355,
+      "zone": "Samora_Machel_South",
+      "clearance_m": 3.26
+    },
+    {
+      "name": "HararePalmPlanter_029_Samora_Machel_RBZ",
+      "x": -223.0,
+      "z": -333.487,
+      "yaw_deg": 143,
+      "zone": "Samora_Machel_RBZ",
+      "clearance_m": 3.24
+    },
+    {
+      "name": "HararePalmPlanter_030_Samora_Machel_South",
+      "x": -223.0,
+      "z": -294.633,
+      "yaw_deg": 77,
+      "zone": "Samora_Machel_South",
+      "clearance_m": 3.26
+    }
+  ],
+  "bollard_grates": [
+    {
+      "name": "HarareCornerBollardGrate_000_JoinaCity_East",
+      "x": -555.422,
+      "z": 252.978,
+      "yaw_deg": 225.0,
+      "intersection": "JoinaCity_East",
+      "clearance_m": 2.5
+    },
+    {
+      "name": "HarareCornerBollardGrate_001_JoinaCity_East",
+      "x": -572.251,
+      "z": 254.251,
+      "yaw_deg": 135.0,
+      "intersection": "JoinaCity_East",
+      "clearance_m": 2.34
+    },
+    {
+      "name": "HarareCornerBollardGrate_002_JoinaCity_East",
+      "x": -570.978,
+      "z": 237.422,
+      "yaw_deg": 45.0,
+      "intersection": "JoinaCity_East",
+      "clearance_m": 1.45
+    },
+    {
+      "name": "HarareCornerBollardGrate_003_JoinaCity_East",
+      "x": -552.947,
+      "z": 234.947,
+      "yaw_deg": -45.0,
+      "intersection": "JoinaCity_East",
+      "clearance_m": 1.4
+    },
+    {
+      "name": "HarareCornerBollardGrate_004_JoinaCity_West",
+      "x": -592.778,
+      "z": 253.478,
+      "yaw_deg": 135.0,
+      "intersection": "JoinaCity_West",
+      "clearance_m": 1.34
+    },
+    {
+      "name": "HarareCornerBollardGrate_005_JoinaCity_West",
+      "x": -595.253,
+      "z": 235.447,
+      "yaw_deg": 45.0,
+      "intersection": "JoinaCity_West",
+      "clearance_m": 3.66
+    },
+    {
+      "name": "HarareCornerBollardGrate_006_PostOffice_NelsonMandela_E",
+      "x": -549.122,
+      "z": 50.078,
+      "yaw_deg": 225.0,
+      "intersection": "PostOffice_NelsonMandela_E",
+      "clearance_m": 2.23
+    },
+    {
+      "name": "HarareCornerBollardGrate_007_PostOffice_NelsonMandela_E",
+      "x": -564.678,
+      "z": 50.078,
+      "yaw_deg": 135.0,
+      "intersection": "PostOffice_NelsonMandela_E",
+      "clearance_m": 1.37
+    },
+    {
+      "name": "HarareCornerBollardGrate_008_PostOffice_NelsonMandela_E",
+      "x": -564.678,
+      "z": 34.522,
+      "yaw_deg": 45.0,
+      "intersection": "PostOffice_NelsonMandela_E",
+      "clearance_m": 3.43
+    },
+    {
+      "name": "HarareCornerBollardGrate_009_PostOffice_NelsonMandela_E",
+      "x": -547.849,
+      "z": 33.249,
+      "yaw_deg": -45.0,
+      "intersection": "PostOffice_NelsonMandela_E",
+      "clearance_m": 1.17
+    },
+    {
+      "name": "HarareCornerBollardGrate_010_PostOffice_NelsonMandela_W",
+      "x": -572.922,
+      "z": 55.978,
+      "yaw_deg": 225.0,
+      "intersection": "PostOffice_NelsonMandela_W",
+      "clearance_m": 2.19
+    },
+    {
+      "name": "HarareCornerBollardGrate_011_PostOffice_NelsonMandela_W",
+      "x": -592.155,
+      "z": 59.655,
+      "yaw_deg": 135.0,
+      "intersection": "PostOffice_NelsonMandela_W",
+      "clearance_m": 2.82
+    },
+    {
+      "name": "HarareCornerBollardGrate_012_PostOffice_NelsonMandela_W",
+      "x": -588.478,
+      "z": 40.422,
+      "yaw_deg": 45.0,
+      "intersection": "PostOffice_NelsonMandela_W",
+      "clearance_m": 3.42
+    },
+    {
+      "name": "HarareCornerBollardGrate_013_JN_KwameNkrumah_E",
+      "x": -516.322,
+      "z": -88.022,
+      "yaw_deg": 225.0,
+      "intersection": "JN_KwameNkrumah_E",
+      "clearance_m": 3.73
+    },
+    {
+      "name": "HarareCornerBollardGrate_014_JN_KwameNkrumah_E",
+      "x": -534.353,
+      "z": -85.547,
+      "yaw_deg": 135.0,
+      "intersection": "JN_KwameNkrumah_E",
+      "clearance_m": 1.36
+    },
+    {
+      "name": "HarareCornerBollardGrate_015_JN_KwameNkrumah_E",
+      "x": -531.878,
+      "z": -103.578,
+      "yaw_deg": 45.0,
+      "intersection": "JN_KwameNkrumah_E",
+      "clearance_m": 3.79
+    },
+    {
+      "name": "HarareCornerBollardGrate_016_JN_KwameNkrumah_E",
+      "x": -513.847,
+      "z": -106.053,
+      "yaw_deg": -45.0,
+      "intersection": "JN_KwameNkrumah_E",
+      "clearance_m": 1.37
+    },
+    {
+      "name": "HarareCornerBollardGrate_017_JN_KwameNkrumah_W",
+      "x": -540.222,
+      "z": -81.622,
+      "yaw_deg": 225.0,
+      "intersection": "JN_KwameNkrumah_W",
+      "clearance_m": 3.87
+    },
+    {
+      "name": "HarareCornerBollardGrate_018_JN_KwameNkrumah_W",
+      "x": -559.455,
+      "z": -77.945,
+      "yaw_deg": 135.0,
+      "intersection": "JN_KwameNkrumah_W",
+      "clearance_m": 1.97
+    },
+    {
+      "name": "HarareCornerBollardGrate_019_JN_KwameNkrumah_W",
+      "x": -555.778,
+      "z": -97.178,
+      "yaw_deg": 45.0,
+      "intersection": "JN_KwameNkrumah_W",
+      "clearance_m": 3.61
+    },
+    {
+      "name": "HarareCornerBollardGrate_020_JN_KwameNkrumah_W",
+      "x": -537.747,
+      "z": -99.653,
+      "yaw_deg": -45.0,
+      "intersection": "JN_KwameNkrumah_W",
+      "clearance_m": 1.68
+    },
+    {
+      "name": "HarareCornerBollardGrate_021_FirstSt_SamoraMachel_S",
+      "x": -355.522,
+      "z": -278.522,
+      "yaw_deg": 225.0,
+      "intersection": "FirstSt_SamoraMachel_S",
+      "clearance_m": 2.02
+    },
+    {
+      "name": "HarareCornerBollardGrate_022_FirstSt_SamoraMachel_S",
+      "x": -374.755,
+      "z": -274.845,
+      "yaw_deg": 135.0,
+      "intersection": "FirstSt_SamoraMachel_S",
+      "clearance_m": 1.69
+    },
+    {
+      "name": "HarareCornerBollardGrate_023_FirstSt_SamoraMachel_S",
+      "x": -371.078,
+      "z": -294.078,
+      "yaw_deg": 45.0,
+      "intersection": "FirstSt_SamoraMachel_S",
+      "clearance_m": 2.99
+    },
+    {
+      "name": "HarareCornerBollardGrate_024_FirstSt_SamoraMachel_S",
+      "x": -351.845,
+      "z": -297.755,
+      "yaw_deg": -45.0,
+      "intersection": "FirstSt_SamoraMachel_S",
+      "clearance_m": 1.82
+    },
+    {
+      "name": "HarareCornerBollardGrate_025_FirstSt_SamoraMachel_N",
+      "x": -351.022,
+      "z": -260.922,
+      "yaw_deg": 225.0,
+      "intersection": "FirstSt_SamoraMachel_N",
+      "clearance_m": 2.03
+    },
+    {
+      "name": "HarareCornerBollardGrate_026_FirstSt_SamoraMachel_N",
+      "x": -366.578,
+      "z": -276.478,
+      "yaw_deg": 45.0,
+      "intersection": "FirstSt_SamoraMachel_N",
+      "clearance_m": 2.0
+    },
+    {
+      "name": "HarareCornerBollardGrate_027_FirstSt_SamoraMachel_N",
+      "x": -347.345,
+      "z": -280.155,
+      "yaw_deg": -45.0,
+      "intersection": "FirstSt_SamoraMachel_N",
+      "clearance_m": 1.66
+    },
+    {
+      "name": "HarareCornerBollardGrate_028_FirstSt_KwameNkrumah",
+      "x": -335.178,
+      "z": -139.822,
+      "yaw_deg": 135.0,
+      "intersection": "FirstSt_KwameNkrumah",
+      "clearance_m": 1.85
+    },
+    {
+      "name": "HarareCornerBollardGrate_029_FirstSt_KwameNkrumah",
+      "x": -335.178,
+      "z": -155.378,
+      "yaw_deg": 45.0,
+      "intersection": "FirstSt_KwameNkrumah",
+      "clearance_m": 1.92
+    },
+    {
+      "name": "HarareCornerBollardGrate_030_FirstSt_KwameNkrumah",
+      "x": -319.622,
+      "z": -155.378,
+      "yaw_deg": -45.0,
+      "intersection": "FirstSt_KwameNkrumah",
+      "clearance_m": 2.17
+    },
+    {
+      "name": "HarareCornerBollardGrate_031_FirstSt_NelsonMandela",
+      "x": -287.222,
+      "z": -12.222,
+      "yaw_deg": 225.0,
+      "intersection": "FirstSt_NelsonMandela",
+      "clearance_m": 4.23
+    },
+    {
+      "name": "HarareCornerBollardGrate_032_FirstSt_NelsonMandela",
+      "x": -304.051,
+      "z": -10.949,
+      "yaw_deg": 135.0,
+      "intersection": "FirstSt_NelsonMandela",
+      "clearance_m": 1.42
+    },
+    {
+      "name": "HarareCornerBollardGrate_033_FirstSt_NelsonMandela",
+      "x": -287.222,
+      "z": -27.778,
+      "yaw_deg": -45.0,
+      "intersection": "FirstSt_NelsonMandela",
+      "clearance_m": 2.16
+    },
+    {
+      "name": "HarareCornerBollardGrate_034_FirstSt_JasonMoyo",
+      "x": -231.747,
+      "z": 182.253,
+      "yaw_deg": 225.0,
+      "intersection": "FirstSt_JasonMoyo",
+      "clearance_m": 1.22
+    },
+    {
+      "name": "HarareCornerBollardGrate_035_FirstSt_JasonMoyo",
+      "x": -231.747,
+      "z": 161.747,
+      "yaw_deg": -45.0,
+      "intersection": "FirstSt_JasonMoyo",
+      "clearance_m": 4.94
+    },
+    {
+      "name": "HarareCornerBollardGrate_036_SamoraMachel_JN_SE",
+      "x": -477.822,
+      "z": -230.422,
+      "yaw_deg": 225.0,
+      "intersection": "SamoraMachel_JN_SE",
+      "clearance_m": 2.84
+    },
+    {
+      "name": "HarareCornerBollardGrate_037_SamoraMachel_JN_SE",
+      "x": -497.055,
+      "z": -226.745,
+      "yaw_deg": 135.0,
+      "intersection": "SamoraMachel_JN_SE",
+      "clearance_m": 1.84
+    },
+    {
+      "name": "HarareCornerBollardGrate_038_SamoraMachel_JN_SE",
+      "x": -474.145,
+      "z": -249.655,
+      "yaw_deg": -45.0,
+      "intersection": "SamoraMachel_JN_SE",
+      "clearance_m": 1.48
+    },
+    {
+      "name": "HarareCornerBollardGrate_039_SamoraMachel_JN_NW",
+      "x": -498.545,
+      "z": -220.745,
+      "yaw_deg": 225.0,
+      "intersection": "SamoraMachel_JN_NW",
+      "clearance_m": 2.15
+    },
+    {
+      "name": "HarareCornerBollardGrate_040_SamoraMachel_JN_NW",
+      "x": -517.778,
+      "z": -239.978,
+      "yaw_deg": 45.0,
+      "intersection": "SamoraMachel_JN_NW",
+      "clearance_m": 1.41
+    },
+    {
+      "name": "HarareCornerBollardGrate_041_SamoraMachel_JN_NW",
+      "x": -498.545,
+      "z": -243.655,
+      "yaw_deg": -45.0,
+      "intersection": "SamoraMachel_JN_NW",
+      "clearance_m": 1.93
+    },
+    {
+      "name": "HarareCornerBollardGrate_042_SamoraMachel_SamNujoma_N",
+      "x": -181.047,
+      "z": -340.153,
+      "yaw_deg": -45.0,
+      "intersection": "SamoraMachel_SamNujoma_N",
+      "clearance_m": 1.15
+    },
+    {
+      "name": "HarareCornerBollardGrate_043_SamoraMachel_SamNujoma_S",
+      "x": -175.145,
+      "z": -302.945,
+      "yaw_deg": 225.0,
+      "intersection": "SamoraMachel_SamNujoma_S",
+      "clearance_m": 1.92
+    },
+    {
+      "name": "HarareCornerBollardGrate_044_SamoraMachel_SamNujoma_S",
+      "x": -198.055,
+      "z": -302.945,
+      "yaw_deg": 135.0,
+      "intersection": "SamoraMachel_SamNujoma_S",
+      "clearance_m": 1.63
+    },
+    {
+      "name": "HarareCornerBollardGrate_045_SamoraMachel_FourthSt_N",
+      "x": 144.145,
+      "z": -403.945,
+      "yaw_deg": 135.0,
+      "intersection": "SamoraMachel_FourthSt_N",
+      "clearance_m": 1.72
+    },
+    {
+      "name": "HarareCornerBollardGrate_046_SamoraMachel_FourthSt_N",
+      "x": 146.549,
+      "z": -424.451,
+      "yaw_deg": 45.0,
+      "intersection": "SamoraMachel_FourthSt_N",
+      "clearance_m": 1.71
+    },
+    {
+      "name": "HarareCornerBollardGrate_047_SamoraMachel_FourthSt_S",
+      "x": 186.251,
+      "z": -394.749,
+      "yaw_deg": 225.0,
+      "intersection": "SamoraMachel_FourthSt_S",
+      "clearance_m": 2.0
+    },
+    {
+      "name": "HarareCornerBollardGrate_048_JN_RobertMugabe_E",
+      "x": -569.349,
+      "z": 457.051,
+      "yaw_deg": 225.0,
+      "intersection": "JN_RobertMugabe_E",
+      "clearance_m": 3.54
+    },
+    {
+      "name": "HarareCornerBollardGrate_049_JN_RobertMugabe_E",
+      "x": -587.451,
+      "z": 457.051,
+      "yaw_deg": 135.0,
+      "intersection": "JN_RobertMugabe_E",
+      "clearance_m": 1.56
+    },
+    {
+      "name": "HarareCornerBollardGrate_050_JN_RobertMugabe_E",
+      "x": -586.178,
+      "z": 440.222,
+      "yaw_deg": 45.0,
+      "intersection": "JN_RobertMugabe_E",
+      "clearance_m": 2.63
+    },
+    {
+      "name": "HarareCornerBollardGrate_051_JN_RobertMugabe_E",
+      "x": -566.945,
+      "z": 436.545,
+      "yaw_deg": -45.0,
+      "intersection": "JN_RobertMugabe_E",
+      "clearance_m": 2.9
+    },
+    {
+      "name": "HarareCornerBollardGrate_052_JN_RobertMugabe_W",
+      "x": -587.147,
+      "z": 463.253,
+      "yaw_deg": 225.0,
+      "intersection": "JN_RobertMugabe_W",
+      "clearance_m": 2.46
+    },
+    {
+      "name": "HarareCornerBollardGrate_053_JN_RobertMugabe_W",
+      "x": -608.855,
+      "z": 464.455,
+      "yaw_deg": 135.0,
+      "intersection": "JN_RobertMugabe_W",
+      "clearance_m": 3.54
+    },
+    {
+      "name": "HarareCornerBollardGrate_054_JN_RobertMugabe_W",
+      "x": -605.178,
+      "z": 445.222,
+      "yaw_deg": 45.0,
+      "intersection": "JN_RobertMugabe_W",
+      "clearance_m": 2.32
+    }
+  ],
+  "median_bench_planters": [
+    {
+      "name": "HarareMedianBenchPlanter_000_JN_Way_Samora_to_Nelson_Mandela",
+      "x": -522.081,
+      "z": -135.786,
+      "yaw_deg": -104.6,
+      "zone": "JN_Way_Samora_to_Nelson_Mandela",
+      "side": "east_joina",
+      "footprint_kerb_clearance_m": 1.83,
+      "nearest_palm_m": 226.49
+    },
+    {
+      "name": "HarareMedianBenchPlanter_001_JN_Way_Samora_to_Nelson_Mandela",
+      "x": -545.897,
+      "z": -67.658,
+      "yaw_deg": 74.06,
+      "zone": "JN_Way_Samora_to_Nelson_Mandela",
+      "side": "west",
+      "footprint_kerb_clearance_m": 1.44,
+      "nearest_palm_m": 154.98
+    },
+    {
+      "name": "HarareMedianBenchPlanter_002_JN_Way_Samora_to_Nelson_Mandela",
+      "x": -548.291,
+      "z": -37.341,
+      "yaw_deg": -102.16,
+      "zone": "JN_Way_Samora_to_Nelson_Mandela",
+      "side": "east_joina",
+      "footprint_kerb_clearance_m": 1.4,
+      "nearest_palm_m": 124.73
+    },
+    {
+      "name": "HarareMedianBenchPlanter_003_JN_Way_Samora_to_Nelson_Mandela",
+      "x": -559.794,
+      "z": -9.131,
+      "yaw_deg": 77.84,
+      "zone": "JN_Way_Samora_to_Nelson_Mandela",
+      "side": "west",
+      "footprint_kerb_clearance_m": 1.49,
+      "nearest_palm_m": 95.0
+    },
+    {
+      "name": "HarareMedianBenchPlanter_004_JN_Way_Samora_to_Nelson_Mandela",
+      "x": -559.67,
+      "z": 15.446,
+      "yaw_deg": -102.16,
+      "zone": "JN_Way_Samora_to_Nelson_Mandela",
+      "side": "east_joina",
+      "footprint_kerb_clearance_m": 1.6,
+      "nearest_palm_m": 70.75
+    },
+    {
+      "name": "HarareMedianBenchPlanter_005_JN_Way_Post_Office_Promenade",
+      "x": -572.13,
+      "z": 68.134,
+      "yaw_deg": 88.4,
+      "zone": "JN_Way_Post_Office_Promenade",
+      "side": "west",
+      "footprint_kerb_clearance_m": 2.36,
+      "nearest_palm_m": 16.87
+    },
+    {
+      "name": "HarareMedianBenchPlanter_006_JN_Way_Post_Office_Promenade",
+      "x": -569.017,
+      "z": 146.251,
+      "yaw_deg": -91.6,
+      "zone": "JN_Way_Post_Office_Promenade",
+      "side": "east_joina",
+      "footprint_kerb_clearance_m": 1.84,
+      "nearest_palm_m": 10.54
+    },
+    {
+      "name": "HarareMedianBenchPlanter_007_JN_Way_Post_Office_Promenade",
+      "x": -574.914,
+      "z": 170.107,
+      "yaw_deg": 88.63,
+      "zone": "JN_Way_Post_Office_Promenade",
+      "side": "west",
+      "footprint_kerb_clearance_m": 1.77,
+      "nearest_palm_m": 8.97
+    },
+    {
+      "name": "HarareMedianBenchPlanter_008_JN_Way_Post_Office_Promenade",
+      "x": -570.335,
+      "z": 200.224,
+      "yaw_deg": -91.37,
+      "zone": "JN_Way_Post_Office_Promenade",
+      "side": "east_joina",
+      "footprint_kerb_clearance_m": 1.69,
+      "nearest_palm_m": 12.3
+    },
+    {
+      "name": "HarareMedianBenchPlanter_009_JN_Way_Joina_City_Promenade",
+      "x": -578.7,
+      "z": 271.878,
+      "yaw_deg": 85.73,
+      "zone": "JN_Way_Joina_City_Promenade",
+      "side": "west",
+      "footprint_kerb_clearance_m": 1.53,
+      "nearest_palm_m": 7.48
+    },
+    {
+      "name": "HarareMedianBenchPlanter_010_JN_Way_Joina_City_Promenade",
+      "x": -575.646,
+      "z": 302.189,
+      "yaw_deg": -94.27,
+      "zone": "JN_Way_Joina_City_Promenade",
+      "side": "east_joina",
+      "footprint_kerb_clearance_m": 1.5,
+      "nearest_palm_m": 10.29
+    }
+  ]
+}
