@@ -1,6 +1,6 @@
 {
   "schema_version": "v5_full_city_harare_taskboard",
-  "updated_at": "2026-12-17T22:34:00Z",
+  "updated_at": "2026-12-17T23:14:00Z",
   "policy": {
     "active_phase": "V5_FULL_CITY_HARARE_AND_GAMEPLAY",
     "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT_4_3_OPENGL3",
@@ -1124,6 +1124,109 @@
         "tools/render_v13_showcase.gd"
       ],
       "summary": "Godot 4.3 V13 in-game showcase and verification renderer"
+    }
+  ],
+  "v14_active_locks": [
+    {
+      "id": "V14-01",
+      "status": "IN_PROGRESS",
+      "owner": "gemini-v14-agent-01",
+      "claimed_at": "2026-12-17T23:14:00Z",
+      "locked_paths": [
+        "artifacts/file_generation/ttl=63d/intermediate/v14_mocap/locomotion/"
+      ],
+      "summary": "Harvest real human locomotion mocap (BVH/GLB)"
+    },
+    {
+      "id": "V14-02",
+      "status": "IN_PROGRESS",
+      "owner": "gemini-v14-agent-02",
+      "claimed_at": "2026-12-17T23:14:00Z",
+      "locked_paths": [
+        "artifacts/file_generation/ttl=63d/intermediate/v14_mocap/npc_life/"
+      ],
+      "summary": "Harvest real NPC street-life mocap (BVH/GLB)"
+    },
+    {
+      "id": "V14-03",
+      "status": "IN_PROGRESS",
+      "owner": "gemini-v14-agent-03",
+      "claimed_at": "2026-12-17T23:14:00Z",
+      "locked_paths": [
+        "artifacts/file_generation/ttl=63d/intermediate/v14_character/protagonist_v14_humanoid_base.blend"
+      ],
+      "summary": "From-scratch realistic humanoid base and skeleton"
+    },
+    {
+      "id": "V14-04",
+      "status": "IN_PROGRESS",
+      "owner": "gemini-v14-agent-04",
+      "claimed_at": "2026-12-17T23:14:00Z",
+      "locked_paths": [
+        "assets/characters/protagonist_v14_mocap.glb"
+      ],
+      "summary": "From-scratch real 3D streetwear clothing and sneakers"
+    },
+    {
+      "id": "V14-05",
+      "status": "IN_PROGRESS",
+      "owner": "gemini-v14-agent-05",
+      "claimed_at": "2026-12-17T23:14:00Z",
+      "locked_paths": [
+        "assets/characters/protagonist_v14_mocap.glb"
+      ],
+      "summary": "Retarget and bake real locomotion mocap into protagonist GLB"
+    },
+    {
+      "id": "V14-06",
+      "status": "IN_PROGRESS",
+      "owner": "gemini-v14-agent-06",
+      "claimed_at": "2026-12-17T23:14:00Z",
+      "locked_paths": [
+        "assets/characters/npcs_v14/"
+      ],
+      "summary": "Build 6 diverse Harare CBD citizen NPCs on shared humanoid rig"
+    },
+    {
+      "id": "V14-07",
+      "status": "IN_PROGRESS",
+      "owner": "gemini-v14-agent-07",
+      "claimed_at": "2026-12-17T23:14:00Z",
+      "locked_paths": [
+        "assets/animations/npc_v14_real_mocap.glb"
+      ],
+      "summary": "Retarget and bake real NPC street-life mocap animation library"
+    },
+    {
+      "id": "V14-08",
+      "status": "IN_PROGRESS",
+      "owner": "gemini-v14-agent-08",
+      "claimed_at": "2026-12-17T23:14:00Z",
+      "locked_paths": [
+        "scripts/v5/v5_v14_mocap_player_controller.gd"
+      ],
+      "summary": "Godot 4.3 AnimationTree real-mocap zero-sliding player controller"
+    },
+    {
+      "id": "V14-09",
+      "status": "IN_PROGRESS",
+      "owner": "gemini-v14-agent-09",
+      "claimed_at": "2026-12-17T23:14:00Z",
+      "locked_paths": [
+        "scripts/v5/v5_npc_crowd_manager.gd"
+      ],
+      "summary": "Harare NPC crowd manager running real mocap animations"
+    },
+    {
+      "id": "V14-10",
+      "status": "IN_PROGRESS",
+      "owner": "gemini-v14-agent-10",
+      "claimed_at": "2026-12-17T23:14:00Z",
+      "locked_paths": [
+        "tools/render_v14_motion_qa.gd",
+        "v11_previews/v14_motion_qa_report.md"
+      ],
+      "summary": "Brutal Motion and Character Art Director MP4 QA gate"
     }
   ]
 }

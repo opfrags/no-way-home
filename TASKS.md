@@ -6,6 +6,23 @@
 
 ---
 
+## V14 Active Swarm — From-Scratch Character Design, Real Clothes & Real Human Mocap Animations (`CLAIMED`)
+
+> **LOCKED — DO NOT OVERLAP:** All 10 tasks below are actively claimed by the Gemini V14 Character & Natural Motion Swarm (`2026-12-17T23:14Z`). Starting from scratch on character base, real clothes, and 100% natural mocap-driven movements for both Protagonist and Harare NPCs.
+
+| Task ID | Status | Owner | Focus | Locked Files / Paths |
+| :--- | :--- | :--- | :--- | :--- |
+| **`V14-01`** | `IN_PROGRESS` | `gemini-v14-agent-01` | Harvest real no-login human locomotion mocap (BVH/GLB: natural idle, walk, jog, run, turns from Bandai Namco / CMU / CC0 repos) | `artifacts/.../v14_mocap/locomotion/` |
+| **`V14-02`** | `IN_PROGRESS` | `gemini-v14-agent-02` | Harvest real no-login NPC street-life mocap (BVH/GLB: casual standing, talking/gesturing, phone check, sitting, browsing) | `artifacts/.../v14_mocap/npc_life/` |
+| **`V14-03`** | `IN_PROGRESS` | `gemini-v14-agent-03` | From-scratch realistic athletic male base + standard Godot 4 Humanoid skeleton (true human proportions, zero distortion) | `artifacts/.../v14_character/protagonist_v14_humanoid_base.blend` |
+| **`V14-04`** | `IN_PROGRESS` | `gemini-v14-agent-04` | From-scratch real 3D streetwear & matte sneakers tailored onto new V14 humanoid base with clean cloth weight painting | `assets/characters/protagonist_v14_mocap.glb` |
+| **`V14-05`** | `IN_PROGRESS` | `gemini-v14-agent-05` | Retarget & bake real human locomotion mocap clips into `protagonist_v14_mocap.glb` with measured stride velocity (zero foot sliding) | `assets/characters/protagonist_v14_mocap.glb` (animation bake) |
+| **`V14-06`** | `IN_PROGRESS` | `gemini-v14-agent-06` | Build 6 diverse Harare CBD citizen NPC models with real 3D clothes on shared standard Humanoid rig | `assets/characters/npcs_v14/` |
+| **`V14-07`** | `IN_PROGRESS` | `gemini-v14-agent-07` | Retarget & bake real NPC street-life mocap animation library onto shared Humanoid skeleton | `assets/animations/npc_v14_real_mocap.glb` |
+| **`V14-08`** | `IN_PROGRESS` | `gemini-v14-agent-08` | Godot 4.3 `AnimationTree` (`StateMachine` + `BlendSpace1D`) real-mocap player controller with zero sliding & smooth blends | `scripts/v5/v5_v14_mocap_player_controller.gd` |
+| **`V14-09`** | `IN_PROGRESS` | `gemini-v14-agent-09` | Upgrade Harare NPC crowd manager to run V14 NPCs + real mocap clips with phase offsets, social clusters & zero gliding | `scripts/v5/v5_npc_crowd_manager.gd` |
+| **`V14-10`** | `IN_PROGRESS` | `gemini-v14-agent-10` | Brutal Motion & Character Art Director — renders Godot 4.3 MP4 motion reels + frame strips and enforces strict PASS/FAIL gate | `tools/render_v14_motion_qa.gd`, `v11_previews/v14_motion_qa_report.md` |
+
 ## V13 Active Swarm — Real Clothing Assets, Natural Human Posture, Real 3D Cars & Joina City Plant Cleanup (`CLAIMED`)
 
 > **LOCKED — DO NOT OVERLAP:** All 10 tasks below are actively claimed by the Gemini V13 Swarm (`2026-12-17T22:15Z`). Other contributors/agents must pick open tasks (`BLDG-*`, `CHAR-*`, etc.) outside these locked paths.
