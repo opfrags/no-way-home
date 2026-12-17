@@ -1304,6 +1304,32 @@
         "HANDOFFS/LOC02_*.md"
       ],
       "notes": "Claimed next open task on MISSION_TASKBOARD.md (LOC-02: Harare Avenues PBR District \u2014 1950s-70s walk-up blocks, climbable fire escapes, rooftop water tanks, Flat 3B Safehouse interior, King's Cutz Barbershop interior under ZoneRoot_Avenues) with 10 specialized sub-agents."
+    },
+    {
+      "task_id": "LOC-03",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "gemini-loc03-coordinator",
+      "branch": "agent/gemini/LOC-03",
+      "claimed_at": "2026-12-17T23:44:30Z",
+      "missions_supported": [
+        "M03",
+        "M18",
+        "M31",
+        "E05",
+        "S02_02",
+        "S02_03"
+      ],
+      "locked_paths": [
+        "assets/references/LOC-03/",
+        "assets/blender/mbare_loc03/",
+        "assets/models/mbare_loc03/",
+        "scenes/world/zones/mbare_loc03/",
+        "scripts/world/mbare_loc03/",
+        "data/zones/loc03_mbare_*.json",
+        "HANDOFFS/LOC03_*.md"
+      ],
+      "notes": "Claimed next open task on MISSION_TASKBOARD.md (LOC-03: Mbare PBR District \u2014 Mbare Musika stalls, Magaba/Siyaso metalworking yards, Matapi Flats, Stodart Hall, Mbare Flyover, crowd-blend navmesh, and Mbare vendor movement/audio refs under ZoneRoot_Mbare)."
     }
   ]
 }
