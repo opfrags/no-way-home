@@ -82,3 +82,8 @@ Owner requested maximum useful parallel support. Split the eight entrance failur
 - **Built:** `scripts/systems/zesa_grid_controller.gd` — per-district load-shedding schedule, exact 12.0 s generator switchover blind spot, 90.0 s extended blackout when diesel is contaminated, sabotage API, streetlight/day-night hooks, signals for missions. Wired into the V5 playable CBD (`scripts/v5/v5_game_main.gd`, `Z` / `X` debug keys).
 - **Tests:** `tests/test_zesa_grid.gd` — 31/31 checks pass headless (`SYS02_ZESA_GRID_TEST_OK`).
 - **Handoff:** `HANDOFFS/SYS02_ZESA_GRID.md`.
+
+## 2026-12-18T02:05:00Z — hermes-agent (`SYS-02` moved onto the live V13 build)
+- Re-wired SYS-02 into the live V13 scene (`scenes/v5/v5_harare_cbd_test.tscn` -> `scripts/v5/v5_cbd_showcase_loader.gd` step 30); removed the superseded V5-era entry files (`scripts/v5/v5_game_main.gd`, `scenes/v5/v5_harare_cbd.tscn`, `tests/v5_playtest.gd`) and restored `run/main_scene = res://scenes/v5/v5_harare_cbd_test.tscn`.
+- Bridges to LOC-01 `ZesaCbdGridController` (group `zesa_grid_controllers`) and `harare_streetlights`; fixed re-arming of the 12 s/90 s timers when a schedule window opens mid-blackout.
+- Tests: `tests/test_zesa_grid.gd` (SYS02_ZESA_GRID_TEST_OK 31/31) + `tests/test_sys02_live_scene.gd` (SYS02_LIVE_SCENE_OK 14/14, loads live V13 scene headless).

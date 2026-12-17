@@ -301,9 +301,12 @@ func _step_district(district_id: String, delta: float, prev_h: float, game_hours
 
 func _begin_blackout(district_id: String, duration_s: float, reason: String) -> void:
 	var st: Dictionary = _districts[district_id]
-	if str(st["power_source"]) == POWER_NONE and bool(st["switchover_pending"]):
-		# Already dark and counting down: just refresh bookkeeping.
+	if str(st["power_source"]) == POWER_NONE and (bool(st["switchover_pending"]) or bool(st["extended_blackout"])):
+		# Already dark and counting down (switchover or extended blackout in
+		# progress): a scheduled window or second trip must not restart the
+		# 12 s blind spot / re-arm the 90 s countdown. Just refresh bookkeeping.
 		st["blackout_duration"] = maxf(float(st["blackout_duration"]), duration_s)
+		st["manual_blackout_remaining"] = maxf(float(st["manual_blackout_remaining"]), minf(duration_s, float(st["manual_blackout_remaining"]) + duration_s))
 		return
 	_set_power(district_id, false, POWER_NONE)
 	st["manual_blackout_remaining"] = maxf(float(st["manual_blackout_remaining"]), duration_s)
@@ -385,6 +388,15 @@ func _apply_power_to_consumers(district_id: String, powered: bool) -> void:
 	for node: Node in tree.get_nodes_in_group("zesa_power_consumer"):
 		if node.has_method("set_district_power"):
 			node.call("set_district_power", district_id, powered)
+	# Bridge to the live V13 LOC-01 ZesaCbdGridController (visual/lighting layer).
+	for node: Node in tree.get_nodes_in_group("zesa_grid_controllers"):
+		if node == self:
+			continue
+		if powered:
+			if node.has_method("restore_zesa_grid"):
+				node.call("restore_zesa_grid")
+		elif node.has_method("trigger_zesa_load_shed"):
+			node.call("trigger_zesa_load_shed", 0.0)
 
 
 # -----------------------------------------------------------------------------

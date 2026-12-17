@@ -521,6 +521,7 @@ const HARARE_NIGHT_MARKET_PATH := "res://scripts/v5/v5_harare_night_market.gd"
 const JOINA_ECONET_SHOP_PATH := "res://scripts/v5/v5_joina_econet_shop.gd"
 const MISSION1_CUTSCENE_PATH := "res://scripts/v5/v5_mission1_cutscene.gd"
 const WORLD_COLLISION_BUILDER_PATH := "res://scripts/v5/v5_world_collision_builder.gd"
+const ZESA_GRID_PATH := "res://scripts/systems/zesa_grid_controller.gd"
 const _WORLD_COLLISION_BUILDER := preload("res://scripts/v5/v5_world_collision_builder.gd")
 
 const LANDMARK_DIR_CANDIDATES: PackedStringArray = [
@@ -581,6 +582,7 @@ var npc_dialogue_ui_node: Node = null
 var v10_world_props_node: Node = null
 var harare_missions_node: Node = null
 var day_night_cycle_node: Node = null
+var zesa_grid_node: Node = null
 var harare_audio_manager_node: Node = null
 var wardrobe_system_node: Node = null
 var harare_minimap_node: Node = null
@@ -777,6 +779,13 @@ func build_showcase() -> Dictionary:
 	# 29. V10.5 Mission 1 Intro Cutscene ([V] Play Mission 1 Cutscene)
 	var v10_mission1_cutscene_src: String = _setup_v10_mission1_cutscene()
 
+	# 30. SYS-02 ZESA Load-Shedding & Diesel Sabotage Controller (live V13 build)
+	# Daily CBD load-shedding window [22:00-23:30], exact 12 s generator switchover
+	# blind spot, 90 s extended blackout on contaminated diesel. [Z] trips the CBD
+	# feeder for 45 s, [X] sabotages feeder + diesel. Bridges to any LOC-01
+	# ZesaCbdGridController in group "zesa_grid_controllers".
+	var sys02_zesa_src: String = _setup_sys02_zesa_controller()
+
 	_summary = {
 		"lighting": lighting_src,
 		"sky_material": "ProceduralSkyMaterial",
@@ -815,6 +824,7 @@ func build_showcase() -> Dictionary:
 		"v10_harare_night_market": v10_night_market_src,
 		"v10_joina_econet_shop": v10_econet_shop_src,
 		"v10_mission1_cutscene": v10_mission1_cutscene_src,
+		"sys02_zesa_grid": sys02_zesa_src,
 		"world_collisions": _world_collision_summary,
 	}
 	showcase_ready.emit(_summary)
@@ -1057,6 +1067,33 @@ func get_v10_world_props_node() -> Node:
 
 func get_harare_missions_node() -> Node:
 	return harare_missions_node
+
+
+
+func _setup_sys02_zesa_controller() -> String:
+	if not ResourceLoader.exists(ZESA_GRID_PATH):
+		return "not_found"
+	var res: Resource = load(ZESA_GRID_PATH)
+	if res == null:
+		return "load_failed"
+	var inst: Node = _instantiate_resource(res)
+	if inst == null:
+		return "instantiate_failed"
+	inst.name = "ZesaGridController"
+	if inst.get("debug_keys") != null:
+		inst.set("debug_keys", true)
+	if inst.get("debug_district") != null:
+		inst.set("debug_district", "cbd_core")
+	if inst.get("start_time_hours") != null:
+		inst.set("start_time_hours", 21.5)
+	add_child(inst)
+	inst.call("register_district", "cbd_core", [[22.0, 23.5]], {"id": "cbd_genset_01", "capacity_kva": 600.0})
+	zesa_grid_node = inst
+	return ZESA_GRID_PATH
+
+
+func get_zesa_grid_node() -> Node:
+	return zesa_grid_node
 
 
 func get_day_night_cycle_node() -> Node:

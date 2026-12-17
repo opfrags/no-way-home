@@ -1,6 +1,6 @@
 {
   "schema_version": "v5_full_city_harare_taskboard",
-  "updated_at": "2026-12-17T23:39:00Z",
+  "updated_at": "2026-12-18T02:05:00Z",
   "policy": {
     "active_phase": "V5_FULL_CITY_HARARE_AND_GAMEPLAY",
     "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT_4_3_OPENGL3",
@@ -1267,16 +1267,18 @@
     {
       "task_id": "SYS-02",
       "taskboard": "MISSION_TASKBOARD.md",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "agent_id": "hermes-agent",
       "branch": "agent/hermes/SYS-02",
       "claimed_at": "2026-12-18T00:10:00Z",
       "locked_paths": [
         "scripts/systems/zesa_grid_controller.gd",
+        "scripts/v5/v5_cbd_showcase_loader.gd",
         "tests/test_zesa_grid.gd",
+        "tests/test_sys02_live_scene.gd",
         "HANDOFFS/SYS02_ZESA_GRID.md"
       ],
-      "notes": "SYS-02 ZESA Load-Shedding & Diesel Sabotage Controller delivered: dynamic per-district load-shedding windows, exact 12.0 s generator switchover blind spot, 90.0 s extended blackout on contaminated diesel, sabotage API (trigger_zesa_blackout / sabotage_diesel / refuel_genset / sabotage_feeder), streetlight + day-night consumer hooks. Integrated into scenes/v5/v5_harare_cbd.tscn (Z trip feeder, X sabotage feeder+diesel). Headless test SYS02_ZESA_GRID_TEST_OK 31/31."
+      "notes": "SYS-02 delivered on the live V13 build: ZESA controller mounted by scripts/v5/v5_cbd_showcase_loader.gd (step 30, [Z] trip feeder / [X] sabotage feeder+diesel), bridged to LOC-01 ZesaCbdGridController (group zesa_grid_controllers) and harare_streetlights. Superseded V5 entry files removed; run/main_scene = res://scenes/v5/v5_harare_cbd_test.tscn. Tests: SYS02_ZESA_GRID_TEST_OK (31/31) and SYS02_LIVE_SCENE_OK (14/14)."
     },
     {
       "task_id": "LOC-02",
