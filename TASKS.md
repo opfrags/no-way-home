@@ -271,3 +271,17 @@ Every zone and gameplay PR **must** satisfy all six rules below before merge rev
 
 ## Legacy Note
 Earlier Phase 1 granular tasks (`MAP-01` through `MAP-78`) have been consolidated into this **V5 Concentric Full-City Harare Taskboard (`ZONE-00A`–`ZONE-22` + `GAME-01`–`GAME-04`)** so every standby agent has a single, unambiguous, unlocked zone or gameplay track to claim.
+
+## V15 — User-Character Customization + Full Real-Mocap Animation Suite (9 Builders + 1 Ruthless Reviewer)
+| ID | Task | Owner | Status | Locked Paths |
+|---|---|---|---|---|
+| V15-01 | Strip old clothes from user's `blender_rig.blend` protagonist & dress in crisp real 3D Harare streetwear + glTF-safe dark skin/hair PBR | `agent/gemini/v15-protagonist-wardrobe` | `IN_PROGRESS` | `artifacts/.../v15_characters/protagonist_v15_dressed.blend` |
+| V15-02 | Retarget & refine 10-clip real-mocap / GitHub animation pack onto V15 protagonist (`idle`, `walk`, `jog`, `run`, turns, `talk`, `wave`, `look`) | `agent/gemini/v15-protagonist-mocap` | `IN_PROGRESS` | `assets/characters/protagonist_v15_final.glb` |
+| V15-03 | Extract & rig-normalize user's high-detail characters (`collection_of_people_x_5_08.glb`, `jacket_man.glb`, `aria_blake.glb`) onto shared 22-bone Godot Humanoid | `agent/gemini/v15-user-char-bases` | `IN_PROGRESS` | `artifacts/.../v15_characters/npc_bases/` |
+| V15-04 | Customize 4 Harare male NPCs from user characters (diverse Zimbabwean skin tones, hairstyles, proper 3D streetwear/suits) | `agent/gemini/v15-male-npcs` | `IN_PROGRESS` | `assets/characters/npcs_v15/npc_v15_male_*.glb` |
+| V15-05 | Customize 4 Harare female NPCs from user characters (diverse Zimbabwean skin tones, braids/afro/headwrap, proper Harare outfits) | `agent/gemini/v15-female-npcs` | `IN_PROGRESS` | `assets/characters/npcs_v15/npc_v15_female_*.glb` |
+| V15-06 | Retarget & refine 10-clip natural street-life mocap/animation pack onto shared V15 NPC Humanoid rig (zero twitching, zero hand clipping) | `agent/gemini/v15-npc-mocap-lib` | `IN_PROGRESS` | `assets/animations/npc_v15_full_mocap.glb` |
+| V15-07 | Upgrade Godot 4.3 `AnimationTree` player controller for V15 protagonist 10-clip suite & live scene wiring | `agent/gemini/v15-player-controller` | `IN_PROGRESS` | `scripts/v5/v5_v14_mocap_player_controller.gd` |
+| V15-08 | Upgrade Godot 4.3 Harare crowd manager for 8 V15 customized NPCs + 10-clip natural street-life animations | `agent/gemini/v15-crowd-manager` | `IN_PROGRESS` | `scripts/v5/v5_npc_crowd_manager.gd` |
+| V15-09 | Render 3 Godot 4.3 30fps MP4 showcase reels + contact sheets (protagonist, 8-NPC crowd, live Harare street) | `agent/gemini/v15-showcase-renderer` | `IN_PROGRESS` | `tools/render_v15_showcase.gd`, `v11_previews/v15_*` |
+| V15-10 | Independent Ruthless Art Director & Animation Reviewer — grades all 6 gates, forces loop until PASS | `agent/gemini/v15-reviewer` | `IN_PROGRESS` | `v11_previews/v15_reviewer_verdict.md` |

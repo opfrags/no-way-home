@@ -1333,5 +1333,55 @@
       ],
       "notes": "Claimed next open task on MISSION_TASKBOARD.md (LOC-03: Mbare PBR District \u2014 Mbare Musika stalls, Magaba/Siyaso metalworking yards, Matapi Flats, Stodart Hall, Mbare Flyover, crowd-blend navmesh, and Mbare vendor movement/audio refs under ZoneRoot_Mbare)."
     }
-  ]
+  ],
+  "V15-01": {
+    "owner": "agent/gemini/v15-01",
+    "status": "IN_PROGRESS",
+    "claimed_at": "2026-12-18T00:00:00Z"
+  },
+  "V15-02": {
+    "owner": "agent/gemini/v15-02",
+    "status": "IN_PROGRESS",
+    "claimed_at": "2026-12-18T00:00:00Z"
+  },
+  "V15-03": {
+    "owner": "agent/gemini/v15-03",
+    "status": "IN_PROGRESS",
+    "claimed_at": "2026-12-18T00:00:00Z"
+  },
+  "V15-04": {
+    "owner": "agent/gemini/v15-04",
+    "status": "IN_PROGRESS",
+    "claimed_at": "2026-12-18T00:00:00Z"
+  },
+  "V15-05": {
+    "owner": "agent/gemini/v15-05",
+    "status": "IN_PROGRESS",
+    "claimed_at": "2026-12-18T00:00:00Z"
+  },
+  "V15-06": {
+    "owner": "agent/gemini/v15-06",
+    "status": "IN_PROGRESS",
+    "claimed_at": "2026-12-18T00:00:00Z"
+  },
+  "V15-07": {
+    "owner": "agent/gemini/v15-07",
+    "status": "IN_PROGRESS",
+    "claimed_at": "2026-12-18T00:00:00Z"
+  },
+  "V15-08": {
+    "owner": "agent/gemini/v15-08",
+    "status": "IN_PROGRESS",
+    "claimed_at": "2026-12-18T00:00:00Z"
+  },
+  "V15-09": {
+    "owner": "agent/gemini/v15-09",
+    "status": "IN_PROGRESS",
+    "claimed_at": "2026-12-18T00:00:00Z"
+  },
+  "V15-10": {
+    "owner": "agent/gemini/v15-10",
+    "status": "IN_PROGRESS",
+    "claimed_at": "2026-12-18T00:00:00Z"
+  }
 }
