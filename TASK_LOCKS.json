@@ -1,6 +1,6 @@
 {
   "schema_version": "v5_full_city_harare_taskboard",
-  "updated_at": "2026-12-17T23:14:00Z",
+  "updated_at": "2026-12-17T23:17:00Z",
   "policy": {
     "active_phase": "V5_FULL_CITY_HARARE_AND_GAMEPLAY",
     "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT_4_3_OPENGL3",
@@ -1227,6 +1227,40 @@
         "v11_previews/v14_motion_qa_report.md"
       ],
       "summary": "Brutal Motion and Character Art Director MP4 QA gate"
+    }
+  ],
+  "mission_taskboard_locks": [
+    {
+      "task_id": "LOC-01",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "gemini-loc01-coordinator",
+      "branch": "agent/gemini/LOC-01",
+      "claimed_at": "2026-12-17T23:17:00Z",
+      "subagent_count": 10,
+      "missions_supported": [
+        "M01",
+        "M05",
+        "M11",
+        "M19",
+        "M22",
+        "M25",
+        "M28",
+        "M30",
+        "M32",
+        "E01",
+        "E03",
+        "S06_01-04"
+      ],
+      "locked_paths": [
+        "assets/references/LOC-01/",
+        "assets/blender/cbd_loc01/",
+        "scenes/world/zones/cbd_loc01/",
+        "scripts/world/cbd_loc01/",
+        "data/zones/loc01_cbd_*.json",
+        "HANDOFFS/LOC01_*.md"
+      ],
+      "notes": "Claimed first open task on MISSION_TASKBOARD.md (LOC-01: Harare CBD PBR District, Joina City, Inez Terrace, Samora Machel Ave, First St, Gulf Complex, Copacabana, Market Square, Fourth St Rank, Africa Unity Square, ZESA 12s gensets, Bench Vision, CBD ambience/movement refs) with 10 parallel sub-agents."
     }
   ]
 }
