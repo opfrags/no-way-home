@@ -1,0 +1,161 @@
+{
+  "schema_version": "loc01_cbd_ambience_locomotion_v1",
+  "zesa_audio_states": {
+    "grid_normal": {
+      "grid_hum_bus_db": -16.0,
+      "genset_bus_db": -80.0
+    },
+    "blackout_drop": {
+      "grid_hum_bus_db": -80.0,
+      "genset_bus_db": -80.0,
+      "duration_sec": 0.35
+    },
+    "eerie_tension_window": {
+      "grid_hum_bus_db": -80.0,
+      "genset_bus_db": -80.0,
+      "duration_sec": 12.0
+    },
+    "genset_staggered_start": {
+      "grid_hum_bus_db": -80.0,
+      "genset_bus_db": -12.0,
+      "duration_sec": 9.0
+    },
+    "genset_steady_state": {
+      "grid_hum_bus_db": -80.0,
+      "genset_bus_db": -9.0
+    }
+  },
+  "acoustic_zones": {
+    "joina_city": {
+      "reverb_room_size": 0.72,
+      "reverb_wet": 0.34,
+      "genset_steady_db": -11.0,
+      "crowd_density_base_per_100m2": 10.0
+    },
+    "samora_machel_ave": {
+      "reverb_room_size": 0.35,
+      "reverb_wet": 0.1,
+      "genset_steady_db": -14.0,
+      "crowd_density_base_per_100m2": 6.5
+    },
+    "inez_terrace": {
+      "reverb_room_size": 0.42,
+      "reverb_wet": 0.16,
+      "genset_steady_db": -13.0,
+      "crowd_density_base_per_100m2": 8.0
+    },
+    "first_street_mall": {
+      "reverb_room_size": 0.38,
+      "reverb_wet": 0.14,
+      "genset_steady_db": -13.0,
+      "crowd_density_base_per_100m2": 12.0
+    },
+    "africa_unity_square": {
+      "reverb_room_size": 0.2,
+      "reverb_wet": 0.06,
+      "genset_steady_db": -22.0,
+      "crowd_density_base_per_100m2": 4.5
+    },
+    "gulf_complex": {
+      "reverb_room_size": 0.58,
+      "reverb_wet": 0.26,
+      "genset_steady_db": -8.5,
+      "crowd_density_base_per_100m2": 14.0
+    },
+    "market_square": {
+      "reverb_room_size": 0.3,
+      "reverb_wet": 0.08,
+      "genset_steady_db": -11.5,
+      "crowd_density_base_per_100m2": 15.0
+    },
+    "copacabana_rank": {
+      "reverb_room_size": 0.34,
+      "reverb_wet": 0.1,
+      "genset_steady_db": -10.0,
+      "crowd_density_base_per_100m2": 16.5
+    },
+    "fourth_street_rank": {
+      "reverb_room_size": 0.36,
+      "reverb_wet": 0.11,
+      "genset_steady_db": -9.5,
+      "crowd_density_base_per_100m2": 16.0
+    }
+  },
+  "street_bark_cues": {
+    "hwindi_copacabana": [
+      {
+        "cue_id": "copa_mbare",
+        "text": "Mbare! Mbare! Pinda mukombi, yasara one!",
+        "volume_db": -3.0
+      },
+      {
+        "cue_id": "copa_highfield",
+        "text": "Highfield Machipisa! Highfield direct!",
+        "volume_db": -3.0
+      },
+      {
+        "cue_id": "copa_warren",
+        "text": "Warren Park! Kuwadzana! Handei!",
+        "volume_db": -3.5
+      }
+    ],
+    "hwindi_fourth_street": [
+      {
+        "cue_id": "4th_msasa",
+        "text": "Msasa! Mabvuku! Tafara!",
+        "volume_db": -3.0
+      },
+      {
+        "cue_id": "4th_chitungwiza",
+        "text": "Chitungwiza Unit L! Zengeza!",
+        "volume_db": -3.0
+      }
+    ],
+    "zesa_blackout_reactions": [
+      {
+        "cue_id": "zesa_aah",
+        "text": "Aah ZESA yaenda futi!",
+        "volume_db": -4.0
+      },
+      {
+        "cue_id": "zesa_gen",
+        "text": "Batidzai generator!",
+        "volume_db": -4.5
+      }
+    ]
+  },
+  "npc_locomotion_profiles": {
+    "hwindi_rank_tout": {
+      "walk_mps_min": 1.35,
+      "walk_mps_max": 1.75,
+      "gestures": [
+        "kombi_door_slap",
+        "two_finger_whistle",
+        "route_beckon"
+      ]
+    },
+    "vendor_head_load": {
+      "walk_mps_min": 0.95,
+      "walk_mps_max": 1.2,
+      "head_bob_scale": 0.25,
+      "upper_body_carry_rig": "head_crate_balance"
+    },
+    "office_worker": {
+      "walk_mps_min": 1.4,
+      "walk_mps_max": 1.68,
+      "gestures": [
+        "brisk_briefcase_stride",
+        "phone_check"
+      ]
+    },
+    "street_spotter": {
+      "walk_mps_min": 0.9,
+      "walk_mps_max": 1.15,
+      "idle_lean_probability": 0.72,
+      "gestures": [
+        "verandah_pillar_lean",
+        "chin_nod_signal"
+      ]
+    }
+  }
+}

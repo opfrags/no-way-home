@@ -1,0 +1,82 @@
+[gd_scene load_steps=4 format=3 uid="uid://c10loc01ambience"]
+
+[ext_resource type="Script" path="res://scripts/world/cbd_loc01/cbd_ambience_audio_rig.gd" id="1_audio_rig"]
+[ext_resource type="Script" path="res://scripts/world/cbd_loc01/cbd_crowd_behavior_profiles.gd" id="2_crowd_prof"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_zone_default"]
+size = Vector3(140, 40, 140)
+
+[node name="CbdAmbienceCrowdRoot" type="Node3D" groups=["ambience_crowd_root"]]
+
+[node name="CbdAmbienceAudioRig" type="Node3D" parent="."]
+script = ExtResource("1_audio_rig")
+acoustic_zones_root_path = NodePath("AcousticZones")
+
+[node name="AcousticZones" type="Node3D" parent="CbdAmbienceAudioRig"]
+
+[node name="Zone_JoinaCity" type="Area3D" parent="CbdAmbienceAudioRig/AcousticZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -498.07, 15, 274.96)
+metadata/zone_id = "joina_city"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CbdAmbienceAudioRig/AcousticZones/Zone_JoinaCity"]
+shape = SubResource("BoxShape3D_zone_default")
+
+[node name="Zone_SamoraMachel" type="Area3D" parent="CbdAmbienceAudioRig/AcousticZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, 0)
+metadata/zone_id = "samora_machel_ave"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CbdAmbienceAudioRig/AcousticZones/Zone_SamoraMachel"]
+shape = SubResource("BoxShape3D_zone_default")
+
+[node name="Zone_FirstStreetMall" type="Area3D" parent="CbdAmbienceAudioRig/AcousticZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -259.63, 15, 120.23)
+metadata/zone_id = "first_street_mall"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CbdAmbienceAudioRig/AcousticZones/Zone_FirstStreetMall"]
+shape = SubResource("BoxShape3D_zone_default")
+
+[node name="Zone_AfricaUnitySquare" type="Area3D" parent="CbdAmbienceAudioRig/AcousticZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.02, 15, 13.36)
+metadata/zone_id = "africa_unity_square"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CbdAmbienceAudioRig/AcousticZones/Zone_AfricaUnitySquare"]
+shape = SubResource("BoxShape3D_zone_default")
+
+[node name="Zone_GulfComplex" type="Area3D" parent="CbdAmbienceAudioRig/AcousticZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1000.39, 15, 874.97)
+metadata/zone_id = "gulf_complex"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CbdAmbienceAudioRig/AcousticZones/Zone_GulfComplex"]
+shape = SubResource("BoxShape3D_zone_default")
+
+[node name="Zone_MarketSquare" type="Area3D" parent="CbdAmbienceAudioRig/AcousticZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1076.69, 15, 870.52)
+metadata/zone_id = "market_square"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CbdAmbienceAudioRig/AcousticZones/Zone_MarketSquare"]
+shape = SubResource("BoxShape3D_zone_default")
+
+[node name="Zone_CopacabanaRank" type="Area3D" parent="CbdAmbienceAudioRig/AcousticZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -879.58, 15, 320.6)
+metadata/zone_id = "copacabana_rank"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CbdAmbienceAudioRig/AcousticZones/Zone_CopacabanaRank"]
+shape = SubResource("BoxShape3D_zone_default")
+
+[node name="Zone_FourthStreetRank" type="Area3D" parent="CbdAmbienceAudioRig/AcousticZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 381.5, 15, 103.53)
+metadata/zone_id = "fourth_street_rank"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CbdAmbienceAudioRig/AcousticZones/Zone_FourthStreetRank"]
+shape = SubResource("BoxShape3D_zone_default")
+
+[node name="Zone_InezTerrace" type="Area3D" parent="CbdAmbienceAudioRig/AcousticZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -441.91, 15, 585.54)
+metadata/zone_id = "inez_terrace"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CbdAmbienceAudioRig/AcousticZones/Zone_InezTerrace"]
+shape = SubResource("BoxShape3D_zone_default")
+
+[node name="CbdCrowdBehaviorProfiles" type="Node3D" parent="."]
+script = ExtResource("2_crowd_prof")
+ambience_rig_path = NodePath("../CbdAmbienceAudioRig")
