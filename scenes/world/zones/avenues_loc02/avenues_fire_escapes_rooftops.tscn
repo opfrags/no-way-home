@@ -1,0 +1,127 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/avenues_loc02/fire_escape_traversal.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/avenues_loc02/avenues_fire_escape_tank.glb" id="2_glb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_landing"]
+size = Vector3(2.6, 0.14, 1.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_roof"]
+size = Vector3(4.6, 0.2, 4.2)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_tank"]
+height = 2.15
+radius = 0.94
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_climb"]
+size = Vector3(1.2, 13.0, 0.95)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_drop"]
+size = Vector3(0.75, 3.2, 0.45)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_release"]
+size = Vector3(1.4, 1.9, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vantage"]
+size = Vector3(5.0, 2.5, 4.6)
+
+[node name="AvenuesFireEscapesRooftops" type="Node3D"]
+script = ExtResource("1_script")
+climb_area_path = NodePath("ClimbArea")
+drop_ladder_area_path = NodePath("DropLadderPivot/DropLadderClimbArea")
+release_area_path = NodePath("DropLadderReleaseArea")
+rooftop_vantage_area_path = NodePath("RooftopVantageArea")
+drop_ladder_pivot_path = NodePath("DropLadderPivot")
+highlight_root_path = NodePath("FireEscapeTankVisual")
+bottom_exit_path = NodePath("Markers/BottomExit")
+top_exit_path = NodePath("Markers/TopExit")
+cover_markers_root_path = NodePath("Markers/StealthCover")
+
+[node name="FireEscapeTankVisual" parent="." instance=ExtResource("2_glb")]
+
+[node name="WorldColliders" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Landing_3_2m" type="CollisionShape3D" parent="WorldColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+shape = SubResource("BoxShape3D_landing")
+
+[node name="Landing_6_4m" type="CollisionShape3D" parent="WorldColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.4, 0)
+shape = SubResource("BoxShape3D_landing")
+
+[node name="Landing_9_6m" type="CollisionShape3D" parent="WorldColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.6, 0)
+shape = SubResource("BoxShape3D_landing")
+
+[node name="Landing_12_8m" type="CollisionShape3D" parent="WorldColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.8, 0)
+shape = SubResource("BoxShape3D_landing")
+
+[node name="RooftopPlatform" type="CollisionShape3D" parent="WorldColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.8, -2.6)
+shape = SubResource("BoxShape3D_roof")
+
+[node name="JoJoTankCollider" type="CollisionShape3D" parent="WorldColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 14.68, -2.8)
+shape = SubResource("CylinderShape3D_tank")
+
+[node name="ClimbArea" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="ClimbShape" type="CollisionShape3D" parent="ClimbArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, 0.55)
+shape = SubResource("BoxShape3D_climb")
+
+[node name="DropLadderPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 3.2, 0.55)
+
+[node name="DropLadderClimbArea" type="Area3D" parent="DropLadderPivot"]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="DropLadderShape" type="CollisionShape3D" parent="DropLadderPivot/DropLadderClimbArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6, 0)
+shape = SubResource("BoxShape3D_drop")
+
+[node name="DropLadderReleaseArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 4.1, 0.15)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="ReleaseShape" type="CollisionShape3D" parent="DropLadderReleaseArea"]
+shape = SubResource("BoxShape3D_release")
+
+[node name="RooftopVantageArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.05, -2.6)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="VantageShape" type="CollisionShape3D" parent="RooftopVantageArea"]
+shape = SubResource("BoxShape3D_vantage")
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="BottomExit" type="Marker3D" parent="Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0.05, 1.15)
+
+[node name="TopExit" type="Marker3D" parent="Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.95, -0.95)
+
+[node name="StealthCover" type="Node3D" parent="Markers"]
+
+[node name="Cover_JoJoTankSouth" type="Marker3D" parent="Markers/StealthCover" groups=["avenues_rooftop_cover", "stealth_cover"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 12.92, -1.6)
+
+[node name="Cover_JoJoTankWest" type="Marker3D" parent="Markers/StealthCover" groups=["avenues_rooftop_cover", "stealth_cover"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 12.92, -2.8)
+
+[node name="Cover_ParapetEast" type="Marker3D" parent="Markers/StealthCover" groups=["avenues_rooftop_cover", "stealth_cover"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 12.92, -1.2)

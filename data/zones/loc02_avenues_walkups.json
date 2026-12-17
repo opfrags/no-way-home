@@ -1,0 +1,81 @@
+{
+  "zone_id": "LOC-02",
+  "zone_name": "Harare Avenues Walk-Up Apartment Blocks",
+  "era": "1950s-1970s Rhodesian/Harare Modernist",
+  "coord_system": "HarareGeo (-Z North, +X East, +Y Up, 1u=1m; origin Samora Machel Ave & 2nd St)",
+  "glb_asset": "res://assets/models/avenues_loc02/avenues_walkup_block.glb",
+  "blocks": [
+    {
+      "id": "chitepo_court",
+      "name": "Chitepo Court",
+      "node_name": "ChitepoCourt",
+      "intersection": "Herbert Chitepo Ave & 3rd St",
+      "coordinates": { "x": 140.0, "y": 0.0, "z": -340.0, "yaw_deg": 0.0 },
+      "geo": { "lat": -17.8261, "lon": 31.0535 },
+      "dimensions_m": { "width": 18.0, "depth": 12.0, "height": 13.5 },
+      "floor_count": 4,
+      "balcony_count": 12,
+      "facade_stucco_palette": {
+        "primary_stucco": "#DDD3BC",
+        "plinth_brick": "#9E4F38",
+        "concrete_trim": "#B5AEA2",
+        "iron_railing": "#25292C"
+      },
+      "mission_links": ["M01", "M14"]
+    },
+    {
+      "id": "tongogara_mansions",
+      "name": "Tongogara Mansions",
+      "node_name": "TongogaraMansions",
+      "intersection": "Josiah Tongogara Ave & 2nd St",
+      "coordinates": { "x": 65.0, "y": 0.0, "z": -520.0, "yaw_deg": 180.0 },
+      "geo": { "lat": -17.8245, "lon": 31.0528 },
+      "dimensions_m": { "width": 18.0, "depth": 12.0, "height": 13.5 },
+      "floor_count": 4,
+      "balcony_count": 12,
+      "facade_stucco_palette": {
+        "primary_stucco": "#E2D6B8",
+        "plinth_brick": "#8C4330",
+        "concrete_trim": "#ADA79B",
+        "iron_railing": "#1F2427"
+      },
+      "mission_links": ["M02", "M22"]
+    },
+    {
+      "id": "fife_lodge",
+      "name": "Fife Lodge",
+      "node_name": "FifeLodge",
+      "intersection": "Fife Ave & 4th St",
+      "coordinates": { "x": 245.0, "y": 0.0, "z": -230.0, "yaw_deg": 90.0 },
+      "geo": { "lat": -17.8271, "lon": 31.0545 },
+      "dimensions_m": { "width": 18.0, "depth": 12.0, "height": 13.5 },
+      "floor_count": 4,
+      "balcony_count": 12,
+      "facade_stucco_palette": {
+        "primary_stucco": "#D5CCB8",
+        "plinth_brick": "#A3553C",
+        "concrete_trim": "#B8B2A6",
+        "iron_railing": "#2B2F33"
+      },
+      "mission_links": ["M11"]
+    },
+    {
+      "id": "mazowe_flats",
+      "name": "Mazowe Flats",
+      "node_name": "MazoweFlats",
+      "intersection": "Mazowe St & Baines Ave",
+      "coordinates": { "x": -195.0, "y": 0.0, "z": -435.0, "yaw_deg": -90.0 },
+      "geo": { "lat": -17.8253, "lon": 31.0504 },
+      "dimensions_m": { "width": 18.0, "depth": 12.0, "height": 13.5 },
+      "floor_count": 4,
+      "balcony_count": 12,
+      "facade_stucco_palette": {
+        "primary_stucco": "#CFC9B8",
+        "plinth_brick": "#944933",
+        "concrete_trim": "#A8A399",
+        "iron_railing": "#222629"
+      },
+      "mission_links": ["M27"]
+    }
+  ]
+}
