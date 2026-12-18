@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "WPN-03",
+  "project": "opfrags/no-way-home",
+  "setting": "Harare, Zimbabwe",
+  "policy": {
+    "zero_gun_shops": true,
+    "acquisition_mode": "scarce_scavenged_drops_only",
+    "ammo_scarcity_tier": "critical"
+  },
+  "weapons": {
+    "wpn03_makarov_pm": {
+      "id": "wpn03_makarov_pm",
+      "display_name": "Syndicate Makarov PM",
+      "category": "scavenged_sidearm",
+      "caliber": "9x18mm Makarov",
+      "magazine_capacity": 8,
+      "max_reserve_ammo": 16,
+      "fire_mode": "semi_auto",
+      "rpm": 260,
+      "damage_per_shot": 28.0,
+      "effective_range_m": 28.0,
+      "visual_profile": {
+        "glb_path": "res://assets/models/weapons/wpn03_scavenged_drops_pbr.glb",
+        "root_node": "WPN03_Makarov_PM",
+        "slide_pivot_node": "Makarov_Slide_Pivot",
+        "stovepipe_node": "Makarov_Stovepipe_Casing",
+        "grip_finish": "reddish_brown_checkered_bakelite",
+        "metal_finish": "worn_blued_steel_with_plum_safety"
+      },
+      "malfunction_model": {
+        "jam_type": "stovepipe_fte",
+        "base_jam_probability": 0.085,
+        "fouling_per_shot": 0.012,
+        "low_condition_weight": 0.14,
+        "min_jam_probability": 0.03,
+        "max_jam_probability": 0.45,
+        "default_condition": 0.62,
+        "clearing_mechanic": "tap_rack",
+        "tap_duration_sec": 0.42,
+        "rack_duration_sec": 0.58,
+        "slide_jam_offset_m": -0.022
+      },
+      "acquisition": {
+        "gun_shop_available": false,
+        "drop_sources": [
+          "Harare_Syndicate_Enforcer_Drop",
+          "Mbare_Backroom_Stash",
+          "Workington_Warehouse_Lieutenant"
+        ],
+        "lore_note": "Cold-War surplus 9x18mm Makarov PM with reddish-brown checkered bakelite grip, circulated among Harare Gold Mafia enforcers. Fouled extractors make stovepipe FTE jams frequent under stress."
+      }
+    },
+    "wpn03_sawed_off_db": {
+      "id": "wpn03_sawed_off_db",
+      "display_name": "Sawed-Off Double-Barrel Shotgun",
+      "category": "scavenged_shotgun",
+      "caliber": "12-Gauge Buckshot",
+      "magazine_capacity": 2,
+      "max_reserve_ammo": 4,
+      "source_mission_id": "S05_04",
+      "fire_mode": "break_action_dual_trigger",
+      "pellets_per_shell": 8,
+      "damage_per_pellet": 15.0,
+      "spread_deg": 9.5,
+      "effective_range_m": 14.0,
+      "visual_profile": {
+        "glb_path": "res://assets/models/weapons/wpn03_scavenged_drops_pbr.glb",
+        "root_node": "WPN03_SawedOff_DB",
+        "hinge_pivot_node": "DB_BarrelAssembly_Pivot",
+        "shell_left_node": "DB_Shell_Hull_Left",
+        "shell_right_node": "DB_Shell_Hull_Right",
+        "stock_finish": "weathered_hardwood_pistol_grip",
+        "barrel_finish": "sawed_off_weathered_dual_steel"
+      },
+      "break_action_model": {
+        "hinge_open_angle_deg": -42.0,
+        "crack_open_duration_sec": 0.45,
+        "shell_insert_duration_sec": 0.55,
+        "snap_close_duration_sec": 0.35,
+        "allow_dual_discharge": true
+      },
+      "acquisition": {
+        "gun_shop_available": false,
+        "drop_sources": [
+          "S05_04_Harare_Safehouse_Cache"
+        ],
+        "max_shells_from_s05_04": 4,
+        "lore_note": "Hacksawed side-by-side 12-gauge break-action shotgun recovered during S05_04 in Harare with a hard maximum of 4 scarce shells. Devastating at doorway range, unforgiving on reload."
+      }
+    }
+  }
+}

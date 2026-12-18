@@ -1,0 +1,69 @@
+[gd_scene load_steps=7 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.24, 0.27, 0.31, 1)
+roughness = 0.85
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_torso"]
+material = SubResource("StandardMaterial3D_body")
+radius = 0.22
+height = 1.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_head"]
+albedo_color = Color(0.32, 0.22, 0.16, 1)
+roughness = 0.75
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+material = SubResource("StandardMaterial3D_head")
+radius = 0.14
+height = 0.28
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 2.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_settled"]
+size = Vector3(0.65, 0.35, 1.65)
+
+[node name="PersistentLootableBody" type="Node3D" groups=["persistent_lootable_body"]]
+metadata/wpn06_body_id = ""
+metadata/npc_archetype = "syndicate_enforcer"
+metadata/lethal = false
+metadata/concealment_state = "EXPOSED"
+metadata/looted = false
+
+[node name="SettledCollider" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SettledCollider"]
+shape = SubResource("BoxShape3D_settled")
+
+[node name="BodyVisual" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+
+[node name="TorsoMesh" type="MeshInstance3D" parent="BodyVisual"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_torso")
+
+[node name="HeadMesh" type="MeshInstance3D" parent="BodyVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.78)
+mesh = SubResource("SphereMesh_head")
+
+[node name="InteractionArea" type="Area3D" parent="."]
+monitoring = true
+monitorable = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="LootAnchor" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+
+[node name="BloodDecalAnchor" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+
+[node name="PromptLabel3D" type="Label3D" parent="LootAnchor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+billboard = 1
+text = "[E] Search Body  |  [Hold E] Carry / Drag"
+font_size = 24
+outline_size = 6

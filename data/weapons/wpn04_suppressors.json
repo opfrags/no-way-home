@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "WPN-04",
+  "setting": {
+    "city": "Harare",
+    "country": "Zimbabwe",
+    "workshop": "Bheki's Graniteside Foundry",
+    "district": "Graniteside Industrial Area, Harare"
+  },
+  "compatible_weapons": [
+    "cz75",
+    "cz_75",
+    "cz-75",
+    "wpn_cz75",
+    "cz75_b",
+    "cz75_pre_b"
+  ],
+  "incompatible_weapons": {
+    "tt33": "Tokarev TT-33 uses a non-threaded barrel with a tight slide bushing; Bheki's M13.5x1 LH / 1/2x28 collar cannot mount without fouling slide lockup.",
+    "tt_33": "Tokarev TT-33 uses a non-threaded barrel with a tight slide bushing; Bheki's M13.5x1 LH / 1/2x28 collar cannot mount without fouling slide lockup.",
+    "tt-33": "Tokarev TT-33 uses a non-threaded barrel with a tight slide bushing; Bheki's M13.5x1 LH / 1/2x28 collar cannot mount without fouling slide lockup.",
+    "wpn_tt33": "Tokarev TT-33 uses a non-threaded barrel with a tight slide bushing; Bheki's M13.5x1 LH / 1/2x28 collar cannot mount without fouling slide lockup.",
+    "tokarev_tt33": "Tokarev TT-33 uses a non-threaded barrel with a tight slide bushing; Bheki's M13.5x1 LH / 1/2x28 collar cannot mount without fouling slide lockup."
+  },
+  "suppressors": {
+    "wpn04_mk1_oil_filter": {
+      "id": "wpn04_mk1_oil_filter",
+      "display_name": "Mk. I Oil-Filter Suppressor",
+      "short_name": "Oil-Filter Can (Mk. I)",
+      "crafted_by": "Bheki",
+      "craft_location": "Graniteside Foundry, Harare",
+      "tier": 1,
+      "thread_spec": "CZ-75 M13.5x1 LH Improvised Steel Adapter",
+      "max_shots": 4,
+      "blowout_shot": 5,
+      "base_unpressed_db": 159.0,
+      "attenuation_curve_db": [32.0, 29.0, 24.5, 19.0],
+      "blown_out_attenuation_db": 2.0,
+      "ai_hearing_radius_unpressed_m": 65.0,
+      "blowout_dispersion_multiplier": 1.65,
+      "blowout_muzzle_flash_multiplier": 1.35,
+      "mass_kg": 0.42,
+      "length_m": 0.155,
+      "outer_diameter_m": 0.068,
+      "scene_path": "res://scenes/weapons/wpn04_suppressor_mk1.tscn",
+      "glb_path": "res://assets/models/weapons/wpn04_suppressors_pbr.glb",
+      "glb_node_name": "WPN04_Suppressor_Mk1",
+      "muzzle_exit_offset": [0.0, 0.0, -0.155],
+      "visual_notes": "Matte blue/yellow weathered automotive oil canister with rolled rust crimp, 16-flute nose dome, drilled exit bore, and welded machined steel thread adapter."
+    },
+    "wpn04_mk2_monocore": {
+      "id": "wpn04_mk2_monocore",
+      "display_name": "Mk. II Machined Monocore Suppressor",
+      "short_name": "Monocore Steel (Mk. II)",
+      "crafted_by": "Bheki",
+      "craft_location": "Graniteside Foundry, Harare",
+      "tier": 2,
+      "thread_spec": "CZ-75 M13.5x1 LH Precision Booster Collar",
+      "max_shots": 10,
+      "blowout_shot": 11,
+      "base_unpressed_db": 159.0,
+      "attenuation_curve_db": [34.5, 33.8, 33.0, 32.0, 30.8, 29.5, 28.0, 26.5, 24.8, 22.5],
+      "blown_out_attenuation_db": 3.5,
+      "ai_hearing_radius_unpressed_m": 65.0,
+      "blowout_dispersion_multiplier": 1.30,
+      "blowout_muzzle_flash_multiplier": 1.15,
+      "mass_kg": 0.31,
+      "length_m": 0.180,
+      "outer_diameter_m": 0.034,
+      "scene_path": "res://scenes/weapons/wpn04_suppressor_mk2.tscn",
+      "glb_path": "res://assets/models/weapons/wpn04_suppressors_pbr.glb",
+      "glb_node_name": "WPN04_Suppressor_Mk2",
+      "muzzle_exit_offset": [0.0, 0.0, -0.180],
+      "visual_notes": "Lathe-turned knurled steel cylinder with machined cooling grooves, 6 radial end-cap vents, and blue-purple-straw heat discoloration."
+    }
+  }
+}
