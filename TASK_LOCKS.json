@@ -1,6 +1,6 @@
 {
   "schema_version": "v5_full_city_harare_taskboard",
-  "updated_at": "2026-12-18T02:45:00Z",
+  "updated_at": "2026-12-18T00:57:00Z",
   "policy": {
     "active_phase": "V5_FULL_CITY_HARARE_AND_GAMEPLAY",
     "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT_4_3_OPENGL3",
@@ -1283,7 +1283,7 @@
     {
       "task_id": "LOC-02",
       "taskboard": "MISSION_TASKBOARD.md",
-      "status": "CLAIMED",
+      "status": "DONE",
       "agent_id": "gemini-loc02-coordinator",
       "branch": "agent/gemini/LOC-02",
       "claimed_at": "2026-12-17T23:39:00Z",
@@ -1305,7 +1305,9 @@
         "data/zones/loc02_avenues_*.json",
         "HANDOFFS/LOC02_*.md"
       ],
-      "notes": "Claimed next open task on MISSION_TASKBOARD.md (LOC-02: Harare Avenues PBR District \u2014 1950s-70s walk-up blocks, climbable fire escapes, rooftop water tanks, Flat 3B Safehouse interior, King's Cutz Barbershop interior under ZoneRoot_Avenues) with 10 specialized sub-agents."
+      "notes": "Claimed next open task on MISSION_TASKBOARD.md (LOC-02: Harare Avenues PBR District \u2014 1950s-70s walk-up blocks, climbable fire escapes, rooftop water tanks, Flat 3B Safehouse interior, King's Cutz Barbershop interior under ZoneRoot_Avenues) with 10 specialized sub-agents. Upgraded all 4 Blender PBR scripts to Poly Haven CC0 photogrammetry models and 1K-2K PBR maps; user approved Cycles previews; merged to main (adc910e) and deleted branch agent/gemini/LOC-02.",
+      "merged_at": "2026-12-18T00:56:12Z",
+      "merge_commit": "adc910e725d10c6106f435a19b5bc2eefe567728"
     },
     {
       "task_id": "LOC-03",
