@@ -1,0 +1,89 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/mbare_loc03/mbare_optional_glb_mount.gd" id="1_glb_mount"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_courtyard_ground"]
+size = Vector3(46, 0.4, 28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_block_core"]
+size = Vector3(36, 13.0, 9.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gallery_slab"]
+size = Vector3(36.8, 0.35, 3.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_roof_deck"]
+size = Vector3(36.8, 0.4, 14.0)
+
+[node name="MatapiFlatsPrecinct" type="Node3D" groups=["pbr_landmark", "loc03_mounted"]]
+metadata/precinct_id = &"matapi_flats"
+metadata/display_name = "Matapi Flats Walk-Up Block"
+
+[node name="MatapiFlatsModel" type="Node3D" parent="." groups=["pbr_landmark", "loc03_mounted"]]
+script = ExtResource("1_glb_mount")
+glb_path = "res://assets/models/mbare_loc03/matapi_flats_block_pbr.glb"
+auto_mount_on_ready = true
+metadata/glb_path = "res://assets/models/mbare_loc03/matapi_flats_block_pbr.glb"
+
+[node name="MatapiCourtyardGround" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MatapiCourtyardGround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("BoxShape3D_courtyard_ground")
+
+[node name="MatapiBlockCoreCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MatapiBlockCoreCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -2.0)
+shape = SubResource("BoxShape3D_block_core")
+
+[node name="MatapiMultiFloorGalleries" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="GalleryLevel1" type="CollisionShape3D" parent="MatapiMultiFloorGalleries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 5.2)
+shape = SubResource("BoxShape3D_gallery_slab")
+
+[node name="GalleryLevel2" type="CollisionShape3D" parent="MatapiMultiFloorGalleries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.4, 5.2)
+shape = SubResource("BoxShape3D_gallery_slab")
+
+[node name="GalleryLevel3" type="CollisionShape3D" parent="MatapiMultiFloorGalleries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.6, 5.2)
+shape = SubResource("BoxShape3D_gallery_slab")
+
+[node name="RoofDeck" type="CollisionShape3D" parent="MatapiMultiFloorGalleries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.8, 0)
+shape = SubResource("BoxShape3D_roof_deck")
+
+[node name="ZesaStairwellLights" type="Node3D" parent="." groups=["harare_streetlights"]]
+
+[node name="StairwellLamp_West_L1" type="OmniLight3D" parent="ZesaStairwellLights" groups=["mbare_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 4.4, 5.5)
+light_color = Color(1, 0.88, 0.68, 1)
+light_energy = 1.8
+omni_range = 14.0
+
+[node name="StairwellLamp_East_L2" type="OmniLight3D" parent="ZesaStairwellLights" groups=["mbare_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 7.6, 5.5)
+light_color = Color(1, 0.88, 0.68, 1)
+light_energy = 1.8
+omni_range = 14.0
+
+[node name="StairwellLamp_Landing_L3" type="OmniLight3D" parent="ZesaStairwellLights" groups=["mbare_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.8, 5.5)
+light_color = Color(1, 0.88, 0.68, 1)
+light_energy = 1.9
+omni_range = 16.0
+
+[node name="MissionSockets" type="Node3D" parent="."]
+
+[node name="Socket_M31_MatapiGalleries" type="Marker3D" parent="MissionSockets" groups=["loc03_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 5.2)
+gizmo_extents = 1.5
+metadata/mission_id = "M31"
+metadata/precinct_id = &"matapi_flats"

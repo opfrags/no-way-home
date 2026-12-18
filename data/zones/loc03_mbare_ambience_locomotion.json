@@ -1,0 +1,16 @@
+{
+  "zone_id": "LOC-03",
+  "district": "Mbare",
+  "acoustic_zones": [
+    {"id": "musika_wholesale", "noise_floor_db": 74.0, "zesa_blackout_delta_db": -6.0, "cues": ["shona_price_shouts", "crate_stacking", "wheelbarrow_clatter", "rapid_bargaining"]},
+    {"id": "siyaso_metalworks", "noise_floor_db": 79.0, "zesa_blackout_delta_db": -2.0, "cues": ["angle_grinder_whine", "arc_welder_crackle", "hammer_on_sheet_iron", "makeshift_alternator_genset"]},
+    {"id": "matapi_courtyard", "noise_floor_db": 64.0, "zesa_blackout_delta_db": -9.0, "cues": ["zimdancehall_distant_bass", "gallery_footsteps", "children_courtyard_play"]},
+    {"id": "stodart_forecourt", "noise_floor_db": 58.0, "zesa_blackout_delta_db": -8.0, "cues": ["civic_chatter", "distant_flyover_hum"]},
+    {"id": "flyover_interchange", "noise_floor_db": 81.0, "zesa_blackout_delta_db": -3.0, "cues": ["diesel_bus_revving", "kombi_horn_double_tap", "hwindi_route_calls"]}
+  ],
+  "crowd_behavior_profiles": {
+    "musika_vendor": {"gait": "weight_shifted_stance", "gestures": ["two_hand_crate_lift", "beckon_wave_palm_down", "coin_count_apron"], "blend_cover_radius_m": 2.4},
+    "siyaso_welder": {"gait": "crouched_workshop_pivot", "gestures": ["visor_nod", "hammer_tap_rhythm", "sparks_shield_left_arm"], "blend_cover_radius_m": 1.8},
+    "hwindi_tout": {"gait": "brisk_side_jog", "gestures": ["door_slap_cadence", "overhead_route_point", "whistle_call"], "blend_cover_radius_m": 2.2}
+  }
+}

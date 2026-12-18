@@ -1,0 +1,92 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/mbare_loc03/mbare_optional_glb_mount.gd" id="1_glb_mount"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_musika_ground"]
+size = Vector3(44, 0.4, 34)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stall_row_north"]
+size = Vector3(30, 2.4, 3.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stall_row_south"]
+size = Vector3(30, 2.4, 3.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_crowd_blend"]
+size = Vector3(38, 4.0, 28)
+
+[node name="MbareMusikaPrecinct" type="Node3D" groups=["pbr_landmark", "loc03_mounted"]]
+metadata/precinct_id = &"mbare_musika"
+metadata/display_name = "Mbare Musika Wholesale Market & Bus Terminus"
+
+[node name="MbareMusikaStallsModel" type="Node3D" parent="." groups=["pbr_landmark", "loc03_mounted"]]
+script = ExtResource("1_glb_mount")
+glb_path = "res://assets/models/mbare_loc03/mbare_musika_stalls_pbr.glb"
+auto_mount_on_ready = true
+metadata/glb_path = "res://assets/models/mbare_loc03/mbare_musika_stalls_pbr.glb"
+
+[node name="MusikaGroundCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MusikaGroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("BoxShape3D_musika_ground")
+
+[node name="MusikaStallsCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="StallRowNorth" type="CollisionShape3D" parent="MusikaStallsCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -5.5)
+shape = SubResource("BoxShape3D_stall_row_north")
+
+[node name="StallRowSouth" type="CollisionShape3D" parent="MusikaStallsCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 5.5)
+shape = SubResource("BoxShape3D_stall_row_south")
+
+[node name="ZesaMarketLights" type="Node3D" parent="." groups=["harare_streetlights"]]
+
+[node name="MarketLamp_North" type="OmniLight3D" parent="ZesaMarketLights" groups=["mbare_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4.2, -5)
+light_color = Color(1, 0.86, 0.62, 1)
+light_energy = 2.2
+omni_range = 18.0
+
+[node name="MarketLamp_Center" type="OmniLight3D" parent="ZesaMarketLights" groups=["mbare_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, 0)
+light_color = Color(1, 0.84, 0.58, 1)
+light_energy = 2.4
+omni_range = 20.0
+
+[node name="MarketLamp_Terminus" type="OmniLight3D" parent="ZesaMarketLights" groups=["mbare_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4.8, -14)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 2.0
+omni_range = 22.0
+
+[node name="CrowdBlendTriggerArea" type="Area3D" parent="." groups=["mbare_crowd_blend_zone"]]
+collision_layer = 0
+collision_mask = 1
+monitorable = true
+monitoring = true
+metadata/mission_ids = PackedStringArray("M18", "S02_03")
+metadata/blend_density_threshold = 3
+metadata/blend_radius_m = 2.4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CrowdBlendTriggerArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.0, -6)
+shape = SubResource("BoxShape3D_crowd_blend")
+
+[node name="MissionSockets" type="Node3D" parent="."]
+
+[node name="Socket_M18_MusikaCrowdBlend" type="Marker3D" parent="MissionSockets" groups=["loc03_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -8)
+gizmo_extents = 1.5
+metadata/mission_id = "M18"
+metadata/precinct_id = &"mbare_musika"
+
+[node name="Socket_S02_03_BusTerminusExit" type="Marker3D" parent="MissionSockets" groups=["loc03_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.2, -20)
+gizmo_extents = 1.5
+metadata/mission_id = "S02_03"
+metadata/precinct_id = &"mbare_musika"

@@ -1,0 +1,57 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/mbare_loc03/mbare_optional_glb_mount.gd" id="1_glb_mount"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_forecourt"]
+size = Vector3(42, 0.4, 38)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hall_mass"]
+size = Vector3(28, 8.0, 20)
+
+[node name="StodartHallPrecinct" type="Node3D" groups=["pbr_landmark", "loc03_mounted"]]
+metadata/precinct_id = &"stodart_hall"
+metadata/display_name = "Stodart Hall (1958 Civic Centre)"
+
+[node name="StodartHallModel" type="Node3D" parent="." groups=["pbr_landmark", "loc03_mounted"]]
+script = ExtResource("1_glb_mount")
+glb_path = "res://assets/models/mbare_loc03/stodart_hall_pbr.glb"
+auto_mount_on_ready = true
+metadata/glb_path = "res://assets/models/mbare_loc03/stodart_hall_pbr.glb"
+
+[node name="CeremonialForecourtCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CeremonialForecourtCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 4)
+shape = SubResource("BoxShape3D_forecourt")
+
+[node name="HallStructureCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HallStructureCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.0, -2)
+shape = SubResource("BoxShape3D_hall_mass")
+
+[node name="ZesaPorticoLights" type="Node3D" parent="." groups=["harare_streetlights"]]
+
+[node name="PorticoLamp_West" type="OmniLight3D" parent="ZesaPorticoLights" groups=["mbare_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 5.2, 10.5)
+light_color = Color(1, 0.85, 0.62, 1)
+light_energy = 2.1
+omni_range = 18.0
+
+[node name="PorticoLamp_East" type="OmniLight3D" parent="ZesaPorticoLights" groups=["mbare_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 5.2, 10.5)
+light_color = Color(1, 0.85, 0.62, 1)
+light_energy = 2.1
+omni_range = 18.0
+
+[node name="MissionSockets" type="Node3D" parent="."]
+
+[node name="Socket_E05_StodartForecourt" type="Marker3D" parent="MissionSockets" groups=["loc03_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 14)
+gizmo_extents = 2.0
+metadata/mission_id = "E05"
+metadata/precinct_id = &"stodart_hall"

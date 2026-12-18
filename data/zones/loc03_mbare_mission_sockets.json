@@ -1,0 +1,12 @@
+{
+  "zone_id": "LOC-03",
+  "zone_root": "ZoneRoot_Mbare",
+  "missions": {
+    "M03": {"title": "Static and Solder", "precinct": "magaba_siyaso", "socket": "Socket_M03_SiyasoBench", "position": [16.0, 0.2, -2.0], "notes": "Unarmed solder/component pickup in Siyaso welding bay under arc-welding noise cover."},
+    "M18": {"title": "Rumbi's Gamble", "precinct": "mbare_musika", "socket": "Socket_M18_MusikaCrowdBlend", "position": [-24.0, 0.2, -4.0], "notes": "Crowd-blend tailing & handoff through Mbare Musika vegetable aisles."},
+    "M31": {"title": "Mbare Sweep", "precinct": "matapi_flats", "socket": "Socket_M31_MatapiGalleries", "position": [-22.0, 3.7, 21.5], "notes": "Multi-level exterior concrete gallery traversal & ZESA blackout extraction."},
+    "E05": {"title": "Ending 5 — Community Shield", "precinct": "stodart_hall", "socket": "Socket_E05_StodartForecourt", "position": [22.0, 0.5, 20.0], "notes": "Civic rally convergence at 1958 Stodart Hall forecourt."},
+    "S02_02": {"title": "KwaMereki Nights Part 2", "precinct": "mbare_flyover", "socket": "Socket_S02_02_FlyoverUnderpass", "position": [0.0, 0.2, -28.0], "notes": "Night drop beneath Simon Mazorodze / Cripps Rd Flyover piers."},
+    "S02_03": {"title": "KwaMereki Nights Part 3", "precinct": "mbare_musika", "socket": "Socket_S02_03_BusTerminusExit", "position": [-36.0, 0.2, -16.0], "notes": "Kombi/rural bus departure ambush & crowd escape."}
+  }
+}
