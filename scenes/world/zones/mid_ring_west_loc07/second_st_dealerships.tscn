@@ -1,0 +1,99 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/mid_ring_west_loc07/mid_ring_west_glb_mount.gd" id="1_glb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lot"]
+size = Vector3(34, 0.16, 24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_office"]
+size = Vector3(7.4, 4.4, 7.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fence_north"]
+size = Vector3(33.5, 2.2, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fence_south_wing"]
+size = Vector3(11.8, 2.1, 0.25)
+
+[node name="SecondStDealerships" type="Node3D" groups=["loc07_precinct", "pbr_landmark"]]
+
+[node name="DealershipYardGlb" type="Node3D" parent="." groups=["loc07_mounted", "pbr_landmark"]]
+script = ExtResource("1_glb")
+glb_path = "res://assets/models/mid_ring_west_loc07/second_st_dealership_yard.glb"
+
+[node name="WorldCollision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="AsphaltLotCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+shape = SubResource("BoxShape3D_lot")
+
+[node name="SalesOfficeCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 2.2, 0)
+shape = SubResource("BoxShape3D_office")
+
+[node name="NorthFenceCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -11.8)
+shape = SubResource("BoxShape3D_fence_north")
+
+[node name="SouthFenceWestCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8, 1.05, 11.8)
+shape = SubResource("BoxShape3D_fence_south_wing")
+
+[node name="SouthFenceEastCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 1.05, 11.8)
+shape = SubResource("BoxShape3D_fence_south_wing")
+
+[node name="VehicleAnchors" type="Node3D" parent="."]
+
+[node name="Anchor_VEH04_Bay01_MarkX" type="Marker3D" parent="VehicleAnchors" groups=["veh04_anchor"]]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -10.5, 0.22, 5.2)
+
+[node name="Anchor_VEH04_Bay02_Altezza" type="Marker3D" parent="VehicleAnchors" groups=["veh04_anchor"]]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.0, 0.22, 5.2)
+
+[node name="Anchor_VEH04_Bay03_Gusheshe" type="Marker3D" parent="VehicleAnchors" groups=["veh04_anchor"]]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.5, 0.22, 5.2)
+
+[node name="Anchor_VEH08_Bay04_Wish" type="Marker3D" parent="VehicleAnchors" groups=["veh08_anchor"]]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -10.5, 0.22, -4.8)
+
+[node name="Anchor_VEH08_Bay05_Vitz" type="Marker3D" parent="VehicleAnchors" groups=["veh08_anchor"]]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.0, 0.22, -4.8)
+
+[node name="Anchor_VEH04_Bay06_Showcase" type="Marker3D" parent="VehicleAnchors" groups=["veh04_anchor"]]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.5, 0.22, -4.8)
+
+[node name="ZesaLights" type="Node3D" parent="."]
+
+[node name="YardFloodlight_SW" type="OmniLight3D" parent="ZesaLights" groups=["mid_ring_west_zesa_lights", "harare_streetlights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.4, 8.0, 10.5)
+light_color = Color(0.96, 0.96, 1, 1)
+light_energy = 2.4
+omni_range = 24.0
+
+[node name="YardFloodlight_SE" type="OmniLight3D" parent="ZesaLights" groups=["mid_ring_west_zesa_lights", "harare_streetlights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 8.0, 10.5)
+light_color = Color(0.96, 0.96, 1, 1)
+light_energy = 2.4
+omni_range = 24.0
+
+[node name="YardFloodlight_NW" type="OmniLight3D" parent="ZesaLights" groups=["mid_ring_west_zesa_lights", "harare_streetlights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.4, 8.0, -10.5)
+light_color = Color(0.96, 0.96, 1, 1)
+light_energy = 2.4
+omni_range = 24.0
+
+[node name="ShowroomOfficeLight" type="OmniLight3D" parent="ZesaLights" groups=["mid_ring_west_zesa_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 3.1, 0)
+light_color = Color(0.94, 0.97, 1, 1)
+light_energy = 1.6
+omni_range = 12.0
+
+[node name="MissionSockets" type="Node3D" parent="."]
+
+[node name="MissionSocket_S04_01_SecondStScout" type="Marker3D" parent="MissionSockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0.22, 5.2)
+
+[node name="MissionSocket_S04_03_SecondStSprint" type="Marker3D" parent="MissionSockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 0.22, -4.8)

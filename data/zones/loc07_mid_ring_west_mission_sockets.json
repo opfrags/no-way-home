@@ -1,224 +1,117 @@
 {
-  "schema_version": "1.0.0",
-  "task_id": "LOC-07",
+  "zone_id": "LOC-07",
   "zone_root": "ZoneRoot_MidRingWest",
-  "city": "Harare, Zimbabwe",
-  "harare_geo": {
-    "unit_meters": 1.0,
-    "axes": "+X_east_-Z_north_+Y_up",
-    "x_bounds": [-8400.0, -300.0],
-    "z_bounds": [-5600.0, 500.0]
-  },
-  "heat_system": "4-Tier Shadow Heat",
+  "setting_lock": "Harare, Zimbabwe — Zero Gun Shops — 4-Tier Shadow Heat Only",
   "missions": {
     "M02": [
       {
-        "socket_id": "MRW_M02_MAI_MOYO_TEA_BRIEF",
-        "landmark": "Mai Moyo's Garden Flat (Avondale West)",
-        "precinct": "mai_moyo_garden_flat",
-        "role": "story_briefing",
-        "world_pos": [-2119.5, 0.0, -3173.5],
-        "facing_yaw_deg": 90.0,
+        "socket_id": "M02_mai_moyo_doorway_visit",
+        "landmark": "MaiMoyoGardenFlat",
+        "role": "story_home_visit_entry",
+        "world_pos": [-1480.0, 0.08, -2686.6],
+        "facing_yaw_deg": 180.0,
         "shadow_heat_tier": 0,
-        "zesa_blackout_behavior": "solar_inverter_warm_lamp",
-        "bench_vision_tags": ["bench_safehouse", "bench_family_contact", "bench_heat_cooldown"]
+        "bench_vision_tags": ["safehouse_inverter", "family_memory", "story_anchor"]
       },
       {
-        "socket_id": "MRW_M02_AVONDALE_CAFE_TAIL",
-        "landmark": "Avondale Shopping Centre (Cafe Terrace Strip)",
-        "precinct": "avondale_shopping_centre",
-        "role": "target_observation",
-        "world_pos": [-1568.0, 0.0, -2985.0],
-        "facing_yaw_deg": 145.0,
+        "socket_id": "M02_avondale_clock_plaza_errand",
+        "landmark": "AvondaleShoppingCentre",
+        "role": "avondale_pharmacy_meet",
+        "world_pos": [-1624.5, 0.5, -2835.2],
+        "facing_yaw_deg": 0.0,
         "shadow_heat_tier": 1,
-        "zesa_blackout_behavior": "genset_terrace_spill_light",
-        "bench_vision_tags": ["bench_civilian_blend", "bench_intel_contact", "bench_tail_target"]
-      },
-      {
-        "socket_id": "MRW_M02_SECONDST_EXJAP_CLUE",
-        "landmark": "Second St Ext Ex-Jap Dealership (South Yard)",
-        "precinct": "second_st_ext_exjap",
-        "role": "vehicle_lead_inspect",
-        "world_pos": [-678.2, 0.0, -3394.6],
-        "facing_yaw_deg": 270.0,
-        "shadow_heat_tier": 1,
-        "zesa_blackout_behavior": "solar_lot_floodlight",
-        "bench_vision_tags": ["bench_vehicle_intel", "bench_dealer_yard", "bench_shadow_cover"]
+        "bench_vision_tags": ["crowd_cover", "cctv_cone", "zesa_relay"]
       }
     ],
     "M17": [
       {
-        "socket_id": "MRW_M17_AVONDALE_FLEA_EXCHANGE",
-        "landmark": "Avondale Shopping Centre (Flea Market Pergolas)",
-        "precinct": "avondale_shopping_centre",
-        "role": "cutout_handoff",
-        "world_pos": [-1621.4, 0.0, -2957.9],
-        "facing_yaw_deg": 45.0,
-        "shadow_heat_tier": 2,
-        "zesa_blackout_behavior": "blackout_crowd_dispersal",
-        "bench_vision_tags": ["bench_dead_drop", "bench_civilian_blend", "bench_ambush_risk"]
-      },
-      {
-        "socket_id": "MRW_M17_SECONDST_INTERCEPT",
-        "landmark": "Second St Ext Ex-Jap Dealership (North Yard)",
-        "precinct": "second_st_ext_exjap",
-        "role": "convoy_intercept",
-        "world_pos": [-635.8, 0.0, -3870.1],
+        "socket_id": "M17_avondale_flea_counter_ledger",
+        "landmark": "AvondaleShoppingCentre",
+        "role": "counter_ledger_dead_drop",
+        "world_pos": [-1620.0, 4.4, -2843.8],
         "facing_yaw_deg": 180.0,
-        "shadow_heat_tier": 3,
-        "zesa_blackout_behavior": "headlight_cone_stealth_window",
-        "bench_vision_tags": ["bench_vehicle_ambush", "bench_syndicate_hilux", "bench_chokepoint"]
+        "shadow_heat_tier": 2,
+        "bench_vision_tags": ["rf_signal", "flea_market_vantage", "street_read_spotter"]
       },
       {
-        "socket_id": "MRW_M17_WESTGATE_CIRCLE_EXFIL",
-        "landmark": "Westgate Traffic Circle (Lomagundi / Nemakonde)",
-        "precinct": "westgate_corridor",
-        "role": "pursuit_breakaway",
-        "world_pos": [-7566.5, 0.0, -5086.4],
-        "facing_yaw_deg": 315.0,
-        "shadow_heat_tier": 3,
-        "zesa_blackout_behavior": "roundabout_solar_beacon_only",
-        "bench_vision_tags": ["bench_high_speed_exfil", "bench_roundabout_split"]
+        "socket_id": "M17_westgate_fountain_exchange",
+        "landmark": "WestgateBelvedere",
+        "role": "fountain_court_briefcase_swap",
+        "world_pos": [-4260.0, 0.16, -3477.5],
+        "facing_yaw_deg": 0.0,
+        "shadow_heat_tier": 2,
+        "bench_vision_tags": ["crowd_exit", "colonnade_sightline", "guard_shift"]
       }
     ],
     "M25": [
       {
-        "socket_id": "MRW_M25_BELVEDERE_LONGCHENG_MEET",
-        "landmark": "Belvedere Longcheng Plaza Arch",
-        "precinct": "belvedere_corridor",
-        "role": "clandestine_rendezvous",
-        "world_pos": [-4811.2, 0.0, 33.2],
+        "socket_id": "M25_mai_moyo_blackout_evac",
+        "landmark": "MaiMoyoGardenFlat",
+        "role": "inverter_blackout_defense_evac",
+        "world_pos": [-1482.7, 0.08, -2690.6],
         "facing_yaw_deg": 90.0,
-        "shadow_heat_tier": 2,
-        "zesa_blackout_behavior": "plaza_genset_perimeter_glow",
-        "bench_vision_tags": ["bench_rendezvous", "bench_overwatch", "bench_shadow_cover"]
-      },
-      {
-        "socket_id": "MRW_M25_BELVEDERE_GAUL_ROADBLOCK",
-        "landmark": "Belvedere Corridor (Samora Machel West / Bishop Gaul)",
-        "precinct": "belvedere_corridor",
-        "role": "syndicate_checkpoint",
-        "world_pos": [-3571.3, 0.0, 176.9],
-        "facing_yaw_deg": 270.0,
         "shadow_heat_tier": 3,
-        "zesa_blackout_behavior": "blackout_flares_and_hilux_highbeams",
-        "bench_vision_tags": ["bench_roadblock_bypass", "bench_syndicate_hilux"]
+        "bench_vision_tags": ["safehouse_inverter", "zesa_ats_blind_spot", "viper_sweep_cover"]
       },
       {
-        "socket_id": "MRW_M25_MAI_MOYO_BACK_GATE_EXFIL",
-        "landmark": "Mai Moyo's Garden Flat (Back Durawall Gate)",
-        "precinct": "mai_moyo_garden_flat",
-        "role": "safehouse_extraction",
-        "world_pos": [-2126.0, 0.0, -3181.0],
-        "facing_yaw_deg": 0.0,
-        "shadow_heat_tier": 1,
-        "zesa_blackout_behavior": "paraffin_candle_low_signature",
-        "bench_vision_tags": ["bench_safehouse", "bench_back_egress", "bench_heat_cooldown"]
+        "socket_id": "M25_belvedere_arcade_extraction",
+        "landmark": "WestgateBelvedere",
+        "role": "belvedere_corridor_handoff",
+        "world_pos": [-4251.5, 0.16, -3482.8],
+        "facing_yaw_deg": -90.0,
+        "shadow_heat_tier": 3,
+        "bench_vision_tags": ["escape_route", "air_gap_zone", "street_read_spotter"]
       }
     ],
     "S04_01": [
       {
-        "socket_id": "MRW_S04_01_DEALER_LOT_START",
-        "landmark": "Second St Ext Ex-Jap Dealership (South Yard)",
-        "precinct": "second_st_ext_exjap",
-        "role": "side_mission_start",
-        "world_pos": [-678.2, 0.0, -3394.6],
-        "facing_yaw_deg": 0.0,
-        "shadow_heat_tier": 0,
-        "zesa_blackout_behavior": "portable_5kva_lot_lights",
-        "bench_vision_tags": ["bench_exjap_showcase", "bench_street_race_hub"]
+        "socket_id": "S04_01_second_st_yard_scout",
+        "landmark": "SecondStDealerships",
+        "role": "ex_jap_bay_inspection",
+        "world_pos": [-930.5, 0.22, -2414.8],
+        "facing_yaw_deg": 90.0,
+        "shadow_heat_tier": 1,
+        "bench_vision_tags": ["veh04_anchor", "vin_skimmer", "yard_floodlight_circuit"]
       },
       {
-        "socket_id": "MRW_S04_01_AVONDALE_APRON_CHECKPOINT",
-        "landmark": "Avondale Shopping Centre (King George Parking Apron)",
-        "precinct": "avondale_shopping_centre",
-        "role": "test_drive_checkpoint",
-        "world_pos": [-1532.0, 0.0, -3018.0],
-        "facing_yaw_deg": 290.0,
+        "socket_id": "S04_01_sales_office_key_rack",
+        "landmark": "SecondStDealerships",
+        "role": "dealership_office_infiltration",
+        "world_pos": [-908.8, 0.30, -2420.0],
+        "facing_yaw_deg": -90.0,
         "shadow_heat_tier": 1,
-        "zesa_blackout_behavior": "genset_apron_spill",
-        "bench_vision_tags": ["bench_drift_corner", "bench_vehicle_trial"]
-      },
-      {
-        "socket_id": "MRW_S04_01_SECONDST_NORTH_FINISH",
-        "landmark": "Second St Ext Ex-Jap Dealership (North Yard)",
-        "precinct": "second_st_ext_exjap",
-        "role": "side_mission_complete",
-        "world_pos": [-635.8, 0.0, -3870.1],
-        "facing_yaw_deg": 180.0,
-        "shadow_heat_tier": 1,
-        "zesa_blackout_behavior": "solar_lot_floodlight",
-        "bench_vision_tags": ["bench_exjap_payout", "bench_dealer_yard"]
+        "bench_vision_tags": ["cctv_cone", "key_fob_cloner", "zesa_relay"]
       }
     ],
     "S04_02": [
       {
-        "socket_id": "MRW_S04_02_AVONDALE_LAUNCH",
-        "landmark": "Avondale Shopping Centre (Clock Pavilion Approach)",
-        "precinct": "avondale_shopping_centre",
-        "role": "night_run_start",
-        "world_pos": [-1553.6, 0.0, -2997.7],
-        "facing_yaw_deg": 305.0,
+        "socket_id": "S04_02_avondale_cafe_handover",
+        "landmark": "AvondaleShoppingCentre",
+        "role": "mushikashika_route_briefing",
+        "world_pos": [-1612.9, 0.18, -2835.1],
+        "facing_yaw_deg": 0.0,
         "shadow_heat_tier": 1,
-        "zesa_blackout_behavior": "blackout_neon_headlight_run",
-        "bench_vision_tags": ["bench_street_race_start", "bench_exjap_showcase"]
+        "bench_vision_tags": ["street_read_tell", "patio_cover", "crowd_exit"]
       },
       {
-        "socket_id": "MRW_S04_02_WESTGATE_CIRCLE_APEX",
-        "landmark": "Westgate Traffic Circle Monument",
-        "precinct": "westgate_corridor",
-        "role": "drift_apex_checkpoint",
-        "world_pos": [-7566.5, 0.0, -5086.4],
-        "facing_yaw_deg": 270.0,
+        "socket_id": "S04_02_westgate_colonnade_checkpoint",
+        "landmark": "WestgateBelvedere",
+        "role": "midnight_run_waypoint",
+        "world_pos": [-4264.0, 0.16, -3485.0],
+        "facing_yaw_deg": 180.0,
         "shadow_heat_tier": 2,
-        "zesa_blackout_behavior": "roundabout_solar_beacon_only",
-        "bench_vision_tags": ["bench_drift_apex", "bench_high_speed_loop"]
-      },
-      {
-        "socket_id": "MRW_S04_02_WESTGATE_FOUNTAIN_FINISH",
-        "landmark": "Westgate Mall Fountain Court",
-        "precinct": "westgate_corridor",
-        "role": "side_mission_complete",
-        "world_pos": [-8022.2, 0.0, -5274.4],
-        "facing_yaw_deg": 90.0,
-        "shadow_heat_tier": 2,
-        "zesa_blackout_behavior": "mall_ring_genset_glow",
-        "bench_vision_tags": ["bench_race_finish", "bench_heat_cooldown"]
+        "bench_vision_tags": ["veh04_anchor", "zrp_boxin_bypass"]
       }
     ],
     "S04_03": [
       {
-        "socket_id": "MRW_S04_03_BELVEDERE_GRID_START",
-        "landmark": "Belvedere Corridor (Samora Machel West / Bishop Gaul)",
-        "precinct": "belvedere_corridor",
-        "role": "pink_slip_start",
-        "world_pos": [-3571.3, 0.0, 176.9],
-        "facing_yaw_deg": 270.0,
+        "socket_id": "S04_03_second_st_midnight_grid",
+        "landmark": "SecondStDealerships",
+        "role": "ex_jap_midnight_sprint_start",
+        "world_pos": [-924.0, 0.22, -2424.8],
+        "facing_yaw_deg": 0.0,
         "shadow_heat_tier": 2,
-        "zesa_blackout_behavior": "headlight_grid_staging",
-        "bench_vision_tags": ["bench_street_race_start", "bench_exjap_rivalry"]
-      },
-      {
-        "socket_id": "MRW_S04_03_LONGCHENG_ARCH_PASS",
-        "landmark": "Belvedere Longcheng Plaza Arch",
-        "precinct": "belvedere_corridor",
-        "role": "split_checkpoint",
-        "world_pos": [-4811.2, 0.0, 33.2],
-        "facing_yaw_deg": 15.0,
-        "shadow_heat_tier": 2,
-        "zesa_blackout_behavior": "plaza_genset_perimeter_glow",
-        "bench_vision_tags": ["bench_high_speed_chicane", "bench_spectator_pocket"]
-      },
-      {
-        "socket_id": "MRW_S04_03_SECONDST_PAYOUT_FINISH",
-        "landmark": "Second St Ext Ex-Jap Dealership (South Yard)",
-        "precinct": "second_st_ext_exjap",
-        "role": "side_arc_finale_complete",
-        "world_pos": [-678.2, 0.0, -3394.6],
-        "facing_yaw_deg": 90.0,
-        "shadow_heat_tier": 1,
-        "zesa_blackout_behavior": "portable_5kva_lot_lights",
-        "bench_vision_tags": ["bench_exjap_payout", "bench_vehicle_unlock"]
+        "bench_vision_tags": ["veh04_anchor", "zesa_ats_blind_spot", "floodlight_kill_switch"]
       }
     ]
   }

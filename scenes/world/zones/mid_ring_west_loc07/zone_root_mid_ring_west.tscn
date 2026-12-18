@@ -1,140 +1,48 @@
-[gd_scene load_steps=2 format=3 uid="uid://loc07midringwest"]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/mid_ring_west_loc07/mid_ring_west_zone_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/world/mid_ring_west_loc07/mid_ring_west_filler_stripper.gd" id="2_strip"]
+[ext_resource type="Script" path="res://scripts/world/mid_ring_west_loc07/mid_ring_west_mission_socket_registry.gd" id="3_reg"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/mid_ring_west_loc07/avondale_shopping_centre.tscn" id="4_avon"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/mid_ring_west_loc07/mai_moyo_garden_flat.tscn" id="5_moyo"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/mid_ring_west_loc07/second_st_dealerships.tscn" id="6_deal"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/mid_ring_west_loc07/westgate_belvedere.tscn" id="7_wg"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/mid_ring_west_loc07/zesa_mid_ring_west_grid.tscn" id="8_zesa"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/mid_ring_west_loc07/mid_ring_west_ambience_crowd_rig.tscn" id="9_amb"]
 
-[node name="ZoneRoot_MidRingWest" type="Node3D" groups=["loc07_zone_root", "zesa_listener"]]
+[node name="ZoneRoot_MidRingWest" type="Node3D" groups=["loc07_zone_root", "zesa_listener", "zesa_grid_listener"]]
 script = ExtResource("1_ctrl")
 precinct_sockets_path = NodePath("PrecinctSockets")
-corridors_root_path = NodePath("CorridorsRoot")
-zesa_root_path = NodePath("ZesaMidRingWestRoot")
-ambience_root_path = NodePath("AmbienceCrowdRoot")
+zesa_bridge_path = NodePath("ZesaMidRingWestRoot/ZesaMidRingWestGrid")
+ambience_rig_path = NodePath("AmbienceCrowdRoot/MidRingWestAmbienceCrowdRig")
+filler_stripper_path = NodePath("FillerStripper")
+mission_registry_path = NodePath("MissionSocketRegistry")
+
+[node name="FillerStripper" type="Node" parent="."]
+script = ExtResource("2_strip")
+zone_root_path = NodePath("..")
+
+[node name="MissionSocketRegistry" type="Node" parent="."]
+script = ExtResource("3_reg")
 
 [node name="PrecinctSockets" type="Node3D" parent="."]
 
-[node name="Socket_AvondaleShoppingCentre" type="Marker3D" parent="PrecinctSockets"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1553.6, 0, -2997.7)
+[node name="AvondaleShoppingCentre" parent="PrecinctSockets" instance=ExtResource("4_avon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1620, 0, -2840)
 
-[node name="Socket_AvondaleClockPavilion" type="Marker3D" parent="PrecinctSockets"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1553.6, 0.2, -2997.7)
+[node name="MaiMoyoGardenFlat" parent="PrecinctSockets" instance=ExtResource("5_moyo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1480, 0, -2690)
 
-[node name="Socket_MaiMoyoGardenFlat" type="Marker3D" parent="PrecinctSockets"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2119.5, 0, -3173.5)
+[node name="SecondStDealerships" parent="PrecinctSockets" instance=ExtResource("6_deal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -920, 0, -2420)
 
-[node name="Socket_SecondStExt_ExJapSouth" type="Marker3D" parent="PrecinctSockets"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -678.2, 0, -3394.6)
-
-[node name="Socket_SecondStExt_ExJapNorth" type="Marker3D" parent="PrecinctSockets"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -635.8, 0, -3870.1)
-
-[node name="Socket_WestgateFountainCourt" type="Marker3D" parent="PrecinctSockets"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8022.2, 0, -5274.4)
-
-[node name="Socket_WestgateTrafficCircle" type="Marker3D" parent="PrecinctSockets"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7566.5, 0, -5086.4)
-
-[node name="Socket_BelvedereCorridor" type="Marker3D" parent="PrecinctSockets"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3571.3, 0, 176.9)
-
-[node name="Socket_BelvedereLongchengArch" type="Marker3D" parent="PrecinctSockets"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4811.2, 0, 33.2)
-
-[node name="CorridorsRoot" type="Node3D" parent="."]
-
-[node name="SecondStExtExJapCorridor" type="Node3D" parent="CorridorsRoot"]
-
-[node name="SouthYardCanopyAnchor" type="Marker3D" parent="CorridorsRoot/SecondStExtExJapCorridor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -678.2, 0, -3394.6)
-
-[node name="SouthYardExJapDisplayRow" type="Marker3D" parent="CorridorsRoot/SecondStExtExJapCorridor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -666.0, 0, -3402.0)
-
-[node name="NorthYardCanopyAnchor" type="Marker3D" parent="CorridorsRoot/SecondStExtExJapCorridor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -635.8, 0, -3870.1)
-
-[node name="SecondStExtMainsLamp" type="OmniLight3D" parent="CorridorsRoot/SecondStExtExJapCorridor" groups=["harare_streetlights"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -672.0, 7.5, -3398.0)
-light_color = Color(1, 0.85, 0.62, 1)
-light_energy = 2.4
-omni_range = 24.0
-
-[node name="SecondStExtSolarFlood" type="OmniLight3D" parent="CorridorsRoot/SecondStExtExJapCorridor" groups=["zesa_backup_power"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -681.0, 5.5, -3390.0)
-light_color = Color(0.92, 0.96, 1, 1)
-light_energy = 1.6
-omni_range = 18.0
-
-[node name="WestgateCorridor" type="Node3D" parent="CorridorsRoot"]
-
-[node name="LomagundiApproachAnchor" type="Marker3D" parent="CorridorsRoot/WestgateCorridor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6450.0, 0, -4620.0)
-
-[node name="TrafficCircleApexAnchor" type="Marker3D" parent="CorridorsRoot/WestgateCorridor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7566.5, 0, -5086.4)
-
-[node name="WestgateCircleMainsLamp" type="OmniLight3D" parent="CorridorsRoot/WestgateCorridor" groups=["harare_streetlights"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7566.5, 9.0, -5086.4)
-light_color = Color(1, 0.84, 0.6, 1)
-light_energy = 2.6
-omni_range = 32.0
-
-[node name="WestgateCircleSolarBeacon" type="OmniLight3D" parent="CorridorsRoot/WestgateCorridor" groups=["zesa_backup_power"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7566.5, 4.5, -5086.4)
-light_color = Color(1, 0.72, 0.25, 1)
-light_energy = 1.2
-omni_range = 16.0
-
-[node name="BelvedereCorridor" type="Node3D" parent="CorridorsRoot"]
-
-[node name="SamoraBishopGaulAnchor" type="Marker3D" parent="CorridorsRoot/BelvedereCorridor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3571.3, 0, 176.9)
-
-[node name="LongchengForecourtAnchor" type="Marker3D" parent="CorridorsRoot/BelvedereCorridor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4811.2, 0, 33.2)
-
-[node name="BelvedereMainsLamp" type="OmniLight3D" parent="CorridorsRoot/BelvedereCorridor" groups=["harare_streetlights"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3571.3, 8.0, 176.9)
-light_color = Color(1, 0.84, 0.62, 1)
-light_energy = 2.2
-omni_range = 26.0
-
-[node name="LongchengGensetGlow" type="OmniLight3D" parent="CorridorsRoot/BelvedereCorridor" groups=["zesa_backup_power"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4811.2, 6.0, 33.2)
-light_color = Color(1, 0.88, 0.7, 1)
-light_energy = 1.8
-omni_range = 22.0
+[node name="WestgateBelvedere" parent="PrecinctSockets" instance=ExtResource("7_wg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4260, 0, -3480)
 
 [node name="ZesaMidRingWestRoot" type="Node3D" parent="."]
 
-[node name="AvondaleKingGeorgeStreetlamp" type="OmniLight3D" parent="ZesaMidRingWestRoot" groups=["harare_streetlights"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1535.0, 7.5, -3015.0)
-light_color = Color(1, 0.85, 0.62, 1)
-light_energy = 2.4
-omni_range = 24.0
-
-[node name="AvondaleWestLaneStreetlamp" type="OmniLight3D" parent="ZesaMidRingWestRoot" groups=["harare_streetlights"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2110.0, 7.0, -3168.0)
-light_color = Color(1, 0.82, 0.58, 1)
-light_energy = 1.8
-omni_range = 20.0
+[node name="ZesaMidRingWestGrid" parent="ZesaMidRingWestRoot" instance=ExtResource("8_zesa")]
 
 [node name="AmbienceCrowdRoot" type="Node3D" parent="."]
 
-[node name="AvondaleForecourtAmbience" type="AudioStreamPlayer3D" parent="AmbienceCrowdRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1553.6, 2.5, -2997.7)
-unit_size = 18.0
-max_distance = 140.0
-
-[node name="SecondStExtTrafficAmbience" type="AudioStreamPlayer3D" parent="AmbienceCrowdRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -678.2, 2.5, -3394.6)
-unit_size = 20.0
-max_distance = 160.0
-
-[node name="WestgateCircleAmbience" type="AudioStreamPlayer3D" parent="AmbienceCrowdRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7566.5, 3.0, -5086.4)
-unit_size = 24.0
-max_distance = 180.0
-
-[node name="BelvedereEveningAmbience" type="AudioStreamPlayer3D" parent="AmbienceCrowdRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3571.3, 2.5, 176.9)
-unit_size = 20.0
-max_distance = 150.0
+[node name="MidRingWestAmbienceCrowdRig" parent="AmbienceCrowdRoot" instance=ExtResource("9_amb")]

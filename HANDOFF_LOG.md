@@ -4,6 +4,10 @@ Every agent must append a short entry here after each commit so the next agent c
 
 ---
 
+### 2026-12-18 — `sprite-antigravity-coordinator` (5 Sub-Agents, `LOC-07` Merged: Mid-Ring West PBR District (Avondale Shopping Centre, Mai Moyo's Garden Flat, Second St Ext Dealerships, Westgate & Belvedere))
+- **Built & Merged (`agent/sprite-antigravity/LOC-07`):** `29` files strictly inside `LOC-07` scope (50-slot photo + 14 video/audio/locomotion media manifest, 4 high-detail Blender 4.3 PBR `.glb` landmarks/interiors `<= 1.88 MB` each with zero static cars and leaf-card foliage, Godot 4.3 `ZoneRoot` + precinct scenes, strictly-typed GDScript controllers, ZESA 12s/90s bridge, data JSONs, and unit + solo/co-op walkthrough test).
+- **Verified in Godot `4.3.stable.official.77dcf97d8`:** 96/96 checks PASS (LOC07_MID_RING_WEST_TEST_OK); 4 PBR GLBs <= 0.96 MB (27,300 tris, 0 missing mats); core_tests 42/42 PASS; solo+2P co-op Mai Moyo doorway walkthrough PASS.
+
 ### 2026-12-18 — `sprite-antigravity` (`BLDG-01` Merged: Eastgate Centre Biomimetic Facade, Walkable Glass Atrium & Real Furnished Harare Stores)
 - **Built & Merged (`agent/sprite-antigravity/BLDG-01`):**
   - `assets/landmarks/eastgate_centre/build_eastgate_centre_blender.py` — High-detail headless Blender 4.3 (`bpy`) PBR generator built from real Harare Eastgate Centre photos (`307,368` triangles, `52` PBR materials, beveled stone overhangs/teeth, flared woven-steel basket crowns, 32 banded terracotta chimneys + sawtooth vents, leaf-card ficus trees, bolted steel skybridges, central mint-sage lift tower, continuous blue-slate ribbed arcade canopy, double wavy brackets, sage-rimmed circular blade signs, spherical frosted globe sconces, and 9 real Harare retail store typologies including 4 walkable 4.6×5.6 m flagship stores).

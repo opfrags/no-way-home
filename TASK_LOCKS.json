@@ -1,6 +1,6 @@
 {
   "schema_version": "v5_full_city_harare_taskboard",
-  "updated_at": "2026-12-18T08:53:00Z",
+  "updated_at": "2026-12-18T09:18:00Z",
   "policy": {
     "active_phase": "V5_FULL_CITY_HARARE_AND_GAMEPLAY",
     "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT_4_3_OPENGL3",
@@ -1575,7 +1575,7 @@
     {
       "task_id": "LOC-07",
       "taskboard": "MISSION_TASKBOARD.md",
-      "status": "CLAIMED",
+      "status": "DONE",
       "agent_id": "sprite-antigravity-coordinator",
       "branch": "agent/sprite-antigravity/LOC-07",
       "claimed_at": "2026-12-18T08:50:00Z",
@@ -1598,7 +1598,9 @@
         "tests/test_loc07_mid_ring_west.gd",
         "HANDOFFS/LOC07_*.md"
       ],
-      "notes": "Claimed LOC-07 (Avondale Shopping Centre, Mai Moyo's garden flat interior, Second St Ext ex-Jap dealerships, Westgate & Belvedere under ZoneRoot_MidRingWest) with 5-subagent team."
+      "notes": "Claimed LOC-07 (Avondale Shopping Centre, Mai Moyo's garden flat interior, Second St Ext ex-Jap dealerships, Westgate & Belvedere under ZoneRoot_MidRingWest) with 5-subagent team.",
+      "merged_at": "2026-12-18T09:18:00Z",
+      "verified_godot": "96/96 checks PASS (LOC07_MID_RING_WEST_TEST_OK); 4 PBR GLBs <= 0.96 MB (27,300 tris, 0 missing mats); core_tests 42/42 PASS; solo+2P co-op Mai Moyo doorway walkthrough PASS"
     },
     {
       "task_id": "LOC-08",
