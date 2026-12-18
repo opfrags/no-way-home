@@ -1,0 +1,146 @@
+[
+  {
+    "Name": "VEH_HARAREBMWX4",
+    "VehicleId": "VEH_HARAREBMWX4",
+    "DisplayName": "Harare Bmw X4",
+    "Archetype": "SyndicateSUV",
+    "MassKg": 1980.0,
+    "MaxEngineTorqueNm": 520.0,
+    "MaxSpeedKmh": 225.0,
+    "PassengerCapacity": 5,
+    "bRightHandDrive": true,
+    "DriverDoorLocalOffsetCm": {
+      "X": 15.0,
+      "Y": 95.0,
+      "Z": 85.0
+    },
+    "SkeletalMeshAsset": "/Game/Vehicles/SK_VEH_HarareBmwX4",
+    "StaticMeshAsset": "/Game/Vehicles/SM_VEH_HarareBmwX4"
+  },
+  {
+    "Name": "VEH_HARAREHILUXBAKKIE",
+    "VehicleId": "VEH_HARAREHILUXBAKKIE",
+    "DisplayName": "Harare Hilux Bakkie",
+    "Archetype": "Bakkie",
+    "MassKg": 2100.0,
+    "MaxEngineTorqueNm": 500.0,
+    "MaxSpeedKmh": 175.0,
+    "PassengerCapacity": 5,
+    "bRightHandDrive": true,
+    "DriverDoorLocalOffsetCm": {
+      "X": 15.0,
+      "Y": 95.0,
+      "Z": 85.0
+    },
+    "SkeletalMeshAsset": "/Game/Vehicles/SK_VEH_HarareHiluxBakkie",
+    "StaticMeshAsset": "/Game/Vehicles/SM_VEH_HarareHiluxBakkie"
+  },
+  {
+    "Name": "VEH_HARAREKOMBI",
+    "VehicleId": "VEH_HARAREKOMBI",
+    "DisplayName": "Harare Kombi",
+    "Archetype": "Kombi",
+    "MassKg": 2150.0,
+    "MaxEngineTorqueNm": 320.0,
+    "MaxSpeedKmh": 125.0,
+    "PassengerCapacity": 18,
+    "bRightHandDrive": true,
+    "DriverDoorLocalOffsetCm": {
+      "X": 15.0,
+      "Y": 95.0,
+      "Z": 85.0
+    },
+    "SkeletalMeshAsset": "/Game/Vehicles/SK_VEH_HarareKombi",
+    "StaticMeshAsset": "/Game/Vehicles/SM_VEH_HarareKombi"
+  },
+  {
+    "Name": "VEH_HARARESUVLANDCRUISER",
+    "VehicleId": "VEH_HARARESUVLANDCRUISER",
+    "DisplayName": "Harare Suv Landcruiser",
+    "Archetype": "SyndicateSUV",
+    "MassKg": 2680.0,
+    "MaxEngineTorqueNm": 650.0,
+    "MaxSpeedKmh": 195.0,
+    "PassengerCapacity": 7,
+    "bRightHandDrive": true,
+    "DriverDoorLocalOffsetCm": {
+      "X": 15.0,
+      "Y": 95.0,
+      "Z": 85.0
+    },
+    "SkeletalMeshAsset": "/Game/Vehicles/SK_VEH_HarareSuvLandcruiser",
+    "StaticMeshAsset": "/Game/Vehicles/SM_VEH_HarareSuvLandcruiser"
+  },
+  {
+    "Name": "VEH_HARARESUVQ7",
+    "VehicleId": "VEH_HARARESUVQ7",
+    "DisplayName": "Harare Suv Q7",
+    "Archetype": "SyndicateSUV",
+    "MassKg": 2290.0,
+    "MaxEngineTorqueNm": 600.0,
+    "MaxSpeedKmh": 210.0,
+    "PassengerCapacity": 7,
+    "bRightHandDrive": true,
+    "DriverDoorLocalOffsetCm": {
+      "X": 15.0,
+      "Y": 95.0,
+      "Z": 85.0
+    },
+    "SkeletalMeshAsset": "/Game/Vehicles/SK_VEH_HarareSuvQ7",
+    "StaticMeshAsset": "/Game/Vehicles/SM_VEH_HarareSuvQ7"
+  },
+  {
+    "Name": "VEH_HARARESUVTUCSON",
+    "VehicleId": "VEH_HARARESUVTUCSON",
+    "DisplayName": "Harare Suv Tucson",
+    "Archetype": "CivilianSUV",
+    "MassKg": 1680.0,
+    "MaxEngineTorqueNm": 340.0,
+    "MaxSpeedKmh": 185.0,
+    "PassengerCapacity": 5,
+    "bRightHandDrive": true,
+    "DriverDoorLocalOffsetCm": {
+      "X": 15.0,
+      "Y": 95.0,
+      "Z": 85.0
+    },
+    "SkeletalMeshAsset": "/Game/Vehicles/SK_VEH_HarareSuvTucson",
+    "StaticMeshAsset": "/Game/Vehicles/SM_VEH_HarareSuvTucson"
+  },
+  {
+    "Name": "VEH_MUSHIKASHIKASEDAN",
+    "VehicleId": "VEH_MUSHIKASHIKASEDAN",
+    "DisplayName": "Mushikashika Sedan",
+    "Archetype": "Mushikashika",
+    "MassKg": 1180.0,
+    "MaxEngineTorqueNm": 155.0,
+    "MaxSpeedKmh": 165.0,
+    "PassengerCapacity": 5,
+    "bRightHandDrive": true,
+    "DriverDoorLocalOffsetCm": {
+      "X": 15.0,
+      "Y": 95.0,
+      "Z": 85.0
+    },
+    "SkeletalMeshAsset": "/Game/Vehicles/SK_VEH_MushikashikaSedan",
+    "StaticMeshAsset": "/Game/Vehicles/SM_VEH_MushikashikaSedan"
+  },
+  {
+    "Name": "VEH_ZRPPATROLVAN",
+    "VehicleId": "VEH_ZRPPATROLVAN",
+    "DisplayName": "Zrp Patrol Van",
+    "Archetype": "ZRP",
+    "MassKg": 2350.0,
+    "MaxEngineTorqueNm": 420.0,
+    "MaxSpeedKmh": 160.0,
+    "PassengerCapacity": 6,
+    "bRightHandDrive": true,
+    "DriverDoorLocalOffsetCm": {
+      "X": 15.0,
+      "Y": 95.0,
+      "Z": 85.0
+    },
+    "SkeletalMeshAsset": "/Game/Vehicles/SK_VEH_ZrpPatrolVan",
+    "StaticMeshAsset": "/Game/Vehicles/SM_VEH_ZrpPatrolVan"
+  }
+]

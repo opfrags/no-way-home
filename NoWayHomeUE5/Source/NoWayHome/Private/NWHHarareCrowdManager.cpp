@@ -1,6 +1,7 @@
 // Copyright (c) 2026 No Way Home — Harare, Zimbabwe. All Rights Reserved.
 
 #include "NWHHarareCrowdManager.h"
+#include "Engine/World.h"
 #include "NoWayHome.h"
 #include "NWHHarareNPC.h"
 #include "Engine/DataTable.h"

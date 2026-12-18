@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-No Way Home (UE 5.4 / 5.5) - Step 03: Chaos Vehicles & Nanite Harare Environment Importer.
+No Way Home (UE 5.4 / 5.5) - Step 03: Chaos Vehicles, Nanite Harare Environment & Audio Importer.
 
 1. Imports all Chaos Vehicle Skeletal Meshes (SK_VEH_*.fbx) from Content/Vehicles/
    with Physics Assets enabled for Chaos Wheeled Vehicle rigs.
 2. Imports all Static Meshes (SM_*.fbx) across Content/Environment/Harare/
-   (CentralHarare, JoinaCity, Props, Streetscape, and 19 Suburbs) plus companion
-   vehicle static meshes (SM_VEH_*.fbx) with Nanite explicitly enabled
-   (nanite_settings.enabled = True).
+   (CentralHarare, JoinaCity, Landmarks/EastgateCentre, Districts LOC-07..LOC-10,
+   Props, Streetscape, and 19 Suburbs) plus companion vehicle static meshes (SM_VEH_*.fbx)
+   with Nanite explicitly enabled (nanite_settings.enabled = True).
+3. Imports all Harare WAV soundscapes & UI SFX from Content/Audio/ into /Game/Audio.
 """
 
 from __future__ import annotations
@@ -21,6 +22,7 @@ import unreal
 CONTENT_DIR = Path(unreal.Paths.project_content_dir()).resolve()
 VEHICLES_DIR = CONTENT_DIR / "Vehicles"
 ENV_HARARE_DIR = CONTENT_DIR / "Environment" / "Harare"
+AUDIO_DIR = CONTENT_DIR / "Audio"
 
 
 def _log(msg: str) -> None:
@@ -142,7 +144,7 @@ def import_nanite_static_meshes() -> tuple[int, int]:
         tasks.append(task)
         expected_paths.append(f"{dest_folder}/{dest_name}")
 
-    _log(f"Batch importing {len(tasks)} Nanite Static Meshes (Harare landmarks, Joina City, props, 19 suburbs)...")
+    _log(f"Batch importing {len(tasks)} Nanite Static Meshes (Harare landmarks, Eastgate, LOC-07..10, Joina City, props, 19 suburbs)...")
     unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks(tasks)
 
     imported_count = 0
@@ -158,15 +160,44 @@ def import_nanite_static_meshes() -> tuple[int, int]:
     return imported_count, nanite_enabled_count
 
 
+def import_harare_audio() -> int:
+    """Import all recovered Harare WAV soundscapes & UI SFX into /Game/Audio."""
+    if not AUDIO_DIR.exists():
+        _warn(f"Audio directory not found: {AUDIO_DIR}")
+        return 0
+
+    wav_files = sorted(AUDIO_DIR.glob("*.wav"))
+    if not wav_files:
+        return 0
+
+    tasks: list[unreal.AssetImportTask] = []
+    for wav_path in wav_files:
+        task = unreal.AssetImportTask()
+        task.filename = str(wav_path)
+        task.destination_path = "/Game/Audio"
+        task.destination_name = wav_path.stem
+        task.replace_existing = True
+        task.automated = True
+        task.save = True
+        tasks.append(task)
+
+    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks(tasks)
+    imported = sum(1 for t in tasks if t.imported_object_paths)
+    _log(f"Imported {imported}/{len(tasks)} Harare WAV audio files into /Game/Audio.")
+    return imported
+
+
 def run() -> dict[str, Any]:
-    _log("=== Starting Step 03: Chaos Vehicles & Nanite Environment ===")
+    _log("=== Starting Step 03: Chaos Vehicles, Nanite Environment & Audio ===")
     veh_count = import_chaos_vehicles()
     sm_count, nanite_count = import_nanite_static_meshes()
+    audio_count = import_harare_audio()
     result = {
         "step": "03_import_vehicles_and_environment",
         "chaos_vehicles_imported": veh_count,
         "static_meshes_imported": sm_count,
         "nanite_enabled_meshes": nanite_count,
+        "audio_wavs_imported": audio_count,
     }
     _log(f"=== Completed Step 03: {json.dumps(result)} ===")
     return result
