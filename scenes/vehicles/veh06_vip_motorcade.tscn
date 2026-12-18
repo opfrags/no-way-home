@@ -1,0 +1,123 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/veh06_vip_motorcade_controller.gd" id="1_ctrl"]
+[ext_resource type="PackedScene" path="res://assets/models/vehicles/veh06_vip_motorcade_pbr.glb" id="2_glb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vip_chassis"]
+size = Vector3(1.98, 1.54, 5.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m01_relay_interact"]
+size = Vector3(0.55, 0.65, 0.70)
+
+[node name="Veh06VipMotorcade" type="VehicleBody3D" groups=["veh06_vip_motorcade", "vip_motorcade_vehicles"]]
+mass = 2620.0
+script = ExtResource("1_ctrl")
+vehicle_display_name = "Viper Matte-Black Toyota Land Cruiser 300"
+max_engine_force = 5600.0
+max_brake_force = 180.0
+max_steer_angle = 0.5585
+top_speed_kmh = 195.0
+vehicle_id = "veh06_vip_motorcade"
+data_path = "res://data/vehicles/veh06_vip_motorcade.json"
+active_variant = "viper_lc300"
+visual_mesh_path = NodePath("VisualMesh")
+child_lock_relay_anchor_path = NodePath("ChildLockRelayAnchor")
+child_lock_relay_area_path = NodePath("ChildLockRelayInteractArea")
+blue_strobe_paths = Array[NodePath]([NodePath("GrilleStrobeBlue"), NodePath("RoofStrobeBlue")])
+red_strobe_paths = Array[NodePath]([NodePath("GrilleStrobeRed"), NodePath("RoofStrobeRed")])
+strobe_flash_hz = 4.5
+metadata/veh_task_id = "VEH-06"
+metadata/faction = "vip_government_motorcade"
+metadata/zim_plate_number = "AFZ 0300"
+
+[node name="ChassisCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0)
+shape = SubResource("BoxShape3D_vip_chassis")
+
+[node name="VisualMesh" parent="." instance=ExtResource("2_glb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="WheelFL" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 0.40, -1.425)
+use_as_traction = true
+use_as_steering = true
+wheel_radius = 0.40
+suspension_travel = 0.26
+suspension_stiffness = 42.0
+
+[node name="WheelFR" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 0.40, -1.425)
+use_as_traction = true
+use_as_steering = true
+wheel_radius = 0.40
+suspension_travel = 0.26
+suspension_stiffness = 42.0
+
+[node name="WheelRL" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 0.40, 1.425)
+use_as_traction = true
+wheel_radius = 0.40
+suspension_travel = 0.26
+suspension_stiffness = 46.0
+
+[node name="WheelRR" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 0.40, 1.425)
+use_as_traction = true
+wheel_radius = 0.40
+suspension_travel = 0.26
+suspension_stiffness = 46.0
+
+[node name="ChildLockRelayAnchor" type="Marker3D" parent="." groups=["m01_child_lock_relay_hook"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 0.92, 0.58)
+gizmo_extents = 0.35
+metadata/mission_id = "M01"
+metadata/interactable_part = "rear_door_child_lock_relay"
+metadata/shortable = true
+
+[node name="ChildLockRelayInteractArea" type="Area3D" parent="." groups=["m01_interactable", "veh06_child_lock_area"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 0.92, 0.58)
+
+[node name="InteractShape" type="CollisionShape3D" parent="ChildLockRelayInteractArea"]
+shape = SubResource("BoxShape3D_m01_relay_interact")
+
+[node name="GrilleStrobeBlue" type="SpotLight3D" parent="." groups=["veh06_motorcade_strobe"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.68, -2.56)
+visible = false
+light_color = Color(0.08, 0.35, 1.0, 1.0)
+light_energy = 7.5
+spot_range = 16.0
+spot_angle = 48.0
+
+[node name="GrilleStrobeRed" type="SpotLight3D" parent="." groups=["veh06_motorcade_strobe"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, 0.68, -2.56)
+visible = false
+light_color = Color(1.0, 0.08, 0.08, 1.0)
+light_energy = 7.5
+spot_range = 16.0
+spot_angle = 48.0
+
+[node name="RoofStrobeBlue" type="OmniLight3D" parent="." groups=["veh06_motorcade_strobe"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 1.58, -0.18)
+visible = false
+light_color = Color(0.08, 0.35, 1.0, 1.0)
+light_energy = 6.0
+omni_range = 12.0
+
+[node name="RoofStrobeRed" type="OmniLight3D" parent="." groups=["veh06_motorcade_strobe"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 1.58, -0.18)
+visible = false
+light_color = Color(1.0, 0.08, 0.08, 1.0)
+light_energy = 6.0
+omni_range = 12.0
+
+[node name="DriverSeatMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.08, -0.12)
+metadata/seat_role = "driver_rhd_zimbabwe"
+
+[node name="VipRearLeftSeatMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1.08, 0.85)
+metadata/seat_role = "vip_rear_left_m01"
+
+[node name="VipRearRightSeatMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.08, 0.85)
+metadata/seat_role = "vip_rear_right"
