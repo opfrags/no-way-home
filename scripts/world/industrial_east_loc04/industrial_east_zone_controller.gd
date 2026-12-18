@@ -1,205 +1,409 @@
-# LOC-04: ZoneRoot_IndustrialEast Master District Controller
-# Mounts Graniteside yards, Bheki's Foundry & Lathe Shop interior, and Msasa Fuel Depot Bay 2,
-# strips legacy fillers, wires ZESA industrial feeder hooks, manifest data, and valve hazard alarms.
-extends Node3D
+# ==============================================================================
+# Project: No Way Home (Godot 4.3 Forward+, Strict-Typed, Zero Warnings)
+# Task:    LOC-04 (ZoneRoot_IndustrialEast — Graniteside & Msasa District)
+# File:    res://scripts/world/industrial_east_loc04/industrial_east_zone_controller.gd
+# Purpose: Master district controller for ZoneRoot_IndustrialEast. Streams
+#          precinct sub-scenes (Bheki's Foundry, Msasa Fuel Depot) with LOD
+#          tiers (220m / 520m / 1050m), propagates SYS-02 ZESA blackout &
+#          12s/90s blind-spot states, and resolves LOC-04 mission sockets.
+# ==============================================================================
 class_name IndustrialEastZoneController
+extends Node3D
 
-signal zesa_state_changed(powered: bool)
-signal depot_hazard_alarm_changed(active: bool, sabotaged_count: int)
-signal bay2_sabotage_completed()
+signal precinct_mounted(socket_name: String, instance: Node3D)
+signal precinct_unmounted(socket_name: String)
+signal precinct_lod_changed(socket_name: String, lod_tier: int)
+signal zesa_blackout_changed(is_blackout: bool, blind_spot_active: bool)
+signal shadow_heat_tier_changed(tier: int)
+signal mission_socket_activated(mission_id: String, socket_id: String, world_pos: Vector3)
 
-const PRECINCT_SCENE_PATHS: Dictionary = {
-	&"graniteside_yards": "res://scenes/world/zones/industrial_east_loc04/graniteside_yards_precinct.tscn",
-	&"bheki_foundry": "res://scenes/world/zones/industrial_east_loc04/bheki_foundry_interior.tscn",
-	&"msasa_fuel_depot": "res://scenes/world/zones/industrial_east_loc04/msasa_fuel_depot_precinct.tscn",
+const DISTRICT_ID: String = "industrial_east_loc04"
+const INDUSTRIAL_EAST_BOUNDS: AABB = AABB(Vector3(850.0, -30.0, 350.0), Vector3(6700.0, 220.0, 3400.0))
+const LOD_NEAR_M: float = 220.0
+const LOD_MID_M: float = 520.0
+const LOD_FAR_M: float = 1050.0
+const STREAM_HYSTERESIS_M: float = 120.0
+const ZESA_ATS_BLIND_SPOT_SEC: float = 12.0
+const ZESA_CONTAMINATED_BLACKOUT_SEC: float = 90.0
+const MAX_SHADOW_HEAT_TIER: int = 4
+
+const SUPPORTED_MISSIONS: PackedStringArray = PackedStringArray([
+	"M03", "M04", "M10", "M12", "M24", "M29",
+	"S05_01", "S05_02", "S05_03", "S05_04",
+])
+
+@export var precinct_sockets_path: NodePath = NodePath("PrecinctSockets")
+@export var graniteside_yards_path: NodePath = NodePath("GranitesideIndustrialYards")
+@export var zesa_root_path: NodePath = NodePath("ZesaIndustrialRoot")
+@export var ambience_root_path: NodePath = NodePath("AmbienceAudioRoot")
+@export var mission_sockets_root_path: NodePath = NodePath("MissionSockets")
+@export var mission_sockets_json_path: String = "res://data/zones/loc04_industrial_east_mission_sockets.json"
+@export var poll_interval_sec: float = 0.25
+@export var auto_stream_precincts: bool = true
+@export var initial_zesa_blackout: bool = false
+@export var precinct_scene_paths: Dictionary = {
+	"Socket_BhekisFoundry": "res://scenes/world/zones/industrial_east_loc04/bhekis_foundry_interior.tscn",
+	"Socket_MsasaFuelDepot": "res://scenes/world/zones/industrial_east_loc04/msasa_fuel_depot.tscn",
 }
 
-@export var manifest_path: String = "res://data/zones/loc04_industrial_east_manifest.json"
-@export var zesa_district_id: String = "industrial_east_feeder"
-@export var precinct_sockets_path: NodePath = NodePath("PrecinctSockets")
-@export var filler_stripper_path: NodePath = NodePath("FillerStripper")
-@export var nav_region_path: NodePath = NodePath("IndustrialEastNavMesh")
-@export var strip_fillers_on_ready: bool = true
-@export var initial_zesa_powered: bool = true
+var _sockets: Dictionary = {}
+var _mounted: Dictionary = {}
+var _pending_loads: Dictionary = {}
+var _lod_tiers: Dictionary = {}
+var _mission_socket_markers: Dictionary = {}
+var _mission_socket_catalog: Dictionary = {}
 
-var zesa_powered: bool = true
-var depot_hazard_alarm_active: bool = false
-var _manifest_cache: Dictionary = {}
-var _connected_valves: Array[Node] = []
+var _is_blackout: bool = false
+var _blind_spot_remaining_sec: float = 0.0
+var _diesel_contaminated: bool = false
+var _shadow_heat_tier: int = 0
+var _accum_sec: float = 0.0
 
 
 func _ready() -> void:
-	add_to_group(&"loc04_zone_root")
-	add_to_group(&"zesa_grid_listener")
-	add_to_group(&"harare_streetlights")
-	_load_manifest()
-	_wire_msasa_valves()
-	zesa_powered = initial_zesa_powered
-	if strip_fillers_on_ready:
-		var stripper := get_node_or_null(filler_stripper_path)
-		if stripper and stripper.has_method("strip_legacy_fillers"):
-			stripper.strip_legacy_fillers()
-	on_zesa_grid_state_changed(zesa_powered)
+	if not is_in_group(&"loc04_zone_root"):
+		add_to_group(&"loc04_zone_root")
+	if not is_in_group(&"zesa_listener"):
+		add_to_group(&"zesa_listener")
+	if not is_in_group(&"zesa_power_consumer"):
+		add_to_group(&"zesa_power_consumer")
+	_index_precinct_sockets()
+	_index_mission_markers()
+	_load_mission_socket_catalog()
+	_bind_zesa_grid()
+	if initial_zesa_blackout:
+		set_zesa_blackout(true)
 
 
-# SYS-02 ZesaGridController compatibility hooks
-func set_grid_powered(powered: bool) -> void:
-	on_zesa_grid_state_changed(powered)
+func _process(delta: float) -> void:
+	if _blind_spot_remaining_sec > 0.0:
+		_blind_spot_remaining_sec = maxf(0.0, _blind_spot_remaining_sec - delta)
+		if _blind_spot_remaining_sec == 0.0:
+			zesa_blackout_changed.emit(_is_blackout, false)
+
+	if not _pending_loads.is_empty():
+		_poll_threaded_loads()
+
+	if not auto_stream_precincts:
+		return
+
+	_accum_sec += delta
+	if _accum_sec < poll_interval_sec:
+		return
+	_accum_sec = 0.0
+	_evaluate_streaming_and_lod()
 
 
-func set_district_power(district_id: String, powered: bool) -> void:
-	if district_id == zesa_district_id or district_id.is_empty():
-		on_zesa_grid_state_changed(powered)
+func set_zesa_blackout(is_blackout: bool) -> void:
+	if _is_blackout == is_blackout:
+		return
+	_is_blackout = is_blackout
+	if _is_blackout:
+		_blind_spot_remaining_sec = ZESA_CONTAMINATED_BLACKOUT_SEC if _diesel_contaminated else ZESA_ATS_BLIND_SPOT_SEC
+	else:
+		_blind_spot_remaining_sec = 0.0
+
+	zesa_blackout_changed.emit(_is_blackout, is_electronic_security_blind())
+
+	var zesa_root: Node = get_node_or_null(zesa_root_path)
+	if zesa_root != null:
+		_propagate_zesa(zesa_root, _is_blackout, true)
+
+	var yards_root: Node = get_node_or_null(graniteside_yards_path)
+	if yards_root != null:
+		_propagate_zesa(yards_root, _is_blackout, true)
+
+	var ambience_root: Node = get_node_or_null(ambience_root_path)
+	if ambience_root != null:
+		_propagate_zesa(ambience_root, _is_blackout, false)
+
+	for key: Variant in _mounted.keys():
+		var inst: Node = _mounted.get(key) as Node
+		if is_instance_valid(inst):
+			_propagate_zesa(inst, _is_blackout, false)
+
+
+func on_zesa_blackout(is_blackout: bool) -> void:
+	set_zesa_blackout(is_blackout)
 
 
 func on_zesa_grid_state_changed(powered: bool) -> void:
-	zesa_powered = powered
-	var tree := get_tree()
-	if tree != null:
-		for light in tree.get_nodes_in_group(&"industrial_east_zesa_lights"):
-			if light is Light3D:
-				(light as Light3D).visible = powered
-	var bench := get_bheki_bench()
-	if bench != null and bench.has_method("set_zesa_powered"):
-		bench.set_zesa_powered(powered)
-	zesa_state_changed.emit(powered)
+	set_zesa_blackout(not powered)
 
 
-func get_manifest() -> Dictionary:
-	if _manifest_cache.is_empty():
-		_load_manifest()
-	return _manifest_cache
+func set_district_power(district_id: String, powered: bool) -> void:
+	if district_id.is_empty() or district_id == DISTRICT_ID or district_id == "LOC-04":
+		set_zesa_blackout(not powered)
 
 
-func get_precinct_nodes() -> Array[Node3D]:
-	var result: Array[Node3D] = []
-	var root := get_node_or_null(precinct_sockets_path)
-	if root == null:
-		return result
-	for child in root.get_children():
-		if child is Node3D:
-			result.append(child as Node3D)
+func set_diesel_contaminated(contaminated: bool) -> void:
+	_diesel_contaminated = contaminated
+
+
+func is_zesa_blackout() -> bool:
+	return _is_blackout
+
+
+func is_electronic_security_blind() -> bool:
+	return _is_blackout and _blind_spot_remaining_sec > 0.0
+
+
+func get_blind_spot_remaining_sec() -> float:
+	return _blind_spot_remaining_sec
+
+
+func set_shadow_heat_tier(tier: int) -> void:
+	var clamped: int = clampi(tier, 0, MAX_SHADOW_HEAT_TIER)
+	if _shadow_heat_tier == clamped:
+		return
+	_shadow_heat_tier = clamped
+	shadow_heat_tier_changed.emit(_shadow_heat_tier)
+
+
+func get_shadow_heat_tier() -> int:
+	return _shadow_heat_tier
+
+
+func is_point_in_district(world_pos: Vector3) -> bool:
+	return INDUSTRIAL_EAST_BOUNDS.has_point(world_pos)
+
+
+func mount_precinct_immediate(socket_name: String) -> Node3D:
+	if _mounted.has(socket_name):
+		return _mounted.get(socket_name) as Node3D
+	var scene_path: String = str(precinct_scene_paths.get(socket_name, ""))
+	if scene_path.is_empty() or not ResourceLoader.exists(scene_path):
+		return null
+	var res: Resource = ResourceLoader.load(scene_path, "PackedScene")
+	if res is PackedScene:
+		_mount_precinct(socket_name, res as PackedScene)
+		return _mounted.get(socket_name) as Node3D
+	return null
+
+
+func unmount_precinct(socket_name: String) -> void:
+	_unload_precinct(socket_name)
+
+
+func get_mounted_precinct(socket_name: String) -> Node3D:
+	return _mounted.get(socket_name) as Node3D
+
+
+func get_mission_sockets(mission_id: String) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var raw_list: Variant = _mission_socket_catalog.get(mission_id, [])
+	if raw_list is Array:
+		var arr: Array = raw_list as Array
+		for entry: Variant in arr:
+			if entry is Dictionary:
+				result.append(entry as Dictionary)
 	return result
 
 
-func find_mission_socket_marker(mission_id: String) -> Marker3D:
-	var tree := get_tree()
-	if tree == null:
-		return null
-	for node in tree.get_nodes_in_group(&"loc04_mission_socket"):
-		if node is Marker3D and str(node.get_meta(&"mission_id", "")) == mission_id:
-			return node as Marker3D
-	return null
+func activate_mission_socket(mission_id: String, socket_id: String) -> bool:
+	if not SUPPORTED_MISSIONS.has(mission_id):
+		return false
+	var marker: Marker3D = _mission_socket_markers.get(socket_id) as Marker3D
+	if marker != null:
+		mission_socket_activated.emit(mission_id, socket_id, marker.global_position)
+		return true
+	var entries: Array[Dictionary] = get_mission_sockets(mission_id)
+	for entry: Dictionary in entries:
+		if str(entry.get("socket_id", "")) == socket_id:
+			var pos_val: Variant = entry.get("world_pos", [0.0, 0.0, 0.0])
+			var world_pos: Vector3 = Vector3.ZERO
+			if pos_val is Array and (pos_val as Array).size() >= 3:
+				var coords: Array = pos_val as Array
+				world_pos = Vector3(float(coords[0]), float(coords[1]), float(coords[2]))
+			mission_socket_activated.emit(mission_id, socket_id, world_pos)
+			return true
+	return false
 
 
-func get_all_mission_socket_ids() -> PackedStringArray:
-	var ids := PackedStringArray()
-	var tree := get_tree()
-	if tree == null:
-		return ids
-	for node in tree.get_nodes_in_group(&"loc04_mission_socket"):
-		if node is Marker3D:
-			var mid: String = str(node.get_meta(&"mission_id", ""))
-			if not mid.is_empty() and not ids.has(mid):
-				ids.append(mid)
-	return ids
-
-
-func get_veh05_bowser_anchor() -> Marker3D:
-	var tree := get_tree()
-	if tree == null:
-		return null
-	for node in tree.get_nodes_in_group(&"veh05_bowser_anchor"):
-		if node is Marker3D:
-			return node as Marker3D
-	return null
-
-
-func get_bheki_bench() -> Node3D:
-	var tree := get_tree()
-	if tree == null:
-		return null
-	for node in tree.get_nodes_in_group(&"bheki_foundry_bench"):
-		if node is Node3D:
-			return node as Node3D
-	return null
-
-
-func get_msasa_valves() -> Array[Node3D]:
-	var result: Array[Node3D] = []
-	var tree := get_tree()
-	if tree == null:
-		return result
-	for node in tree.get_nodes_in_group(&"msasa_fuel_valve"):
-		if node is Node3D:
-			result.append(node as Node3D)
-	return result
-
-
-func get_sabotaged_valve_count() -> int:
-	var count := 0
-	for valve in get_msasa_valves():
-		if valve.has_method("is_sabotaged") and bool(valve.call("is_sabotaged")):
-			count += 1
-	return count
-
-
-func get_effective_noise_floor_db(acoustic_zone_id: String) -> float:
-	var manifest := get_manifest()
-	var cues: Variant = manifest.get("audio_ambience_cues", {})
-	if cues is Dictionary:
-		var zones: Variant = (cues as Dictionary).get("acoustic_zones", [])
-		if zones is Array:
-			for entry in zones:
-				if entry is Dictionary and str(entry.get("id", "")) == acoustic_zone_id:
-					var base_db: float = float(entry.get("noise_floor_db", 60.0))
-					var delta_db: float = float(entry.get("zesa_blackout_delta_db", 0.0))
-					return base_db if zesa_powered else (base_db + delta_db)
-	return 60.0
-
-
-func _load_manifest() -> void:
-	if manifest_path.is_empty() or not FileAccess.file_exists(manifest_path):
+func _index_precinct_sockets() -> void:
+	_sockets.clear()
+	var container: Node = get_node_or_null(precinct_sockets_path)
+	if container == null:
 		return
-	var f := FileAccess.open(manifest_path, FileAccess.READ)
-	if f == null:
+	for child: Node in container.get_children():
+		if child is Marker3D:
+			var marker: Marker3D = child as Marker3D
+			_sockets[String(marker.name)] = marker
+
+
+func _index_mission_markers() -> void:
+	_mission_socket_markers.clear()
+	var container: Node = get_node_or_null(mission_sockets_root_path)
+	if container == null:
 		return
-	var parsed: Variant = JSON.parse_string(f.get_as_text())
-	f.close()
+	for child: Node in container.get_children():
+		if child is Marker3D:
+			var marker: Marker3D = child as Marker3D
+			_mission_socket_markers[String(marker.name)] = marker
+
+
+func _load_mission_socket_catalog() -> void:
+	_mission_socket_catalog.clear()
+	if mission_sockets_json_path.is_empty() or not FileAccess.file_exists(mission_sockets_json_path):
+		return
+	var file: FileAccess = FileAccess.open(mission_sockets_json_path, FileAccess.READ)
+	if file == null:
+		return
+	var raw_text: String = file.get_as_text()
+	file.close()
+	var parsed: Variant = JSON.parse_string(raw_text)
 	if parsed is Dictionary:
-		_manifest_cache = parsed as Dictionary
+		var root_dict: Dictionary = parsed as Dictionary
+		var missions_val: Variant = root_dict.get("missions", {})
+		if missions_val is Dictionary:
+			_mission_socket_catalog = missions_val as Dictionary
 
 
-func _wire_msasa_valves() -> void:
-	for valve in get_msasa_valves():
-		if _connected_valves.has(valve):
+func _bind_zesa_grid() -> void:
+	var tree: SceneTree = get_tree()
+	if tree == null:
+		return
+	var grid: Node = tree.get_first_node_in_group(&"zesa_grid")
+	if grid == null:
+		return
+	if grid.has_signal(&"blackout_changed") and not grid.is_connected(&"blackout_changed", Callable(self, &"set_zesa_blackout")):
+		var err: Error = grid.connect(&"blackout_changed", Callable(self, &"set_zesa_blackout"))
+		if err != OK:
+			push_warning("IndustrialEastZoneController: Failed to bind zesa_grid blackout_changed signal.")
+	if grid.has_method(&"is_blackout"):
+		var current: Variant = grid.call(&"is_blackout")
+		if current is bool:
+			set_zesa_blackout(current as bool)
+
+
+func _evaluate_streaming_and_lod() -> void:
+	var viewport: Viewport = get_viewport()
+	if viewport == null:
+		return
+	var cam: Camera3D = viewport.get_camera_3d()
+	if cam == null:
+		return
+	var cam_pos: Vector3 = cam.global_position
+	for key: Variant in _sockets.keys():
+		var socket_name: String = str(key)
+		var marker: Marker3D = _sockets.get(socket_name) as Marker3D
+		if marker == null:
 			continue
-		if valve.has_signal(&"hazard_alarm_triggered"):
-			valve.connect(&"hazard_alarm_triggered", Callable(self, "_on_valve_hazard_alarm"))
-		if valve.has_signal(&"valve_state_changed"):
-			valve.connect(&"valve_state_changed", Callable(self, "_on_valve_state_changed"))
-		_connected_valves.append(valve)
+		var dist: float = cam_pos.distance_to(marker.global_position)
+		if dist <= LOD_FAR_M:
+			_ensure_streamed(socket_name)
+			var tier: int = _compute_lod_tier(dist)
+			if _mounted.has(socket_name) and int(_lod_tiers.get(socket_name, -1)) != tier:
+				_lod_tiers[socket_name] = tier
+				var mounted_node: Node3D = _mounted.get(socket_name) as Node3D
+				if is_instance_valid(mounted_node):
+					_apply_lod_tier(mounted_node, tier)
+					precinct_lod_changed.emit(socket_name, tier)
+		elif dist > LOD_FAR_M + STREAM_HYSTERESIS_M:
+			_unload_precinct(socket_name)
 
 
-func _on_valve_hazard_alarm(_valve_id: String, _bay_id: String, _pressure_bar: float) -> void:
-	_evaluate_depot_alarm_state()
+func _compute_lod_tier(dist: float) -> int:
+	if dist <= LOD_NEAR_M:
+		return 0
+	if dist <= LOD_MID_M:
+		return 1
+	return 2
 
 
-func _on_valve_state_changed(_valve_id: String, _new_state: int) -> void:
-	_evaluate_depot_alarm_state()
+func _ensure_streamed(socket_name: String) -> void:
+	if _mounted.has(socket_name) or _pending_loads.has(socket_name):
+		return
+	var scene_path: String = str(precinct_scene_paths.get(socket_name, ""))
+	if scene_path.is_empty() or not ResourceLoader.exists(scene_path):
+		return
+	var err: Error = ResourceLoader.load_threaded_request(scene_path, "PackedScene")
+	if err == OK:
+		_pending_loads[socket_name] = scene_path
 
 
-func _evaluate_depot_alarm_state() -> void:
-	var valves := get_msasa_valves()
-	var sabotaged := get_sabotaged_valve_count()
-	var any_alarm := false
-	for v in valves:
-		if bool(v.get("hazard_alarm_active")):
-			any_alarm = true
-			break
-	var prev_alarm := depot_hazard_alarm_active
-	depot_hazard_alarm_active = any_alarm
-	if prev_alarm != depot_hazard_alarm_active or sabotaged > 0:
-		depot_hazard_alarm_changed.emit(depot_hazard_alarm_active, sabotaged)
-	if valves.size() > 0 and sabotaged == valves.size():
-		bay2_sabotage_completed.emit()
+func _poll_threaded_loads() -> void:
+	var completed: Array[String] = []
+	for key: Variant in _pending_loads.keys():
+		var socket_name: String = str(key)
+		var scene_path: String = str(_pending_loads.get(socket_name, ""))
+		var status: ResourceLoader.ThreadLoadStatus = ResourceLoader.load_threaded_get_status(scene_path)
+		if status == ResourceLoader.THREAD_LOAD_LOADED:
+			completed.append(socket_name)
+			var res: Resource = ResourceLoader.load_threaded_get(scene_path)
+			if res is PackedScene:
+				_mount_precinct(socket_name, res as PackedScene)
+		elif status == ResourceLoader.THREAD_LOAD_FAILED or status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			completed.append(socket_name)
+	for socket_name: String in completed:
+		_pending_loads.erase(socket_name)
+
+
+func _mount_precinct(socket_name: String, packed: PackedScene) -> void:
+	var marker: Marker3D = _sockets.get(socket_name) as Marker3D
+	if marker == null or _mounted.has(socket_name):
+		return
+	var raw_inst: Node = packed.instantiate()
+	if not (raw_inst is Node3D):
+		raw_inst.queue_free()
+		return
+	var inst: Node3D = raw_inst as Node3D
+	inst.add_to_group(&"loc04_mounted")
+	marker.add_child(inst)
+	_mounted[socket_name] = inst
+
+	var tier: int = 0
+	var viewport: Viewport = get_viewport()
+	if viewport != null:
+		var cam: Camera3D = viewport.get_camera_3d()
+		if cam != null:
+			tier = _compute_lod_tier(cam.global_position.distance_to(marker.global_position))
+	_lod_tiers[socket_name] = tier
+	_apply_lod_tier(inst, tier)
+	_propagate_zesa(inst, _is_blackout, false)
+	precinct_mounted.emit(socket_name, inst)
+
+
+func _unload_precinct(socket_name: String) -> void:
+	_pending_loads.erase(socket_name)
+	if not _mounted.has(socket_name):
+		return
+	var inst: Node3D = _mounted.get(socket_name) as Node3D
+	_mounted.erase(socket_name)
+	_lod_tiers.erase(socket_name)
+	if is_instance_valid(inst):
+		inst.queue_free()
+	precinct_unmounted.emit(socket_name)
+
+
+func _apply_lod_tier(root: Node3D, tier: int) -> void:
+	if root.has_method(&"set_lod_tier"):
+		root.call(&"set_lod_tier", tier)
+	var max_dist: float = LOD_FAR_M if tier == 2 else (LOD_MID_M if tier == 1 else LOD_NEAR_M)
+	_apply_lod_recursive(root, tier, max_dist)
+
+
+func _apply_lod_recursive(node: Node, tier: int, max_dist: float) -> void:
+	var n_name: String = String(node.name)
+	if node is Node3D and (n_name == "LOD0" or n_name == "LOD1" or n_name == "LOD2"):
+		var n3d: Node3D = node as Node3D
+		n3d.visible = (n_name == "LOD%d" % tier)
+		return
+	if node is GeometryInstance3D:
+		var geo: GeometryInstance3D = node as GeometryInstance3D
+		if geo.visibility_range_end <= 0.0:
+			geo.visibility_range_end = max_dist
+	for child: Node in node.get_children():
+		_apply_lod_recursive(child, tier, max_dist)
+
+
+func _propagate_zesa(node: Node, is_blackout: bool, toggle_lights: bool) -> void:
+	if node.has_method(&"on_zesa_blackout"):
+		node.call(&"on_zesa_blackout", is_blackout)
+	elif node.has_method(&"set_zesa_blackout"):
+		node.call(&"set_zesa_blackout", is_blackout)
+	if toggle_lights and node is Light3D and not node.is_in_group(&"zesa_backup_power"):
+		var light: Light3D = node as Light3D
+		light.visible = not is_blackout
+	for child: Node in node.get_children():
+		_propagate_zesa(child, is_blackout, toggle_lights)

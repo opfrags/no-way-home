@@ -1,0 +1,70 @@
+{
+  "zone_id": "LOC-08",
+  "zone_root": "ZoneRoot_Highlands",
+  "missions": {
+    "M06": {
+      "title": "The Architect's Test",
+      "act": "Act I",
+      "precinct": "highlands_solar_mansion",
+      "socket": "Socket_M06_ArchitectsTestGate",
+      "position": [-42.0, 0.2, -0.5],
+      "local_position": [0.0, 0.2, 27.5],
+      "required_states": ["GRID_NORMAL"],
+      "notes": "Reconnaissance and security-probe vantage outside the 3m electric durawall main driveway gate of the Highlands Fortified Solar Mansion."
+    },
+    "M12": {
+      "title": "Diesel and Dust",
+      "act": "Act II",
+      "precinct": "highlands_solar_mansion",
+      "socket": "Socket_M12_GeneratorFuelValve",
+      "position": [-20.0, 0.5, -11.5],
+      "local_position": [22.0, 0.5, 16.5],
+      "required_states": ["GRID_NORMAL", "GENSET_60KVA_ONLINE"],
+      "notes": "60kVA Generator House exterior fuel-intake manifold and contamination valve tied to the 10,000L diesel bowser sabotage."
+    },
+    "M13": {
+      "title": "The Blackout Protocol",
+      "act": "Act II",
+      "precinct": "highlands_solar_mansion",
+      "socket": "Socket_M13_BlackoutProtocolBreaker",
+      "position": [-21.5, 1.1, -14.5],
+      "local_position": [20.5, 1.1, 13.5],
+      "required_states": ["SABOTAGED_POWER_CUT_90S"],
+      "power_cut_timer_s": 90.0,
+      "notes": "60kVA Generator House ATS breaker and solar inverter cutoff switch initiating the 90-second sabotaged power-cut timer, de-energizing the 3m electric durawall and vault maglock."
+    },
+    "M21": {
+      "title": "The Chikwanda Tape",
+      "act": "Act III",
+      "precinct": "highlands_solar_mansion",
+      "socket": "Socket_M21_ChikwandaVaultConsole",
+      "position": [-42.0, -4.2, -36.5],
+      "local_position": [0.0, -4.2, -8.5],
+      "required_states": ["SABOTAGED_POWER_CUT_90S"],
+      "notes": "Subterranean Vault archival console beneath the Highlands Solar Mansion for extracting the Chikwanda tape before the 90-second blackout window expires."
+    },
+    "S07_01": {
+      "title": "Queen of Hearts — Highlands Park After Dark (NITE-01)",
+      "act": "Side Arc 07 (Harare After Dark)",
+      "precinct": "queen_of_hearts_market",
+      "socket": "Socket_S07_01_QueenOfHeartsLounge",
+      "position": [30.0, 0.2, 18.0],
+      "local_position": [-8.0, 0.2, -4.0],
+      "secondary_sockets": [
+        {
+          "socket": "Socket_S07_01_FootbridgePARelay",
+          "position": [44.0, 3.8, 40.0],
+          "local_position": [6.0, 3.8, 18.0],
+          "role": "Tendai PA relay tap on the elevated Highlands Park / Queen of Hearts footbridge"
+        },
+        {
+          "socket": "Socket_S07_01_DesignQuartersVantage",
+          "position": [18.0, 0.2, 20.0],
+          "local_position": [-20.0, 0.2, -2.0],
+          "role": "Design Quarters terrace rendezvous & Zim TikTok lifestyle influencer distraction point"
+        }
+      ],
+      "notes": "1 Hurworth Rd fairy-lit lounge, craft bars, Design Quarters, and pedestrian footbridge for Aria badge clone and Tendai PA relay tap."
+    }
+  }
+}

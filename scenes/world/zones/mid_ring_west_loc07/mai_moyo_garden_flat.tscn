@@ -1,0 +1,183 @@
+[gd_scene load_steps=14 format=3 uid="uid://loc07maimoyoflat"]
+
+[ext_resource type="Script" path="res://scripts/world/mid_ring_west_loc07/mai_moyo_flat_controller.gd" id="1_ctrl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(10.4, 0.2, 8.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ns"]
+size = Vector3(10.4, 2.9, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ew"]
+size = Vector3(0.2, 2.9, 8.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_partition_bed"]
+size = Vector3(0.16, 2.9, 4.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_verandah_parapet"]
+size = Vector3(10.4, 1.05, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_durawall_back"]
+size = Vector3(12.0, 2.4, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tea_sock"]
+size = Vector3(2.2, 1.5, 2.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bed_sock"]
+size = Vector3(2.4, 1.4, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stash_sock"]
+size = Vector3(1.5, 1.4, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_radio_sock"]
+size = Vector3(1.4, 1.4, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_verandah_sock"]
+size = Vector3(2.2, 2.2, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_back_gate_sock"]
+size = Vector3(1.8, 2.2, 1.4)
+
+[node name="MaiMoyoGardenFlat" type="Node3D" groups=["loc07_interior", "zesa_listener"]]
+script = ExtResource("1_ctrl")
+tea_table_socket_path = NodePath("InteractionSockets/TeaTableBriefingSocket")
+guest_bed_socket_path = NodePath("InteractionSockets/GuestBedRestSocket")
+stash_drawer_socket_path = NodePath("InteractionSockets/StashDrawerSocket")
+radio_scanner_socket_path = NodePath("InteractionSockets/RadioScannerSocket")
+verandah_gate_socket_path = NodePath("InteractionSockets/VerandahGateSocket")
+back_garden_escape_socket_path = NodePath("InteractionSockets/BackGardenEscapeSocket")
+main_ceiling_light_path = NodePath("Lighting/MainCeilingLight")
+solar_inverter_lamp_path = NodePath("Lighting/SolarInverterLamp")
+paraffin_candle_light_path = NodePath("Lighting/ParaffinCandleLight")
+verandah_exit_spawn_path = NodePath("Anchors/VerandahExitPoint")
+back_garden_exit_spawn_path = NodePath("Anchors/BackGardenExitPoint")
+
+[node name="InteriorGeometryMount" type="Marker3D" parent="."]
+
+[node name="WorldCollision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="FloorCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="NorthWallCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -4.3)
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="SouthWallCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 4.3)
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="WestWallCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 1.45, 0)
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="EastWallCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 1.45, 0)
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="GuestBedroomPartitionCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 1.45, -1.6)
+shape = SubResource("BoxShape3D_partition_bed")
+
+[node name="VerandahParapetCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 6.2)
+shape = SubResource("BoxShape3D_verandah_parapet")
+
+[node name="BackDurawallCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -7.8)
+shape = SubResource("BoxShape3D_durawall_back")
+
+[node name="InteractionSockets" type="Node3D" parent="."]
+
+[node name="TeaTableBriefingSocket" type="Area3D" parent="InteractionSockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.75, 0.8)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionSockets/TeaTableBriefingSocket"]
+shape = SubResource("BoxShape3D_tea_sock")
+
+[node name="GuestBedRestSocket" type="Area3D" parent="InteractionSockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.7, -2.0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionSockets/GuestBedRestSocket"]
+shape = SubResource("BoxShape3D_bed_sock")
+
+[node name="StashDrawerSocket" type="Area3D" parent="InteractionSockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0.7, -2.6)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionSockets/StashDrawerSocket"]
+shape = SubResource("BoxShape3D_stash_sock")
+
+[node name="RadioScannerSocket" type="Area3D" parent="InteractionSockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0.7, 2.4)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionSockets/RadioScannerSocket"]
+shape = SubResource("BoxShape3D_radio_sock")
+
+[node name="VerandahGateSocket" type="Area3D" parent="InteractionSockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.1, 4.1)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionSockets/VerandahGateSocket"]
+shape = SubResource("BoxShape3D_verandah_sock")
+
+[node name="BackGardenEscapeSocket" type="Area3D" parent="InteractionSockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 1.1, -4.1)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionSockets/BackGardenEscapeSocket"]
+shape = SubResource("BoxShape3D_back_gate_sock")
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="MainCeilingLight" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2.65, 0.2)
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 1.9
+omni_range = 10.5
+
+[node name="SolarInverterLamp" type="OmniLight3D" parent="Lighting" groups=["zesa_backup_power"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 1.65, 0.9)
+visible = false
+light_color = Color(0.94, 0.97, 1, 1)
+light_energy = 1.25
+omni_range = 7.5
+
+[node name="ParaffinCandleLight" type="OmniLight3D" parent="Lighting" groups=["zesa_backup_power"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.05, 0.8)
+visible = false
+light_color = Color(1, 0.66, 0.28, 1)
+light_energy = 0.85
+omni_range = 5.0
+
+[node name="Anchors" type="Node3D" parent="."]
+
+[node name="EntrySpawnPoint" type="Marker3D" parent="Anchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.0, 3.2)
+
+[node name="VerandahExitPoint" type="Marker3D" parent="Anchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.0, 5.4)
+
+[node name="BackGardenExitPoint" type="Marker3D" parent="Anchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0.0, -6.5)
+
+[node name="MaiMoyoNpcSeat" type="Marker3D" parent="Anchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.0, 0.2)
