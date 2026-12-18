@@ -1,0 +1,77 @@
+{
+  "vehicle_id": "VEH-05",
+  "display_name": "10,000L Diesel Bowser (6x4)",
+  "category": "heavy_commercial_tanker",
+  "region_authenticity": "Harare, Zimbabwe / Southern Africa (SANS 10232-1, Msasa Fuel Depot)",
+  "chassis_archetype": "6x4 Cab-Over Rigid (Sinotruk HOWO NX 380 / FAW / UD Croner class)",
+  "drive_configuration": "6x4",
+  "wheel_count": 10,
+  "drive_side": "RHD",
+  "registration_plate": "AEG 4812",
+  "missions_supported": [
+    "M12"
+  ],
+  "assets": {
+    "pbr_glb": "res://assets/models/vehicles/veh05_diesel_bowser_pbr.glb",
+    "scene": "res://scenes/vehicles/veh05_diesel_bowser.tscn",
+    "controller_script": "res://scripts/vehicles/veh05_diesel_bowser_controller.gd",
+    "blender_script": "assets/blender/vehicles/veh05_diesel_bowser/build_veh05_diesel_bowser.py",
+    "references": "assets/references/VEH-05/references.md",
+    "reference_photo": "assets/references/VEH-05/ref_photos/diesel_bowser_truck.jpg",
+    "renders": [
+      "assets/renders/veh05/veh05_diesel_bowser_hero_3q.png",
+      "assets/renders/veh05/veh05_diesel_bowser_ladder_catwalk.png"
+    ]
+  },
+  "dimensions_m": {
+    "length": 8.40,
+    "width_body": 2.48,
+    "width_with_mirrors": 2.78,
+    "height_roof_rail": 3.25,
+    "wheelbase_front_to_mid": 4.35,
+    "tandem_axle_spacing": 1.30,
+    "wheel_radius": 0.53
+  },
+  "tank_specs": {
+    "capacity_litres": 10000,
+    "cross_section": "elliptical_cylindrical",
+    "top_manhole_hatches": 3,
+    "m12_sabotage_hatch_index": 2,
+    "hazmat_un_number": "UN 1202",
+    "hazmat_class": "Class 3 - Flammable Liquid",
+    "hazchem_eac": "3YE",
+    "placard_mounts": [
+      "left_side",
+      "right_side",
+      "rear_head"
+    ]
+  },
+  "physics": {
+    "mass_kg": 11500.0,
+    "engine_power": 4800.0,
+    "brake_power": 32.0,
+    "max_steer_rad": 0.36,
+    "collision_layer": 4,
+    "collision_mask": 5
+  },
+  "m12_gameplay_hooks": {
+    "rear_ladder_climb_area": "RearLadderClimbArea",
+    "ladder_bottom_marker": [0.52, 0.15, 4.55],
+    "catwalk_top_marker": [0.18, 2.68, 3.35],
+    "top_catwalk_hatch_area": "TopCatwalkHatchArea",
+    "sabotage_hatch_socket": [0.0, 2.80, 1.28],
+    "hatch_states": [
+      "LOCKED",
+      "OPEN",
+      "SABOTAGED"
+    ],
+    "signals": [
+      "ladder_climb_started",
+      "ladder_climb_completed",
+      "ladder_climb_exited",
+      "catwalk_hatch_opened",
+      "catwalk_hatch_sabotaged",
+      "m12_diesel_bowser_sabotaged"
+    ]
+  }
+}
