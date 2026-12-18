@@ -1,0 +1,145 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/veh04_drift_burnout_controller.gd" id="1_ctrl"]
+[ext_resource type="PackedScene" path="res://assets/models/vehicles/veh04_burnout_pack_pbr.glb" id="2_glb"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_pedestrian_sensor.gd" id="3_ped_sensor"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_seat.gd" id="4_seat"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chassis"]
+size = Vector3(1.74, 0.92, 4.45)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ped_sensor"]
+size = Vector3(1.96, 1.25, 4.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_driver_seat"]
+size = Vector3(1.2, 1.4, 1.6)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tire_smoke"]
+emission_shape = 1
+emission_sphere_radius = 0.22
+direction = Vector3(0, 0.65, 1)
+spread = 38.0
+initial_velocity_min = 1.4
+initial_velocity_max = 3.6
+gravity = Vector3(0, 1.2, 0)
+scale_min = 0.45
+scale_max = 1.85
+color = Color(0.86, 0.88, 0.91, 0.58)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_smoke_mat"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.9, 0.92, 0.95, 0.42)
+
+[sub_resource type="SphereMesh" id="SphereMesh_smoke_puff"]
+material = SubResource("StandardMaterial3D_smoke_mat")
+radius = 0.35
+height = 0.7
+radial_segments = 10
+rings = 6
+
+[node name="Veh04BurnoutPack" type="VehicleBody3D" groups=["donnybrook_burnout_eligible", "veh04_burnout_vehicle"]]
+collision_layer = 4
+collision_mask = 5
+mass = 1147.0
+script = ExtResource("1_ctrl")
+active_variant = "e30_gusheshe"
+rear_left_wheel_path = NodePath("WheelRL")
+rear_right_wheel_path = NodePath("WheelRR")
+visual_root_path = NodePath("VisualModel")
+front_left_wheel_path = NodePath("WheelFL")
+front_right_wheel_path = NodePath("WheelFR")
+smoke_left_path = NodePath("SmokeEmitter_RL")
+smoke_right_path = NodePath("SmokeEmitter_RR")
+
+[node name="ChassisCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0)
+shape = SubResource("BoxShape3D_chassis")
+
+[node name="VisualModel" parent="." instance=ExtResource("2_glb")]
+
+[node name="WheelFL" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.305, -1.285)
+use_as_steering = true
+wheel_radius = 0.305
+wheel_rest_length = 0.16
+wheel_friction_slip = 3.2
+suspension_travel = 0.22
+suspension_stiffness = 48.0
+
+[node name="WheelFR" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 0.305, -1.285)
+use_as_steering = true
+wheel_radius = 0.305
+wheel_rest_length = 0.16
+wheel_friction_slip = 3.2
+suspension_travel = 0.22
+suspension_stiffness = 48.0
+
+[node name="WheelRL" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.305, 1.285)
+use_as_traction = true
+wheel_radius = 0.305
+wheel_rest_length = 0.16
+wheel_friction_slip = 2.6
+suspension_travel = 0.22
+suspension_stiffness = 44.0
+
+[node name="WheelRR" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 0.305, 1.285)
+use_as_traction = true
+wheel_radius = 0.305
+wheel_rest_length = 0.16
+wheel_friction_slip = 2.6
+suspension_travel = 0.22
+suspension_stiffness = 44.0
+
+[node name="SmokeEmitter_RL" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.14, 1.38)
+emitting = false
+amount = 64
+lifetime = 1.65
+explosiveness = 0.08
+process_material = SubResource("ParticleProcessMaterial_tire_smoke")
+draw_pass_1 = SubResource("SphereMesh_smoke_puff")
+
+[node name="SmokeEmitter_RR" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 0.14, 1.38)
+emitting = false
+amount = 64
+lifetime = 1.65
+explosiveness = 0.08
+process_material = SubResource("ParticleProcessMaterial_tire_smoke")
+draw_pass_1 = SubResource("SphereMesh_smoke_puff")
+
+[node name="PedestrianSensor" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3_ped_sensor")
+
+[node name="PedestrianSensorShape" type="CollisionShape3D" parent="PedestrianSensor"]
+shape = SubResource("BoxShape3D_ped_sensor")
+
+[node name="DriverSeat" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0.9, -0.15)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("4_seat")
+
+[node name="DriverSeatShape" type="CollisionShape3D" parent="DriverSeat"]
+shape = SubResource("BoxShape3D_driver_seat")
+
+[node name="ExitMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 0.35, -0.15)
+
+[node name="DriftAudioPlayer" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 1.3)
+volume_db = -6.0
+max_distance = 60.0
+
+[node name="ExhaustAudioPlayer" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 2.15)
+volume_db = -4.0
+max_distance = 75.0
