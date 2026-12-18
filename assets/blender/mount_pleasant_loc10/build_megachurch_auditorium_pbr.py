@@ -497,6 +497,7 @@ def build_worship_stage_led_and_choir(
     mat_ivory,
     mat_cove_glow,
     mat_blue_lip_led,
+    mat_speaker_grille,
 ):
     """Dark Rhodesian teak stage deck, charcoal acoustic curved fascia, split panoramic Celebration LED walls, choir risers & instruments."""
     stage_h = 1.35
@@ -557,10 +558,11 @@ def build_worship_stage_led_and_choir(
         pbr.add_cylinder(f"StageMicBase_{int(cmx*10)}", 0.14, 0.03, 12, (cmx, cmy, stage_h + 0.015), mat=mat_dark_steel, col=col)
         pbr.add_cylinder(f"StageMicStand_{int(cmx*10)}", 0.013, 1.55, 8, (cmx, cmy, stage_h + 0.78), mat=mat_chrome, col=col)
 
-    # 6 matte-black d&b M4/MAX2 floor monitor wedges along front stage apron lip
+    # 6 matte-black d&b M4/MAX2 floor monitor wedges along front stage apron lip (w/ perforated speaker grilles!)
     for mx in (-5.8, -3.5, -1.4, 1.4, 3.5, 5.8):
         my = 2.0 + 0.10 * (mx * mx) * 0.12
         pbr.add_box(f"StageMonitorWedge_{int(mx*10)}", (0.64, 0.42, 0.30), location=(mx, my, stage_h + 0.15), rotation=(math.radians(28.0), 0.0, 0.0), mat=mat_dark_steel, bevel=0.025, col=col)
+        pbr.add_box(f"StageMonitorGrille_{int(mx*10)}", (0.56, 0.36, 0.03), location=(mx, my + 0.02, stage_h + 0.295), rotation=(math.radians(28.0), 0.0, 0.0), mat=mat_speaker_grille, col=col)
 
     # Clear acrylic pulpit, clear acrylic drum shield + full drum kit & ebony baby grand piano + worship synth rig
     build_podium_drumkit_and_grand_piano(
@@ -589,11 +591,12 @@ def _add_truss_segment(col, prefix: str, p0: Vector, p1: Vector, width: float, m
 
 
 def build_dnb_line_arrays_and_concert_trusses(
-    col, mat_truss, mat_speaker, mat_dark_steel, mat_chrome, mat_lens_blue, mat_lens_magenta, mat_lens_amber
+    col, mat_truss, mat_speaker, mat_speaker_grille, mat_dark_steel, mat_chrome, mat_lens_blue, mat_lens_magenta, mat_lens_amber
 ):
     """
     REAL Celebration Centre Harare (loc10_mondo_1.png) audio & lighting rig:
-      - THREE flown curved black d&b Y-Series line-array clusters (Left, Center, Right) + flown subwoofers
+      - THREE flown curved black d&b Y-Series line-array clusters (Left, Center, Right) w/ perforated front grilles,
+        side rigging bumpers, flying frames, chain hoists, safety cables & flown cardioid subwoofers
       - Straight upstage aluminum concert truss + TWO angled diagonal overhead aluminum stage trusses
       - Moving-head concert fixtures glowing royal-blue, electric-magenta & warm-amber!
     """
@@ -604,38 +607,83 @@ def build_dnb_line_arrays_and_concert_trusses(
         ("Right", 10.5, 3.05, 10, 4, math.radians(-10.0), 12.65),
     ]
     for tag, ax, ay, n_cabs, n_subs, yaw, top_z in cluster_specs:
-        # Black steel rigging spreader frame & suspension chains rising into the dark ceiling port
-        pbr.add_box(f"DnbRigFrame_{tag}", (1.65, 1.35, 0.16), location=(ax, ay + 0.25, top_z + 0.35), rotation=(0.0, 0.0, yaw), mat=mat_dark_steel, col=col)
-        for ch_x in (-0.55, 0.55):
-            for ch_y in (-0.35, 0.55):
-                pbr.add_cylinder(f"DnbHoistChain_{tag}_{int(ch_x*10)}_{int(ch_y*10)}", 0.022, 2.2, 8, (ax + ch_x, ay + ch_y, top_z + 1.40), mat=mat_dark_steel, col=col)
-        # Curved J-array of matte-black d&b Y-Series cabinets with silver rigging link pins
+        cab_w = 1.18 if tag != "Center" else 1.28
+        # Heavy black steel flying bumper frame, top spreader crossbars, chain hoists & angled safety cables
+        pbr.add_box(f"DnbRigFrame_{tag}", (cab_w + 0.42, 1.48, 0.16), location=(ax, ay + 0.28, top_z + 0.34), rotation=(0.0, 0.0, yaw), mat=mat_dark_steel, bevel=0.02, col=col)
+        pbr.add_box(f"DnbFlyBumperBeam_{tag}", (0.18, 1.62, 0.22), location=(ax, ay + 0.24, top_z + 0.48), rotation=(0.0, 0.0, yaw), mat=mat_dark_steel, bevel=0.02, col=col)
+        for ch_x in (-0.52, 0.52):
+            for ch_y in (-0.32, 0.52):
+                pbr.add_cylinder(f"DnbHoistChain_{tag}_{int(ch_x*10)}_{int(ch_y*10)}", 0.022, 2.2, 8, (ax + ch_x, ay + ch_y, top_z + 1.42), mat=mat_dark_steel, col=col)
+            # Angled steel safety wire cables flanking the hoist chains into the ceiling port
+            pbr.add_cylinder(
+                f"DnbSafetyCable_{tag}_{int(ch_x*10)}",
+                0.011, 2.45, 6,
+                (ax + ch_x * 1.18, ay + 0.10, top_z + 1.46),
+                rotation=(math.radians(8.0), math.radians(-10.0 if ch_x > 0 else 10.0), 0.0),
+                mat=mat_chrome,
+                col=col,
+            )
+
+        # Curved J-array of matte-black d&b Y-Series cabinets with recessed perforated acoustic grilles & side rigging bumpers!
         for c in range(n_cabs):
             tilt = math.radians(2.8 * c + (4.0 if tag == "Center" else 0.0))
             cz = top_z - c * 0.34
             cy = ay - 0.045 * (c * c) * 0.32
+            rot_m = Euler((tilt, 0.0, yaw), "XYZ").to_matrix()
             pbr.add_box(
                 f"DnbLineArrayCab_{tag}_{c}",
-                (1.18 if tag != "Center" else 1.28, 0.56, 0.31),
+                (cab_w, 0.56, 0.305),
                 location=(ax, cy, cz),
                 rotation=(tilt, 0.0, yaw),
                 mat=mat_speaker,
                 bevel=0.02,
                 col=col,
             )
-            # Crisp side rigging links
+            # Front perforated acoustic steel grille plate facing the audience (-Y local)
+            g_off = rot_m @ Vector((0.0, -0.285, 0.0))
+            pbr.add_box(
+                f"DnbCabGrille_{tag}_{c}",
+                (cab_w - 0.10, 0.03, 0.265),
+                location=(ax + g_off.x, cy + g_off.y, cz + g_off.z),
+                rotation=(tilt, 0.0, yaw),
+                mat=mat_speaker_grille,
+                uv_scale=2.4,
+                col=col,
+            )
+            # Left & right side rigging bumper bars + silver locking splay pins
+            for s_side in (-1.0, 1.0):
+                b_off = rot_m @ Vector((s_side * (cab_w * 0.5 + 0.025), -0.06, 0.0))
+                pbr.add_box(
+                    f"DnbSideBumper_{tag}_{c}_{int(s_side)}",
+                    (0.045, 0.34, 0.27),
+                    location=(ax + b_off.x, cy + b_off.y, cz + b_off.z),
+                    rotation=(tilt, 0.0, yaw),
+                    mat=mat_dark_steel,
+                    col=col,
+                )
             if c % 2 == 0:
-                pbr.add_box(f"DnbLink_{tag}_{c}", (1.24, 0.08, 0.12), location=(ax, cy, cz), rotation=(tilt, 0.0, yaw), mat=mat_chrome, col=col)
+                pbr.add_box(f"DnbLink_{tag}_{c}", (cab_w + 0.11, 0.06, 0.075), location=(ax, cy - 0.10, cz), rotation=(tilt, 0.0, yaw), mat=mat_chrome, col=col)
+
         # Flown Cardioid Subwoofers directly behind each line array cluster (matching loc10_mondo_1.png!)
         for s in range(n_subs):
             sz = top_z - 0.18 - s * 0.68
+            sub_w = 1.26 if tag != "Center" else 1.65
             pbr.add_box(
                 f"DnbFlownSub_{tag}_{s}",
-                (1.26 if tag != "Center" else 1.65, 0.88, 0.62),
+                (sub_w, 0.88, 0.62),
                 location=(ax, ay + 0.85, sz),
                 rotation=(0.0, 0.0, yaw),
                 mat=mat_speaker,
                 bevel=0.025,
+                col=col,
+            )
+            pbr.add_box(
+                f"DnbFlownSubGrille_{tag}_{s}",
+                (sub_w - 0.12, 0.03, 0.54),
+                location=(ax, ay + 0.40, sz),
+                rotation=(0.0, 0.0, yaw),
+                mat=mat_speaker_grille,
+                uv_scale=2.0,
                 col=col,
             )
 
@@ -675,35 +723,172 @@ def build_dnb_line_arrays_and_concert_trusses(
         pbr.add_cylinder(f"FohSpotLens_{int(sx)}", 0.14, 0.30, 12, (sx, -4.35, 13.10), rotation=(math.radians(52.0), 0.0, 0.0), mat=mat_lens_blue if abs(sx) > 6.0 else mat_lens_amber, col=col)
 
 
+def _make_soft_volumetric_beam_mat(name: str, rgb, strength: float = 0.65):
+    """Preview-ONLY feathered Fresnel+gradient additive-style volumetric spotlight shaft shader (ZERO hard cone edges!)."""
+    mat = bpy.data.materials.new(name=name)
+    mat.use_nodes = True
+    mat.blend_method = "BLEND"
+    nt = mat.node_tree
+    nt.nodes.clear()
+
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    out.location = (620, 0)
+    mix_sh = nt.nodes.new("ShaderNodeMixShader")
+    mix_sh.location = (380, 0)
+    transp = nt.nodes.new("ShaderNodeBsdfTransparent")
+    transp.location = (120, 120)
+    emit = nt.nodes.new("ShaderNodeEmission")
+    emit.location = (120, -120)
+    emit.inputs["Color"].default_value = (rgb[0], rgb[1], rgb[2], 1.0)
+    emit.inputs["Strength"].default_value = strength
+
+    # Soft radial edge falloff via Layer Weight Facing (1 at center, 0 at silhouette edge -> power 2.4)
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.location = (-520, 200)
+    lw.inputs["Blend"].default_value = 0.5
+    inv_f = nt.nodes.new("ShaderNodeMath")
+    inv_f.operation = "SUBTRACT"
+    inv_f.inputs[0].default_value = 1.0
+    inv_f.location = (-320, 200)
+    pow_f = nt.nodes.new("ShaderNodeMath")
+    pow_f.operation = "POWER"
+    pow_f.inputs[1].default_value = 2.6
+    pow_f.use_clamp = True
+    pow_f.location = (-140, 200)
+
+    # Smooth longitudinal attenuation along UV.y (0 at wide floor end -> 1 near top lens -> smooth fade right at rim)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    tc.location = (-680, -120)
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    sep.location = (-480, -120)
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.location = (-240, -120)
+    cr = ramp.color_ramp
+    cr.interpolation = "B_SPLINE"
+    cr.elements[0].position = 0.0
+    cr.elements[0].color = (0.0, 0.0, 0.0, 1.0)
+    cr.elements[1].position = 0.78
+    cr.elements[1].color = (0.42, 0.42, 0.42, 1.0)
+    e_top = cr.elements.new(0.96)
+    e_top.color = (0.88, 0.88, 0.88, 1.0)
+    e_tip = cr.elements.new(1.0)
+    e_tip.color = (0.25, 0.25, 0.25, 1.0)
+
+    mul = nt.nodes.new("ShaderNodeMath")
+    mul.operation = "MULTIPLY"
+    mul.use_clamp = True
+    mul.location = (120, 240)
+
+    # Restrict beam contribution cleanly to Camera & Glossy reflections (so dark teak stage reflects beams, zero shadow blocking!)
+    lp = nt.nodes.new("ShaderNodeLightPath")
+    lp.location = (-140, 420)
+    ray_max = nt.nodes.new("ShaderNodeMath")
+    ray_max.operation = "MAXIMUM"
+    ray_max.location = (40, 420)
+    mul_ray = nt.nodes.new("ShaderNodeMath")
+    mul_ray.operation = "MULTIPLY"
+    mul_ray.use_clamp = True
+    mul_ray.location = (230, 240)
+
+    nt.links.new(lw.outputs["Facing"], inv_f.inputs[1])
+    nt.links.new(inv_f.outputs["Value"], pow_f.inputs[0])
+    nt.links.new(tc.outputs["UV"], sep.inputs["Vector"])
+    nt.links.new(sep.outputs["Y"], ramp.inputs["Fac"])
+    nt.links.new(pow_f.outputs["Value"], mul.inputs[0])
+    nt.links.new(ramp.outputs["Color"], mul.inputs[1])
+    nt.links.new(lp.outputs["Is Camera Ray"], ray_max.inputs[0])
+    nt.links.new(lp.outputs["Is Glossy Ray"], ray_max.inputs[1])
+    nt.links.new(mul.outputs["Value"], mul_ray.inputs[0])
+    nt.links.new(ray_max.outputs["Value"], mul_ray.inputs[1])
+
+    nt.links.new(mul_ray.outputs["Value"], mix_sh.inputs["Fac"])
+    nt.links.new(transp.outputs["BSDF"], mix_sh.inputs[1])
+    nt.links.new(emit.outputs["Emission"], mix_sh.inputs[2])
+    nt.links.new(mix_sh.outputs["Shader"], out.inputs["Surface"])
+    return mat
+
+
+def _add_volumetric_beam_cone(pcol, name: str, origin, target, r_top: float, r_bot: float, mat):
+    """Create an open-ended smooth tapered volumetric light-beam cone from origin (lens) -> target (stage)."""
+    p0 = Vector(origin)
+    p1 = Vector(target)
+    vec = p1 - p0
+    length = vec.length
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.verify()
+    n_seg = 24
+    n_ring = 8
+    rings = []
+    for ir in range(n_ring + 1):
+        t = ir / float(n_ring)  # 0 = bottom (p1), 1 = top lens (p0)
+        z = (t - 0.5) * length
+        rad = r_bot * (1.0 - t) + r_top * t
+        row = []
+        for iseg in range(n_seg):
+            ang = (iseg / float(n_seg)) * math.tau
+            row.append(bm.verts.new(Vector((math.cos(ang) * rad, math.sin(ang) * rad, z))))
+        rings.append(row)
+    for ir in range(n_ring):
+        v0, v1 = ir / float(n_ring), (ir + 1) / float(n_ring)
+        for iseg in range(n_seg):
+            ns = (iseg + 1) % n_seg
+            u0, u1 = iseg / float(n_seg), (iseg + 1) / float(n_seg)
+            f = bm.faces.new((rings[ir][iseg], rings[ir][ns], rings[ir + 1][ns], rings[ir + 1][iseg]))
+            for loop, uv in zip(f.loops, [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]):
+                loop[uv_layer].uv = uv
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    obj.location = (p0 + p1) * 0.5
+    # Local +Z points from p1 (bottom) toward p0 (lens top)
+    q = Vector((0.0, 0.0, 1.0)).rotation_difference((p0 - p1).normalized())
+    obj.rotation_euler = q.to_euler()
+    obj.data.materials.append(mat)
+    pbr.set_smooth_by_angle(obj)
+    try:
+        obj.visible_shadow = False
+        obj.visible_diffuse = False
+        obj.visible_volume_scatter = False
+    except Exception:
+        pass
+    pcol.objects.link(obj)
+    return obj
+
+
 def _add_preview_celebration_concert_lighting():
     """
-    REAL Celebration Centre Harare (loc10_mondo_1.png) atmospheric concert lighting for Preview 02 ONLY:
-      - Vivid royal-blue, electric-magenta & warm golden-amber concert spotlights from stage trusses
-      - Cool royal-blue / violet architectural uplights washing the crisp white proscenium side wings & banners
-      - Subtle bounded theatrical haze box inside the recessed proscenium stage so real light beams show crisply!
+    REAL Celebration Centre Harare (loc10_mondo_1.png) dramatic DSLR concert lighting for Preview 02 ONLY:
+      - Deep moody cinema contrast (low house ambient so stage beams & LED screens POP!)
+      - Visible feathered volumetric royal-blue, golden-amber & electric-magenta spotlight shafts slicing through stage air
+      - Intense royal-blue / violet architectural uplights grazing the crisp white proscenium wings & ministry banners
+      - Glossy colored specular light pools dancing across the dark varnished Rhodesian teak stage floor
+      - Bounded theatrical haze box inside the recessed proscenium stage
     """
     pcol = pbr.ensure_collection("PreviewOnly_ConcertLights")
     specs = [
-        # Vivid Royal-Blue overhead stage wash spotlights slashing across upstage & angled trusses
-        ("PrevConcert_BlueL", "SPOT", (-6.2, 8.8, 10.1), (math.radians(18.0), math.radians(-16.0), 0.0), 42000.0, (0.06, 0.22, 1.0), 34.0, 0.45),
-        ("PrevConcert_BlueC", "SPOT", (0.0, 9.2, 10.2), (math.radians(12.0), 0.0, 0.0), 38000.0, (0.08, 0.28, 1.0), 38.0, 0.50),
-        ("PrevConcert_BlueR", "SPOT", (6.2, 8.8, 10.1), (math.radians(18.0), math.radians(16.0), 0.0), 42000.0, (0.06, 0.22, 1.0), 34.0, 0.45),
-        # Electric-Magenta accent beams sweeping over the drum shield, keyboard rig & stage center
-        ("PrevConcert_MagR", "SPOT", (4.8, 11.4, 9.2), (math.radians(-22.0), math.radians(18.0), 0.0), 34000.0, (1.0, 0.08, 0.72), 32.0, 0.42),
-        ("PrevConcert_MagL", "SPOT", (-4.8, 11.4, 9.2), (math.radians(-20.0), math.radians(-14.0), 0.0), 26000.0, (0.94, 0.12, 0.85), 34.0, 0.48),
-        # Warm Golden-Amber / Yellow concert beams punching dramatically down onto choir risers & drum kit (loc10_mondo_1.png!)
-        ("PrevConcert_AmberL", "SPOT", (-4.4, 12.2, 9.1), (math.radians(-26.0), math.radians(-10.0), 0.0), 40000.0, (1.0, 0.82, 0.18), 26.0, 0.35),
-        ("PrevConcert_AmberR", "SPOT", (3.6, 12.2, 9.1), (math.radians(-24.0), math.radians(12.0), 0.0), 38000.0, (1.0, 0.84, 0.22), 26.0, 0.35),
-        # Crisp warm-white FOH key light illuminating pulpit, stage apron & band cleanly
-        ("PrevConcert_FohKey", "SPOT", (0.0, -4.0, 12.6), (math.radians(46.0), 0.0, 0.0), 28000.0, (1.0, 0.90, 0.76), 44.0, 0.58),
-        # Iconic Royal-Blue / Violet uplights grazing the crisp WHITE proscenium side wings & banners (loc10_mondo_1.png!)
-        ("PrevProsceniumUplight_W", "SPOT", (-14.8, 2.2, 0.8), (math.radians(158.0), math.radians(-8.0), 0.0), 16000.0, (0.30, 0.40, 1.0), 68.0, 0.65),
-        ("PrevProsceniumUplight_E", "SPOT", (14.8, 2.2, 0.8), (math.radians(158.0), math.radians(8.0), 0.0), 16000.0, (0.42, 0.34, 1.0), 68.0, 0.65),
-        # Soft neutral-cool architectural fill illuminating the white proscenium header & 3 flown black d&b line arrays!
-        ("PrevProsceniumHeaderFill", "AREA", (0.0, -3.5, 11.5), (math.radians(72.0), 0.0, 0.0), 5800.0, (0.86, 0.88, 1.0), 0.0, 0.0),
-        # Subtle warm-low house bowl accent so deep burgundy auditorium seats read plush & rich
-        ("PrevHouseBowl_W", "SPOT", (-9.5, -8.5, 11.0), (math.radians(18.0), 0.0, math.radians(-10.0)), 4400.0, (1.0, 0.82, 0.66), 76.0, 0.75),
-        ("PrevHouseBowl_E", "SPOT", (9.5, -8.5, 11.0), (math.radians(18.0), 0.0, math.radians(10.0)), 4400.0, (1.0, 0.82, 0.66), 76.0, 0.75),
+        # Intense Royal-Blue overhead stage wash spotlights cutting down from trusses
+        ("PrevConcert_BlueL", "SPOT", (-6.8, 9.0, 10.1), (math.radians(16.0), math.radians(-18.0), 0.0), 54000.0, (0.04, 0.18, 1.0), 28.0, 0.42),
+        ("PrevConcert_BlueC", "SPOT", (0.0, 9.4, 10.2), (math.radians(14.0), 0.0, 0.0), 48000.0, (0.05, 0.24, 1.0), 30.0, 0.48),
+        ("PrevConcert_BlueR", "SPOT", (6.8, 9.0, 10.1), (math.radians(16.0), math.radians(18.0), 0.0), 54000.0, (0.04, 0.18, 1.0), 28.0, 0.42),
+        # Electric-Magenta accent beams sweeping over the drum shield, grand piano & right stage floor
+        ("PrevConcert_MagR", "SPOT", (5.2, 11.4, 9.2), (math.radians(-24.0), math.radians(18.0), 0.0), 46000.0, (1.0, 0.04, 0.62), 26.0, 0.40),
+        ("PrevConcert_MagL", "SPOT", (-5.0, 11.4, 9.2), (math.radians(-22.0), math.radians(-14.0), 0.0), 32000.0, (0.96, 0.06, 0.78), 28.0, 0.45),
+        # Warm Golden-Amber / Lemon-Gold concert beams slashing dramatically onto choir risers, pulpit & drum kit (loc10_mondo_1.png!)
+        ("PrevConcert_AmberL", "SPOT", (-4.8, 12.2, 9.1), (math.radians(-26.0), math.radians(-12.0), 0.0), 52000.0, (1.0, 0.80, 0.12), 22.0, 0.35),
+        ("PrevConcert_AmberC", "SPOT", (-0.8, 12.2, 9.1), (math.radians(-30.0), math.radians(-4.0), 0.0), 44000.0, (1.0, 0.84, 0.18), 20.0, 0.35),
+        ("PrevConcert_AmberR", "SPOT", (3.8, 12.2, 9.1), (math.radians(-25.0), math.radians(14.0), 0.0), 48000.0, (1.0, 0.82, 0.14), 22.0, 0.35),
+        # Focused warm-white FOH key light carving the acrylic pulpit & front varnished teak apron without flooding the house!
+        ("PrevConcert_FohKey", "SPOT", (0.0, -3.8, 12.4), (math.radians(44.0), 0.0, 0.0), 24000.0, (1.0, 0.88, 0.70), 34.0, 0.55),
+        # Iconic Royal-Blue / Violet uplights dramatically grazing the WHITE proscenium side wings & banners (loc10_mondo_1.png!)
+        ("PrevProsceniumUplight_W", "SPOT", (-14.6, 2.3, 0.7), (math.radians(160.0), math.radians(-7.0), 0.0), 26000.0, (0.20, 0.30, 1.0), 62.0, 0.65),
+        ("PrevProsceniumUplight_E", "SPOT", (14.6, 2.3, 0.7), (math.radians(160.0), math.radians(7.0), 0.0), 26000.0, (0.34, 0.24, 1.0), 62.0, 0.65),
+        # Restrained cool-violet architectural graze on upper white proscenium header so the 3 black d&b arrays cast real dark contrast shadows!
+        ("PrevProsceniumHeaderFill", "AREA", (0.0, -4.2, 11.4), (math.radians(74.0), 0.0, 0.0), 2100.0, (0.76, 0.80, 1.0), 0.0, 0.0),
+        # Moody low-key house seating accent so foreground burgundy seats look dark, rich & cinema-lit (NOT bright flat grey!)
+        ("PrevHouseBowl_W", "SPOT", (-9.5, -8.8, 10.6), (math.radians(16.0), 0.0, math.radians(-10.0)), 1450.0, (0.95, 0.72, 0.62), 68.0, 0.75),
+        ("PrevHouseBowl_E", "SPOT", (9.5, -8.8, 10.6), (math.radians(16.0), 0.0, math.radians(10.0)), 1450.0, (0.95, 0.72, 0.62), 68.0, 0.75),
     ]
     for name, ltype, loc, rot, energy, col_rgb, spot_deg, blend in specs:
         ld = bpy.data.lights.new(name, type=ltype)
@@ -712,13 +897,39 @@ def _add_preview_celebration_concert_lighting():
         if ltype == "SPOT":
             ld.spot_size = math.radians(spot_deg)
             ld.spot_blend = blend
-            ld.shadow_soft_size = 0.42
+            ld.shadow_soft_size = 0.35
         elif ltype == "AREA":
-            ld.size = 16.0
+            ld.size = 14.0
         lo = bpy.data.objects.new(name, ld)
         lo.location = Vector(loc)
         lo.rotation_euler = Euler(rot, "XYZ")
         pcol.objects.link(lo)
+
+    # Preview-ONLY feathered volumetric concert spotlight shafts anchored to overhead truss moving-head fixtures!
+    mat_beam_blue = _make_soft_volumetric_beam_mat("PrevBeam_RoyalBlue", (0.08, 0.32, 1.0), strength=1.55)
+    mat_beam_amber = _make_soft_volumetric_beam_mat("PrevBeam_WarmGold", (1.0, 0.84, 0.16), strength=1.65)
+    mat_beam_mag = _make_soft_volumetric_beam_mat("PrevBeam_ElectricMagenta", (1.0, 0.08, 0.68), strength=1.50)
+
+    beam_specs = [
+        # Royal-blue diagonal sweeping shafts from angled & upstage trusses
+        ("Beam_Blue_W1", (-8.4, 8.2, 9.35), (-5.2, 6.2, 1.4), 0.14, 1.75, mat_beam_blue),
+        ("Beam_Blue_W2", (-6.0, 9.6, 9.65), (-2.2, 7.6, 1.5), 0.14, 1.85, mat_beam_blue),
+        ("Beam_Blue_C1", (-1.0, 12.4, 8.95), (-3.8, 8.8, 1.8), 0.13, 1.65, mat_beam_blue),
+        ("Beam_Blue_C2", (1.0, 12.4, 8.95), (3.4, 8.6, 1.8), 0.13, 1.65, mat_beam_blue),
+        ("Beam_Blue_E1", (6.0, 9.6, 9.65), (2.4, 7.4, 1.5), 0.14, 1.85, mat_beam_blue),
+        ("Beam_Blue_E2", (8.4, 8.2, 9.35), (5.8, 6.4, 1.4), 0.14, 1.75, mat_beam_blue),
+        # Warm golden-amber worship rays slashing down through stage air (signature look of loc10_mondo_1.png!)
+        ("Beam_Amber_L1", (-7.0, 12.4, 8.95), (-4.2, 9.6, 2.0), 0.13, 1.45, mat_beam_amber),
+        ("Beam_Amber_L2", (-3.0, 12.4, 8.95), (-5.6, 9.8, 2.0), 0.13, 1.50, mat_beam_amber),
+        ("Beam_Amber_R1", (3.0, 12.4, 8.95), (0.6, 6.2, 1.6), 0.13, 1.55, mat_beam_amber),
+        ("Beam_Amber_R2", (7.0, 12.4, 8.95), (4.6, 9.2, 1.8), 0.13, 1.50, mat_beam_amber),
+        # Electric hot-magenta cross-beams over drum shield, piano & stage center
+        ("Beam_Mag_L1", (-4.8, 10.4, 9.80), (-0.8, 6.8, 1.5), 0.14, 1.65, mat_beam_mag),
+        ("Beam_Mag_R1", (4.8, 10.4, 9.80), (1.8, 8.6, 1.6), 0.14, 1.70, mat_beam_mag),
+        ("Beam_Mag_R2", (5.0, 12.4, 8.95), (7.6, 8.4, 1.6), 0.13, 1.55, mat_beam_mag),
+    ]
+    for bname, b_orig, b_targ, rt, rb, bmat in beam_specs:
+        _add_volumetric_beam_cone(pcol, bname, b_orig, b_targ, rt, rb, bmat)
 
     # Bounded subtle theatrical stage haze volume inside the recessed stage box ONLY (fast, volume_bounces=0)
     mat_haze = bpy.data.materials.new("PreviewOnly_StageHazeVol")
@@ -727,50 +938,51 @@ def _add_preview_celebration_concert_lighting():
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     vol = nt.nodes.new("ShaderNodeVolumeScatter")
-    vol.inputs["Color"].default_value = (0.82, 0.88, 1.0, 1.0)
-    vol.inputs["Density"].default_value = 0.0085
-    vol.inputs["Anisotropy"].default_value = 0.72
+    vol.inputs["Color"].default_value = (0.76, 0.84, 1.0, 1.0)
+    vol.inputs["Density"].default_value = 0.011
+    vol.inputs["Anisotropy"].default_value = 0.78
     nt.links.new(vol.outputs["Volume"], out.inputs["Volume"])
-    pbr.add_box("PreviewOnly_StageHazeBox", (22.0, 10.2, 9.6), location=(0.0, 10.5, 6.2), mat=mat_haze, col=pcol)
+    pbr.add_box("PreviewOnly_StageHazeBox", (22.4, 10.8, 9.8), location=(0.0, 10.5, 6.2), mat=mat_haze, col=pcol)
 
 
 def main():
     pbr.clear_scene()
     col = pbr.ensure_collection("MountPleasant_Megachurch_Auditorium")
 
-    # Full PBR materials calibrated against real Celebration Centre Harare (loc10_mondo_1.png)
+    # REAL PolyHaven Photogrammetry PBR materials calibrated against Celebration Centre Harare (loc10_mondo_1.png)
     mat_stage_teak = pbr.make_rhodesian_teak_plank_pbr_mat("Mat_StageRhodesianTeak", size=384)
-    mat_carpet = pbr.make_acoustic_carpet_pbr_mat("Mat_CharcoalAcousticCarpet", tint=(0.09, 0.095, 0.11), size=256)
-    mat_aisle = pbr.make_acoustic_carpet_pbr_mat("Mat_GrandAisleCharcoalRunner", tint=(0.12, 0.052, 0.068), size=256)
+    mat_carpet = pbr.make_acoustic_carpet_pbr_mat("Mat_CharcoalAcousticCarpet", tint=(0.052, 0.055, 0.068), size=256)
+    mat_aisle = pbr.make_acoustic_carpet_pbr_mat("Mat_GrandAisleCharcoalRunner", tint=(0.088, 0.032, 0.044), size=256)
     mat_burgundy = pbr.make_burgundy_theater_fabric_pbr_mat("Mat_DeepBurgundyTheaterSeat", size=256)
-    mat_acoustic_fabric = pbr.make_acoustic_fabric_pbr_mat("Mat_CharcoalAcousticFabric", tint=(0.065, 0.068, 0.080), size=256)
-    mat_black_stage = pbr.make_acoustic_fabric_pbr_mat("Mat_ProsceniumMatteBlack", tint=(0.024, 0.025, 0.030), size=192)
-    mat_white_plaster = pbr.make_architectural_white_plaster_pbr_mat("Mat_ProsceniumWhitePlaster", size=256)
-    mat_timber_slats = pbr.make_acoustic_timber_mat("Mat_AcousticTimberSlats", size=256)
+    mat_acoustic_fabric = pbr.make_acoustic_fabric_pbr_mat("Mat_CharcoalAcousticFabric", tint=(0.040, 0.043, 0.054), size=256)
+    mat_black_stage = pbr.make_acoustic_fabric_pbr_mat("Mat_ProsceniumMatteBlack", tint=(0.014, 0.015, 0.020), size=256)
+    mat_white_plaster = pbr.make_architectural_white_plaster_pbr_mat("Mat_ProsceniumWhitePlaster", size=384)
+    mat_timber_slats = pbr.make_acoustic_timber_mat("Mat_AcousticTimberSlats", size=384)
     mat_ministry_banner = pbr.make_proscenium_ministry_banner_pbr_mat("Mat_ProsceniumMinistryBanner", w=256, h=512)
+    mat_speaker_grille = pbr.make_dnb_speaker_grille_pbr_mat("Mat_DnbSpeakerGrille", size=192)
 
-    # Split high-contrast vibrant LED stage walls matching loc10_mondo_1.png!
-    mat_led_left = pbr.make_emissive_graphic_mat("Mat_CelebrationLedLeft", pbr.generate_celebration_led_left_rgba(512, 256), emission_strength=3.2, roughness=0.18)
-    mat_led_right = pbr.make_emissive_graphic_mat("Mat_CelebrationLedRight", pbr.generate_celebration_led_right_rgba(512, 256), emission_strength=3.4, roughness=0.18)
+    # Split DEEP HIGH-CONTRAST vibrant LED stage walls matching loc10_mondo_1.png (ZERO washed-out pastel!)
+    mat_led_left = pbr.make_emissive_graphic_mat("Mat_CelebrationLedLeft", pbr.generate_celebration_led_left_rgba(512, 256), emission_strength=2.25, roughness=0.18)
+    mat_led_right = pbr.make_emissive_graphic_mat("Mat_CelebrationLedRight", pbr.generate_celebration_led_right_rgba(512, 256), emission_strength=2.55, roughness=0.18)
 
     mat_brushed_steel = pbr.make_brushed_metal_pbr_mat("Mat_LecternBrushedSteel", (0.74, 0.76, 0.80), metallic=0.90, rough_base=0.25, size=192)
     mat_bronze = pbr.make_solid_pbr_mat("Mat_StageBronze", (0.14, 0.10, 0.075), metallic=0.82, roughness=0.32)
     mat_gold = pbr.make_solid_pbr_mat("Mat_StageBrassGold", (0.86, 0.66, 0.22), metallic=0.92, roughness=0.24)
     mat_chrome = pbr.make_solid_pbr_mat("Mat_StageChrome", (0.88, 0.90, 0.92), metallic=0.96, roughness=0.14)
     mat_clear_acrylic = pbr.make_solid_pbr_mat("Mat_ClearAcrylicShield", (0.86, 0.94, 0.98), metallic=0.02, roughness=0.04, alpha=0.16, transmission=0.0, ior=1.15)
-    mat_ebony = pbr.make_solid_pbr_mat("Mat_GrandPianoEbony", (0.025, 0.025, 0.030), metallic=0.05, roughness=0.10, coat_weight=0.85)
+    mat_ebony = pbr.make_solid_pbr_mat("Mat_GrandPianoEbony", (0.022, 0.022, 0.028), metallic=0.05, roughness=0.08, coat_weight=0.90)
     mat_ivory = pbr.make_solid_pbr_mat("Mat_InstrumentIvory", (0.88, 0.86, 0.80), roughness=0.42)
-    mat_dark_steel = pbr.make_solid_pbr_mat("Mat_StageRigBlackSteel", (0.045, 0.048, 0.055), metallic=0.68, roughness=0.38)
-    mat_seat_steel = pbr.make_solid_pbr_mat("Mat_TheaterSeatFrameSteel", (0.042, 0.045, 0.052), metallic=0.55, roughness=0.45)
-    mat_truss = pbr.make_solid_pbr_mat("Mat_GalvanizedTrussAlum", (0.72, 0.75, 0.79), metallic=0.90, roughness=0.26)
-    mat_speaker = pbr.make_solid_pbr_mat("Mat_DnbLineArrayBlack", (0.032, 0.034, 0.038), metallic=0.20, roughness=0.62)
+    mat_dark_steel = pbr.make_solid_pbr_mat("Mat_StageRigBlackSteel", (0.042, 0.045, 0.052), metallic=0.70, roughness=0.36)
+    mat_seat_steel = pbr.make_solid_pbr_mat("Mat_TheaterSeatFrameSteel", (0.040, 0.042, 0.050), metallic=0.55, roughness=0.44)
+    mat_truss = pbr.make_solid_pbr_mat("Mat_GalvanizedTrussAlum", (0.72, 0.75, 0.79), metallic=0.90, roughness=0.24)
+    mat_speaker = pbr.make_solid_pbr_mat("Mat_DnbLineArrayBlack", (0.024, 0.026, 0.030), metallic=0.22, roughness=0.58)
 
-    mat_step_glow = pbr.make_solid_pbr_mat("Mat_AisleStepLED", (1.0, 0.74, 0.30), roughness=0.2, emission=(1.0, 0.72, 0.24), emission_strength=2.8)
+    mat_step_glow = pbr.make_solid_pbr_mat("Mat_AisleStepLED", (1.0, 0.74, 0.30), roughness=0.2, emission=(1.0, 0.72, 0.24), emission_strength=3.0)
     mat_cove_glow = pbr.make_solid_pbr_mat("Mat_StageCoveWarmLED", (1.0, 0.80, 0.46), roughness=0.2, emission=(1.0, 0.76, 0.38), emission_strength=3.2)
-    mat_blue_lip_led = pbr.make_solid_pbr_mat("Mat_StageBlueLipLED", (0.28, 0.56, 1.0), roughness=0.2, emission=(0.22, 0.50, 1.0), emission_strength=3.0)
-    mat_lens_blue = pbr.make_solid_pbr_mat("Mat_ConcertLensBlue", (0.14, 0.38, 1.0), roughness=0.1, emission=(0.12, 0.35, 1.0), emission_strength=9.0)
-    mat_lens_magenta = pbr.make_solid_pbr_mat("Mat_ConcertLensMagenta", (1.0, 0.14, 0.76), roughness=0.1, emission=(1.0, 0.12, 0.72), emission_strength=9.0)
-    mat_lens_amber = pbr.make_solid_pbr_mat("Mat_ConcertLensAmber", (1.0, 0.86, 0.30), roughness=0.1, emission=(1.0, 0.82, 0.24), emission_strength=9.0)
+    mat_blue_lip_led = pbr.make_solid_pbr_mat("Mat_StageBlueLipLED", (0.20, 0.52, 1.0), roughness=0.2, emission=(0.16, 0.46, 1.0), emission_strength=3.5)
+    mat_lens_blue = pbr.make_solid_pbr_mat("Mat_ConcertLensBlue", (0.12, 0.38, 1.0), roughness=0.08, emission=(0.10, 0.36, 1.0), emission_strength=15.0)
+    mat_lens_magenta = pbr.make_solid_pbr_mat("Mat_ConcertLensMagenta", (1.0, 0.12, 0.72), roughness=0.08, emission=(1.0, 0.08, 0.68), emission_strength=15.0)
+    mat_lens_amber = pbr.make_solid_pbr_mat("Mat_ConcertLensAmber", (1.0, 0.86, 0.26), roughness=0.08, emission=(1.0, 0.82, 0.20), emission_strength=15.0)
 
     build_auditorium_floor_and_terraced_bowl(
         col, mat_carpet, mat_aisle, mat_step_glow, mat_burgundy, mat_seat_steel, mat_stage_teak, mat_acoustic_fabric, mat_timber_slats, mat_bronze
@@ -781,29 +993,35 @@ def main():
     build_worship_stage_led_and_choir(
         col, mat_stage_teak, mat_acoustic_fabric, mat_carpet, mat_led_left, mat_led_right,
         mat_gold, mat_brushed_steel, mat_clear_acrylic, mat_dark_steel, mat_chrome, mat_ebony,
-        mat_burgundy, mat_ivory, mat_cove_glow, mat_blue_lip_led,
+        mat_burgundy, mat_ivory, mat_cove_glow, mat_blue_lip_led, mat_speaker_grille,
     )
     build_dnb_line_arrays_and_concert_trusses(
-        col, mat_truss, mat_speaker, mat_dark_steel, mat_chrome, mat_lens_blue, mat_lens_magenta, mat_lens_amber
+        col, mat_truss, mat_speaker, mat_speaker_grille, mat_dark_steel, mat_chrome, mat_lens_blue, mat_lens_magenta, mat_lens_amber
     )
 
-    # Export clean GLB strictly <= 2.38 MB BEFORE adding temporary preview concert lights & haze!
+    # Export clean GLB strictly <= 2.38 MB BEFORE adding temporary preview concert lights, volumetric beams & haze!
     out_glb = os.path.join(pbr.MODELS_OUT_DIR, "megachurch_auditorium_stage.glb")
     pbr.audit_and_export_glb(out_glb)
 
-    # Add dramatic Celebration Centre Harare royal-blue / magenta / amber concert lighting & bounded haze for Preview 02
+    # Add dramatic Celebration Centre Harare royal-blue / magenta / amber concert lighting, volumetric beams & Fog Glow for Preview 02
     _add_preview_celebration_concert_lighting()
+    pbr.enable_preview_ao_crevices(strength=0.28, distance=0.50)
     out_png = os.path.join(pbr.PREVIEW_OUT_DIR, "02_auditorium_stage_av.png")
     pbr.render_cycles_agx_preview(
         out_png,
-        cam_location=(0.0, -14.2, 4.8),
-        look_at=(0.0, 8.8, 5.6),
-        lens=24.0,
-        samples=48,
+        cam_location=(0.0, -13.8, 4.5),
+        look_at=(0.0, 9.0, 5.5),
+        lens=25.0,
+        samples=56,
         width=1280,
         height=720,
         sky_mode="interior_worship",
-        exposure=0.15,
+        world_ambient_strength=0.035,
+        exposure=-0.05,
+        dof_fstop=5.0,
+        glare_threshold=1.0,
+        glare_mix=-0.25,
+        glare_size=8,
     )
 
 

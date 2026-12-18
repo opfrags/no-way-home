@@ -27,18 +27,21 @@ import loc07_pbr_lib as lib
 def build_second_st_dealership_yard():
     col = lib.reset_scene()
 
-    # Core Harare Dealership PBR Materials
-    mat_asphalt = lib.make_repo_pbr_material(
-        "dealer_asphalt", "asphalt_harare", tint=(0.88, 0.87, 0.85), normal_strength=0.68
+    # Core Harare Dealership Real Photogrammetry PBR Materials (PolyHaven pbr_fp07)
+    mat_asphalt = lib.make_fp07_pbr_material(
+        "dealer_asphalt", "asphalt_worn", grade_key="dlr_asp",
+        gain=1.08, lift=0.04, tint=(1.02, 0.99, 0.94), normal_strength=0.82, rough_clamp=(0.64, 0.95)
     )
-    mat_concrete = lib.make_repo_pbr_material(
-        "dealer_concrete_plinth", "facades/modern_concrete", tint=(0.94, 0.92, 0.88), normal_strength=0.55
+    mat_concrete = lib.make_fp07_pbr_material(
+        "dealer_concrete_plinth", "concrete_raw", grade_key="dlr_conc",
+        gain=1.30, lift=0.12, tint=(1.02, 1.00, 0.95), normal_strength=0.68, rough_clamp=(0.60, 0.92)
     )
-    mat_kerb = lib.make_repo_pbr_material(
-        "dealer_kerb", "kerb_stone", tint=(0.95, 0.94, 0.90), normal_strength=0.55
+    mat_kerb = lib.make_fp07_pbr_material(
+        "dealer_kerb", "stone_ashlar", grade_key="dlr_krb",
+        gain=1.02, tint=(0.98, 0.96, 0.91), normal_strength=0.62, rough_clamp=(0.58, 0.92)
     )
-    mat_kerb_white = lib.make_pbr_solid("dealer_kerb_white", (0.88, 0.86, 0.80), roughness=0.72)
-    mat_kerb_black = lib.make_pbr_solid("dealer_kerb_black", (0.07, 0.07, 0.08), roughness=0.76)
+    mat_kerb_white = lib.make_weathered_kerb_paint_pbr("dealer_kerb_white", is_white=True)
+    mat_kerb_black = lib.make_weathered_kerb_paint_pbr("dealer_kerb_black", is_white=False)
 
     mat_steel = lib.make_pbr_solid("dealer_galvanized_steel", (0.58, 0.61, 0.64), roughness=0.34, metallic=0.84)
     mat_dark_steel = lib.make_pbr_solid("dealer_charcoal_frame", (0.10, 0.11, 0.13), roughness=0.38, metallic=0.78)
@@ -349,7 +352,7 @@ def build_second_st_dealership_yard():
     lib.build_jacaranda_tree(col, "Dealership_BlossomTree_SW", (-15.0, -9.2), height=6.4, crown_r=3.0, seed=43, base_z=0.10)
 
     out_glb = os.path.join(lib.OUT_MODEL_DIR, "second_st_dealership_yard.glb")
-    lib.export_glb(out_glb, max_mb=2.4)
+    lib.export_glb(out_glb, max_mb=2.38)
 
 
 if __name__ == "__main__":

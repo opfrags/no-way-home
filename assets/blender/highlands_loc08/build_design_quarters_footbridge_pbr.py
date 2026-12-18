@@ -32,40 +32,43 @@ def build_design_quarters_and_footbridge() -> None:
     bpy.context.collection.objects.link(root)
 
     # -------------------------------------------------------------------------
-    # Full Photorealistic Harare PBR Materials from highlands_pbr_common.py
+    # Real CC0 PolyHaven Scanned Photogrammetry PBR Materials (384/256/128!)
     # -------------------------------------------------------------------------
-    mat_concrete = C.make_repo_pbr_mat(
-        "DQ_ModernConcrete", "facades/modern_concrete", uv_scale=(1.5, 1.5, 1.0),
-        grade_rgb=(1.18, 1.16, 1.12), lift_rgb=(0.08, 0.08, 0.07), gamma=0.90, contrast=1.18,
-        weather_streaks=0.22, roughness_mult=1.02, normal_strength=0.78, tex_size=512, nrm_size=256,
+    mat_concrete = C.make_polyhaven_pbr_mat(
+        "DQ_ModernConcrete", "concrete_raw", uv_scale=(1.35, 1.35, 1.0),
+        grade_rgb=(1.04, 1.02, 0.98), contrast=1.18, weather_streaks=0.22,
+        roughness_mult=0.98, normal_strength=1.08, tex_size=384, nrm_size=256, rgh_size=128,
     )
-    mat_travertine = C.make_repo_pbr_mat(
-        "DQ_TravertineAshlar", "facades/sandstone", uv_scale=(1.1, 1.1, 1.0),
-        grade_rgb=(1.06, 0.99, 0.88), gamma=0.94, contrast=1.26, ashlar_courses=8,
-        roughness_mult=1.02, normal_strength=1.12, tex_size=512, nrm_size=256,
+    mat_travertine = C.make_polyhaven_pbr_mat(
+        "DQ_TravertineAshlar", "stone_ashlar", uv_scale=(1.15, 1.15, 1.0),
+        grade_rgb=(1.04, 0.97, 0.86), gamma=0.95, contrast=1.22,
+        roughness_mult=0.96, normal_strength=1.22, tex_size=384, nrm_size=256, rgh_size=128,
     )
-    mat_plaza = C.make_repo_pbr_mat(
-        "DQ_PlazaSlabs", "harare_sidewalk_slabs", uv_scale=(2.4, 2.4, 1.0),
-        albedo_file="plaza_albedo.jpg", normal_file="plaza_normal.jpg", rough_file="plaza_roughness.jpg",
-        grade_rgb=(1.00, 0.97, 0.92), contrast=1.14, roughness_mult=0.96, normal_strength=0.90,
-        tex_size=512, nrm_size=256,
+    mat_plaza = C.make_polyhaven_pbr_mat(
+        "DQ_PlazaSlabs", "pavers_interlock", uv_scale=(1.65, 1.65, 1.0),
+        grade_rgb=(0.95, 0.92, 0.87), contrast=1.16, roughness_mult=0.92, normal_strength=1.14,
+        tex_size=384, nrm_size=256, rgh_size=128,
     )
-    mat_kerb = C.make_repo_pbr_mat(
-        "DQ_KerbStone", "kerb_stone", uv_scale=(1.5, 1.5, 1.0),
-        grade_rgb=(0.96, 0.93, 0.88), contrast=1.12, roughness_mult=1.04, normal_strength=0.80,
-        tex_size=384, nrm_size=256, use_rough_map=False,
+    mat_kerb = C.make_polyhaven_pbr_mat(
+        "DQ_KerbStone", "concrete_raw", uv_scale=(1.4, 1.4, 1.0),
+        grade_rgb=(0.92, 0.89, 0.84), contrast=1.15, roughness_mult=1.02, normal_strength=1.0,
+        tex_size=384, nrm_size=256, rgh_size=128,
     )
-    mat_lawn = C.make_repo_pbr_mat(
-        "DQ_StreamVergeLawn", "grass_highveld", uv_scale=(2.2, 2.2, 1.0),
-        grade_rgb=(0.82, 1.38, 0.64), gamma=0.88, contrast=1.22, roughness_mult=1.14,
-        normal_strength=0.92, tex_size=384, nrm_size=256, use_rough_map=False,
+    mat_lawn = C.make_polyhaven_pbr_mat(
+        "DQ_StreamVergeLawn", "grass_lawn", uv_scale=(1.8, 1.8, 1.0),
+        grade_rgb=(0.80, 1.22, 0.60), gamma=0.92, contrast=1.20, roughness_mult=1.06,
+        normal_strength=1.12, tex_size=384, nrm_size=256, rgh_size=128,
     )
 
-    mat_timber = C.make_timber_plank_mat(
-        "DQ_MukwaCedarLouvers", base_rgb=(0.36, 0.20, 0.10), roughness=0.52, seed=81, planks=8, tex_size=512,
+    mat_timber = C.make_polyhaven_pbr_mat(
+        "DQ_MukwaCedarLouvers", "wood_weathered", uv_scale=(1.2, 1.2, 1.0),
+        grade_rgb=(0.86, 0.62, 0.40), contrast=1.18, roughness_mult=0.82, normal_strength=1.20,
+        tex_size=384, nrm_size=256, rgh_size=128,
     )
-    mat_deck = C.make_timber_plank_mat(
-        "BridgeHardwoodDeck", base_rgb=(0.24, 0.14, 0.08), roughness=0.58, seed=91, planks=8, tex_size=512,
+    mat_deck = C.make_polyhaven_pbr_mat(
+        "BridgeHardwoodDeck", "wood_weathered", uv_scale=(1.15, 1.15, 1.0),
+        grade_rgb=(0.62, 0.46, 0.34), contrast=1.22, roughness_mult=0.88, normal_strength=1.26,
+        tex_size=384, nrm_size=256, rgh_size=128,
     )
     mat_steel = C.make_weathered_metal_mat(
         "DQ_BrushedStructuralSteel", base_rgb=(0.11, 0.12, 0.14), metallic=0.86, roughness=0.34, grime=0.16, seed=111,
@@ -99,8 +102,12 @@ def build_design_quarters_and_footbridge() -> None:
     )
     mat_relay_txt = C.make_solid_pbr_mat("PARelayLabelYellow", (0.95, 0.76, 0.14, 1.0), roughness=0.36, metallic=0.15)
 
-    # Furrowed Bark PBR + Lush Harare Msasa, Jacaranda & Stream-Bank Agapanthus Foliage!
-    mat_bark = C.make_bark_pbr_mat("DQ_MsasaBarkPBR", base_rgb=(0.19, 0.14, 0.10), seed=84)
+    # Real Scanned Furrowed Bark PBR + Lush Harare Msasa, Jacaranda & Stream-Bank Agapanthus Foliage!
+    mat_bark = C.make_polyhaven_pbr_mat(
+        "DQ_MsasaBarkPBR", "bark_furrowed", uv_scale=(1.5, 1.5, 1.0),
+        grade_rgb=(0.74, 0.64, 0.55), contrast=1.22, roughness_mult=1.02, normal_strength=1.35,
+        tex_size=384, nrm_size=256, rgh_size=128,
+    )
     mat_msasa = C.make_leaf_card_mat("DQ_MsasaLeafSprig", leaf_rgb=(0.10, 0.26, 0.09), highlight_rgb=(0.24, 0.40, 0.12), seed=88)
     mat_jacaranda = C.make_leaf_card_mat(
         "DQ_JacarandaSprig", leaf_rgb=(0.11, 0.24, 0.10), highlight_rgb=(0.20, 0.34, 0.14),

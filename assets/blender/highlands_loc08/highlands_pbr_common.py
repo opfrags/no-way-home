@@ -12,13 +12,14 @@ from mathutils import Vector, Euler, Matrix
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 PBR_ROOT = os.path.join(REPO_ROOT, "assets", "textures", "pbr")
-TEX_CACHE = os.path.join(tempfile.gettempdir(), "loc08_highlands_tex_cache_v3")
+PBR_FP07_ROOT = os.path.join(REPO_ROOT, "assets", "textures", "pbr_fp07")
+TEX_CACHE = os.path.join(tempfile.gettempdir(), "loc08_highlands_tex_cache_fp07_v4")
 os.makedirs(TEX_CACHE, exist_ok=True)
 
 FONT_SERIF_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 FONT_SANS_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
-MAX_GLB_BYTES = int(2.4 * 1024 * 1024)  # Strict <= 2.4 MB budget for GitHub API upload
+MAX_GLB_BYTES = int(2.38 * 1024 * 1024)  # Strict <= 2.38 MB budget for FP-07 GitHub upload
 
 
 def clear_scene() -> None:
@@ -308,6 +309,254 @@ def make_repo_pbr_mat(
     else:
         bsdf.inputs["Roughness"].default_value = min(max(0.68 * roughness_mult, 0.08), 0.96)
 
+    return mat
+
+
+def _ensure_polyhaven_jpg(
+    src_path: str,
+    tag: str,
+    size: int = 384,
+    grade_rgb: tuple = (1.0, 1.0, 1.0),
+    lift_rgb: tuple = (0.0, 0.0, 0.0),
+    gamma: float = 1.0,
+    contrast: float = 1.0,
+    weather_streaks: float = 0.0,
+    moss_tint: float = 0.0,
+    rough_bias: float = 0.0,
+    non_color: bool = False,
+    jpeg_quality: int = 72,
+) -> bpy.types.Image:
+    """Downsample & optionally color-grade a real CC0 PolyHaven scanned PBR map for compact <=2.38 MB GLBs."""
+    size = min(size, 384)
+    out_path = os.path.join(TEX_CACHE, f"ph_{tag}_{size}.jpg")
+    if os.path.exists(out_path) and os.path.getsize(out_path) > 128:
+        loaded = bpy.data.images.load(out_path, check_existing=True)
+        loaded.colorspace_settings.name = "Non-Color" if non_color else "sRGB"
+        return loaded
+
+    arr = _load_repo_as_np(src_path, size)
+    if not non_color:
+        if abs(gamma - 1.0) > 1e-3:
+            arr = np.power(np.clip(arr, 1e-5, 1.0), gamma)
+        if abs(contrast - 1.0) > 1e-3:
+            mean = arr.mean(axis=(0, 1), keepdims=True)
+            arr = (arr - mean) * contrast + mean
+        for ch in range(3):
+            arr[:, :, ch] = arr[:, :, ch] * grade_rgb[ch] + lift_rgb[ch]
+
+        if weather_streaks > 0.0:
+            rng = np.random.default_rng((abs(hash(tag)) + 131) % (2**31))
+            yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
+            col_noise = np.zeros(size, dtype=np.float32)
+            for freq, amp in [(6, 0.40), (17, 0.35), (39, 0.25)]:
+                ph = rng.uniform(0, math.tau)
+                col_noise += amp * (0.5 + 0.5 * np.sin(np.linspace(0, freq * math.tau, size) + ph))
+            col_noise = np.clip((col_noise - 0.52) * 2.2, 0.0, 1.0)
+            top_fade = np.exp(-yy / (size * 0.36))
+            bot_splash = np.exp(-(size - 1 - yy) / (size * 0.16)) * 0.65
+            stain = (top_fade * col_noise[None, :] + bot_splash * 0.50) * weather_streaks
+            arr[:, :, 0] *= 1.0 - stain * 0.55
+            arr[:, :, 1] *= 1.0 - stain * 0.58
+            arr[:, :, 2] *= 1.0 - stain * 0.62
+
+        if moss_tint > 0.0:
+            # Subtle mossy/water-line patina for carved Harare garden stone & fountain limestone
+            yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
+            m_pat = (
+                0.5
+                + 0.28 * np.sin(xx * 0.055 + np.cos(yy * 0.045) * 2.2)
+                + 0.22 * np.cos(yy * 0.075 - xx * 0.03)
+            )
+            bot_band = np.exp(-(size - 1 - yy) / (size * 0.34))
+            moss_mask = np.clip((m_pat * 0.55 + bot_band * 0.75 - 0.35) * moss_tint * 1.4, 0.0, 0.65)
+            moss_col = np.array([0.16, 0.22, 0.12], dtype=np.float32)
+            arr = arr * (1.0 - moss_mask[:, :, None]) + moss_col[None, None, :] * moss_mask[:, :, None]
+
+        arr = np.clip(arr, 0.01, 0.98)
+    else:
+        if abs(grade_rgb[0] - 1.0) > 1e-3 or abs(rough_bias) > 1e-3:
+            arr = np.clip(arr * grade_rgb[0] + rough_bias, 0.05, 0.98)
+
+    return _save_np_image(arr, f"ph_{tag}_{size}", is_png=False, jpeg_quality=jpeg_quality, non_color=non_color)
+
+
+def make_polyhaven_pbr_mat(
+    name: str,
+    pack: str,
+    uv_scale: tuple = (1.0, 1.0, 1.0),
+    grade_rgb: tuple = (1.0, 1.0, 1.0),
+    lift_rgb: tuple = (0.0, 0.0, 0.0),
+    gamma: float = 1.0,
+    contrast: float = 1.0,
+    weather_streaks: float = 0.0,
+    moss_tint: float = 0.0,
+    roughness_mult: float = 1.0,
+    roughness_bias: float = 0.0,
+    normal_strength: float = 1.0,
+    metallic: float = 0.0,
+    coat_weight: float = 0.0,
+    fallback_color: tuple | None = None,
+    tex_size: int = 384,
+    nrm_size: int = 256,
+    rgh_size: int = 128,
+    use_rough_map: bool = True,
+    double_sided: bool = False,
+) -> bpy.types.Material:
+    """Real CC0 PolyHaven scanned photogrammetry PBR (384px albedo / 256px normal / 128px roughness)."""
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    mat = bpy.data.materials.new(name=name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nodes = nt.nodes
+    links = nt.links
+    bsdf = nodes.get("Principled BSDF")
+    bsdf.inputs["Metallic"].default_value = metallic
+    if "Coat Weight" in bsdf.inputs:
+        bsdf.inputs["Coat Weight"].default_value = coat_weight
+    if double_sided:
+        mat.use_backface_culling = False
+
+    tdir = os.path.join(PBR_FP07_ROOT, pack)
+    tc = nodes.new("ShaderNodeTexCoord")
+    mp = nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = uv_scale
+    links.new(tc.outputs["UV"], mp.inputs["Vector"])
+
+    has_grade = (
+        grade_rgb != (1.0, 1.0, 1.0)
+        or lift_rgb != (0.0, 0.0, 0.0)
+        or abs(gamma - 1.0) > 1e-3
+        or abs(contrast - 1.0) > 1e-3
+        or weather_streaks > 0.0
+        or moss_tint > 0.0
+    )
+    alb_src = os.path.join(tdir, "albedo.jpg")
+    if os.path.exists(alb_src) and fallback_color is None:
+        alb_tag = f"{name}_alb" if has_grade else f"{pack}_alb"
+        img_a = _ensure_polyhaven_jpg(
+            alb_src, alb_tag, size=min(tex_size, 384),
+            grade_rgb=grade_rgb, lift_rgb=lift_rgb, gamma=gamma, contrast=contrast,
+            weather_streaks=weather_streaks, moss_tint=moss_tint, non_color=False, jpeg_quality=72,
+        )
+        ta = nodes.new("ShaderNodeTexImage")
+        ta.image = img_a
+        links.new(mp.outputs["Vector"], ta.inputs["Vector"])
+        links.new(ta.outputs["Color"], bsdf.inputs["Base Color"])
+    elif fallback_color is not None:
+        bsdf.inputs["Base Color"].default_value = fallback_color
+
+    nrm_src = os.path.join(tdir, "normal.jpg")
+    if os.path.exists(nrm_src):
+        img_n = _ensure_polyhaven_jpg(
+            nrm_src, f"{pack}_nrm", size=min(nrm_size, 256), non_color=True, jpeg_quality=70,
+        )
+        tn = nodes.new("ShaderNodeTexImage")
+        tn.image = img_n
+        nm = nodes.new("ShaderNodeNormalMap")
+        nm.inputs["Strength"].default_value = normal_strength
+        links.new(mp.outputs["Vector"], tn.inputs["Vector"])
+        links.new(tn.outputs["Color"], nm.inputs["Color"])
+        links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
+
+    rgh_src = os.path.join(tdir, "roughness.jpg")
+    if use_rough_map and os.path.exists(rgh_src):
+        r_tag = f"{pack}_rgh_{int(round(roughness_mult * 100))}_{int(round(roughness_bias * 100))}"
+        img_r = _ensure_polyhaven_jpg(
+            rgh_src, r_tag, size=min(rgh_size, 128),
+            grade_rgb=(roughness_mult, roughness_mult, roughness_mult),
+            rough_bias=roughness_bias, non_color=True, jpeg_quality=65,
+        )
+        tr = nodes.new("ShaderNodeTexImage")
+        tr.image = img_r
+        links.new(mp.outputs["Vector"], tr.inputs["Vector"])
+        links.new(tr.outputs["Color"], bsdf.inputs["Roughness"])
+    else:
+        bsdf.inputs["Roughness"].default_value = min(max(0.68 * roughness_mult + roughness_bias, 0.08), 0.96)
+
+    return mat
+
+
+def make_boxwood_leaf_card_mat(
+    name: str = "BoxwoodFineLeafCard",
+    dark_rgb: tuple = (0.045, 0.16, 0.032),
+    bright_rgb: tuple = (0.24, 0.44, 0.075),
+    floral_rgb: tuple | None = (0.96, 0.93, 0.78),
+    seed: int = 164,
+) -> bpy.types.Material:
+    """Alpha-cutout dense fine boxwood sprig with tiny individual oval leaves + optional jasmine flower flecks."""
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    w = h = 256
+    rng = np.random.default_rng(seed)
+    rgba = np.zeros((h, w, 4), dtype=np.float32)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+
+    # Fine dark woody twigs in center
+    for ang_t in (-0.35, 0.0, 0.35):
+        cx0, cy0 = w * 0.5, h * 0.85
+        dx = xx - cx0
+        dy = cy0 - yy
+        s = (dx * math.sin(ang_t) + dy * math.cos(ang_t)) / (h * 0.72)
+        t = dx * math.cos(ang_t) - dy * math.sin(ang_t)
+        sm = (s >= 0.0) & (s <= 1.0) & (np.abs(t) < 2.4)
+        rgba[sm] = [0.14, 0.11, 0.07, 1.0]
+
+    # 160 tightly clustered small oval boxwood leaves creating an authentic ragged organic silhouette
+    for _ in range(165):
+        ang_p = rng.uniform(0, math.tau)
+        rad_p = (rng.random() ** 0.55) * (w * 0.44)
+        cx = w * 0.5 + math.cos(ang_p) * rad_p
+        cy = h * 0.50 + math.sin(ang_p) * rad_p * 0.92
+        rx = rng.uniform(9.5, 16.5)
+        ry = rng.uniform(5.2, 9.2)
+        ang = rng.uniform(0, math.pi)
+        ca, sa = math.cos(ang), math.sin(ang)
+        dx = xx - cx
+        dy = yy - cy
+        ux = dx * ca + dy * sa
+        uy = -dx * sa + dy * ca
+        d2 = (ux / rx) ** 2 + (uy / ry) ** 2
+        m = d2 <= 1.0
+        t = rng.random() ** 0.78
+        col = np.array(dark_rgb) * (1.0 - t) + np.array(bright_rgb) * t
+        col *= rng.uniform(0.76, 1.24)
+        vein = np.exp(-((uy / max(ry * 0.28, 1.0)) ** 2)) * 0.045
+        rgba[m, 0] = np.clip(col[0] + vein[m], 0.01, 0.94)
+        rgba[m, 1] = np.clip(col[1] + vein[m] * 1.15, 0.01, 0.94)
+        rgba[m, 2] = np.clip(col[2] + vein[m] * 0.45, 0.01, 0.94)
+        rgba[m, 3] = 1.0
+
+    # Subtle tiny jasmine/garden floral accents on outer tips
+    if floral_rgb is not None:
+        for _ in range(8):
+            ang_p = rng.uniform(0, math.tau)
+            rad_p = rng.uniform(w * 0.14, w * 0.38)
+            fx = w * 0.5 + math.cos(ang_p) * rad_p
+            fy = h * 0.5 + math.sin(ang_p) * rad_p * 0.88
+            for pet in range(4):
+                pa = pet * (math.pi * 0.5) + rng.uniform(-0.2, 0.2)
+                px = fx + math.cos(pa) * 4.2
+                py = fy + math.sin(pa) * 4.2
+                m = ((xx - px) ** 2 + (yy - py) ** 2) <= 13.0
+                fv = rng.uniform(0.88, 1.08)
+                rgba[m, 0] = np.clip(floral_rgb[0] * fv, 0.05, 0.98)
+                rgba[m, 1] = np.clip(floral_rgb[1] * fv, 0.05, 0.98)
+                rgba[m, 2] = np.clip(floral_rgb[2] * fv, 0.05, 0.98)
+                rgba[m, 3] = 1.0
+
+    tex_img = _save_np_image(rgba[::2, ::2, :], f"loc08_boxcard128_{name}", is_png=True)
+    mat = bpy.data.materials.new(name=name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    ti = nt.nodes.new("ShaderNodeTexImage")
+    ti.image = tex_img
+    nt.links.new(ti.outputs["Color"], bsdf.inputs["Base Color"])
+    nt.links.new(ti.outputs["Alpha"], bsdf.inputs["Alpha"])
+    bsdf.inputs["Roughness"].default_value = 0.54
+    mat.blend_method = "CLIP"
+    mat.use_backface_culling = False
     return mat
 
 
@@ -708,7 +957,7 @@ def make_shrub_card_mat(
                 rgba[m, 2] = np.clip(flower_rgb[2] * fvar, 0.02, 0.98)
                 rgba[m, 3] = 1.0
 
-    tex_img = _save_np_image(rgba, f"loc08_shrub_{name}", is_png=True)
+    tex_img = _save_np_image(rgba[::2, ::2, :], f"loc08_shrub128_{name}", is_png=True)
     mat = bpy.data.materials.new(name=name)
     mat.use_nodes = True
     nt = mat.node_tree
@@ -1771,7 +2020,7 @@ def add_market_umbrella(
     add_cylinder(f"{name}_Base", (0.0, 0.0, 0.055), 0.28, 0.11, mat_base, radius2=0.24, segments=8, parent=root)
     add_cylinder(f"{name}_Pole", (0.0, 0.0, height * 0.5), 0.026, height, mat_pole, segments=8, parent=root)
 
-    # Sculpted umbrella canopy with slight droop & hanging skirt valance
+    # Sculpted umbrella canopy with subtle fabric droop between ribs & hanging skirt valance
     mesh = bpy.data.meshes.new(f"{name}_Canopy")
     obj = bpy.data.objects.new(f"{name}_Canopy", mesh)
     bpy.context.collection.objects.link(obj)
@@ -1785,26 +2034,149 @@ def add_market_umbrella(
     mid_ring = []
     rim_ring = []
     skirt_ring = []
-    for i in range(sides):
-        a = (i / sides) * math.tau + math.pi / sides
+    # Double resolution around rim so fabric sags slightly between the 8 tension ribs!
+    n_pts = sides * 2
+    for i in range(n_pts):
+        a = (i / n_pts) * math.tau + math.pi / sides
+        is_rib = (i % 2 == 0)
+        sag_mid = 0.0 if is_rib else -0.022
+        sag_rim = 0.0 if is_rib else -0.018
+        r_fac = 1.0 if is_rib else 0.965
         ca, sa = math.cos(a), math.sin(a)
-        mid_ring.append(bm.verts.new((ca * radius * 0.55, sa * radius * 0.55, eave_z + 0.24)))
-        rim_ring.append(bm.verts.new((ca * radius, sa * radius, eave_z)))
-        skirt_ring.append(bm.verts.new((ca * radius * 1.01, sa * radius * 1.01, skirt_z)))
-    for i in range(sides):
-        ni = (i + 1) % sides
+        mid_ring.append(bm.verts.new((ca * radius * 0.55 * r_fac, sa * radius * 0.55 * r_fac, eave_z + 0.24 + sag_mid)))
+        rim_ring.append(bm.verts.new((ca * radius * r_fac, sa * radius * r_fac, eave_z + sag_rim)))
+        skirt_ring.append(bm.verts.new((ca * radius * r_fac * 1.01, sa * radius * r_fac * 1.01, skirt_z + sag_rim * 0.7)))
+    for i in range(n_pts):
+        ni = (i + 1) % n_pts
         f1 = bm.faces.new([apex, mid_ring[i], mid_ring[ni]])
         f2 = bm.faces.new([mid_ring[i], rim_ring[i], rim_ring[ni], mid_ring[ni]])
         f3 = bm.faces.new([rim_ring[i], skirt_ring[i], skirt_ring[ni], rim_ring[ni]])
         for f in (f1, f2, f3):
+            f.smooth = True
             for loop in f.loops:
                 co = loop.vert.co
-                loop[uv_layer].uv = (co.x / (radius * 2.0) + 0.5, co.y / (radius * 2.0) + 0.5)
+                loop[uv_layer].uv = (co.x / (radius * 1.1) + 0.5, co.y / (radius * 1.1) + 0.5)
     bm.to_mesh(mesh)
     bm.free()
     obj.data.materials.append(mat_canopy)
+
+    # Underside radial structural ribs (batched into 1 clean mesh)
+    bm_ribs = bmesh.new()
+    for i in range(sides):
+        a = (i / sides) * math.tau + math.pi / sides
+        p_rib = Vector((math.cos(a) * radius * 0.96, math.sin(a) * radius * 0.96, eave_z - 0.01))
+        p_hub = Vector((0.0, 0.0, height - 0.02))
+        _bm_add_tapered_limb(bm_ribs, [p_hub, p_rib], [0.012, 0.008], segments=4)
+    m_ribs = bpy.data.meshes.new(f"{name}_Ribs")
+    bm_ribs.to_mesh(m_ribs)
+    bm_ribs.free()
+    o_ribs = bpy.data.objects.new(f"{name}_Ribs", m_ribs)
+    bpy.context.collection.objects.link(o_ribs)
+    o_ribs.data.materials.append(mat_pole)
+    o_ribs.parent = root
+
     # Finial cap
     add_cylinder(f"{name}_Finial", (0.0, 0.0, height + 0.08), 0.035, 0.08, mat_pole, radius2=0.015, segments=8, parent=root)
+    return root
+
+
+def add_organic_boxwood_hedge_ring(
+    name: str,
+    center: tuple,
+    r_major: float,
+    half_width: float,
+    height: float,
+    mat_core: bpy.types.Material,
+    mat_leaf_card: bpy.types.Material,
+    n_cards: int = 340,
+    seed: int = 404,
+    parent: bpy.types.Object | None = None,
+) -> bpy.types.Object:
+    """Lush organic circular boxwood hedge: recessed dark leafy inner core + hundreds of varied-angle fine leaf cards!"""
+    root = bpy.data.objects.new(name, None)
+    bpy.context.collection.objects.link(root)
+    if parent is not None:
+        root.parent = parent
+
+    cx, cy, cz = center
+    rng = random.Random(seed)
+
+    # 1. Recessed dark inner leafy core (smaller than outer silhouette so cards form the ragged outer edge!)
+    core_mesh = bpy.data.meshes.new(f"{name}_Core")
+    core_obj = bpy.data.objects.new(f"{name}_Core", core_mesh)
+    bpy.context.collection.objects.link(core_obj)
+    core_obj.parent = root
+    bm_h = bmesh.new()
+    n_ring = 28
+    cw = half_width * 0.72
+    ch = height * 0.84
+    prof = [
+        (-cw, 0.02), (-cw * 1.02, ch * 0.55), (-cw * 0.82, ch * 0.92),
+        (0.0, ch), (cw * 0.82, ch * 0.92), (cw * 1.02, ch * 0.55), (cw, 0.02),
+    ]
+    n_prof = len(prof)
+    ring_loops = []
+    for ir in range(n_ring):
+        ang = (ir / n_ring) * math.tau
+        ca, sa = math.cos(ang), math.sin(ang)
+        loop_v = []
+        for dr_p, dz_p in prof:
+            rr = r_major + dr_p + rng.uniform(-0.025, 0.025)
+            zz = cz + dz_p + (rng.uniform(-0.02, 0.02) if dz_p > 0.1 else 0.0)
+            loop_v.append(bm_h.verts.new((cx + ca * rr, cy + sa * rr, zz)))
+        ring_loops.append(loop_v)
+    for ir in range(n_ring):
+        nir = (ir + 1) % n_ring
+        for ip in range(n_prof):
+            nip = (ip + 1) % n_prof
+            f = bm_h.faces.new([ring_loops[ir][ip], ring_loops[nir][ip], ring_loops[nir][nip], ring_loops[ir][nip]])
+            f.smooth = True
+    _apply_box_uvs(bm_h, 1.4)
+    bm_h.to_mesh(core_mesh)
+    bm_h.free()
+    core_obj.data.materials.append(mat_core)
+
+    # 2. Hundreds of varied-angle fine boxwood leaf cards forming an authentic organic clipped-foliage cloud!
+    cards_mesh = bpy.data.meshes.new(f"{name}_LeafCards")
+    cards_obj = bpy.data.objects.new(f"{name}_LeafCards", cards_mesh)
+    bpy.context.collection.objects.link(cards_obj)
+    cards_obj.parent = root
+    bm_c = bmesh.new()
+    uv_layer = bm_c.loops.layers.uv.verify()
+
+    for ci in range(n_cards):
+        ang = (ci / n_cards) * math.tau + rng.uniform(-0.08, 0.08)
+        ca, sa = math.cos(ang), math.sin(ang)
+        # Distribute across outer side (45%), top crown (35%), and inner side (20%)
+        zone = rng.random()
+        if zone < 0.45:
+            dr = rng.uniform(half_width * 0.45, half_width * 1.15)
+            dz = rng.uniform(0.10, height * 0.96)
+            pitch = rng.uniform(-0.45, 0.45)
+        elif zone < 0.80:
+            dr = rng.uniform(-half_width * 0.85, half_width * 0.95)
+            dz = rng.uniform(height * 0.72, height * 1.08)
+            pitch = rng.uniform(0.55, 1.35)  # mostly horizontal/tilted leafy top!
+        else:
+            dr = rng.uniform(-half_width * 1.08, -half_width * 0.40)
+            dz = rng.uniform(0.12, height * 0.94)
+            pitch = rng.uniform(-0.45, 0.45)
+
+        rr = r_major + dr
+        c_pt = Vector((cx + ca * rr, cy + sa * rr, cz + dz))
+        hw = rng.uniform(0.14, 0.25)
+        hh = rng.uniform(0.13, 0.23)
+        rot_e = Euler((pitch, rng.uniform(-0.55, 0.55), ang + rng.uniform(-0.8, 0.8)))
+        rm = rot_e.to_matrix()
+        corners = [Vector((-hw, 0, -hh)), Vector((hw, 0, -hh)), Vector((hw, 0, hh)), Vector((-hw, 0, hh))]
+        verts = [bm_c.verts.new(c_pt + rm @ v) for v in corners]
+        face = bm_c.faces.new(verts)
+        for loop, uv in zip(face.loops, [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]):
+            loop[uv_layer].uv = uv
+
+    bm_c.to_mesh(cards_mesh)
+    bm_c.free()
+    cards_obj.data.materials.append(mat_leaf_card)
     return root
 
 
@@ -1814,9 +2186,10 @@ def add_topiary_urn(
     mat_stone: bpy.types.Material,
     mat_boxwood: bpy.types.Material,
     scale: float = 1.0,
+    mat_leaf_card: bpy.types.Material | None = None,
     parent: bpy.types.Object | None = None,
 ) -> bpy.types.Object:
-    """Classical fluted stone garden urn with clipped spherical boxwood topiary (from Queen of Hearts photo!)."""
+    """Classical fluted stone garden urn with organic leafy clipped boxwood topiary (from Queen of Hearts photo!)."""
     root = bpy.data.objects.new(name, None)
     bpy.context.collection.objects.link(root)
     root.location = loc
@@ -1829,13 +2202,14 @@ def add_topiary_urn(
     add_cylinder(f"{name}_Bowl", (0.0, 0.0, 0.44 * s), 0.13 * s, 0.34 * s, mat_stone, radius2=0.28 * s, segments=14, parent=root)
     add_cylinder(f"{name}_Rim", (0.0, 0.0, 0.63 * s), 0.31 * s, 0.06 * s, mat_stone, radius2=0.32 * s, segments=14, parent=root)
 
-    # Organic slightly-bumped clipped boxwood topiary sphere
+    # Organic inner core + outward-splayed fine boxwood leaf cards so silhouette is genuinely leafy!
+    core_rad = (0.26 if mat_leaf_card is not None else 0.33) * s
     mesh = bpy.data.meshes.new(f"{name}_Topiary")
     obj = bpy.data.objects.new(f"{name}_Topiary", mesh)
     bpy.context.collection.objects.link(obj)
     obj.parent = root
     bm = bmesh.new()
-    bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.33 * s)
+    bmesh.ops.create_icosphere(bm, subdivisions=2, radius=core_rad)
     rng = random.Random(abs(hash(name)) % 10000)
     for v in bm.verts:
         v.co *= rng.uniform(0.92, 1.08)
@@ -1847,6 +2221,33 @@ def add_topiary_urn(
     for p in mesh.polygons:
         p.use_smooth = True
     obj.data.materials.append(mat_boxwood)
+
+    if mat_leaf_card is not None:
+        cmesh = bpy.data.meshes.new(f"{name}_TopiaryLeaves")
+        cobj = bpy.data.objects.new(f"{name}_TopiaryLeaves", cmesh)
+        bpy.context.collection.objects.link(cobj)
+        cobj.parent = root
+        bmc = bmesh.new()
+        uv_l = bmc.loops.layers.uv.verify()
+        center_t = Vector((0.0, 0.0, 0.90 * s))
+        for _ in range(42):
+            # Uniform direction on sphere
+            u = rng.uniform(-0.85, 1.0)
+            th = rng.uniform(0, math.tau)
+            r_xy = math.sqrt(max(0.0, 1.0 - u * u))
+            n_dir = Vector((r_xy * math.cos(th), r_xy * math.sin(th), u * 0.94))
+            pt = center_t + n_dir * (0.29 * s * rng.uniform(0.86, 1.12))
+            hw = 0.135 * s * rng.uniform(0.82, 1.20)
+            hh = 0.135 * s * rng.uniform(0.82, 1.20)
+            rm = Euler((rng.uniform(-1.2, 1.2), rng.uniform(-1.2, 1.2), rng.uniform(0, math.tau))).to_matrix()
+            corners = [Vector((-hw, 0, -hh)), Vector((hw, 0, -hh)), Vector((hw, 0, hh)), Vector((-hw, 0, hh))]
+            verts = [bmc.verts.new(pt + rm @ v) for v in corners]
+            face = bmc.faces.new(verts)
+            for loop, uv in zip(face.loops, [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]):
+                loop[uv_l].uv = uv
+        bmc.to_mesh(cmesh)
+        bmc.free()
+        cobj.data.materials.append(mat_leaf_card)
     return root
 
 
@@ -1903,14 +2304,12 @@ def add_catenary_cable_with_bulbs(
     for bi in range(1, n_bulbs + 1):
         t = bi / (n_bulbs + 1)
         bp = _pt(t)
-        # Drop cord + socket collar
-        mat_cord = Matrix.Translation((bp.x, bp.y, bp.z - 0.045))
-        bmesh.ops.create_cone(bm_s, cap_ends=True, segments=5, radius1=0.008, radius2=0.008, depth=0.08, matrix=mat_cord)
-        mat_s = Matrix.Translation((bp.x, bp.y, bp.z - 0.095))
-        bmesh.ops.create_cone(bm_s, cap_ends=True, segments=6, radius1=0.020, radius2=0.015, depth=0.055, matrix=mat_s)
-        # Teardrop Edison filament bulb (smooth-shaded geodesic icosphere)
-        mat_b = Matrix.Translation((bp.x, bp.y, bp.z - 0.165)) @ Matrix.Diagonal((0.042, 0.042, 0.058, 1.0))
-        bmesh.ops.create_icosphere(bm_b, subdivisions=1, radius=1.0, matrix=mat_b)
+        # Compact drop socket collar (4-sided cylinder — indistinguishable at 4.5m height!)
+        mat_s = Matrix.Translation((bp.x, bp.y, bp.z - 0.065))
+        bmesh.ops.create_cone(bm_s, cap_ends=True, segments=4, radius1=0.018, radius2=0.012, depth=0.11, matrix=mat_s)
+        # Compact smooth teardrop Edison filament bulb (8-face smooth octahedron/bipyramid scaled to teardrop)
+        mat_b = Matrix.Translation((bp.x, bp.y, bp.z - 0.155)) @ Matrix.Diagonal((0.042, 0.042, 0.056, 1.0))
+        bmesh.ops.create_cone(bm_b, cap_ends=True, segments=6, radius1=0.75, radius2=1.0, depth=0.95, matrix=mat_b)
 
     _apply_box_uvs(bm_s, 1.0)
     _apply_box_uvs(bm_b, 1.0)
@@ -2010,22 +2409,87 @@ def export_glb(out_path: str) -> dict:
     return {"path": out_path, "bytes": size_bytes, "mb": round(size_mb, 3), "meshes": meshes, "tris": tris}
 
 
+def enhance_materials_for_cycles_agx(ao_distance: float = 0.72, ao_strength: float = 0.62) -> None:
+    """Cycles-only photorealism pass (call ONLY AFTER export_glb!): injects real Cycles Ambient Occlusion crevice
+    darkening into opaque architectural materials so corners, mortar joints, and eaves look photographic!"""
+    for mat in bpy.data.materials:
+        if not mat.use_nodes or mat.node_tree is None:
+            continue
+        nt = mat.node_tree
+        nodes = nt.nodes
+        links = nt.links
+        bsdf = next((n for n in nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if bsdf is None:
+            continue
+        # Skip transparent glass, alpha-cutout foliage, and emissive bulbs/signs
+        alpha_in = bsdf.inputs.get("Alpha")
+        if alpha_in and (alpha_in.is_linked or alpha_in.default_value < 0.95):
+            continue
+        em_str = bsdf.inputs.get("Emission Strength")
+        if em_str and em_str.default_value > 0.05:
+            continue
+        if any(n.type == "AMBIENT_OCCLUSION" for n in nodes):
+            continue
+
+        bc_in = bsdf.inputs["Base Color"]
+        ao = nodes.new("ShaderNodeAmbientOcclusion")
+        ao.samples = 16
+        ao.inputs["Distance"].default_value = ao_distance
+
+        mr = nodes.new("ShaderNodeMapRange")
+        mr.clamp = True
+        mr.inputs["From Min"].default_value = 0.05
+        mr.inputs["From Max"].default_value = 0.92
+        mr.inputs["To Min"].default_value = max(0.28, 1.0 - ao_strength)
+        mr.inputs["To Max"].default_value = 1.0
+        links.new(ao.outputs["AO"], mr.inputs["Value"])
+
+        mix = nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        mix.blend_type = "MULTIPLY"
+        mix.clamp_result = True
+        mix.inputs["Factor"].default_value = 1.0
+
+        if bc_in.is_linked:
+            src_sock = bc_in.links[0].from_socket
+            links.remove(bc_in.links[0])
+            links.new(src_sock, mix.inputs[6])  # Color A
+        else:
+            mix.inputs[6].default_value = tuple(bc_in.default_value)
+        links.new(mr.outputs["Result"], mix.inputs[7])  # Color B (scalar broadcast to greyscale)
+        links.new(mix.outputs[2], bc_in)  # Result -> Base Color
+
+
 def render_cycles_agx_preview(
     out_png: str,
     cam_loc: tuple,
     target_loc: tuple,
     lens: float = 32.0,
     night_mode: bool = False,
-    samples: int = 36,
+    samples: int = 56,
     res_x: int = 1280,
     res_y: int = 720,
     exposure: float | None = None,
     sun_elevation_deg: float = 17.0,
     sun_rotation_deg: float = 128.0,
+    hdri_path: str | None = None,
+    hdri_rotation_deg: float = 0.0,
+    hdri_strength: float = 1.0,
+    sun_energy: float = 0.0,
+    sun_angle_deg: float = 1.1,
+    sun_color: tuple = (1.0, 0.95, 0.88),
+    dof_fstop: float | None = None,
+    dof_focus_dist: float | None = None,
+    enable_glare: bool = True,
+    glare_threshold: float = 1.1,
+    glare_mix: float = -0.25,
+    glare_size: int = 8,
     extra_lights: list[dict] | None = None,
 ) -> None:
-    """Render 1280x720 Cycles AgX denoised preview PNG (golden-hour Nishita OR atmospheric Harare twilight dusk)."""
+    """Render 1280x720 Cycles AgX denoised preview PNG using real Southern African HDRI, Compositor Fog Glow & DoF."""
     os.makedirs(os.path.dirname(out_png), exist_ok=True)
+    enhance_materials_for_cycles_agx(ao_distance=0.75, ao_strength=0.60 if night_mode else 0.56)
+
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.render.threads_mode = "FIXED"
@@ -2037,7 +2501,7 @@ def render_cycles_agx_preview(
     scene.cycles.diffuse_bounces = 4
     scene.cycles.glossy_bounces = 4
     scene.cycles.transmission_bounces = 6
-    scene.cycles.transparent_max_bounces = 10
+    scene.cycles.transparent_max_bounces = 12
     scene.render.resolution_x = res_x
     scene.render.resolution_y = res_y
     scene.render.resolution_percentage = 100
@@ -2051,9 +2515,9 @@ def render_cycles_agx_preview(
     if exposure is not None:
         scene.view_settings.exposure = exposure
     else:
-        scene.view_settings.exposure = 0.45 if night_mode else -1.65
+        scene.view_settings.exposure = 0.35 if night_mode else -0.35
 
-    world = bpy.data.worlds.new("PreviewWorldV2")
+    world = bpy.data.worlds.new("PreviewWorldV3")
     scene.world = world
     world.use_nodes = True
     nt = world.node_tree
@@ -2061,30 +2525,34 @@ def render_cycles_agx_preview(
     links = nt.links
     bg = nodes.get("Background")
 
-    if night_mode:
-        # Rich atmospheric Harare twilight-dusk sky gradient:
-        # warm burnt-amber horizon -> dusky rose-violet -> deep highveld indigo zenith!
+    if hdri_path and os.path.exists(hdri_path):
+        tc = nodes.new("ShaderNodeTexCoord")
+        mp = nodes.new("ShaderNodeMapping")
+        mp.inputs["Rotation"].default_value = (0.0, 0.0, math.radians(hdri_rotation_deg))
+        env = nodes.new("ShaderNodeTexEnvironment")
+        env_img = bpy.data.images.load(hdri_path, check_existing=True)
+        env.image = env_img
+        links.new(tc.outputs["Generated"], mp.inputs["Vector"])
+        links.new(mp.outputs["Vector"], env.inputs["Vector"])
+        links.new(env.outputs["Color"], bg.inputs["Color"])
+        bg.inputs["Strength"].default_value = hdri_strength
+    elif night_mode:
         tc = nodes.new("ShaderNodeTexCoord")
         sep = nodes.new("ShaderNodeSeparateXYZ")
         ramp = nodes.new("ShaderNodeValToRGB")
         cr = ramp.color_ramp
         cr.interpolation = "B_SPLINE"
-        # Element 0: below/at horizon warm amber sunset afterglow
         cr.elements[0].position = 0.0
         cr.elements[0].color = (0.48, 0.19, 0.06, 1.0)
-        # Element 1: deep indigo zenith
         cr.elements[1].position = 0.52
         cr.elements[1].color = (0.014, 0.024, 0.072, 1.0)
-        # Intermediate dusk sunset bands
         e_low = cr.elements.new(0.045)
         e_low.color = (0.58, 0.24, 0.09, 1.0)
         e_mid = cr.elements.new(0.14)
         e_mid.color = (0.20, 0.09, 0.16, 1.0)
         e_hi = cr.elements.new(0.28)
         e_hi.color = (0.045, 0.045, 0.115, 1.0)
-
         links.new(tc.outputs["Generated"], sep.inputs["Vector"])
-        # Clamp Z from [-0.02..0.55] -> [0..1] via Map Range
         mr = nodes.new("ShaderNodeMapRange")
         mr.clamp = True
         mr.inputs["From Min"].default_value = -0.02
@@ -2096,7 +2564,6 @@ def render_cycles_agx_preview(
         links.new(ramp.outputs["Color"], bg.inputs["Color"])
         bg.inputs["Strength"].default_value = 1.15
     else:
-        # Golden-hour Harare Highveld Nishita sky (1,490 m altitude!)
         sky = nodes.new("ShaderNodeTexSky")
         sky.sky_type = "NISHITA"
         sky.sun_elevation = math.radians(sun_elevation_deg)
@@ -2106,6 +2573,20 @@ def render_cycles_agx_preview(
         sky.dust_density = 1.35
         links.new(sky.outputs["Color"], bg.inputs["Color"])
         bg.inputs["Strength"].default_value = 0.62
+
+    # Optional crisp Harare Highveld directional Sun lamp synced to HDRI lighting
+    if sun_energy > 0.0:
+        sd = bpy.data.lights.new("HarareHighveldSun", type="SUN")
+        sd.energy = sun_energy
+        sd.color = sun_color
+        sd.angle = math.radians(sun_angle_deg)
+        so = bpy.data.objects.new("HarareHighveldSun", sd)
+        bpy.context.collection.objects.link(so)
+        so.rotation_euler = (
+            math.radians(90.0 - sun_elevation_deg),
+            0.0,
+            math.radians(sun_rotation_deg),
+        )
 
     if extra_lights:
         for idx, cfg in enumerate(extra_lights):
@@ -2119,7 +2600,7 @@ def render_cycles_agx_preview(
                 ld.shadow_soft_size = cfg.get("radius", 0.35)
             if ltype == "SPOT":
                 ld.spot_size = math.radians(cfg.get("spot_deg", 65.0))
-                ld.spot_blend = 0.45
+                ld.spot_blend = cfg.get("spot_blend", 0.45)
             lo = bpy.data.objects.new(f"PrevLight_{idx}", ld)
             bpy.context.collection.objects.link(lo)
             lo.location = cfg["loc"]
@@ -2127,9 +2608,32 @@ def render_cycles_agx_preview(
                 d = Vector(cfg["target"]) - Vector(cfg["loc"])
                 lo.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
 
+    # Compositor: Cinematic Fog Glow bloom for 2200K Edison bokeh & sunlit specular polish
+    if enable_glare:
+        scene.use_nodes = True
+        cnt = scene.node_tree
+        cnt.nodes.clear()
+        rl = cnt.nodes.new("CompositorNodeRLayers")
+        glare = cnt.nodes.new("CompositorNodeGlare")
+        glare.glare_type = "FOG_GLOW"
+        glare.quality = "HIGH"
+        glare.threshold = glare_threshold
+        glare.mix = glare_mix
+        glare.size = glare_size
+        comp = cnt.nodes.new("CompositorNodeComposite")
+        cnt.links.new(rl.outputs["Image"], glare.inputs["Image"])
+        cnt.links.new(glare.outputs["Image"], comp.inputs["Image"])
+
     cam_d = bpy.data.cameras.new("PreviewCam")
     cam_d.lens = lens
     cam_d.clip_end = 500.0
+    if dof_fstop is not None:
+        cam_d.dof.use_dof = True
+        cam_d.dof.aperture_fstop = dof_fstop
+        cam_d.dof.aperture_blades = 7
+        cam_d.dof.focus_distance = (
+            dof_focus_dist if dof_focus_dist is not None else (Vector(target_loc) - Vector(cam_loc)).length
+        )
     cam_o = bpy.data.objects.new("PreviewCam", cam_d)
     bpy.context.collection.objects.link(cam_o)
     cam_o.location = cam_loc

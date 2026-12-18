@@ -28,25 +28,22 @@ import loc07_pbr_lib as lib
 def build_westgate_belvedere_plaza():
     col = lib.reset_scene()
 
-    # Core Photoreal PBR Materials
-    mat_sandstone = lib.make_repo_pbr_material(
-        "westgate_ochre_stucco", "facades/sandstone", tint=(1.0, 0.91, 0.78), normal_strength=0.68
+    # Core Real Photogrammetry PBR Materials (PolyHaven pbr_fp07)
+    mat_sandstone = lib.make_fp07_pbr_material(
+        "westgate_ochre_stucco", "plaster_stucco", grade_key="wg_ochre",
+        target_mean=(0.86, 0.77, 0.62), detail_strength=0.55, normal_strength=0.62, rough_clamp=(0.64, 0.94)
     )
-    mat_brick = lib.make_repo_pbr_material(
-        "belvedere_red_brick", "facades/brick_terracotta", tint=(0.92, 0.80, 0.74), normal_strength=0.90
+    mat_brick = lib.make_fp07_pbr_material(
+        "belvedere_red_brick", "brick_red", grade_key="belv_brk",
+        gain=1.08, lift=0.02, tint=(1.04, 0.94, 0.88), normal_strength=0.95, rough_clamp=(0.56, 0.94)
     )
-    mat_plaza = lib.make_repo_pbr_material(
-        "westgate_plaza_slabs",
-        "harare_sidewalk_slabs",
-        albedo_file="plaza_albedo.jpg",
-        normal_file="plaza_normal.jpg",
-        roughness_file="plaza_roughness.jpg",
-        tint=(0.98, 0.93, 0.86),
-        normal_strength=0.58,
-        include_roughness_map=True,
+    mat_plaza = lib.make_fp07_pbr_material(
+        "westgate_plaza_slabs", "pavers_interlock", grade_key="wg_pave",
+        gain=1.22, lift=0.06, tint=(1.03, 0.98, 0.92), normal_strength=0.72, rough_clamp=(0.58, 0.92)
     )
-    mat_kerb = lib.make_repo_pbr_material(
-        "westgate_fountain_stone", "kerb_stone", tint=(0.96, 0.92, 0.84), normal_strength=0.62
+    mat_kerb = lib.make_fp07_pbr_material(
+        "westgate_fountain_stone", "stone_ashlar", grade_key="wg_ftn",
+        gain=1.02, tint=(0.98, 0.95, 0.88), normal_strength=0.68, rough_clamp=(0.55, 0.92)
     )
     mat_terracotta = lib.make_terracotta_tile_pbr("westgate_terracotta_tiles", seed=21)
     mat_ridge_clay = lib.make_pbr_solid("westgate_ridge_clay", (0.36, 0.12, 0.06), roughness=0.66)
@@ -276,7 +273,7 @@ def build_westgate_belvedere_plaza():
     lib.build_jacaranda_tree(col, "Westgate_Courtyard_Tree_E", (9.8, -8.2), height=5.6, crown_r=2.7, seed=73, base_z=0.35)
 
     out_glb = os.path.join(lib.OUT_MODEL_DIR, "westgate_belvedere_plaza.glb")
-    lib.export_glb(out_glb, max_mb=2.4)
+    lib.export_glb(out_glb, max_mb=2.38)
 
 
 if __name__ == "__main__":

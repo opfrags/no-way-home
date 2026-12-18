@@ -72,19 +72,17 @@ def build_wine_bar(out_path: str) -> dict:
     col_seating = pbr.ensure_collection("WineBarSeating")
     col_terrace = pbr.ensure_collection("WineBarTerrace")
 
-    # Materials matched directly to Sam Levy's Village real photos
-    mat_brick = pbr.make_pbr_mat_from_repo(
-        "Mat_WB_Brick", "facades/brick_terracotta", max_dim=384,
-        tint_rgb=(0.90, 0.60, 0.48), brightness=0.88, normal_strength=1.0,
-    )
+    # Materials backed by real PolyHaven photogrammetry (pbr_fp07) matched to Sam Levy's Village
+    mat_brick = pbr.make_brick_red_mat("Mat_WB_Brick", size=384)
     mat_herringbone = pbr.make_herringbone_paver_mat("Mat_WB_HerringboneTerrace", size=384)
-    mat_sandstone = pbr.make_carved_sandstone_mat("Mat_WB_Sandstone", size=256, warm_tint=(0.94, 0.84, 0.68), ashlar=False)
+    mat_sandstone = pbr.make_carved_sandstone_mat("Mat_WB_Sandstone", size=256, warm_tint=(0.98, 0.90, 0.78), ashlar=False)
     mat_plaster = pbr.make_stucco_mat("Mat_WB_WarmPlaster", base_rgb=(0.91, 0.87, 0.78), rough=0.74, size=256)
     mat_white_fascia = pbr.make_stucco_mat("Mat_WB_WhiteFascia", base_rgb=(0.95, 0.94, 0.90), rough=0.68, size=128)
-    # Authentic Sam Levy's weathered earthy brown/taupe concrete tile roof (zero neon orange!)
+    mat_ac_white = pbr.make_stucco_mat("Mat_WB_ACWhite", base_rgb=(0.86, 0.85, 0.82), rough=0.52, size=64)
+    # Authentic Sam Levy's weathered earthy brown/taupe concrete tile roof (real PolyHaven roof_brown_tile!)
     mat_tile = pbr.make_terracotta_tile_mat("Mat_WB_WeatheredRoofTile", size=384, palette="weathered_brown")
     mat_tudor_black = pbr.make_metal_mat("Mat_WB_TudorTimber", base_rgb=(0.06, 0.06, 0.07), metallic=0.12, rough=0.52)
-    mat_floor_wood = pbr.make_wood_mat("Mat_WB_HerringboneOak", base_rgb=(0.30, 0.18, 0.09), rough=0.32, planks=10, size=256)
+    mat_floor_wood = pbr.make_wood_parquet_mat("Mat_WB_HerringboneOak", size=384)
     mat_walnut = pbr.make_wood_mat("Mat_WB_Walnut", base_rgb=(0.22, 0.12, 0.06), rough=0.30, planks=6, size=256)
     mat_bistro_oak = pbr.make_wood_mat("Mat_WB_BistroTeak", base_rgb=(0.44, 0.27, 0.14), rough=0.40, planks=6, size=256)
     mat_granite = pbr.make_stone_granite_mat("Mat_WB_BlackGranite", base_rgb=(0.08, 0.08, 0.09), vein_rgb=(0.36, 0.32, 0.26), rough=0.16, size=256)
@@ -307,11 +305,19 @@ def build_wine_bar(out_path: str) -> dict:
                 mat_bistro_oak, mat_seat_cream, col_terrace,
             )
 
-    # Potted Terracotta Olive Trees & Flowering Hibiscus Shrubs flanking doorway & terrace corners
+    # Potted Terracotta Olive Trees, Flowering Hibiscus Shrubs, Cafe A-Frame Menu Board & Side Eave AC Unit
     pbr.build_potted_olive_tree("TerraceOlive_L", (-2.25, -5.55, 0.0), mat_pot, mat_soil, mat_bark, mat_olive_leaf, col=col_terrace, scale=0.98, seed=721)
     pbr.build_potted_olive_tree("TerraceOlive_R", (2.25, -5.55, 0.0), mat_pot, mat_soil, mat_bark, mat_olive_leaf, col=col_terrace, scale=0.98, seed=722)
     pbr.build_terracotta_potted_shrub("TerraceHibiscus_SW", (-6.60, -9.85, 0.0), mat_pot, mat_soil, mat_hibiscus, col=col_terrace, scale=1.08, seed=723)
     pbr.build_terracotta_potted_shrub("TerraceHibiscus_SE", (6.60, -9.85, 0.0), mat_pot, mat_soil, mat_hibiscus, col=col_terrace, scale=1.08, seed=724)
+    # Cafe sidewalk A-frame chalkboard menu beside Wine Bar entrance (strictly clear of 3.4m doorway!)
+    pbr.build_cafe_aframe_board(
+        "WineBar_MenuAFrame", (-2.55, -6.55, 0.0), rot_z=-0.24,
+        wood_mat=mat_walnut, board_mat=mat_board_charcoal, letter_mat=mat_gold,
+        line1="CELLAR MENU", line2="CAPE WINES", col=col_terrace,
+    )
+    # Discreet wall-mounted split AC outdoor unit tucked under upper west eave
+    pbr.build_wall_ac_unit("WineBar_AC_West", (-7.32, 2.2, 3.28), math.pi * 0.5, mat_ac_white, mat_iron, mat_copper, col=col_shell)
 
     # Terrace Perimeter Wrought-Iron Balustrade + Brick Entrance Piers (preserves 4.0m south gap X: -2..+2!)
     for side_x in (-4.6, 4.6):
@@ -327,7 +333,7 @@ def build_wine_bar(out_path: str) -> dict:
             pbr.add_cylinder(f"TerracePierLamp_{px:.1f}", (px, -10.45, 1.32), 0.11, 0.14, 0.28, segments=6, mat=mat_pendant, col=col_terrace, smooth=False)
             pbr.add_cylinder(f"TerracePierHood_{px:.1f}", (px, -10.45, 1.50), 0.18, 0.03, 0.12, segments=6, mat=mat_iron, col=col_terrace, smooth=False)
 
-    return pbr.export_and_audit_glb(out_path, max_mb=2.35)
+    return pbr.export_and_audit_glb(out_path, max_mb=2.38)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,8 @@
-"""LOC-08 Builder 3 (v2 Photorealistic): Highlands Park & Queen of Hearts Night Market (1 Hurworth Rd).
-Exports: assets/models/highlands_loc08/queen_of_hearts_market.glb (strictly <= 2.2 MB)
-Preview: 02_queen_of_hearts_night_market.png (1280x720 Cycles AgX, 36 samples, denoised, Harare twilight dusk)
+"""LOC-08 Builder 3 (v3 FP-07 AAA Photogrammetry & NITE-01 Visual Target):
+Highlands Park & Queen of Hearts Night Market (1 Hurworth Rd).
+Exports: assets/models/highlands_loc08/queen_of_hearts_market.glb (strictly <= 2.38 MB)
+Preview: 02_queen_of_hearts_night_market.png (1280x720 Cycles AgX, 56 samples, denoised,
+         harare_twilight.hdr Southern African dusk + Compositor FOG_GLOW bokeh + DoF)
 """
 import argparse
 import math
@@ -14,13 +16,15 @@ from mathutils import Vector, Matrix, Euler
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import highlands_pbr_common as C
 
+HDRI_TWILIGHT = "/home/sprite/.gemini/antigravity-cli/brain/9af26cd0-32b4-47de-877f-a17744a102e2/scratch/hdri_fp07/harare_twilight.hdr"
+
 
 def parse_args() -> argparse.Namespace:
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     p = argparse.ArgumentParser()
     p.add_argument("--out", required=True)
     p.add_argument("--preview", default="")
-    p.add_argument("--samples", type=int, default=48)
+    p.add_argument("--samples", type=int, default=56)
     return p.parse_args(argv)
 
 
@@ -40,7 +44,10 @@ def _bm_add_cyl(
     )
 
 
-def _finish_batched_mesh(name: str, bm: bmesh.types.BMesh, mat: bpy.types.Material, parent: bpy.types.Object, uv_scale: float = 0.8, smooth: bool = False) -> bpy.types.Object:
+def _finish_batched_mesh(
+    name: str, bm: bmesh.types.BMesh, mat: bpy.types.Material, parent: bpy.types.Object,
+    uv_scale: float = 0.8, smooth: bool = False,
+) -> bpy.types.Object:
     C._apply_box_uvs(bm, uv_scale)
     mesh = bpy.data.meshes.new(name)
     bm.to_mesh(mesh)
@@ -55,162 +62,249 @@ def _finish_batched_mesh(name: str, bm: bmesh.types.BMesh, mat: bpy.types.Materi
     return obj
 
 
+def _add_water_arc_jet(
+    bm: bmesh.types.BMesh, p_start: Vector, p_end: Vector, arch_h: float,
+    r0: float = 0.011, r1: float = 0.007, steps: int = 7,
+) -> None:
+    """Append a graceful parabolic sparkling water stream arc into bm."""
+    pts = []
+    rads = []
+    for i in range(steps + 1):
+        t = i / steps
+        p = p_start.lerp(p_end, t)
+        p.z += 4.0 * arch_h * t * (1.0 - t)
+        pts.append(p)
+        rads.append(r0 * (1.0 - t) + r1 * t)
+    C._bm_add_tapered_limb(bm, pts, rads, segments=5, uv_v_scale=1.2)
+
+
 def build_queen_of_hearts_market() -> dict:
     C.clear_scene()
     root = bpy.data.objects.new("QueenOfHeartsMarketRoot", None)
     bpy.context.collection.objects.link(root)
 
     # -------------------------------------------------------------------------
-    # Photorealistic Harare Night Market PBR Materials
+    # REAL CC0 PolyHaven Scanned Photogrammetry PBR Materials (384/256/128!)
     # -------------------------------------------------------------------------
-    mat_plaza = C.make_repo_pbr_mat(
-        "MarketCourtyardSlabs", "harare_sidewalk_slabs", uv_scale=(2.4, 2.4, 1.0),
-        albedo_file="plaza_albedo.jpg", normal_file="plaza_normal.jpg", rough_file="plaza_roughness.jpg",
-        grade_rgb=(0.96, 0.92, 0.86), contrast=1.16, roughness_mult=0.92, normal_strength=0.95,
-        tex_size=512, nrm_size=256,
+    # Worn interlocking courtyard pavers with realistic evening sheen variation
+    mat_plaza = C.make_polyhaven_pbr_mat(
+        "MarketCourtyardSlabs", "pavers_interlock", uv_scale=(1.55, 1.55, 1.0),
+        grade_rgb=(0.82, 0.78, 0.73), gamma=1.08, contrast=1.22,
+        roughness_mult=0.68, roughness_bias=-0.04, normal_strength=1.20,
+        tex_size=384, nrm_size=256, rgh_size=128,
     )
-    mat_brick = C.make_repo_pbr_mat(
-        "MarketWarmBrick", "facades/brick_terracotta", uv_scale=(1.5, 1.5, 1.0),
-        contrast=1.14, roughness_mult=1.0, normal_strength=0.95, tex_size=512, nrm_size=256,
+    # Real scanned Zimbabwean warm red clay masonry brick
+    mat_brick = C.make_polyhaven_pbr_mat(
+        "MarketWarmBrick", "brick_red", uv_scale=(1.25, 1.25, 1.0),
+        grade_rgb=(0.94, 0.86, 0.80), contrast=1.18, weather_streaks=0.18,
+        roughness_mult=0.95, normal_strength=1.18,
+        tex_size=384, nrm_size=256, rgh_size=128,
     )
-    mat_kerb = C.make_repo_pbr_mat(
-        "GardenPlanterKerb", "kerb_stone", uv_scale=(1.4, 1.4, 1.0),
-        grade_rgb=(0.95, 0.91, 0.85), roughness_mult=1.05, normal_strength=0.80,
-        tex_size=384, nrm_size=256, use_rough_map=False,
+    # Dark weathered brick paving for raised garden planter borders
+    mat_dark_brick = C.make_polyhaven_pbr_mat(
+        "PlanterDarkBrick", "brick_paving", uv_scale=(1.4, 1.4, 1.0),
+        grade_rgb=(0.56, 0.52, 0.49), contrast=1.20,
+        roughness_mult=0.92, normal_strength=1.10,
+        tex_size=384, nrm_size=256, rgh_size=128,
     )
-    mat_lawn = C.make_repo_pbr_mat(
-        "HurworthGardenLawn", "grass_highveld", uv_scale=(2.6, 2.6, 1.0),
-        grade_rgb=(0.76, 1.48, 0.56), gamma=0.86, contrast=1.24, roughness_mult=1.12,
-        normal_strength=0.95, tex_size=512, nrm_size=256, use_rough_map=False,
+    # Real carved ashlar stone for coping kerbs & steps
+    mat_kerb = C.make_polyhaven_pbr_mat(
+        "GardenPlanterKerb", "stone_ashlar", uv_scale=(1.1, 1.1, 1.0),
+        grade_rgb=(0.88, 0.84, 0.77), contrast=1.16, weather_streaks=0.20,
+        roughness_mult=0.95, normal_strength=1.05,
+        tex_size=384, nrm_size=256, rgh_size=128,
     )
-    mat_boxwood = C.make_boxwood_hedge_mat(
-        "QOH_BoxwoodHedge", dark_rgb=(0.06, 0.22, 0.04), bright_rgb=(0.30, 0.52, 0.09), seed=64,
+    # Carved weathered mossy limestone for the signature 1 Hurworth Rd tiered fountain!
+    mat_fountain_stone = C.make_polyhaven_pbr_mat(
+        "ClassicalFountainStone", "stone_ashlar", uv_scale=(1.35, 1.35, 1.0),
+        grade_rgb=(0.90, 0.87, 0.78), gamma=0.98, contrast=1.26,
+        weather_streaks=0.28, moss_tint=0.45,
+        roughness_mult=0.78, normal_strength=1.28,
+        tex_size=384, nrm_size=256, rgh_size=128,
     )
-    mat_fountain_stone = C.make_repo_pbr_mat(
-        "ClassicalFountainStone", "facades/sandstone", uv_scale=(1.2, 1.2, 1.0),
-        grade_rgb=(1.12, 1.08, 0.98), lift_rgb=(0.08, 0.08, 0.06), gamma=0.92, contrast=1.16,
-        roughness_mult=1.02, normal_strength=0.90, tex_size=384, nrm_size=256, use_rough_map=False,
+    # Lush real scanned leafy lawn grass
+    mat_lawn = C.make_polyhaven_pbr_mat(
+        "HurworthGardenLawn", "grass_lawn", uv_scale=(1.8, 1.8, 1.0),
+        grade_rgb=(0.74, 1.16, 0.56), gamma=0.94, contrast=1.22,
+        roughness_mult=1.04, normal_strength=1.15,
+        tex_size=384, nrm_size=256, rgh_size=128,
     )
+    # Dark recessed core + ragged fine alpha-cutout boxwood leaf cards (kills cylinder hedge!)
+    mat_boxwood_core = C.make_solid_pbr_mat("QOH_BoxwoodCore", (0.03, 0.11, 0.022, 1.0), roughness=0.88)
+    mat_boxwood_cards = C.make_boxwood_leaf_card_mat(
+        "QOH_BoxwoodLeafSprig", dark_rgb=(0.04, 0.15, 0.028), bright_rgb=(0.24, 0.44, 0.075),
+        floral_rgb=(0.96, 0.94, 0.80), seed=164,
+    )
+    # Deep shimmering reflective fountain pool water & delicate sparkling falling arcs
     mat_fountain_water = C.make_solid_pbr_mat(
-        "FountainPoolWater", (0.14, 0.42, 0.48, 1.0), roughness=0.04, metallic=0.05,
-        alpha=0.68, coat_weight=0.95,
+        "FountainPoolWater", (0.04, 0.16, 0.20, 1.0), roughness=0.025, metallic=0.08,
+        alpha=0.76, coat_weight=1.0,
     )
     mat_water_jet = C.make_solid_pbr_mat(
-        "FountainWaterStream", (0.78, 0.92, 0.98, 1.0), roughness=0.08, alpha=0.45,
-        emission=(0.55, 0.72, 0.85, 1.0), emission_strength=0.45,
-    )
-    mat_marquee_white = C.make_solid_pbr_mat(
-        "StretchMarqueeWhite", (0.94, 0.92, 0.87, 1.0), roughness=0.72,
-        emission=(1.0, 0.88, 0.68, 1.0), emission_strength=0.14,
-    )
-    mat_marquee_white.use_backface_culling = False
-    mat_umbrella_navy = C.make_solid_pbr_mat("MarketUmbrellaNavy", (0.09, 0.11, 0.19, 1.0), roughness=0.80)
-    mat_umbrella_navy.use_backface_culling = False
-    mat_umbrella_cream = C.make_solid_pbr_mat("MarketUmbrellaCream", (0.90, 0.86, 0.78, 1.0), roughness=0.82)
-    mat_umbrella_cream.use_backface_culling = False
-    mat_galv_pole = C.make_solid_pbr_mat("UmbrellaGalvPole", (0.70, 0.73, 0.76, 1.0), roughness=0.28, metallic=0.88)
-    mat_dark_brick = C.make_repo_pbr_mat(
-        "PlanterDarkBrick", "facades/brick_terracotta", uv_scale=(1.8, 1.8, 1.0),
-        grade_rgb=(0.48, 0.44, 0.42), contrast=1.18, roughness_mult=1.05, normal_strength=0.95,
-        tex_size=384, nrm_size=256, use_rough_map=False,
-    )
-    mat_soil = C.make_repo_pbr_mat(
-        "PlanterHarareSoil", "harare_earth", uv_scale=(2.4, 2.4, 1.0),
-        grade_rgb=(0.88, 0.80, 0.72), roughness_mult=1.18, normal_strength=1.0,
-        tex_size=256, nrm_size=256, use_rough_map=False,
+        "FountainWaterStream", (0.86, 0.94, 1.0, 1.0), roughness=0.04, alpha=0.48,
+        coat_weight=1.0, emission=(0.72, 0.82, 0.92, 1.0), emission_strength=0.65,
     )
 
-    # Real Aged Dark Timber Wood-Grain PBR (512px fibrous grain + normal + roughness=0.62 — NO glossy plastic!)
-    mat_aged_timber = C.make_timber_plank_mat(
-        "AgedDarkMarketTimber", base_rgb=(0.18, 0.11, 0.068), roughness=0.62, seed=41, planks=8, tex_size=512,
+    # Real scanned weathered dark mukwa/aged timber & reclaimed wood planks!
+    mat_aged_timber = C.make_polyhaven_pbr_mat(
+        "AgedDarkMarketTimber", "wood_weathered", uv_scale=(1.1, 1.1, 1.0),
+        grade_rgb=(0.56, 0.43, 0.32), gamma=1.12, contrast=1.20,
+        roughness_mult=0.88, normal_strength=1.25,
+        tex_size=384, nrm_size=256, rgh_size=128,
     )
-    mat_reclaimed_wood = C.make_timber_plank_mat(
-        "ReclaimedBarTimber", base_rgb=(0.26, 0.16, 0.095), roughness=0.60, seed=53, planks=6, tex_size=512,
+    mat_reclaimed_wood = C.make_polyhaven_pbr_mat(
+        "ReclaimedBarTimber", "wood_weathered", uv_scale=(1.25, 1.25, 1.0),
+        grade_rgb=(0.86, 0.68, 0.50), gamma=1.04, contrast=1.18,
+        roughness_mult=0.76, normal_strength=1.18,
+        tex_size=384, nrm_size=256, rgh_size=128,
     )
-    mat_rattan = C.make_timber_plank_mat(
-        "WovenRattanChair", base_rgb=(0.46, 0.34, 0.19), roughness=0.72, seed=79, planks=12, tex_size=256,
+    # Real scanned corrugated galvanized/painted iron for stall & bar roofs
+    mat_corrugated = C.make_polyhaven_pbr_mat(
+        "CorrugatedZincRoof", "corrugated_metal", uv_scale=(1.6, 1.6, 1.0),
+        grade_rgb=(0.48, 0.51, 0.54), contrast=1.22,
+        roughness_mult=0.78, normal_strength=1.35, metallic=0.74,
+        tex_size=384, nrm_size=256, rgh_size=128,
     )
-    mat_terracotta = C.make_solid_pbr_mat("TerracottaPot", (0.52, 0.22, 0.12, 1.0), roughness=0.76)
-    mat_iron = C.make_solid_pbr_mat("WroughtIronBlack", (0.045, 0.048, 0.055, 1.0), roughness=0.40, metallic=0.86)
-    mat_corrugated = C.make_solid_pbr_mat("CorrugatedZincRoof", (0.28, 0.31, 0.34, 1.0), roughness=0.46, metallic=0.74)
-    mat_brass = C.make_solid_pbr_mat("AgedBrassTap", (0.76, 0.56, 0.20, 1.0), roughness=0.24, metallic=0.94)
-    mat_chrome = C.make_solid_pbr_mat("PolishedSteelChrome", (0.78, 0.81, 0.85, 1.0), roughness=0.18, metallic=0.96)
-    mat_ceramic = C.make_solid_pbr_mat("CeramicPlateCream", (0.90, 0.87, 0.80, 1.0), roughness=0.22, coat_weight=0.5)
-    mat_shona_stone = C.make_solid_pbr_mat("ShonaSerpentineStone", (0.09, 0.12, 0.10, 1.0), roughness=0.22, metallic=0.06, coat_weight=0.65)
-    mat_charcoal = C.make_solid_pbr_mat("CharredFirewood", (0.06, 0.045, 0.038, 1.0), roughness=0.92)
+    # Real scanned gnarled tree bark (zero procedural stripe bark!)
+    mat_bark = C.make_polyhaven_pbr_mat(
+        "GardenFurrowedBark", "bark_furrowed", uv_scale=(1.5, 1.5, 1.0),
+        grade_rgb=(0.70, 0.60, 0.52), contrast=1.22,
+        roughness_mult=1.02, normal_strength=1.35,
+        tex_size=384, nrm_size=256, rgh_size=128,
+    )
+    # Real woven fabric normal+roughness on umbrellas, stretch marquee & market awnings! (shared roughness map!)
+    mat_marquee_white = C.make_polyhaven_pbr_mat(
+        "StretchMarqueeWhite", "fabric_upholstery", uv_scale=(4.0, 4.0, 1.0),
+        fallback_color=(0.92, 0.88, 0.80, 1.0), roughness_mult=0.94, normal_strength=0.45,
+        nrm_size=256, rgh_size=128, double_sided=True,
+    )
+    bsdf_mq = mat_marquee_white.node_tree.nodes.get("Principled BSDF")
+    bsdf_mq.inputs["Emission Color"].default_value = (1.0, 0.80, 0.52, 1.0)
+    bsdf_mq.inputs["Emission Strength"].default_value = 0.22
+
+    mat_umbrella_navy = C.make_polyhaven_pbr_mat(
+        "MarketUmbrellaNavy", "fabric_upholstery", uv_scale=(3.5, 3.5, 1.0),
+        fallback_color=(0.08, 0.10, 0.17, 1.0), roughness_mult=0.94, normal_strength=0.65,
+        nrm_size=256, rgh_size=128, double_sided=True,
+    )
+    mat_umbrella_cream = C.make_polyhaven_pbr_mat(
+        "MarketUmbrellaCream", "fabric_upholstery", uv_scale=(3.5, 3.5, 1.0),
+        fallback_color=(0.86, 0.81, 0.72, 1.0), roughness_mult=0.94, normal_strength=0.65,
+        nrm_size=256, rgh_size=128, double_sided=True,
+    )
+    mat_awning_burg = C.make_polyhaven_pbr_mat(
+        "CanvasBurgundy", "fabric_upholstery", uv_scale=(3.2, 3.2, 1.0),
+        fallback_color=(0.38, 0.08, 0.10, 1.0), roughness_mult=0.94, normal_strength=0.65,
+        nrm_size=256, rgh_size=128, double_sided=True,
+    )
+    mat_awning_ochre = C.make_polyhaven_pbr_mat(
+        "CanvasOchre", "fabric_upholstery", uv_scale=(3.2, 3.2, 1.0),
+        fallback_color=(0.62, 0.36, 0.10, 1.0), roughness_mult=0.94, normal_strength=0.65,
+        nrm_size=256, rgh_size=128, double_sided=True,
+    )
+    mat_awning_teal = C.make_polyhaven_pbr_mat(
+        "CanvasTeal", "fabric_upholstery", uv_scale=(3.2, 3.2, 1.0),
+        fallback_color=(0.08, 0.28, 0.26, 1.0), roughness_mult=0.94, normal_strength=0.65,
+        nrm_size=256, rgh_size=128, double_sided=True,
+    )
+    mat_awning_cream = C.make_polyhaven_pbr_mat(
+        "CanvasCream", "fabric_upholstery", uv_scale=(3.2, 3.2, 1.0),
+        fallback_color=(0.80, 0.72, 0.58, 1.0), roughness_mult=0.94, normal_strength=0.65,
+        nrm_size=256, rgh_size=128, double_sided=True,
+    )
+
+    mat_soil = C.make_solid_pbr_mat("PlanterHarareSoil", (0.20, 0.14, 0.10, 1.0), roughness=0.92)
+    mat_rattan = C.make_polyhaven_pbr_mat(
+        "WovenRattanChair", "wood_parquet", uv_scale=(2.4, 2.4, 1.0),
+        grade_rgb=(0.78, 0.58, 0.34), contrast=1.18, roughness_mult=0.92, normal_strength=1.0,
+        tex_size=192, nrm_size=128, use_rough_map=False,
+    )
+
+    mat_galv_pole = C.make_solid_pbr_mat("UmbrellaGalvPole", (0.64, 0.67, 0.70, 1.0), roughness=0.30, metallic=0.88)
+    mat_terracotta = C.make_solid_pbr_mat("TerracottaPot", (0.48, 0.20, 0.11, 1.0), roughness=0.76)
+    mat_iron = C.make_solid_pbr_mat("WroughtIronBlack", (0.04, 0.043, 0.050, 1.0), roughness=0.38, metallic=0.88)
+    mat_brass = C.make_solid_pbr_mat("AgedBrassTap", (0.74, 0.54, 0.20, 1.0), roughness=0.26, metallic=0.94)
+    mat_chrome = C.make_solid_pbr_mat("PolishedSteelChrome", (0.76, 0.79, 0.83, 1.0), roughness=0.18, metallic=0.96)
+    mat_ceramic = C.make_solid_pbr_mat("CeramicPlateCream", (0.88, 0.84, 0.76, 1.0), roughness=0.22, coat_weight=0.5)
+    mat_shona_stone = C.make_solid_pbr_mat("ShonaSerpentineStone", (0.08, 0.11, 0.09, 1.0), roughness=0.20, metallic=0.06, coat_weight=0.75)
+    mat_charcoal = C.make_solid_pbr_mat("CharredFirewood", (0.04, 0.032, 0.026, 1.0), roughness=0.94)
     mat_chalkboard = C.make_chalkboard_mat("MarketChalkboard")
-    mat_chalk_txt = C.make_solid_pbr_mat("ChalkWhiteText", (0.92, 0.90, 0.84, 1.0), roughness=0.78)
+    mat_chalk_txt = C.make_solid_pbr_mat("ChalkWhiteText", (0.92, 0.89, 0.82, 1.0), roughness=0.78)
 
-    # Canvas awnings & authentic Zimbabwean chitenge wax-print cloth stalls
-    mat_awning_burg = C.make_solid_pbr_mat("CanvasBurgundy", (0.44, 0.09, 0.12, 1.0), roughness=0.86)
-    mat_awning_ochre = C.make_solid_pbr_mat("CanvasOchre", (0.68, 0.42, 0.11, 1.0), roughness=0.86)
-    mat_awning_teal = C.make_solid_pbr_mat("CanvasTeal", (0.09, 0.34, 0.32, 1.0), roughness=0.86)
-    mat_awning_cream = C.make_solid_pbr_mat("CanvasCream", (0.86, 0.80, 0.68, 1.0), roughness=0.86)
     mat_chitenge1 = C.make_chitenge_fabric_mat("ChitengeOchreIndigo", (0.10, 0.16, 0.34), (0.86, 0.56, 0.10), (0.88, 0.22, 0.12), seed=11)
     mat_chitenge2 = C.make_chitenge_fabric_mat("ChitengeEmeraldGold", (0.08, 0.32, 0.22), (0.90, 0.72, 0.16), (0.76, 0.16, 0.18), seed=23)
 
-    # Crystal-clear glassware & colorful backlit bar bottles!
+    # Crystal-clear glassware & colorful backlit bar bottles
     mat_glass = C.make_clear_glass_mat("MarketClearGlass", tint=(0.90, 0.96, 0.98, 1.0), alpha=0.14, roughness=0.04, ior=1.14)
-    mat_btl_amber = C.make_solid_pbr_mat("BottleWhiskeyAmber", (0.68, 0.28, 0.04, 1.0), roughness=0.08, coat_weight=0.95, emission=(0.72, 0.30, 0.04, 1.0), emission_strength=0.45)
-    mat_btl_green = C.make_solid_pbr_mat("BottleCraftEmerald", (0.08, 0.52, 0.18, 1.0), roughness=0.08, coat_weight=0.95, emission=(0.08, 0.55, 0.18, 1.0), emission_strength=0.38)
-    mat_btl_ruby = C.make_solid_pbr_mat("BottleWineRuby", (0.58, 0.06, 0.12, 1.0), roughness=0.08, coat_weight=0.95, emission=(0.65, 0.08, 0.14, 1.0), emission_strength=0.42)
-    mat_btl_cobalt = C.make_solid_pbr_mat("BottleGinCobalt", (0.08, 0.26, 0.72, 1.0), roughness=0.08, coat_weight=0.95, emission=(0.12, 0.34, 0.85, 1.0), emission_strength=0.45)
+    mat_btl_amber = C.make_solid_pbr_mat("BottleWhiskeyAmber", (0.68, 0.28, 0.04, 1.0), roughness=0.08, coat_weight=0.95, emission=(0.82, 0.34, 0.05, 1.0), emission_strength=0.65)
+    mat_btl_green = C.make_solid_pbr_mat("BottleCraftEmerald", (0.08, 0.52, 0.18, 1.0), roughness=0.08, coat_weight=0.95, emission=(0.08, 0.58, 0.20, 1.0), emission_strength=0.52)
+    mat_btl_ruby = C.make_solid_pbr_mat("BottleWineRuby", (0.58, 0.06, 0.12, 1.0), roughness=0.08, coat_weight=0.95, emission=(0.72, 0.08, 0.14, 1.0), emission_strength=0.55)
+    mat_btl_cobalt = C.make_solid_pbr_mat("BottleGinCobalt", (0.08, 0.26, 0.72, 1.0), roughness=0.08, coat_weight=0.95, emission=(0.12, 0.36, 0.88, 1.0), emission_strength=0.55)
 
-    # Warm 2200K lighting & backlit 3D typography materials!
+    # Warm 2200K Amber Filament Lighting & Backlit 3D Typography (drives FOG_GLOW bokeh halos!)
     mat_cable = C.make_solid_pbr_mat("FestoonCableBlack", (0.025, 0.025, 0.03, 1.0), roughness=0.58)
     mat_bulb_2200k = C.make_solid_pbr_mat(
-        "FestoonFilament2200K", (1.0, 0.80, 0.44, 1.0), roughness=0.10,
-        emission=(1.0, 0.64, 0.22, 1.0), emission_strength=26.0,
+        "FestoonFilament2200K", (1.0, 0.72, 0.30, 1.0), roughness=0.08,
+        emission=(1.0, 0.56, 0.14, 1.0), emission_strength=34.0,
     )
     mat_sign_gold_glow = C.make_solid_pbr_mat(
-        "HeroSignBacklitGold", (1.0, 0.86, 0.54, 1.0), roughness=0.22, metallic=0.25,
-        emission=(1.0, 0.74, 0.32, 1.0), emission_strength=5.8,
+        "HeroSignBacklitGold", (1.0, 0.84, 0.48, 1.0), roughness=0.22, metallic=0.25,
+        emission=(1.0, 0.70, 0.24, 1.0), emission_strength=6.5,
     )
     mat_sign_cream_glow = C.make_solid_pbr_mat(
-        "SubSignBacklitCream", (0.98, 0.90, 0.72, 1.0), roughness=0.28,
-        emission=(1.0, 0.80, 0.48, 1.0), emission_strength=3.6,
+        "SubSignBacklitCream", (0.98, 0.88, 0.68, 1.0), roughness=0.28,
+        emission=(1.0, 0.76, 0.40, 1.0), emission_strength=4.2,
     )
     mat_shelf_led = C.make_solid_pbr_mat(
-        "BarShelfWarmLED", (1.0, 0.84, 0.50, 1.0), roughness=0.15,
-        emission=(1.0, 0.70, 0.28, 1.0), emission_strength=14.0,
+        "BarShelfWarmLED", (1.0, 0.78, 0.36, 1.0), roughness=0.15,
+        emission=(1.0, 0.64, 0.20, 1.0), emission_strength=18.0,
     )
     mat_lantern_flame = C.make_solid_pbr_mat(
-        "TableCandle2200K", (1.0, 0.78, 0.38, 1.0), roughness=0.15,
-        emission=(1.0, 0.62, 0.18, 1.0), emission_strength=18.0,
+        "TableCandle2200K", (1.0, 0.72, 0.28, 1.0), roughness=0.15,
+        emission=(1.0, 0.54, 0.12, 1.0), emission_strength=26.0,
     )
     mat_fire_ember = C.make_solid_pbr_mat(
-        "FirePitGlowingEmbers", (1.0, 0.38, 0.06, 1.0), roughness=0.45,
-        emission=(1.0, 0.34, 0.04, 1.0), emission_strength=20.0,
+        "FirePitGlowingEmbers", (1.0, 0.32, 0.04, 1.0), roughness=0.45,
+        emission=(1.0, 0.28, 0.03, 1.0), emission_strength=28.0,
+    )
+    mat_fire_flame = C.make_solid_pbr_mat(
+        "FirePitFlameCore", (1.0, 0.55, 0.10, 1.0), roughness=0.20, alpha=0.82,
+        emission=(1.0, 0.45, 0.06, 1.0), emission_strength=24.0,
     )
     mat_heater_glow = C.make_solid_pbr_mat(
-        "PatioHeaterRadiant", (1.0, 0.46, 0.10, 1.0), roughness=0.30,
-        emission=(1.0, 0.42, 0.08, 1.0), emission_strength=16.0,
+        "PatioHeaterRadiant", (1.0, 0.42, 0.08, 1.0), roughness=0.30,
+        emission=(1.0, 0.38, 0.06, 1.0), emission_strength=20.0,
     )
 
-    # Furrowed Bark PBR + Gnarled Jacaranda/Msasa & Potted Olive/Herb Planters!
-    mat_bark = C.make_bark_pbr_mat("GardenFurrowedBark", base_rgb=(0.19, 0.14, 0.10), seed=51)
-    mat_msasa = C.make_leaf_card_mat("MarketMsasaSprig", leaf_rgb=(0.10, 0.26, 0.09), highlight_rgb=(0.22, 0.38, 0.12), seed=61)
+    # Mature Jacaranda & Msasa Foliage + Flowering Garden Borders
+    mat_msasa = C.make_leaf_card_mat("MarketMsasaSprig", leaf_rgb=(0.08, 0.23, 0.07), highlight_rgb=(0.19, 0.36, 0.10), seed=61)
     mat_jacaranda = C.make_leaf_card_mat(
-        "MarketJacarandaSprig", leaf_rgb=(0.10, 0.24, 0.10), highlight_rgb=(0.19, 0.32, 0.14),
-        blossom_rgb=(0.48, 0.32, 0.80), seed=73,
+        "MarketJacarandaSprig", leaf_rgb=(0.08, 0.21, 0.09), highlight_rgb=(0.16, 0.30, 0.12),
+        blossom_rgb=(0.48, 0.30, 0.84), seed=73,
     )
     mat_olive_herb = C.make_shrub_card_mat(
-        "PottedOliveHerb", leaf_rgb=(0.16, 0.30, 0.14), flower_rgb=None, seed=91,
+        "PottedOliveHerb", leaf_rgb=(0.12, 0.28, 0.11), flower_rgb=None, seed=91,
+    )
+    mat_garden_flower = C.make_shrub_card_mat(
+        "CourtyardAgapanthus", leaf_rgb=(0.08, 0.25, 0.08), flower_rgb=(0.42, 0.42, 0.88), seed=97,
+    )
+    mat_boug = C.make_shrub_card_mat(
+        "CourtyardBougainvillea", leaf_rgb=(0.08, 0.24, 0.07), flower_rgb=(0.78, 0.14, 0.44), seed=103,
     )
 
     # -------------------------------------------------------------------------
     # 1. Queen of Hearts 2-Acre Garden Oasis Courtyard:
-    #    Winding Grey-Tan Interlocking Brick Pathways Weaving Between Emerald Lawn Islands!
+    #    Winding Interlocking Brick Pathways Weaving Between Emerald Lawn Islands!
     #    (Central walkway X in [-1.5, +1.5] kept 100% clear & flat for Godot co-op walk-through!)
     # -------------------------------------------------------------------------
-    C.add_box("GardenLawnBorder", (0.0, 0.0, -0.08), (27.6, 23.6, 0.16), mat_lawn, uv_scale=0.18, parent=root)
-    C.add_box("CourtyardPlazaSlabs", (0.0, -0.4, 0.02), (22.0, 18.0, 0.05), mat_plaza, uv_scale=0.38, parent=root)
+    C.add_box("GardenLawnBorder", (0.0, 0.0, -0.08), (27.6, 23.6, 0.16), mat_lawn, uv_scale=0.22, parent=root)
+    C.add_box("CourtyardPlazaSlabs", (0.0, -0.4, 0.02), (22.0, 18.0, 0.05), mat_plaza, uv_scale=0.45, parent=root)
 
-    def _add_lawn_island(iname: str, cx: float, cy: float, rx: float, ry: float, yaw: float = 0.0, segs: int = 20) -> None:
-        """Organic rounded emerald lawn island edged with beveled cobble-stone kerb (matches real 1 Hurworth Rd!)."""
+    def _add_lawn_island(iname: str, cx: float, cy: float, rx: float, ry: float, yaw: float = 0.0, segs: int = 22) -> None:
+        """Organic rounded emerald lawn island edged with beveled ashlar kerb (matches real 1 Hurworth Rd!)."""
         for layer, (dr, h_z, z0, mat_l, uvs) in enumerate([
-            (0.11, 0.075, 0.045, mat_kerb, 0.8),
-            (0.0, 0.095, 0.055, mat_lawn, 0.32),
+            (0.11, 0.075, 0.045, mat_kerb, 0.85),
+            (0.0, 0.095, 0.055, mat_lawn, 0.36),
         ]):
             mesh = bpy.data.meshes.new(f"{iname}_{layer}")
             obj = bpy.data.objects.new(f"{iname}_{layer}", mesh)
@@ -219,7 +313,6 @@ def build_queen_of_hearts_market() -> dict:
             bot_v, top_v = [], []
             for i in range(segs):
                 a = (i / segs) * math.tau
-                # Gentle natural bean/oval curve
                 wob = 1.0 + 0.09 * math.sin(a * 2.0 + 0.5) + 0.05 * math.cos(a * 3.0)
                 lx = math.cos(a) * (rx + dr) * wob
                 ly = math.sin(a) * (ry + dr) * wob
@@ -239,76 +332,87 @@ def build_queen_of_hearts_market() -> dict:
             obj.data.materials.append(mat_l)
             obj.parent = root
 
-    # Manicured emerald green lawn islands flanking the winding brick pathway (strictly outside X in [-1.5, +1.5]!)
+    # Manicured emerald lawn islands flanking the winding brick pathway (strictly outside X in [-1.5, +1.5]!)
     _add_lawn_island("LawnIsland_ForegroundWest", -4.45, -6.55, 2.35, 1.95, yaw=0.22)
     _add_lawn_island("LawnIsland_ForegroundEast", 3.95, -5.85, 2.05, 1.48, yaw=-0.34)
     _add_lawn_island("LawnIsland_MidEast", 5.85, -1.65, 1.25, 1.65, yaw=0.15)
 
+    # Lush flowering garden borders softening the lawn island edges & courtyard flanks
+    border_flowers = [
+        (-5.8, -6.8, 0.09), (-5.2, -7.8, 0.09), (-3.6, -7.9, 0.09),
+        (4.8, -6.6, 0.09), (5.5, -5.8, 0.09), (6.4, -1.6, 0.09), (6.1, -2.5, 0.09),
+        (-5.6, -2.6, 0.05), (-6.8, -1.8, 0.05), (6.5, 0.45, 0.45),
+    ]
+    C.add_shrub_cluster("LawnBorderFlowers", border_flowers, mat_garden_flower, radius=0.46, height=0.58, seed=211, parent=root)
+    boug_borders = [
+        (-6.2, -6.0, 0.09), (5.4, -6.8, 0.09), (-6.6, 3.6, 0.06), (6.6, 4.2, 0.06),
+        (-4.5, -9.8, 0.06), (4.5, -9.8, 0.06),
+    ]
+    C.add_shrub_cluster("LawnBorderBougainvillea", boug_borders, mat_boug, radius=0.56, height=0.78, seed=223, parent=root)
+
     # -------------------------------------------------------------------------
-    # 1B. Signature Tiered Classical Stone Garden Fountain Ringed by Trimmed Boxwood Hedge!
-    #     Positioned prominently at (-3.55, -1.85) — exact 1 Hurworth Rd focal landmark!
+    # 1B. Signature Carved Weathered Stone Tiered Fountain + Rippled Water + Sparkling Arcs
+    #     Ringed by Lush Organic Leafy Boxwood Hedge! (Exact 1 Hurworth Rd landmark!)
     # -------------------------------------------------------------------------
     fx_f, fy_f = -3.55, -1.85
-    # Low circular classical stone fountain basin + molded coping rim + glowing water pool
-    C.add_cylinder("Fountain_BasinWall", (fx_f, fy_f, 0.28), 1.18, 0.54, mat_fountain_stone, radius2=1.22, segments=20, parent=root)
-    C.add_cylinder("Fountain_BasinRim", (fx_f, fy_f, 0.56), 1.28, 0.08, mat_fountain_stone, radius2=1.28, segments=20, parent=root)
-    C.add_cylinder("Fountain_WaterPool", (fx_f, fy_f, 0.49), 1.06, 0.06, mat_fountain_water, segments=20, parent=root)
-    # 3-Tier Fluted Classical Pedestal & Cascading Stone Bowls
-    C.add_cylinder("Fountain_Pedestal1", (fx_f, fy_f, 0.78), 0.24, 0.56, mat_fountain_stone, radius2=0.16, segments=14, parent=root)
-    C.add_cylinder("Fountain_Bowl1", (fx_f, fy_f, 1.12), 0.24, 0.18, mat_fountain_stone, radius2=0.68, segments=18, parent=root)
-    C.add_cylinder("Fountain_Bowl1Water", (fx_f, fy_f, 1.19), 0.60, 0.03, mat_fountain_water, segments=16, parent=root)
-    C.add_cylinder("Fountain_Pedestal2", (fx_f, fy_f, 1.44), 0.15, 0.46, mat_fountain_stone, radius2=0.11, segments=12, parent=root)
-    C.add_cylinder("Fountain_Bowl2", (fx_f, fy_f, 1.70), 0.15, 0.14, mat_fountain_stone, radius2=0.42, segments=16, parent=root)
-    C.add_cylinder("Fountain_Finial", (fx_f, fy_f, 1.92), 0.10, 0.30, mat_fountain_stone, radius2=0.04, segments=12, parent=root)
-    # Subtle shimmering falling water streams around upper bowls
+    # Stepped carved limestone basin plinth, fluted wall, molded cornice coping & rippled dark-aqua pool
+    C.add_cylinder("Fountain_PlinthStep", (fx_f, fy_f, 0.08), 1.30, 0.14, mat_fountain_stone, radius2=1.26, segments=24, uv_scale=0.95, parent=root)
+    C.add_cylinder("Fountain_BasinWall", (fx_f, fy_f, 0.34), 1.18, 0.46, mat_fountain_stone, radius2=1.22, segments=24, uv_scale=1.05, parent=root)
+    C.add_cylinder("Fountain_BasinBead", (fx_f, fy_f, 0.54), 1.25, 0.05, mat_fountain_stone, radius2=1.25, segments=24, uv_scale=1.1, parent=root)
+    C.add_cylinder("Fountain_BasinRim", (fx_f, fy_f, 0.60), 1.30, 0.09, mat_fountain_stone, radius2=1.28, segments=24, uv_scale=1.1, parent=root)
+    C.add_cylinder("Fountain_WaterPool", (fx_f, fy_f, 0.53), 1.09, 0.04, mat_fountain_water, segments=24, parent=root)
+    # 3-Tier Carved Classical Pedestal & Cascading Limestone Bowls with molded lips
+    C.add_cylinder("Fountain_PedestalBase", (fx_f, fy_f, 0.64), 0.32, 0.24, mat_fountain_stone, radius2=0.22, segments=16, uv_scale=1.2, parent=root)
+    C.add_cylinder("Fountain_Pedestal1", (fx_f, fy_f, 0.90), 0.21, 0.38, mat_fountain_stone, radius2=0.15, segments=14, uv_scale=1.2, parent=root)
+    C.add_cylinder("Fountain_Bowl1Under", (fx_f, fy_f, 1.13), 0.20, 0.16, mat_fountain_stone, radius2=0.66, segments=20, uv_scale=1.1, parent=root)
+    C.add_cylinder("Fountain_Bowl1Rim", (fx_f, fy_f, 1.23), 0.69, 0.06, mat_fountain_stone, radius2=0.70, segments=20, uv_scale=1.2, parent=root)
+    C.add_cylinder("Fountain_Bowl1Water", (fx_f, fy_f, 1.24), 0.62, 0.025, mat_fountain_water, segments=18, parent=root)
+    C.add_cylinder("Fountain_Pedestal2", (fx_f, fy_f, 1.48), 0.15, 0.44, mat_fountain_stone, radius2=0.10, segments=12, uv_scale=1.3, parent=root)
+    C.add_cylinder("Fountain_Bowl2Under", (fx_f, fy_f, 1.72), 0.14, 0.12, mat_fountain_stone, radius2=0.40, segments=18, uv_scale=1.2, parent=root)
+    C.add_cylinder("Fountain_Bowl2Rim", (fx_f, fy_f, 1.80), 0.43, 0.05, mat_fountain_stone, radius2=0.44, segments=18, uv_scale=1.2, parent=root)
+    C.add_cylinder("Fountain_Bowl2Water", (fx_f, fy_f, 1.81), 0.36, 0.02, mat_fountain_water, segments=16, parent=root)
+    C.add_cylinder("Fountain_Finial", (fx_f, fy_f, 2.00), 0.11, 0.34, mat_fountain_stone, radius2=0.035, segments=12, uv_scale=1.3, parent=root)
+
+    # Graceful parabolic sparkling water arcs arching from finial & both bowls into the pool!
+    bm_jets = bmesh.new()
     for wi in range(6):
         wa = (wi / 6.0) * math.tau
-        C.add_cylinder(
-            f"Fountain_Stream1_{wi}", (fx_f + math.cos(wa) * 0.56, fy_f + math.sin(wa) * 0.56, 0.84),
-            0.014, 0.66, mat_water_jet, radius2=0.008, segments=6, parent=root,
+        ca, sa = math.cos(wa), math.sin(wa)
+        _add_water_arc_jet(
+            bm_jets,
+            Vector((fx_f + ca * 0.04, fy_f + sa * 0.04, 2.15)),
+            Vector((fx_f + ca * 0.28, fy_f + sa * 0.28, 1.82)),
+            arch_h=0.14, r0=0.008, r1=0.005, steps=4,
         )
-        C.add_cylinder(
-            f"Fountain_Stream2_{wi}", (fx_f + math.cos(wa + 0.5) * 0.34, fy_f + math.sin(wa + 0.5) * 0.34, 1.44),
-            0.010, 0.50, mat_water_jet, radius2=0.006, segments=6, parent=root,
+        _add_water_arc_jet(
+            bm_jets,
+            Vector((fx_f + ca * 0.40, fy_f + sa * 0.40, 1.80)),
+            Vector((fx_f + ca * 0.56, fy_f + sa * 0.56, 1.24)),
+            arch_h=0.06, r0=0.010, r1=0.006, steps=4,
         )
+        _add_water_arc_jet(
+            bm_jets,
+            Vector((fx_f + ca * 0.67, fy_f + sa * 0.67, 1.22)),
+            Vector((fx_f + ca * 0.90, fy_f + sa * 0.90, 0.53)),
+            arch_h=0.07, r0=0.012, r1=0.008, steps=5,
+        )
+    _finish_batched_mesh("Fountain_SparklingWaterArcs", bm_jets, mat_water_jet, root, uv_scale=1.0, smooth=True)
 
-    # Lush Trimmed Bright-Green Boxwood Hedge Ring snugly encircling the fountain (organic torus ring!)
-    hedge_mesh = bpy.data.meshes.new("FountainBoxwoodHedgeRing")
-    hedge_obj = bpy.data.objects.new("FountainBoxwoodHedgeRing", hedge_mesh)
-    bpy.context.collection.objects.link(hedge_obj)
-    bm_h = bmesh.new()
-    rng_h = random.Random(404)
-    n_ring, n_prof = 28, 10
-    r_major = 1.42
-    ring_loops = []
-    for ir in range(n_ring):
-        ang = (ir / n_ring) * math.tau
-        ca, sa = math.cos(ang), math.sin(ang)
-        loop_v = []
-        # Rounded-top clipped boxwood hedge profile (0.44m wide x 0.44m tall)
-        prof = [
-            (-0.22, 0.02), (-0.23, 0.24), (-0.20, 0.40), (-0.10, 0.46),
-            (0.0, 0.47), (0.10, 0.46), (0.20, 0.40), (0.23, 0.24), (0.22, 0.02), (0.0, 0.02),
-        ]
-        for dr_p, dz_p in prof:
-            jitter_r = rng_h.uniform(-0.028, 0.028)
-            jitter_z = rng_h.uniform(-0.024, 0.024) if dz_p > 0.1 else 0.0
-            rr = r_major + dr_p + jitter_r
-            loop_v.append(bm_h.verts.new((fx_f + ca * rr, fy_f + sa * rr, dz_p + jitter_z)))
-        ring_loops.append(loop_v)
-    for ir in range(n_ring):
-        nir = (ir + 1) % n_ring
-        for ip in range(n_prof):
-            nip = (ip + 1) % n_prof
-            f = bm_h.faces.new([ring_loops[ir][ip], ring_loops[nir][ip], ring_loops[nir][nip], ring_loops[ir][nip]])
-            f.smooth = True
-    C._apply_box_uvs(bm_h, 1.4)
-    bm_h.to_mesh(hedge_mesh)
-    bm_h.free()
-    hedge_obj.data.materials.append(mat_boxwood)
-    hedge_obj.parent = root
+    # LUSH ORGANIC BOXWOOD HEDGE RING: Dark recessed core + 300 varied-angle fine boxwood leaf cards!
+    C.add_organic_boxwood_hedge_ring(
+        "FountainBoxwoodHedgeRing",
+        center=(fx_f, fy_f, 0.02),
+        r_major=1.45,
+        half_width=0.25,
+        height=0.50,
+        mat_core=mat_boxwood_core,
+        mat_leaf_card=mat_boxwood_cards,
+        n_cards=300,
+        seed=404,
+        parent=root,
+    )
 
-    # Low dark-brick raised planter borders holding Classical Stone Topiary Urns (from real QOH photo!)
+    # Low dark-brick raised planter borders holding Carved Limestone Topiary Urns with real leafy boxwood!
     for pname, ploc, psize in [
         ("PlanterBorder_EastMid", (4.55, 0.45, 0.22), (3.4, 0.72, 0.44)),
         ("PlanterBorder_EastSouth", (5.45, -3.55, 0.22), (2.4, 0.72, 0.44)),
@@ -325,11 +429,13 @@ def build_queen_of_hearts_market() -> dict:
         (-2.85, -9.65, 0.04, 1.02),
         (2.85, -9.65, 0.04, 1.02),
     ]):
-        C.add_topiary_urn(f"QOH_TopiaryUrn_{ui}", (ux, uy, uz), mat_fountain_stone, mat_boxwood, scale=usc, parent=root)
+        C.add_topiary_urn(
+            f"QOH_TopiaryUrn_{ui}", (ux, uy, uz), mat_fountain_stone, mat_boxwood_core,
+            scale=usc, mat_leaf_card=mat_boxwood_cards, parent=root,
+        )
 
     # -------------------------------------------------------------------------
     # 1C. Iconic White Peaked Stretch Marquee Tent over West-North Open-Air Deck/Stage!
-    #     Positioned cleanly at (-7.8, 6.4) (clear of CraftBar X>=-5.3 & Coffee Stall Y<=3.3)
     # -------------------------------------------------------------------------
     C.add_box("MarqueeStageDeck", (-7.8, 6.4, 0.14), (4.8, 4.6, 0.28), mat_aged_timber, uv_scale=0.38, parent=root)
     for si in range(2):
@@ -341,14 +447,14 @@ def build_queen_of_hearts_market() -> dict:
         peaks=[(-0.85, 0.35, 5.15), (0.95, -0.35, 4.65)],
         parent=root,
     )
-    # Low brick garden perimeter walls with beveled stone coping
+    # Low weathered brick garden perimeter walls with ashlar stone coping
     garden_walls = [
-        ("GardenWall_North", (0.0, 10.6, 0.62), (24.0, 0.36, 1.24)),
-        ("GardenWall_West", (-12.0, 0.0, 0.62), (0.36, 21.4, 1.24)),
-        ("GardenWall_SouthW", (-7.8, -10.5, 0.55), (8.4, 0.36, 1.10)),
-        ("GardenWall_SouthE", (7.8, -10.5, 0.55), (8.4, 0.36, 1.10)),
-        ("GardenWall_EastN", (12.0, 6.2, 0.55), (0.36, 8.8, 1.10)),
-        ("GardenWall_EastS", (12.0, -6.5, 0.55), (0.36, 8.0, 1.10)),
+        ("GardenWall_North", (0.0, 10.6, 0.66), (24.0, 0.36, 1.32)),
+        ("GardenWall_West", (-12.0, 0.0, 0.66), (0.36, 21.4, 1.32)),
+        ("GardenWall_SouthW", (-7.8, -10.5, 0.58), (8.4, 0.36, 1.16)),
+        ("GardenWall_SouthE", (7.8, -10.5, 0.58), (8.4, 0.36, 1.16)),
+        ("GardenWall_EastN", (12.0, 6.2, 0.58), (0.36, 8.8, 1.16)),
+        ("GardenWall_EastS", (12.0, -6.5, 0.58), (0.36, 8.0, 1.16)),
     ]
     for wname, wloc, wsize in garden_walls:
         C.add_box(wname, wloc, wsize, mat_brick, bevel=0.02, uv_scale=0.5, parent=root)
@@ -363,36 +469,30 @@ def build_queen_of_hearts_market() -> dict:
 
     # -------------------------------------------------------------------------
     # 2. North Hero Craft Bar Pavilion ("QUEEN OF HEARTS • 1 HURWORTH RD")
-    #    Centered at X=0.0, Y=+6.6 (counter front at Y=+5.05 -> Godot Z=-5.05!)
     # -------------------------------------------------------------------------
     bx, by = 0.0, 6.6
     C.add_box("CraftBar_Deck", (bx, by, 0.12), (10.6, 4.5, 0.24), mat_aged_timber, uv_scale=0.38, parent=root)
-    # Brick front bar base + thick aged-mukwa countertop + brass footrail
     C.add_box("CraftBar_BrickFront", (bx, by - 1.55, 0.64), (8.6, 0.58, 1.04), mat_brick, bevel=0.02, uv_scale=0.55, parent=root)
     C.add_box("CraftBar_CounterTop", (bx, by - 1.55, 1.20), (8.95, 0.90, 0.09), mat_reclaimed_wood, bevel=0.018, uv_scale=0.45, parent=root)
     C.add_cylinder("CraftBar_BrassFootrail", (bx, by - 1.98, 0.26), 0.024, 8.4, mat_brass, rot=(0, math.radians(90), 0), segments=8, parent=root)
     for fx in [-3.8, -1.9, 0.0, 1.9, 3.8]:
         C.add_box(f"FootrailBracket_{fx:.1f}", (fx, by - 1.91, 0.26), (0.04, 0.16, 0.04), mat_brass, parent=root)
 
-    # Back-bar warm brick wall, timber cabinet & 3 glowing backlit bottle shelves packed with 54 colorful bottles!
     C.add_box("CraftBar_BackWall", (bx, by + 1.68, 1.82), (10.0, 0.30, 3.45), mat_brick, uv_scale=0.5, parent=root)
     C.add_box("CraftBar_BackCounter", (bx, by + 1.15, 0.58), (8.8, 0.70, 0.92), mat_aged_timber, bevel=0.02, parent=root)
 
-    # Batched colorful liquor & craft-beer bottles across 3 glowing back-bar shelves!
-    bm_bottles = [bmesh.new() for _ in range(4)]  # amber, green, ruby, cobalt
+    bm_bottles = [bmesh.new() for _ in range(4)]
     bm_caps = bmesh.new()
     rng_btl = random.Random(707)
     for si, sz in enumerate([1.42, 1.96, 2.50]):
         C.add_box(f"BackBarShelf_{si}", (bx, by + 1.32, sz), (8.2, 0.34, 0.05), mat_reclaimed_wood, bevel=0.008, parent=root)
-        # Warm glowing LED backlight strip tucked along shelf rear!
         C.add_box(f"BackBarShelfLED_{si}", (bx, by + 1.48, sz + 0.045), (8.0, 0.04, 0.035), mat_shelf_led, parent=root)
-        for bi in range(13):
-            btl_x = (bx - 3.70) + bi * 0.61 + rng_btl.uniform(-0.04, 0.04)
+        for bi in range(10):
+            btl_x = (bx - 3.60) + bi * 0.80 + rng_btl.uniform(-0.05, 0.05)
             btl_y = by + 1.28 + rng_btl.uniform(-0.05, 0.05)
             h_body = rng_btl.uniform(0.18, 0.27)
             rad = rng_btl.uniform(0.034, 0.048)
             bm_c = bm_bottles[(bi * 3 + si) % 4]
-            # Bottle body + tapered shoulder + slender neck
             _bm_add_cyl(bm_c, (btl_x, btl_y, sz + 0.025 + h_body * 0.5), rad, h_body, rad * 0.96, segments=5)
             _bm_add_cyl(bm_c, (btl_x, btl_y, sz + 0.025 + h_body + 0.06), rad * 0.75, 0.12, rad * 0.34, segments=5)
             _bm_add_cyl(bm_caps, (btl_x, btl_y, sz + 0.025 + h_body + 0.132), rad * 0.38, 0.024, segments=4)
@@ -406,23 +506,21 @@ def build_queen_of_hearts_market() -> dict:
         _finish_batched_mesh(cname, bm_b, mat_b, root, uv_scale=2.0, smooth=True)
     _finish_batched_mesh("BarBottleCaps", bm_caps, mat_brass, root, uv_scale=2.0, smooth=True)
 
-    # Craft-Beer & Cocktail Tap Tower (4 curved brass taps + drip tray) + Espresso Machine + Hanging Glass Rack
+    # Craft-Beer Tap Tower, Espresso Machine & Hanging Glass Rack
     C.add_box("TapTowerBase", (-1.5, by - 1.44, 1.44), (0.68, 0.16, 0.42), mat_brass, bevel=0.015, parent=root)
     C.add_box("TapDripTray", (-1.5, by - 1.56, 1.255), (0.76, 0.22, 0.03), mat_chrome, parent=root)
     for ti, tx in enumerate([-1.74, -1.58, -1.42, -1.26]):
         C.add_cylinder(f"CraftTapSpout_{ti}", (tx, by - 1.54, 1.58), 0.016, 0.14, mat_chrome, rot=(math.radians(55), 0, 0), segments=8, parent=root)
         C.add_cylinder(f"CraftTapHandle_{ti}", (tx, by - 1.48, 1.72), 0.018, 0.16, mat_reclaimed_wood, rot=(math.radians(-18), 0, 0), segments=8, parent=root)
-    # Stainless & brass dual-group espresso machine + stacked mugs
     C.add_box("BarEspressoBody", (2.4, by + 1.10, 1.28), (0.82, 0.54, 0.48), mat_chrome, bevel=0.025, parent=root)
     C.add_box("BarEspressoTrim", (2.4, by + 0.82, 1.38), (0.78, 0.05, 0.16), mat_brass, parent=root)
     for mi in range(4):
         C.add_cylinder(f"EspressoCup_{mi}", (2.15 + mi * 0.16, by + 1.10, 1.56), 0.045, 0.08, mat_ceramic, segments=8, parent=root)
-    # Overhead black-iron wine glass rack hanging over front bar counter
     C.add_box("BarGlassRackFrame", (0.2, by - 1.52, 2.75), (3.8, 0.65, 0.04), mat_iron, parent=root)
     for rx in [-1.5, 1.9]:
         C.add_cylinder(f"BarGlassRackRod_{rx:.1f}", (rx, by - 1.52, 3.22), 0.014, 0.92, mat_iron, segments=6, parent=root)
 
-    # Chalkboard Menu Boards flanking the craft bar!
+    # Chalkboard Menu Boards flanking the craft bar
     for ch_name, ch_x, ch_lines in [
         ("BarMenuLeft", -4.45, ("CRAFT BEERS", "ZIM PILSNER", "HIGHVELD IPA")),
         ("BarMenuRight", 4.45, ("COCKTAILS", "MARULA SOUR", "VUMBA ESPRESSO")),
@@ -437,53 +535,48 @@ def build_queen_of_hearts_market() -> dict:
                 font_path=C.FONT_SANS_BOLD, resolution=1, bevel=0.0, parent=root,
             )
 
-    # Slim Realistic Timber Bar Pavilion Posts, Pitched Corrugated Roof & HERO 3D TTF SIGNBOARD!
+    # Bar Pavilion Posts, Scanned Corrugated Iron Roof & HERO 3D TTF SIGNBOARD (unobstructed!)
     for px in [-4.95, -1.65, 1.65, 4.95]:
         C.add_box(f"BarPostF_{px:.1f}", (px, by - 1.85, 1.92), (0.16, 0.16, 3.64), mat_aged_timber, bevel=0.012, parent=root)
         C.add_box(f"BarPostB_{px:.1f}", (px, by + 1.85, 1.76), (0.16, 0.16, 3.32), mat_aged_timber, bevel=0.012, parent=root)
-    C.add_box("BarRoofSlope", (bx, by, 3.68), (11.0, 5.0, 0.11), mat_corrugated, rot=(math.radians(-6.0), 0, 0), bevel=0.012, parent=root)
+    C.add_box("BarRoofSlope", (bx, by, 3.68), (11.0, 5.0, 0.11), mat_corrugated, rot=(math.radians(-6.0), 0, 0), bevel=0.012, uv_scale=0.5, parent=root)
     C.add_box("BarRoofFascia", (bx, by - 2.40, 3.84), (11.0, 0.12, 0.26), mat_aged_timber, bevel=0.012, parent=root)
 
-    # HERO SIGN: Reclaimed Timber Plank Backboard + Aged Brass & Black Iron Frame + 3D Extruded DejaVuSerif-Bold Backlit Lettering!
+    # HERO SIGN raised cleanly to Z=4.62 so no festoon bulb ever collides with "1 HURWORTH RD • HIGHLANDS"!
     sign_y = by - 2.48
-    sign_z = 4.42
+    sign_z = 4.62
     C.add_box("QOH_SignIronFrame", (bx, sign_y + 0.02, sign_z), (6.58, 0.12, 1.40), mat_iron, bevel=0.015, parent=root)
     C.add_box("QOH_SignBrassTrimT", (bx, sign_y - 0.04, sign_z + 0.66), (6.46, 0.06, 0.045), mat_brass, bevel=0.006, parent=root)
     C.add_box("QOH_SignBrassTrimB", (bx, sign_y - 0.04, sign_z - 0.66), (6.46, 0.06, 0.045), mat_brass, bevel=0.006, parent=root)
     C.add_box("QOH_SignTimberBoard", (bx, sign_y - 0.02, sign_z), (6.32, 0.08, 1.18), mat_aged_timber, uv_scale=0.35, parent=root)
-    # Real 3D extruded DejaVuSerif-Bold warm backlit lettering: "QUEEN OF HEARTS"
     C.add_3d_text(
         "QOH_Title_3D", "QUEEN OF HEARTS", (bx, sign_y - 0.09, sign_z + 0.20),
         mat_sign_gold_glow, size=0.48, extrude=0.032, font_path=C.FONT_SERIF_BOLD,
         space_char=1.06, resolution=2, bevel=0.002, parent=root,
     )
-    # Real 3D extruded DejaVuSans-Bold warm subtitle: "1 HURWORTH RD · HIGHLANDS"
     C.add_3d_text(
         "QOH_Sub_3D", "1 HURWORTH RD · HIGHLANDS", (bx, sign_y - 0.08, sign_z - 0.28),
         mat_sign_cream_glow, size=0.22, extrude=0.020, font_path=C.FONT_SANS_BOLD,
         space_char=1.08, resolution=1, bevel=0.0, parent=root,
     )
-    # 3 Curved Black-Iron Gooseneck Spotlights illuminating the Hero Signboard!
     for gx in [-2.15, 0.0, 2.15]:
         C.add_tube_between(f"SignGooseneckArm1_{gx:.1f}", (gx, sign_y, sign_z + 0.66), (gx, sign_y - 0.55, sign_z + 0.88), 0.016, mat_iron, segments=6, parent=root)
         C.add_tube_between(f"SignGooseneckArm2_{gx:.1f}", (gx, sign_y - 0.55, sign_z + 0.88), (gx, sign_y - 0.68, sign_z + 0.72), 0.016, mat_iron, segments=6, parent=root)
-        C.add_cylinder(f"SignSpotlightShade_{gx:.1f}", (gx, sign_y - 0.66, sign_z + 0.64), 0.11, 0.14, mat_iron, radius2=0.035, rot=(math.radians(28), 0, 0), segments=10, parent=root)
+        C.add_cylinder(f"SignSpotlightShade_{gx:.1f}", (gx, sign_y - 0.66, sign_z + 0.64), 0.11, 0.14, mat_brass, radius2=0.035, rot=(math.radians(28), 0, 0), segments=10, parent=root)
         C.add_cylinder(f"SignSpotlightBulb_{gx:.1f}", (gx, sign_y - 0.64, sign_z + 0.60), 0.045, 0.06, mat_bulb_2200k, segments=8, parent=root)
 
-    # 5 Detailed Bar Stools (4 splayed iron legs, footrest ring, contoured wood seat, curved slatted backrest!)
+    # 5 Detailed Bar Stools
     bm_stool_iron = bmesh.new()
     bm_stool_wood = bmesh.new()
     for si in range(5):
         sx = -3.2 + si * 1.6
         sy = by - 2.48
         _bm_add_cyl(bm_stool_wood, (sx, sy, 0.78), 0.19, 0.045, 0.19, segments=12)
-        # 4 splayed legs + footrest ring
         for la in [0.6, 2.54, 3.74, 5.68]:
             lx0, ly0 = sx + math.cos(la) * 0.14, sy + math.sin(la) * 0.14
             lx1, ly1 = sx + math.cos(la) * 0.21, sy + math.sin(la) * 0.21
             _bm_add_cyl(bm_stool_iron, ((lx0 + lx1) * 0.5, (ly0 + ly1) * 0.5, 0.39), 0.014, 0.78, 0.014, rot_eul=(-(ly1 - ly0) * 0.6, (lx1 - lx0) * 0.6, 0), segments=6)
         _bm_add_cyl(bm_stool_iron, (sx, sy, 0.28), 0.19, 0.018, 0.19, segments=12)
-        # Low curved backrest posts + timber rail
         for rx_off in (-0.13, 0.13):
             _bm_add_cyl(bm_stool_iron, (sx + rx_off, sy - 0.18, 0.94), 0.012, 0.32, 0.012, segments=6)
         _bm_add_box(bm_stool_wood, (sx, sy - 0.19, 1.07), (0.34, 0.035, 0.10))
@@ -491,7 +584,10 @@ def build_queen_of_hearts_market() -> dict:
     _finish_batched_mesh("BarStools_WoodSeats", bm_stool_wood, mat_reclaimed_wood, root, uv_scale=0.6, smooth=True)
 
     # -------------------------------------------------------------------------
-    # 3. 4 Vibrant Artisan Market Stalls (Canvas Awnings, 3D Signs, Chitenge Fabrics, Shona Sculptures!)
+    # 3. 4 Handcrafted Artisan Market Stalls FACING INTO THE COURTYARD!
+    #    ZERO blank white drywall boxes: Real scanned wood_weathered timber slats,
+    #    brick_red masonry half-walls, corrugated_metal roofs, chalkboards, hanging shelves,
+    #    woven market baskets, warm iron-shaded Edison pendants & Zimbabwean artisan crafts!
     # -------------------------------------------------------------------------
     def build_market_stall(
         sname: str, loc: tuple, yaw: float, title: str, subtitle: str,
@@ -502,72 +598,105 @@ def build_queen_of_hearts_market() -> dict:
         st.location = loc
         st.rotation_euler = (0.0, 0.0, yaw)
         st.parent = root
-        C.add_box(f"{sname}_Base", (0.0, 0.0, 0.08), (4.2, 2.6, 0.16), mat_aged_timber, uv_scale=0.45, parent=st)
-        C.add_box(f"{sname}_Back", (0.0, 1.18, 1.48), (4.0, 0.12, 2.68), mat_corrugated, parent=st)
-        C.add_box(f"{sname}_Counter", (0.0, -0.82, 0.58), (3.8, 0.72, 0.96), mat_reclaimed_wood, bevel=0.018, uv_scale=0.45, parent=st)
-        C.add_box(f"{sname}_CounterTop", (0.0, -0.82, 1.09), (3.96, 0.88, 0.07), mat_aged_timber, bevel=0.015, uv_scale=0.45, parent=st)
-        for px in [-1.92, 1.92]:
-            for py in [-1.12, 1.12]:
-                C.add_box(f"{sname}_Post_{px:.1f}_{py:.1f}", (px, py, 1.48), (0.12, 0.12, 2.82), mat_aged_timber, parent=st)
-        # Sloped canvas awning with draped front valance flap
-        C.add_box(f"{sname}_Awning", (0.0, -0.14, 2.92), (4.55, 3.15, 0.07), awning_mat, rot=(math.radians(-11.0), 0, 0), bevel=0.015, parent=st)
-        C.add_box(f"{sname}_Valance", (0.0, -1.68, 2.52), (4.55, 0.04, 0.24), awning_mat, parent=st)
-        # Rustic dark-timber fascia board with crisp 3D extruded DejaVuSans-Bold lettering!
-        C.add_box(f"{sname}_SignBoard", (0.0, -1.66, 3.04), (3.35, 0.06, 0.68), mat_aged_timber, bevel=0.01, parent=st)
+
+        # Weathered timber raised deck + brick lower half-walls (front counter & side returns!)
+        C.add_box(f"{sname}_Base", (0.0, 0.0, 0.08), (4.4, 2.7, 0.16), mat_aged_timber, uv_scale=0.45, parent=st)
+        C.add_box(f"{sname}_BackWallBrick", (0.0, 1.18, 0.56), (4.1, 0.20, 0.96), mat_brick, uv_scale=0.55, parent=st)
+        C.add_box(f"{sname}_BackWallTimber", (0.0, 1.20, 1.92), (4.1, 0.10, 1.82), mat_aged_timber, uv_scale=0.42, parent=st)
+
+        # Front masonry brick half-wall counter + thick reclaimed timber serving slab!
+        C.add_box(f"{sname}_CounterBrick", (0.0, -0.82, 0.58), (3.85, 0.64, 0.96), mat_brick, uv_scale=0.55, parent=st)
+        C.add_box(f"{sname}_CounterTop", (0.0, -0.82, 1.09), (4.06, 0.88, 0.08), mat_reclaimed_wood, uv_scale=0.45, parent=st)
+
+        # Left & Right side masonry half-walls + open vertical dark timber slat screens (warm light spills out!)
+        for side_x in (-1.94, 1.94):
+            C.add_box(f"{sname}_SideBrick_{side_x:.1f}", (side_x, 0.22, 0.56), (0.20, 1.96, 0.96), mat_brick, uv_scale=0.55, parent=st)
+            C.add_box(f"{sname}_SideLedge_{side_x:.1f}", (side_x, 0.22, 1.06), (0.26, 2.02, 0.06), mat_reclaimed_wood, parent=st)
+            for sl_i in range(4):
+                sy_s = -0.52 + sl_i * 0.44
+                C.add_box(f"{sname}_SideSlat_{side_x:.1f}_{sl_i}", (side_x, sy_s, 1.90), (0.048, 0.19, 1.68), mat_aged_timber, uv_scale=0.5, parent=st)
+
+        # Heavy corner timber posts & overhead beam rafters
+        for px in (-1.96, 1.96):
+            for py in (-1.12, 1.12):
+                C.add_box(f"{sname}_Post_{px:.1f}_{py:.1f}", (px, py, 1.52), (0.14, 0.14, 2.92), mat_aged_timber, parent=st)
+        for rx_r in (-1.96, -0.66, 0.66, 1.96):
+            C.add_box(f"{sname}_Rafter_{rx_r:.1f}", (rx_r, -0.05, 2.90), (0.08, 3.15, 0.12), mat_aged_timber, rot=(math.radians(-10.0), 0, 0), parent=st)
+
+        # Real scanned Corrugated Iron pitched roof + textured canvas front awning skirt!
+        C.add_box(f"{sname}_CorrugatedRoof", (0.0, 0.02, 3.04), (4.68, 3.10, 0.08), mat_corrugated, rot=(math.radians(-10.0), 0, 0), uv_scale=0.55, parent=st)
+        C.add_box(f"{sname}_AwningValance", (0.0, -1.56, 2.66), (4.60, 0.04, 0.24), awning_mat, parent=st)
+
+        # Weathered timber fascia signboard with crisp 3D backlit lettering!
+        C.add_box(f"{sname}_SignBoard", (0.0, -1.52, 3.14), (3.45, 0.07, 0.68), mat_aged_timber, uv_scale=0.4, parent=st)
+        C.add_box(f"{sname}_SignBrassEdge", (0.0, -1.56, 3.47), (3.40, 0.03, 0.03), mat_brass, parent=st)
         C.add_3d_text(
-            f"{sname}_SignTitle", title, (0.0, -1.71, 3.14), mat_sign_gold_glow,
+            f"{sname}_SignTitle", title, (0.0, -1.58, 3.24), mat_sign_gold_glow,
             size=0.22, extrude=0.016, font_path=C.FONT_SANS_BOLD, resolution=1, bevel=0.0, parent=st,
         )
         C.add_3d_text(
-            f"{sname}_SignSub", subtitle, (0.0, -1.70, 2.86), mat_sign_cream_glow,
+            f"{sname}_SignSub", subtitle, (0.0, -1.57, 2.96), mat_sign_cream_glow,
             size=0.11, extrude=0.010, font_path=C.FONT_SANS_BOLD, resolution=1, bevel=0.0, parent=st,
         )
-        # Back stock shelf + artisan merchandise (chitenge cloth bolts, Shona stone sculptures, glass pastry display)
-        C.add_box(f"{sname}_Shelf", (0.0, 0.85, 1.56), (3.6, 0.42, 0.05), mat_reclaimed_wood, parent=st)
+
+        # Framed Chalkboard Menu mounted prominently on the front-side post!
+        C.add_box(f"{sname}_ChalkFrame", (1.84, -1.16, 1.82), (0.68, 0.05, 0.96), mat_reclaimed_wood, bevel=0.01, parent=st)
+        C.add_box(f"{sname}_ChalkSlate", (1.84, -1.19, 1.82), (0.58, 0.02, 0.86), mat_chalkboard, fit_uv=True, parent=st)
+
+        # Dual hanging back timber shelves + woven market baskets + artisan goods!
+        for sh_z in (1.52, 2.08):
+            C.add_box(f"{sname}_Shelf_{sh_z:.1f}", (0.0, 0.88, sh_z), (3.6, 0.40, 0.05), mat_reclaimed_wood, parent=st)
+        # Woven market baskets beside counter front (authentic Harare market prop!)
+        for bi, (bkx, bky, bkr) in enumerate([(-1.55, -1.32, 0.22), (-1.05, -1.38, 0.18), (1.42, -1.34, 0.21)]):
+            C.add_cylinder(f"{sname}_Basket_{bi}", (bkx, bky, 0.24), bkr * 0.78, 0.36, mat_rattan, radius2=bkr, segments=10, uv_scale=0.9, parent=st)
+            C.add_cylinder(f"{sname}_BasketRim_{bi}", (bkx, bky, 0.43), bkr * 1.03, 0.035, mat_aged_timber, radius2=bkr * 1.03, segments=10, parent=st)
+
         if is_curio:
-            # Vibrant folded Zimbabwean chitenge fabric rolls & Shona serpentine sculptures!
+            # Vibrant folded Zimbabwean chitenge fabric rolls & Shona serpentine stone sculptures!
             for fi in range(6):
                 fx = -1.45 + fi * 0.56
                 fmat = mat_chitenge1 if fi % 2 == 0 else mat_chitenge2
-                C.add_cylinder(f"{sname}_ChitengeRoll_{fi}", (fx, 0.86, 1.78), 0.09, 0.42, fmat, rot=(0, 0, fi * 0.3), segments=10, parent=st)
-            # Carved Shona stone busts on front counter
-            for si_s, sx_s in enumerate([-0.95, 0.35, 1.15]):
+                C.add_cylinder(f"{sname}_ChitengeRoll_{fi}", (fx, 0.88, 1.74), 0.09, 0.40, fmat, rot=(0, 0, fi * 0.3), segments=10, parent=st)
+                if fi < 4:
+                    C.add_cylinder(f"{sname}_UpperJar_{fi}", (-1.1 + fi * 0.72, 0.88, 2.28), 0.09, 0.30, mat_terracotta if fi % 2 == 0 else mat_brass, radius2=0.06, segments=10, parent=st)
+            for si_s, sx_s in enumerate([-0.95, 0.25, 1.10]):
                 C.add_cylinder(f"{sname}_ShonaSculpt_{si_s}", (sx_s, -0.78, 1.32), 0.11, 0.38, mat_shona_stone, radius2=0.07, segments=10, parent=st)
-            # Draped chitenge table runner hanging down counter front
-            C.add_box(f"{sname}_ChitengeDrape", (0.0, -1.20, 0.78), (2.2, 0.03, 0.62), mat_chitenge1, fit_uv=True, parent=st)
+            C.add_box(f"{sname}_ChitengeDrape", (0.0, -1.18, 0.76), (2.2, 0.03, 0.62), mat_chitenge1, fit_uv=True, parent=st)
         else:
             for gi in range(5):
                 gx = -1.35 + gi * 0.68
-                C.add_box(f"{sname}_Goods_{gi}", (gx, 0.85, 1.75), (0.34, 0.26, 0.32), mat_ceramic if gi % 2 == 0 else mat_brass, bevel=0.015, parent=st)
-            C.add_box(f"{sname}_GlassDisplay", (-0.85, -0.78, 1.36), (1.15, 0.56, 0.46), mat_glass, parent=st)
+                C.add_box(f"{sname}_Goods_{gi}", (gx, 0.88, 1.72), (0.34, 0.26, 0.32), mat_ceramic if gi % 2 == 0 else mat_brass, bevel=0.015, parent=st)
+                C.add_cylinder(f"{sname}_Canister_{gi}", (gx, 0.88, 2.26), 0.09, 0.26, mat_terracotta if gi % 2 == 0 else mat_chrome, segments=10, parent=st)
+            C.add_box(f"{sname}_GlassDisplay", (-0.75, -0.78, 1.36), (1.15, 0.56, 0.46), mat_glass, parent=st)
             for ci in range(3):
-                C.add_cylinder(f"{sname}_DisplayPlate_{ci}", (-1.15 + ci * 0.30, -0.78, 1.18), 0.10, 0.04, mat_ceramic, segments=10, parent=st)
-        # Dual warm hanging Edison pendant bulbs inside each stall
-        for lx in (-0.95, 0.95):
-            C.add_cylinder(f"{sname}_LampCord_{lx:.1f}", (lx, -0.58, 2.66), 0.008, 0.42, mat_cable, segments=5, parent=st)
-            C.add_cylinder(f"{sname}_LampBulb_{lx:.1f}", (lx, -0.58, 2.40), 0.055, 0.10, mat_bulb_2200k, segments=8, parent=st)
+                C.add_cylinder(f"{sname}_DisplayPlate_{ci}", (-1.05 + ci * 0.30, -0.78, 1.18), 0.10, 0.04, mat_ceramic, segments=10, parent=st)
 
-    build_market_stall("Stall_VumbaCoffee", (-8.8, 1.2, 0.0), math.radians(-90.0), "VUMBA COFFEE", "ARTISAN ROAST & PASTRY", mat_awning_burg, is_curio=False)
-    build_market_stall("Stall_HighveldBraai", (-8.8, -4.6, 0.0), math.radians(-90.0), "HIGHVELD GRILL", "BILTONG & CRAFT PLATES", mat_awning_ochre, is_curio=False)
-    build_market_stall("Stall_HararePrints", (8.8, 2.2, 0.0), math.radians(90.0), "HARARE PRINTS", "CHITENGE & SHONA ART", mat_awning_teal, is_curio=True)
-    build_market_stall("Stall_ZimVinylPA", (8.8, -4.4, 0.0), math.radians(90.0), "ZIM VINYL & ART", "HIGHLANDS NIGHT SESSIONS", mat_awning_cream, is_curio=True)
+        # 3 Warm Industrial Brass/Iron-Shaded Edison Pendant Lamps illuminating counter & merchandise!
+        for lx in (-1.15, 0.0, 1.15):
+            C.add_cylinder(f"{sname}_LampCord_{lx:.1f}", (lx, -0.72, 2.66), 0.008, 0.50, mat_cable, segments=5, parent=st)
+            C.add_cylinder(f"{sname}_LampShade_{lx:.1f}", (lx, -0.72, 2.40), 0.15, 0.10, mat_iron, radius2=0.04, segments=10, parent=st)
+            C.add_cylinder(f"{sname}_LampBulb_{lx:.1f}", (lx, -0.72, 2.33), 0.048, 0.085, mat_bulb_2200k, segments=8, parent=st)
+
+    # FIXED ORIENTATION: West stalls (+90 deg) face EAST (+X) into courtyard; East stalls (-90 deg) face WEST (-X)!
+    build_market_stall("Stall_VumbaCoffee", (-8.8, 1.2, 0.0), math.radians(90.0), "VUMBA COFFEE", "ARTISAN ROAST & PASTRY", mat_awning_burg, is_curio=False)
+    build_market_stall("Stall_HighveldBraai", (-8.8, -4.6, 0.0), math.radians(90.0), "HIGHVELD GRILL", "BILTONG & CRAFT PLATES", mat_awning_ochre, is_curio=False)
+    build_market_stall("Stall_HararePrints", (8.8, 2.2, 0.0), math.radians(-90.0), "HARARE PRINTS", "CHITENGE & SHONA ART", mat_awning_teal, is_curio=True)
+    build_market_stall("Stall_ZimVinylPA", (8.8, -4.4, 0.0), math.radians(-90.0), "ZIM VINYL & ART", "HIGHLANDS NIGHT SESSIONS", mat_awning_cream, is_curio=True)
 
     # -------------------------------------------------------------------------
-    # 4. Slim Open-Air Vine-Draped Timber Pergola Framing (Open center sightline!)
-    #    Placed cleanly on West & East courtyard flanks at X = ±5.4, Z = 3.85m
+    # 4. Open-Air Vine-Draped Weathered Timber Pergola Framing (Open center sightline!)
     # -------------------------------------------------------------------------
     vine_pts = []
     for sx in (-5.4, 5.4):
         for sy in (-5.2, 1.8):
-            C.add_box(f"GardenPost_{sx:.0f}_{sy:.0f}", (sx, sy, 1.92), (0.13, 0.13, 3.84), mat_aged_timber, bevel=0.01, parent=root)
-        # Slim longitudinal tie beam connecting the two flanking posts (open center sightline!)
-        C.add_box(f"GardenSideBeam_{sx:.0f}", (sx, -1.7, 3.88), (0.11, 7.6, 0.14), mat_aged_timber, bevel=0.01, parent=root)
+            C.add_box(f"GardenPost_{sx:.0f}_{sy:.0f}", (sx, sy, 1.92), (0.14, 0.14, 3.84), mat_aged_timber, bevel=0.01, parent=root)
+        C.add_box(f"GardenSideBeam_{sx:.0f}", (sx, -1.7, 3.88), (0.12, 7.6, 0.15), mat_aged_timber, bevel=0.01, parent=root)
         for vy in (-4.4, -2.6, -0.8, 1.0):
             vine_pts.append((sx, vy, 3.55))
-    C.add_shrub_cluster("PergolaClimbingVines", vine_pts, mat_msasa, radius=0.58, height=0.68, seed=142, parent=root)
+    C.add_shrub_cluster("PergolaClimbingVines", vine_pts, mat_msasa, radius=0.62, height=0.72, seed=142, parent=root)
 
     # -------------------------------------------------------------------------
-    # 5. Photorealistic Café/Bistro Tables w/ Navy & Cream Market Umbrellas, Wine Glasses & Candle Lanterns!
+    # 5. Bistro Tables w/ Textured Fabric Market Umbrellas, Wine Glasses & Candle Lanterns!
     #    Clear central walkway X in [-1.5, +1.5] strictly preserved for Godot co-op walk-through!
     # -------------------------------------------------------------------------
     table_coords = [
@@ -575,7 +704,6 @@ def build_queen_of_hearts_market() -> dict:
         (2.85, -1.55), (5.25, -5.05),
         (-6.25, -3.15), (4.65, -8.15),
     ]
-    # Crisp Navy-Charcoal & Cream Market Umbrellas shading garden café tables (matches 1 Hurworth Rd photo!)
     umbrella_specs = [
         ("QOH_Umbrella_Navy1", (3.25, -2.15, 0.04), mat_umbrella_navy, 1.55, 2.52, 0.18),
         ("QOH_Umbrella_Navy2", (3.55, 2.10, 0.04), mat_umbrella_navy, 1.50, 2.48, -0.22),
@@ -584,6 +712,7 @@ def build_queen_of_hearts_market() -> dict:
     ]
     for uname, uloc, umat, urad, uh, uyaw in umbrella_specs:
         C.add_market_umbrella(uname, uloc, umat, mat_galv_pole, mat_kerb, radius=urad, height=uh, sides=8, yaw=uyaw, parent=root)
+
     bm_tbl_wood = bmesh.new()
     bm_tbl_iron = bmesh.new()
     bm_chair_iron = bmesh.new()
@@ -593,7 +722,6 @@ def build_queen_of_hearts_market() -> dict:
     bm_lantern_core = bmesh.new()
 
     for ti, (tx, ty) in enumerate(table_coords):
-        # Rounded dark-wood bistro tabletop + cast-iron pedestal + ornate tripod base
         _bm_add_cyl(bm_tbl_wood, (tx, ty, 0.76), 0.62, 0.045, 0.62, segments=16)
         _bm_add_cyl(bm_tbl_iron, (tx, ty, 0.39), 0.036, 0.70, 0.036, segments=10)
         _bm_add_cyl(bm_tbl_iron, (tx, ty, 0.035), 0.32, 0.05, 0.14, segments=12)
@@ -604,32 +732,24 @@ def build_queen_of_hearts_market() -> dict:
         _bm_add_cyl(bm_lantern_core, (tx, ty, 0.865), 0.036, 0.10, 0.032, segments=8)
         _bm_add_cyl(bm_tbl_iron, (tx, ty, 0.99), 0.072, 0.018, 0.052, segments=10)
 
-        # Stemmed wine glasses & ceramic sharing plates on each table!
         for gi, ga in enumerate([0.65, 3.80]):
             gx = tx + math.cos(ga) * 0.34
             gy = ty + math.sin(ga) * 0.34
-            # Wine glass foot + stem + goblet bowl
             _bm_add_cyl(bm_wine_glass, (gx, gy, 0.79), 0.034, 0.008, 0.034, segments=8)
             _bm_add_cyl(bm_wine_glass, (gx, gy, 0.845), 0.006, 0.10, 0.006, segments=6)
             _bm_add_cyl(bm_wine_glass, (gx, gy, 0.935), 0.024, 0.095, 0.042, segments=10)
-            # Ceramic plate beside glass
             px_p = tx + math.cos(ga - 0.65) * 0.36
             py_p = ty + math.sin(ga - 0.65) * 0.36
             _bm_add_cyl(bm_plates, (px_p, py_p, 0.795), 0.12, 0.018, 0.135, segments=12)
 
-        # 3 Realistic Woven & Slatted Bistro Chairs around each table (4 splayed curved legs + slatted curved backrest!)
         chair_angles = [math.radians(40 + ti * 18), math.radians(165 + ti * 18), math.radians(280 + ti * 18)]
         for ang in chair_angles:
             chx = tx + math.cos(ang) * 0.90
             chy = ty + math.sin(ang) * 0.90
             ca, sa = math.cos(ang), math.sin(ang)
-            # Local chair basis: outward radial = (ca, sa), tangent = (-sa, ca)
-            # Contoured rounded woven-rattan seat
             _bm_add_cyl(bm_chair_rattan, (chx, chy, 0.46), 0.22, 0.036, 0.22, segments=8)
             _bm_add_cyl(bm_chair_iron, (chx, chy, 0.44), 0.225, 0.022, 0.225, segments=8)
-            # 4 slender slightly-splayed wrought-iron legs!
             for lx_l, ly_l in [(-0.15, -0.15), (0.15, -0.15), (-0.15, 0.15), (0.15, 0.15)]:
-                # Top of leg under seat -> bottom splayed outward
                 wx0 = chx + ca * lx_l - sa * ly_l
                 wy0 = chy + sa * lx_l + ca * ly_l
                 wx1 = chx + ca * (lx_l * 1.28) - sa * (ly_l * 1.28)
@@ -637,8 +757,7 @@ def build_queen_of_hearts_market() -> dict:
                 mid_x, mid_y = (wx0 + wx1) * 0.5, (wy0 + wy1) * 0.5
                 tilt_x = -(wy1 - wy0) * 1.8
                 tilt_y = (wx1 - wx0) * 1.8
-                _bm_add_cyl(bm_chair_iron, (mid_x, mid_y, 0.225), 0.012, 0.45, 0.011, rot_eul=(tilt_x, tilt_y, 0.0), segments=5)
-            # 2 curved-back upright iron stiles + 3 horizontal woven/slatted backrest rails!
+                _bm_add_cyl(bm_chair_iron, (mid_x, mid_y, 0.225), 0.012, 0.45, 0.011, rot_eul=(tilt_x, tilt_y, 0.0), segments=4)
             for s_side in (-0.17, 0.17):
                 bx_s = chx + ca * 0.20 - sa * s_side
                 by_s = chy + sa * 0.20 + ca * s_side
@@ -657,28 +776,39 @@ def build_queen_of_hearts_market() -> dict:
     _finish_batched_mesh("TableLanternFlames", bm_lantern_core, mat_lantern_flame, root, uv_scale=2.0, smooth=True)
 
     # -------------------------------------------------------------------------
-    # 6. Brick Courtyard Fire-Pit, Tall Patio Mushroom Heaters & Potted Olive/Herb Planters!
+    # 6. Recessed Brick Courtyard Fire-Pit (Glowing Embers + Charred Logs + Flames!),
+    #    Tall Patio Mushroom Heaters & Potted Terracotta Olive/Herb Planters!
     # -------------------------------------------------------------------------
-    # Circular brick fire-pit at (-6.0, -0.3) — glowing warmly in courtyard (clear of fountain at -3.55,-1.85)!
-    fpx, fpy = -6.2, -0.35
-    C.add_cylinder("CourtyardFirePit_BrickRing", (fpx, fpy, 0.28), 0.78, 0.52, mat_brick, radius2=0.76, segments=18, uv_scale=0.6, parent=root)
-    C.add_cylinder("CourtyardFirePit_Coping", (fpx, fpy, 0.56), 0.84, 0.07, mat_kerb, radius2=0.84, segments=18, parent=root)
-    C.add_cylinder("CourtyardFirePit_EmberBed", (fpx, fpy, 0.44), 0.56, 0.14, mat_fire_ember, segments=14, parent=root)
-    # Crossed charred firewood logs over glowing embers
-    for li, la in enumerate([0.2, 1.35, 2.45, 3.85]):
+    fpx, fpy = -6.05, -0.35
+    # Hollow segmented brick fire-pit ring (so embers & burning logs sit INSIDE a real pit, not on a flat cap!)
+    n_fp = 12
+    for fi in range(n_fp):
+        fa = (fi / n_fp) * math.tau
+        wx = fpx + math.cos(fa) * 0.68
+        wy = fpy + math.sin(fa) * 0.68
+        C.add_box(f"FirePitBrickSeg_{fi}", (wx, wy, 0.28), (0.38, 0.24, 0.54), mat_brick, rot=(0, 0, fa + math.pi * 0.5), uv_scale=0.75, parent=root)
+        C.add_box(f"FirePitCopingSeg_{fi}", (wx, wy, 0.58), (0.40, 0.28, 0.07), mat_kerb, rot=(0, 0, fa + math.pi * 0.5), uv_scale=0.85, parent=root)
+    C.add_cylinder("CourtyardFirePit_AshBed", (fpx, fpy, 0.28), 0.58, 0.14, mat_charcoal, segments=14, parent=root)
+    C.add_cylinder("CourtyardFirePit_EmberBed", (fpx, fpy, 0.42), 0.44, 0.12, mat_fire_ember, segments=12, parent=root)
+    for li, la in enumerate([0.15, 1.15, 2.25, 3.30, 4.45, 5.40]):
         C.add_cylinder(
-            f"FirePitLog_{li}", (fpx + math.cos(la) * 0.10, fpy + math.sin(la) * 0.10, 0.56),
-            0.055, 0.68, mat_charcoal, rot=(math.radians(72), 0.0, la), segments=7, parent=root,
+            f"FirePitLog_{li}", (fpx + math.cos(la) * 0.12, fpy + math.sin(la) * 0.12, 0.56),
+            0.052, 0.62, mat_charcoal, rot=(math.radians(56), 0.0, la), segments=7, parent=root,
         )
+    # Glowing flame tongues rising from charred logs!
+    for fli, (flx, fly, flh, flr) in enumerate([
+        (0.0, 0.0, 0.46, 0.12), (-0.11, 0.07, 0.34, 0.08), (0.10, -0.08, 0.36, 0.085),
+    ]):
+        C.add_cylinder(f"FirePitFlame_{fli}", (fpx + flx, fpy + fly, 0.56 + flh * 0.45), flr, flh, mat_fire_flame, radius2=0.012, segments=7, parent=root)
 
-    # 2 Tall Stainless/Black Patio Mushroom Heaters glowing warm amber!
+    # 2 Tall Stainless/Black Patio Mushroom Heaters glowing warm amber
     for hi, (hx, hy) in enumerate([(-5.2, 3.2), (5.2, -0.8)]):
         C.add_cylinder(f"PatioHeater_Base_{hi}", (hx, hy, 0.44), 0.24, 0.88, mat_iron, radius2=0.18, segments=12, parent=root)
         C.add_cylinder(f"PatioHeater_Pole_{hi}", (hx, hy, 1.42), 0.036, 1.15, mat_chrome, segments=10, parent=root)
         C.add_cylinder(f"PatioHeater_Emitter_{hi}", (hx, hy, 2.08), 0.12, 0.28, mat_heater_glow, segments=12, parent=root)
         C.add_cylinder(f"PatioHeater_Hood_{hi}", (hx, hy, 2.28), 0.42, 0.14, mat_chrome, radius2=0.06, segments=14, parent=root)
 
-    # Potted Terracotta Olive & Herb Planters around courtyard, bar deck & stall fronts!
+    # Potted Terracotta Olive & Herb Planters
     planter_coords = [
         (-5.1, 4.4), (5.1, 4.4), (-6.3, 1.8), (6.3, 1.8),
         (-6.2, -4.2), (6.2, -4.2), (-2.9, -9.6), (2.9, -9.6),
@@ -688,7 +818,7 @@ def build_queen_of_hearts_market() -> dict:
         C.add_cylinder(f"TerracottaPot_{pi}", (plx, ply, 0.28), 0.26, 0.56, mat_terracotta, radius2=0.34, segments=12, parent=root)
         C.add_cylinder(f"TerracottaSoil_{pi}", (plx, ply, 0.54), 0.30, 0.05, mat_soil, segments=10, parent=root)
         herb_centers.append((plx, ply, 0.54))
-    C.add_shrub_cluster("PottedOliveHerbSprays", herb_centers, mat_olive_herb, radius=0.46, height=0.72, seed=95, parent=root)
+    C.add_shrub_cluster("PottedOliveHerbSprays", herb_centers, mat_olive_herb, radius=0.48, height=0.76, seed=95, parent=root)
 
     # PA Audio Amplifier & Mixer Deck near East Vinyl Stall (S07_01 Tendai PA Relay link preserved!)
     C.add_box("PA_SpeakerStackL", (6.2, 4.8, 0.72), (0.62, 0.54, 1.38), mat_iron, bevel=0.02, parent=root)
@@ -696,60 +826,105 @@ def build_queen_of_hearts_market() -> dict:
     C.add_box("PA_MixerConsole", (6.5, 3.8, 0.95), (0.72, 1.15, 0.24), mat_iron, bevel=0.015, parent=root)
 
     # -------------------------------------------------------------------------
-    # 7. Overhead Criss-Cross Warm 2200K Filament Festoon Fairy-Light Strings!
+    # 7. Overhead Criss-Cross Warm 2200K Amber Festoon Fairy-Light Strings!
+    #    Positioned cleanly to frame "QUEEN OF HEARTS" without overlapping letters!
     # -------------------------------------------------------------------------
     poles = [
-        (-8.2, 5.2, 4.65), (8.2, 5.2, 4.65),
-        (-8.2, -1.5, 4.55), (8.2, -1.5, 4.55),
-        (-7.6, -8.4, 4.55), (7.6, -8.4, 4.55),
+        (-8.2, 5.2, 5.10), (8.2, 5.2, 5.10),
+        (-8.2, -1.5, 4.85), (8.2, -1.5, 4.85),
+        (-7.6, -8.4, 4.80), (7.6, -8.4, 4.80),
     ]
     for pi, (px, py, ph) in enumerate(poles):
         C.add_cylinder(f"FestoonPole_{pi}", (px, py, ph * 0.5), 0.05, ph, mat_iron, segments=8, parent=root)
         C.add_box(f"FestoonPlinth_{pi}", (px, py, 0.16), (0.32, 0.32, 0.32), mat_kerb, parent=root)
 
     festoon_runs = [
-        (poles[0], poles[1], 0.42, 12),
-        (poles[2], poles[3], 0.46, 12),
-        (poles[4], poles[5], 0.44, 11),
-        (poles[0], poles[3], 0.55, 13),
-        (poles[1], poles[2], 0.55, 13),
-        (poles[2], poles[5], 0.52, 12),
-        (poles[3], poles[4], 0.52, 12),
-        ((-4.9, 4.4, 3.80), (4.9, 4.4, 3.80), 0.28, 10),  # bar eaves string
+        (poles[0], poles[1], 0.34, 10),
+        (poles[2], poles[3], 0.44, 10),
+        (poles[4], poles[5], 0.42, 9),
+        (poles[0], poles[3], 0.48, 10),
+        (poles[1], poles[2], 0.48, 10),
+        (poles[2], poles[5], 0.50, 9),
+        (poles[3], poles[4], 0.50, 9),
+        ((-4.9, 4.4, 3.74), (4.9, 4.4, 3.74), 0.22, 9),  # bar eaves string cleanly below signboard!
     ]
     for fi, (p0, p1, sag, nbulbs) in enumerate(festoon_runs):
         C.add_catenary_cable_with_bulbs(
             f"FestoonString_{fi}", p0, p1, sag=sag,
             cable_mat=mat_cable, bulb_mat=mat_bulb_2200k, socket_mat=mat_iron,
-            n_segments=12, n_bulbs=nbulbs, parent=root,
+            n_segments=8, n_bulbs=nbulbs, parent=root,
         )
 
     # -------------------------------------------------------------------------
-    # 8. Towering Mature Crooked-Bark Harare Garden Trees framing Courtyard (7.4m - 9.2m!)
+    # 8. Mature Overhanging Crooked-Bark Jacaranda & Msasa Trees framing Courtyard!
     # -------------------------------------------------------------------------
-    C.add_leaf_card_tree("QOH_Jacaranda_NW", (-10.2, 8.6, 0.0), mat_bark, mat_jacaranda, height=8.6, canopy_radius=3.6, seed=501, parent=root)
-    C.add_leaf_card_tree("QOH_Msasa_NE", (10.0, 8.4, 0.0), mat_bark, mat_msasa, height=9.0, canopy_radius=3.8, seed=502, parent=root)
-    C.add_leaf_card_tree("QOH_Msasa_SW", (-10.4, -8.8, 0.0), mat_bark, mat_msasa, height=7.6, canopy_radius=3.2, seed=503, parent=root)
-    C.add_leaf_card_tree("QOH_Jacaranda_SE", (10.4, -8.4, 0.0), mat_bark, mat_jacaranda, height=8.2, canopy_radius=3.5, seed=504, parent=root)
-    C.add_leaf_card_tree("QOH_Msasa_EastCanopy", (10.6, 0.8, 0.0), mat_bark, mat_msasa, height=8.8, canopy_radius=3.7, seed=505, parent=root)
+    C.add_leaf_card_tree("QOH_Jacaranda_NW", (-9.6, 8.2, 0.0), mat_bark, mat_jacaranda, height=8.8, canopy_radius=3.9, seed=501, parent=root)
+    C.add_leaf_card_tree("QOH_Msasa_NE", (9.6, 8.2, 0.0), mat_bark, mat_msasa, height=9.2, canopy_radius=4.0, seed=502, parent=root)
+    C.add_leaf_card_tree("QOH_Msasa_SW", (-10.0, -7.8, 0.0), mat_bark, mat_msasa, height=8.2, canopy_radius=3.5, seed=503, parent=root)
+    C.add_leaf_card_tree("QOH_Jacaranda_SE", (10.0, -7.4, 0.0), mat_bark, mat_jacaranda, height=8.6, canopy_radius=3.7, seed=504, parent=root)
+    C.add_leaf_card_tree("QOH_Msasa_EastCanopy", (10.4, 0.6, 0.0), mat_bark, mat_msasa, height=9.0, canopy_radius=3.9, seed=505, parent=root)
 
-    return {"mat_bark": mat_bark, "mat_msasa": mat_msasa, "mat_jacaranda": mat_jacaranda, "mat_lawn": mat_lawn}
+    return {
+        "mat_bark": mat_bark,
+        "mat_msasa": mat_msasa,
+        "mat_jacaranda": mat_jacaranda,
+        "mat_lawn": mat_lawn,
+        "mat_brick": mat_brick,
+        "mat_boxwood_core": mat_boxwood_core,
+        "mat_boxwood_cards": mat_boxwood_cards,
+        "mat_fountain_water": mat_fountain_water,
+    }
 
 
 def add_preview_twilight_surround(mats: dict) -> None:
-    """Preview-only grounded Highlands garden surround & silhouette treeline (added AFTER GLB export)."""
+    """Preview-only continuous lush Highlands garden treeline, hedges & water ripples (added AFTER GLB export!)."""
     sur = bpy.data.objects.new("PreviewNightMarketSurround", None)
     bpy.context.collection.objects.link(sur)
-    C.add_box("TwilightGroundExtend", (0.0, 4.0, -0.18), (150.0, 150.0, 0.14), mats["mat_lawn"], uv_scale=0.14, parent=sur)
-    # Distant dark Highlands Msasa & Jacaranda tree silhouettes along the glowing amber dusk horizon!
-    for idx, (tx, ty, th, tr, is_jac) in enumerate([
-        (-18.0, 16.0, 8.4, 3.8, True),
-        (-6.0, 19.5, 7.8, 3.6, False),
-        (7.5, 19.0, 8.2, 3.7, True),
-        (19.0, 15.0, 8.0, 3.5, False),
-        (-19.5, 2.0, 7.6, 3.3, False),
-        (19.5, 1.0, 7.8, 3.4, True),
-    ]):
+
+    # Cycles-only micro-ripple bump on the fountain water surface so reflections shimmer realistically!
+    mat_w = mats.get("mat_fountain_water")
+    if mat_w and mat_w.use_nodes:
+        nt = mat_w.node_tree
+        bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if bsdf:
+            noise = nt.nodes.new("ShaderNodeTexNoise")
+            noise.inputs["Scale"].default_value = 38.0
+            noise.inputs["Detail"].default_value = 5.0
+            bump = nt.nodes.new("ShaderNodeBump")
+            bump.inputs["Strength"].default_value = 0.14
+            bump.inputs["Distance"].default_value = 0.015
+            nt.links.new(noise.outputs["Fac"], bump.inputs["Height"])
+            nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+
+    C.add_box("TwilightGroundExtend", (0.0, 4.0, -0.18), (180.0, 180.0, 0.14), mats["mat_lawn"], uv_scale=0.14, parent=sur)
+
+    # Continuous leafy perimeter garden hedgerow behind the marquee tent & bar so ZERO black void exists!
+    C.add_box("BgHedgeWall_North", (0.0, 12.2, 1.45), (36.0, 1.8, 2.9), mats["mat_boxwood_core"], uv_scale=0.8, parent=sur)
+    C.add_box("BgHedgeWall_West", (-13.6, 4.0, 1.45), (1.8, 26.0, 2.9), mats["mat_boxwood_core"], uv_scale=0.8, parent=sur)
+    C.add_box("BgHedgeWall_East", (13.6, 4.0, 1.45), (1.8, 26.0, 2.9), mats["mat_boxwood_core"], uv_scale=0.8, parent=sur)
+
+    # Dense continuous Highlands mature Jacaranda & Msasa forest enclosure behind the entire market horizon!
+    bg_trees = [
+        (-2.6, 10.6, 9.6, 4.1, True),
+        (-10.6, -1.6, 8.8, 3.8, True),
+        (-16.5, 11.0, 9.5, 4.2, True),
+        (-11.8, 12.8, 9.8, 4.4, False),
+        (-7.4, 13.5, 10.4, 4.5, True),
+        (-2.5, 14.2, 9.8, 4.2, False),
+        (3.2, 14.0, 10.2, 4.4, True),
+        (8.4, 13.4, 9.6, 4.2, False),
+        (13.5, 12.2, 9.8, 4.3, True),
+        (18.0, 10.5, 9.4, 4.0, False),
+        (-15.5, 5.5, 9.2, 4.0, False),
+        (-14.5, -0.5, 8.8, 3.8, True),
+        (15.2, 5.2, 9.0, 3.9, True),
+        (15.0, -1.2, 8.8, 3.8, False),
+        (-22.0, 16.5, 11.0, 4.8, False),
+        (-9.0, 20.5, 11.2, 4.8, True),
+        (4.5, 20.0, 10.8, 4.6, False),
+        (18.5, 17.5, 10.6, 4.5, True),
+    ]
+    for idx, (tx, ty, th, tr, is_jac) in enumerate(bg_trees):
         C.add_leaf_card_tree(
             f"DuskBgTree_{idx}", (tx, ty, 0.0), mats["mat_bark"],
             mats["mat_jacaranda"] if is_jac else mats["mat_msasa"],
@@ -772,33 +947,42 @@ def main() -> None:
             samples=args.samples,
             res_x=1280,
             res_y=720,
-            exposure=0.65,
+            exposure=0.35,
+            hdri_path=HDRI_TWILIGHT,
+            hdri_rotation_deg=145.0,
+            hdri_strength=0.62,
+            dof_fstop=3.2,
+            dof_focus_dist=10.5,
+            enable_glare=True,
+            glare_threshold=1.1,
+            glare_mix=-0.25,
+            glare_size=8,
             extra_lights=[
-                # Hero Craft Bar warm interior & bottle shelf backlight
-                {"loc": (0.0, 7.6, 2.35), "energy": 560.0, "color": (1.0, 0.72, 0.30), "radius": 0.65},
-                {"loc": (-2.6, 5.2, 2.6), "energy": 360.0, "color": (1.0, 0.74, 0.34), "radius": 0.55},
-                {"loc": (2.6, 5.2, 2.6), "energy": 360.0, "color": (1.0, 0.74, 0.34), "radius": 0.55},
-                # White Stretch Marquee warm glowing interior wash!
-                {"loc": (-7.8, 6.4, 3.3), "energy": 560.0, "color": (1.0, 0.82, 0.50), "radius": 0.90},
-                # Gooseneck spotlight pools washing the 3D "QUEEN OF HEARTS" timber-and-brass signboard!
-                {"loc": (-1.8, 3.5, 4.9), "energy": 240.0, "color": (1.0, 0.78, 0.38), "radius": 0.25},
-                {"loc": (1.8, 3.5, 4.9), "energy": 240.0, "color": (1.0, 0.78, 0.38), "radius": 0.25},
-                # Classical Tiered Stone Fountain & Boxwood Hedge gentle warm + aqua uplight!
-                {"loc": (-3.55, -1.85, 0.95), "energy": 140.0, "color": (0.72, 0.90, 1.0), "radius": 0.30},
-                {"loc": (-3.1, -3.6, 2.1), "energy": 220.0, "color": (1.0, 0.78, 0.42), "radius": 0.50},
-                # Overhead warm 2200K festoon canopy & umbrella bounce lights
-                {"loc": (-3.6, 0.4, 3.8), "energy": 420.0, "color": (1.0, 0.70, 0.30), "radius": 0.9},
-                {"loc": (3.4, 0.2, 3.8), "energy": 440.0, "color": (1.0, 0.70, 0.30), "radius": 0.9},
-                {"loc": (3.2, -2.1, 1.85), "energy": 180.0, "color": (1.0, 0.74, 0.34), "radius": 0.35},
-                {"loc": (0.2, -5.8, 3.6), "energy": 420.0, "color": (1.0, 0.76, 0.38), "radius": 0.95},
-                # Brick fire-pit warm orange flicker glow & patio heater glow
-                {"loc": (-6.2, -0.35, 0.95), "energy": 260.0, "color": (1.0, 0.44, 0.10), "radius": 0.35},
-                {"loc": (5.2, -0.8, 2.05), "energy": 160.0, "color": (1.0, 0.52, 0.14), "radius": 0.30},
-                # Flanking artisan stalls interior warm pendant lights
-                {"loc": (-7.4, 1.2, 2.4), "energy": 240.0, "color": (1.0, 0.74, 0.34), "radius": 0.45},
-                {"loc": (-7.4, -4.6, 2.4), "energy": 240.0, "color": (1.0, 0.72, 0.32), "radius": 0.45},
-                {"loc": (7.4, 2.2, 2.4), "energy": 240.0, "color": (1.0, 0.74, 0.36), "radius": 0.45},
-                {"loc": (7.4, -4.4, 2.4), "energy": 240.0, "color": (1.0, 0.74, 0.34), "radius": 0.45},
+                # Hero Craft Bar warm interior & glowing bottle shelf backlight
+                {"loc": (0.0, 7.6, 2.35), "energy": 680.0, "color": (1.0, 0.68, 0.24), "radius": 0.65},
+                {"loc": (-2.6, 5.2, 2.6), "energy": 360.0, "color": (1.0, 0.70, 0.28), "radius": 0.55},
+                {"loc": (2.6, 5.2, 2.6), "energy": 360.0, "color": (1.0, 0.70, 0.28), "radius": 0.55},
+                # White Stretch Marquee warm golden interior wash
+                {"loc": (-7.8, 6.4, 3.1), "energy": 620.0, "color": (1.0, 0.78, 0.42), "radius": 0.90},
+                # Gooseneck spotlight pools washing the 3D "QUEEN OF HEARTS" signboard cleanly
+                {"loc": (-2.0, 3.4, 5.1), "energy": 220.0, "color": (1.0, 0.74, 0.30), "radius": 0.22},
+                {"loc": (2.0, 3.4, 5.1), "energy": 220.0, "color": (1.0, 0.74, 0.30), "radius": 0.22},
+                # Classical Carved Limestone Fountain warm grazing uplight + subtle shimmering aqua pool glow
+                {"loc": (-3.55, -1.85, 0.85), "energy": 115.0, "color": (0.68, 0.88, 1.0), "radius": 0.25},
+                {"loc": (-2.6, -3.4, 2.0), "energy": 240.0, "color": (1.0, 0.74, 0.34), "radius": 0.45},
+                # Overhead moody warm 2200K festoon pools (deeper twilight shadow contrast on pavers!)
+                {"loc": (-3.6, 0.4, 4.1), "energy": 340.0, "color": (1.0, 0.64, 0.22), "radius": 0.85},
+                {"loc": (3.4, 0.2, 4.1), "energy": 360.0, "color": (1.0, 0.64, 0.22), "radius": 0.85},
+                {"loc": (3.2, -2.1, 1.85), "energy": 195.0, "color": (1.0, 0.70, 0.28), "radius": 0.35},
+                {"loc": (0.2, -5.8, 3.8), "energy": 260.0, "color": (1.0, 0.68, 0.28), "radius": 0.90},
+                # Brick fire-pit intense warm orange flicker glow & patio heater glow
+                {"loc": (-6.05, -0.35, 0.92), "energy": 420.0, "color": (1.0, 0.38, 0.06), "radius": 0.30},
+                {"loc": (5.2, -0.8, 2.05), "energy": 180.0, "color": (1.0, 0.48, 0.10), "radius": 0.28},
+                # Flanking artisan stalls warm interior pendant lights (now visible & glowing directly into courtyard!)
+                {"loc": (-7.6, 1.2, 2.25), "energy": 340.0, "color": (1.0, 0.68, 0.24), "radius": 0.40},
+                {"loc": (-7.6, -4.6, 2.25), "energy": 340.0, "color": (1.0, 0.66, 0.22), "radius": 0.40},
+                {"loc": (7.6, 2.2, 2.25), "energy": 340.0, "color": (1.0, 0.68, 0.26), "radius": 0.40},
+                {"loc": (7.6, -4.4, 2.25), "energy": 340.0, "color": (1.0, 0.68, 0.24), "radius": 0.40},
             ],
         )
 

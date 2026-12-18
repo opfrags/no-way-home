@@ -35,33 +35,37 @@ def build_genset_and_vault() -> None:
     bpy.context.collection.objects.link(root)
 
     # -------------------------------------------------------------------------
-    # Full PBR Materials from highlands_pbr_common.py (100% glTF-faithful!)
+    # Real CC0 PolyHaven Scanned Photogrammetry PBR Materials (384/256/128!)
     # -------------------------------------------------------------------------
-    mat_brick = C.make_repo_pbr_mat(
-        "GensetHouseBrick", "facades/brick_terracotta", uv_scale=(1.6, 1.6, 1.0),
-        grade_rgb=(0.98, 0.94, 0.90), contrast=1.18, weather_streaks=0.28,
-        roughness_mult=1.02, normal_strength=0.95, tex_size=512, nrm_size=256,
+    mat_brick = C.make_polyhaven_pbr_mat(
+        "GensetHouseBrick", "brick_red", uv_scale=(1.4, 1.4, 1.0),
+        grade_rgb=(0.94, 0.88, 0.82), contrast=1.18, weather_streaks=0.28,
+        roughness_mult=1.0, normal_strength=1.20, tex_size=384, nrm_size=256, rgh_size=128,
     )
-    mat_concrete = C.make_repo_pbr_mat(
-        "VaultReinforcedConcrete", "facades/modern_concrete", uv_scale=(1.4, 1.4, 1.0),
-        grade_rgb=(0.82, 0.84, 0.86), contrast=1.22, weather_streaks=0.35,
-        roughness_mult=1.08, normal_strength=0.88, tex_size=512, nrm_size=256,
+    mat_concrete = C.make_polyhaven_pbr_mat(
+        "VaultReinforcedConcrete", "concrete_raw", uv_scale=(1.3, 1.3, 1.0),
+        grade_rgb=(0.82, 0.84, 0.85), contrast=1.22, weather_streaks=0.35,
+        roughness_mult=1.04, normal_strength=1.15, tex_size=384, nrm_size=256, rgh_size=128,
     )
-    mat_floor = C.make_repo_pbr_mat(
-        "VaultFloorSlab", "facades/roof_concrete", uv_scale=(2.0, 2.0, 1.0),
-        grade_rgb=(0.64, 0.66, 0.68), contrast=1.18, roughness_mult=0.96,
-        normal_strength=0.72, tex_size=384, nrm_size=256, use_rough_map=False,
+    mat_floor = C.make_polyhaven_pbr_mat(
+        "VaultFloorSlab", "concrete_raw", uv_scale=(1.8, 1.8, 1.0),
+        grade_rgb=(0.62, 0.64, 0.66), contrast=1.20, roughness_mult=0.88,
+        normal_strength=0.95, tex_size=384, nrm_size=256, rgh_size=128,
     )
-    mat_kerb = C.make_repo_pbr_mat(
-        "GensetConcretePlinth", "kerb_stone", uv_scale=(1.5, 1.5, 1.0),
-        grade_rgb=(0.92, 0.90, 0.86), contrast=1.12, roughness_mult=1.05,
-        normal_strength=0.82, tex_size=384, nrm_size=256, use_rough_map=False,
+    mat_kerb = C.make_polyhaven_pbr_mat(
+        "GensetConcretePlinth", "stone_ashlar", uv_scale=(1.3, 1.3, 1.0),
+        grade_rgb=(0.90, 0.88, 0.83), contrast=1.15, roughness_mult=1.0,
+        normal_strength=1.0, tex_size=384, nrm_size=256, rgh_size=128,
     )
-    mat_apron = C.make_repo_pbr_mat(
-        "GensetApproachSlabs", "harare_sidewalk_slabs", uv_scale=(2.2, 2.2, 1.0),
-        albedo_file="plaza_albedo.jpg", normal_file="plaza_normal.jpg", rough_file="plaza_roughness.jpg",
-        grade_rgb=(0.92, 0.90, 0.86), contrast=1.14, roughness_mult=1.0, normal_strength=0.88,
-        tex_size=384, nrm_size=256,
+    mat_apron = C.make_polyhaven_pbr_mat(
+        "GensetApproachSlabs", "pavers_interlock", uv_scale=(1.7, 1.7, 1.0),
+        grade_rgb=(0.90, 0.88, 0.84), contrast=1.16, roughness_mult=0.96, normal_strength=1.12,
+        tex_size=384, nrm_size=256, rgh_size=128,
+    )
+    mat_corrugated_roof = C.make_polyhaven_pbr_mat(
+        "GensetCorrugatedRoof", "corrugated_metal", uv_scale=(1.5, 1.5, 1.0),
+        grade_rgb=(0.56, 0.59, 0.62), contrast=1.22, roughness_mult=0.78,
+        normal_strength=1.30, metallic=0.76, tex_size=384, nrm_size=256, rgh_size=128,
     )
 
     # Weathered Industrial Acoustic Genset & Vault Metals (procedural brushed/grime PBR!)
@@ -147,8 +151,9 @@ def build_genset_and_vault() -> None:
                 mat_genset_grey, rot=(0, math.radians(28 if sx > 0 else -28), 0), parent=root,
             )
 
-    # Reinforced concrete roof slab, steel drip fascia, rainwater downpipe & crisp 3D extruded specification sign!
+    # Reinforced concrete roof slab w/ weathered corrugated metal acoustic cap, drip fascia, downpipe & 3D sign!
     C.add_box("GensetHouse_Roof", (0.0, 0.0, 3.22), (7.1, 5.5, 0.24), mat_concrete, bevel=0.025, uv_scale=0.4, parent=root)
+    C.add_box("GensetHouse_CorrugatedCap", (0.0, 0.0, 3.38), (6.85, 5.25, 0.08), mat_corrugated_roof, uv_scale=0.45, parent=root)
     C.add_box("GensetHouse_RoofFascia", (0.0, 0.0, 3.28), (7.18, 5.58, 0.14), mat_genset_grey, bevel=0.012, parent=root)
     C.add_cylinder("GensetHouse_Downpipe", (-3.38, -2.52, 1.60), 0.045, 3.15, mat_genset_grey, segments=8, parent=root)
     # Exterior bulkhead work light over South doorway

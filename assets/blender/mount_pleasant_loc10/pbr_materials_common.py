@@ -18,11 +18,13 @@ from mathutils import Euler, Matrix, Vector
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 TEX_ROOT = os.path.join(REPO_ROOT, "assets", "textures", "pbr")
+FP07_TEX_ROOT = os.path.join(REPO_ROOT, "assets", "textures", "pbr_fp07")
 MODELS_OUT_DIR = os.path.join(REPO_ROOT, "assets", "models", "mount_pleasant_loc10")
-PREVIEW_OUT_DIR = "/home/sprite/.gemini/antigravity-cli/brain/9af26cd0-32b4-47de-877f-a17744a102e2/scratch/loc10_v2_previews"
+PREVIEW_OUT_DIR = "/home/sprite/.gemini/antigravity-cli/brain/9af26cd0-32b4-47de-877f-a17744a102e2/scratch/loc10_v3_previews"
+HDRI_FP07_DIR = "/home/sprite/.gemini/antigravity-cli/brain/9af26cd0-32b4-47de-877f-a17744a102e2/scratch/hdri_fp07"
 FONT_BOLD_PATH = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-TEX_CACHE_DIR = "/tmp/loc10_tex_cache_v3"
-MAX_GLB_BYTES = int(2.38 * 1024 * 1024)  # Strict <= 2.4 MB budget per GLB
+TEX_CACHE_DIR = "/tmp/loc10_tex_cache_fp07"
+MAX_GLB_BYTES = int(2.38 * 1024 * 1024)  # Strict <= 2.38 MB budget per GLB
 
 _MAT_CACHE = {}
 _IMG_CACHE = {}
@@ -96,12 +98,16 @@ def apply_box_uv(obj, scale: float = 0.25):
 
 
 def _load_scaled_image(path: str, colorspace: str = "sRGB", max_dim: int = 384):
-    """Downscale repo PBR image into a crisp native JPEG cache so glTF AUTO embeds lean JPEGs."""
+    """Downscale repo/PolyHaven PBR image into a crisp native JPEG cache so glTF AUTO embeds lean JPEGs."""
     key = (path, colorspace, max_dim)
     if key in _IMG_CACHE and _IMG_CACHE[key].name in bpy.data.images:
         return _IMG_CACHE[key]
     os.makedirs(TEX_CACHE_DIR, exist_ok=True)
-    rel_safe = os.path.relpath(path, TEX_ROOT).replace(os.sep, "__").replace(".", "_")
+    tex_parent = os.path.join(REPO_ROOT, "assets", "textures")
+    try:
+        rel_safe = os.path.relpath(path, tex_parent).replace(os.sep, "__").replace(".", "_")
+    except ValueError:
+        rel_safe = os.path.basename(path).replace(".", "_")
     cached_jpg = os.path.join(TEX_CACHE_DIR, f"{rel_safe}_{max_dim}.jpg")
     if not os.path.exists(cached_jpg):
         tmp_img = bpy.data.images.load(path, check_existing=False)
@@ -396,6 +402,161 @@ def make_repo_pbr_mat(
     return mat
 
 
+def make_fp07_pbr_mat(
+    name: str,
+    set_name: str,
+    tint=(1.0, 1.0, 1.0),
+    uv_scale=(1.0, 1.0, 1.0),
+    roughness_mult: float = 1.0,
+    roughness_bias: float = 0.0,
+    normal_strength: float = 0.90,
+    metallic: float = 0.0,
+    specular_ior: float = 0.48,
+    coat_weight: float = 0.0,
+    coat_roughness: float = 0.16,
+    sheen_weight: float = 0.0,
+    sheen_roughness: float = 0.55,
+    albedo_dim: int = 384,
+    normal_dim: int = 256,
+    rough_dim: int = 128,
+):
+    """Build a REAL CC0 PolyHaven photogrammetry PBR material from assets/textures/pbr_fp07/<set_name>/."""
+    if name in _MAT_CACHE:
+        return _MAT_CACHE[name]
+    mat = bpy.data.materials.new(name=name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    out.location = (680, 0)
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.location = (280, 0)
+    bsdf.inputs["Metallic"].default_value = metallic
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = specular_ior
+    if coat_weight > 0.0 and "Coat Weight" in bsdf.inputs:
+        bsdf.inputs["Coat Weight"].default_value = coat_weight
+        if "Coat Roughness" in bsdf.inputs:
+            bsdf.inputs["Coat Roughness"].default_value = coat_roughness
+    if sheen_weight > 0.0 and "Sheen Weight" in bsdf.inputs:
+        bsdf.inputs["Sheen Weight"].default_value = sheen_weight
+        if "Sheen Roughness" in bsdf.inputs:
+            bsdf.inputs["Sheen Roughness"].default_value = sheen_roughness
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    tc.location = (-860, 0)
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.location = (-640, 0)
+    mp.inputs["Scale"].default_value = uv_scale
+    nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
+
+    base_dir = os.path.join(FP07_TEX_ROOT, set_name)
+    alb_path = os.path.join(base_dir, "albedo.jpg")
+    nrm_path = os.path.join(base_dir, "normal.jpg")
+    rgh_path = os.path.join(base_dir, "roughness.jpg")
+
+    if os.path.exists(alb_path):
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.location = (-360, 260)
+        tex.image = _load_scaled_image(alb_path, "sRGB", albedo_dim)
+        nt.links.new(mp.outputs["Vector"], tex.inputs["Vector"])
+        if tint != (1.0, 1.0, 1.0):
+            mix = nt.nodes.new("ShaderNodeMix")
+            mix.data_type = "RGBA"
+            mix.blend_type = "MULTIPLY"
+            mix.inputs["Factor"].default_value = 1.0
+            mix.inputs["B"].default_value = (tint[0], tint[1], tint[2], 1.0)
+            mix.location = (-40, 260)
+            nt.links.new(tex.outputs["Color"], mix.inputs["A"])
+            nt.links.new(mix.outputs["Result"], bsdf.inputs["Base Color"])
+        else:
+            nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    else:
+        bsdf.inputs["Base Color"].default_value = (tint[0], tint[1], tint[2], 1.0)
+
+    if os.path.exists(rgh_path):
+        tex_r = nt.nodes.new("ShaderNodeTexImage")
+        tex_r.location = (-360, -20)
+        tex_r.image = _load_scaled_image(rgh_path, "Non-Color", rough_dim)
+        nt.links.new(mp.outputs["Vector"], tex_r.inputs["Vector"])
+        r_out = tex_r.outputs["Color"]
+        if abs(roughness_mult - 1.0) > 1e-3:
+            mth = nt.nodes.new("ShaderNodeMath")
+            mth.operation = "MULTIPLY"
+            mth.use_clamp = True
+            mth.inputs[1].default_value = roughness_mult
+            mth.location = (-110, -20)
+            nt.links.new(r_out, mth.inputs[0])
+            r_out = mth.outputs["Value"]
+        if abs(roughness_bias) > 1e-3:
+            add_n = nt.nodes.new("ShaderNodeMath")
+            add_n.operation = "ADD"
+            add_n.use_clamp = True
+            add_n.inputs[1].default_value = roughness_bias
+            add_n.location = (60, -20)
+            nt.links.new(r_out, add_n.inputs[0])
+            r_out = add_n.outputs["Value"]
+        nt.links.new(r_out, bsdf.inputs["Roughness"])
+    else:
+        bsdf.inputs["Roughness"].default_value = min(1.0, max(0.05, 0.55 * roughness_mult + roughness_bias))
+
+    if os.path.exists(nrm_path):
+        tex_n = nt.nodes.new("ShaderNodeTexImage")
+        tex_n.location = (-360, -300)
+        tex_n.image = _load_scaled_image(nrm_path, "Non-Color", normal_dim)
+        nt.links.new(mp.outputs["Vector"], tex_n.inputs["Vector"])
+        nmap = nt.nodes.new("ShaderNodeNormalMap")
+        nmap.location = (-40, -300)
+        nmap.inputs["Strength"].default_value = normal_strength
+        nt.links.new(tex_n.outputs["Color"], nmap.inputs["Color"])
+        nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+
+    _MAT_CACHE[name] = mat
+    return mat
+
+
+def enable_preview_ao_crevices(strength: float = 0.30, distance: float = 0.55):
+    """Preview-ONLY: splice subtle Cycles Ambient Occlusion crevice darkening into opaque architectural materials AFTER GLB export."""
+    for mat in bpy.data.materials:
+        if not mat.use_nodes or mat.node_tree is None:
+            continue
+        if mat.blend_method != "OPAQUE":
+            continue
+        nt = mat.node_tree
+        bsdf = None
+        for n in nt.nodes:
+            if n.type == "BSDF_PRINCIPLED":
+                bsdf = n
+                break
+        if bsdf is None:
+            continue
+        if bsdf.inputs["Emission Strength"].default_value > 0.01:
+            continue
+        if bsdf.inputs["Metallic"].default_value > 0.85:
+            continue
+        base_in = bsdf.inputs["Base Color"]
+        ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+        ao.samples = 8
+        ao.only_local = True
+        ao.inputs["Distance"].default_value = distance
+        ao.location = (40, 440)
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        mix.blend_type = "MULTIPLY"
+        mix.inputs["Factor"].default_value = strength
+        mix.location = (150, 260)
+        if base_in.is_linked:
+            orig_sock = base_in.links[0].from_socket
+            nt.links.remove(base_in.links[0])
+            nt.links.new(orig_sock, mix.inputs["A"])
+        else:
+            mix.inputs["A"].default_value = tuple(base_in.default_value)
+        nt.links.new(ao.outputs["Color"], mix.inputs["B"])
+        nt.links.new(mix.outputs["Result"], base_in)
+
+
 def make_solid_pbr_mat(
     name: str,
     color=(0.5, 0.5, 0.5),
@@ -497,203 +658,149 @@ def make_alpha_leaf_card_mat(name: str, rgba: np.ndarray, roughness: float = 0.5
 # ------------------------------------------------------------------------------
 
 def make_palm_bark_pbr_mat(name: str = "Mat_PalmFurrowedBark", size: int = 384):
-    """Organic furrowed Queen Palm trunk bark with fibrous ring scars, vertical fissures & deep roughness."""
-    if name in _MAT_CACHE:
-        return _MAT_CACHE[name]
-    y, x = np.mgrid[0:size, 0:size].astype(np.float32)
-    u = x / float(size)
-    v = y / float(size)
-
-    noise_fine = _tileable_fbm(size, size, seed=701, octaves=4, freq_x=12, freq_y=8)
-    noise_vert = _tileable_fbm(size, size, seed=702, octaves=4, freq_x=24, freq_y=4)
-    # Organic wavy palm leaf-scar rings
-    ring_phase = v * 22.0 + 0.55 * np.sin(u * math.tau * 2.0 + noise_fine * 3.0)
-    ring_groove = np.power(0.5 + 0.5 * np.sin(ring_phase * math.tau), 2.2)
-    # Deep vertical fibrous bark cracks
-    fissures = np.power(noise_vert, 1.8)
-    height = np.clip(0.45 * ring_groove + 0.40 * fissures + 0.15 * noise_fine, 0.0, 1.0)
-
-    # Authentic weathered grey-brown palm bark (NOT pale beige!)
-    crevice = 1.0 - np.clip(height, 0.0, 1.0)
-    albedo = np.empty((size, size, 3), dtype=np.float32)
-    albedo[:, :, 0] = np.clip(0.24 - 0.12 * crevice + 0.07 * noise_fine, 0.04, 0.55)
-    albedo[:, :, 1] = np.clip(0.20 - 0.10 * crevice + 0.05 * noise_fine, 0.03, 0.48)
-    albedo[:, :, 2] = np.clip(0.16 - 0.08 * crevice + 0.04 * noise_fine, 0.02, 0.40)
-
-    nrm = height_to_normal_rgb(height, strength=4.2)
-    rgh = np.clip(0.84 + 0.12 * crevice, 0.78, 0.98)
-    return make_procedural_pbr_mat(name, albedo, nrm, rgh, normal_strength=1.15, specular_ior=0.25)
+    """REAL PolyHaven furrowed bark photogrammetry calibrated for weathered Queen Palm trunks."""
+    return make_fp07_pbr_mat(
+        name,
+        "bark_furrowed",
+        tint=(0.76, 0.72, 0.66),
+        uv_scale=(1.4, 2.2, 1.0),
+        roughness_mult=1.02,
+        normal_strength=1.15,
+        specular_ior=0.28,
+        albedo_dim=min(384, size),
+        normal_dim=256,
+        rough_dim=128,
+    )
 
 
 def make_jacaranda_bark_pbr_mat(name: str = "Mat_JacarandaRoughBark", size: int = 384):
-    """Deeply fissured dark grey-brown Harare Jacaranda bark (albedo + normal + roughness)."""
-    if name in _MAT_CACHE:
-        return _MAT_CACHE[name]
-    noise_v = _tileable_fbm(size, size, seed=801, octaves=5, freq_x=20, freq_y=5)
-    noise_m = _tileable_fbm(size, size, seed=802, octaves=4, freq_x=8, freq_y=8)
-    height = np.clip(0.68 * noise_v + 0.32 * noise_m, 0.0, 1.0)
-    ridge = np.power(height, 1.35)
-
-    albedo = np.empty((size, size, 3), dtype=np.float32)
-    albedo[:, :, 0] = np.clip(0.13 + 0.14 * ridge, 0.04, 0.40)
-    albedo[:, :, 1] = np.clip(0.11 + 0.12 * ridge, 0.03, 0.36)
-    albedo[:, :, 2] = np.clip(0.095 + 0.10 * ridge, 0.03, 0.32)
-
-    nrm = height_to_normal_rgb(height, strength=4.6)
-    rgh = np.clip(0.86 + 0.10 * (1.0 - ridge), 0.80, 0.98)
-    return make_procedural_pbr_mat(name, albedo, nrm, rgh, normal_strength=1.2, specular_ior=0.22)
-
-
-def make_rhodesian_teak_plank_pbr_mat(name: str = "Mat_RhodesianTeakPlanks", size: int = 512):
-    """512px dark walnut / Rhodesian teak hardwood stage planks (albedo + normal + roughness ~0.32)."""
-    if name in _MAT_CACHE:
-        return _MAT_CACHE[name]
-    y, x = np.mgrid[0:size, 0:size].astype(np.float32)
-    n_planks_x = 8
-    plank_w = size / float(n_planks_x)
-    plank_col = np.floor(x / plank_w).astype(np.int32)
-    u_local = (x % plank_w) / plank_w
-
-    # Staggered butt-joints along Y per plank column
-    stagger = ((plank_col * 173) % 5) * (size / 5.0)
-    y_staggered = (y + stagger) % size
-    plank_len = size / 2.0
-    plank_row = np.floor(y_staggered / plank_len).astype(np.int32)
-    v_local = (y_staggered % plank_len) / plank_len
-
-    plank_id = plank_col * 17 + plank_row * 31
-    rng_tone = 0.80 + 0.34 * (0.5 + 0.5 * np.sin(plank_id * 12.9898))
-    rng_warm = 0.92 + 0.16 * (0.5 + 0.5 * np.cos(plank_id * 78.233))
-
-    # Rich organic wood grain along Y
-    grain_noise = _tileable_fbm(size, size, seed=911, octaves=4, freq_x=28, freq_y=4)
-    fine_grain = _tileable_fbm(size, size, seed=912, octaves=3, freq_x=48, freq_y=8)
-    wood_rings = 0.5 + 0.5 * np.sin(
-        (u_local * 14.0 + plank_id * 1.3) + 2.4 * grain_noise + 0.7 * np.sin(v_local * math.tau * 2.0)
-    )
-    grain = 0.65 * wood_rings + 0.35 * fine_grain
-
-    # Crisp dark bevel seams between planks
-    edge_x = np.minimum(u_local, 1.0 - u_local) * plank_w
-    edge_y = np.minimum(v_local, 1.0 - v_local) * plank_len
-    seam_mask = np.clip(np.minimum(edge_x, edge_y) / 2.2, 0.0, 1.0)
-
-    # Deep rich dark walnut / Rhodesian teak color (in sRGB texture space)
-    base_r = (0.19 + 0.10 * grain) * rng_tone * rng_warm
-    base_g = (0.105 + 0.055 * grain) * rng_tone
-    base_b = (0.055 + 0.028 * grain) * rng_tone
-
-    albedo = np.empty((size, size, 3), dtype=np.float32)
-    albedo[:, :, 0] = np.clip(base_r * seam_mask + 0.025 * (1.0 - seam_mask), 0.02, 0.55)
-    albedo[:, :, 1] = np.clip(base_g * seam_mask + 0.015 * (1.0 - seam_mask), 0.01, 0.35)
-    albedo[:, :, 2] = np.clip(base_b * seam_mask + 0.010 * (1.0 - seam_mask), 0.01, 0.22)
-
-    height = np.clip(seam_mask * (0.78 + 0.22 * grain), 0.0, 1.0)
-    nrm = height_to_normal_rgb(height, strength=3.0)
-    # Realistic satin hardwood varnish roughness centered around 0.32 (higher in seams)
-    rgh = np.clip((0.28 + 0.09 * (1.0 - grain)) * seam_mask + 0.85 * (1.0 - seam_mask), 0.24, 0.90)
-    return make_procedural_pbr_mat(name, albedo, nrm, rgh, normal_strength=0.95, specular_ior=0.45)
-
-
-def make_acoustic_carpet_pbr_mat(name: str = "Mat_CharcoalAcousticCarpet", tint=(0.11, 0.115, 0.13), size: int = 512):
-    """512px dark charcoal woven acoustic carpet (roughness ~0.88 + fine ribbed textile weave normal)."""
-    if name in _MAT_CACHE:
-        return _MAT_CACHE[name]
-    y, x = np.mgrid[0:size, 0:size].astype(np.float32)
-    # Fine woven architectural carpet rib & cross-tuft pattern
-    rib_x = 0.5 + 0.5 * np.sin(x * math.tau * 64.0 / size)
-    rib_y = 0.5 + 0.5 * np.sin(y * math.tau * 48.0 / size)
-    tuft = 0.6 * rib_x * rib_y + 0.4 * _tileable_fbm(size, size, seed=921, octaves=4, freq_x=24, freq_y=24)
-    macro = _tileable_fbm(size, size, seed=922, octaves=3, freq_x=6, freq_y=6)
-    shade = 0.78 + 0.28 * tuft + 0.10 * (macro - 0.5)
-
-    albedo = np.empty((size, size, 3), dtype=np.float32)
-    albedo[:, :, 0] = np.clip(tint[0] * shade, 0.02, 0.55)
-    albedo[:, :, 1] = np.clip(tint[1] * shade, 0.02, 0.55)
-    albedo[:, :, 2] = np.clip(tint[2] * shade, 0.02, 0.55)
-
-    nrm = height_to_normal_rgb(tuft, strength=2.6)
-    rgh = np.clip(0.86 + 0.08 * (1.0 - tuft), 0.82, 0.96)
-    return make_procedural_pbr_mat(name, albedo, nrm, rgh, normal_strength=0.80, specular_ior=0.18, sheen_weight=0.25)
-
-
-def make_burgundy_theater_fabric_pbr_mat(name: str = "Mat_DeepBurgundyTheaterFabric", size: int = 512):
-    """Deep rich burgundy/crimson upholstered theater seat fabric (NEVER bright pink under AgX!)."""
-    if name in _MAT_CACHE:
-        return _MAT_CACHE[name]
-    y, x = np.mgrid[0:size, 0:size].astype(np.float32)
-    warp = 0.5 + 0.5 * np.sin(x * math.tau * 72.0 / size)
-    weft = 0.5 + 0.5 * np.sin(y * math.tau * 72.0 / size)
-    weave = 0.5 * (warp * 0.6 + weft * 0.4) + 0.5 * _tileable_fbm(size, size, seed=931, octaves=4, freq_x=20, freq_y=20)
-    velvet_nap = _tileable_fbm(size, size, seed=932, octaves=3, freq_x=6, freq_y=6)
-    mod = 0.80 + 0.24 * weave + 0.12 * (velvet_nap - 0.5)
-
-    # Rich deep crimson/burgundy in sRGB texture space (~0.32, 0.055, 0.075 sRGB -> ~0.085, 0.004, 0.007 linear!)
-    albedo = np.empty((size, size, 3), dtype=np.float32)
-    albedo[:, :, 0] = np.clip(0.31 * mod, 0.06, 0.48)
-    albedo[:, :, 1] = np.clip(0.052 * mod, 0.01, 0.12)
-    albedo[:, :, 2] = np.clip(0.072 * mod, 0.01, 0.15)
-
-    nrm = height_to_normal_rgb(weave, strength=2.4)
-    rgh = np.clip(0.82 + 0.10 * (1.0 - weave), 0.76, 0.94)
-    return make_procedural_pbr_mat(
-        name, albedo, nrm, rgh, normal_strength=0.75, specular_ior=0.22, sheen_weight=0.45, sheen_roughness=0.55
+    """REAL PolyHaven deeply furrowed bark photogrammetry calibrated for gnarled Harare Jacaranda/Msasa trunks."""
+    return make_fp07_pbr_mat(
+        name,
+        "bark_furrowed",
+        tint=(0.56, 0.52, 0.48),
+        uv_scale=(1.2, 1.6, 1.0),
+        roughness_mult=1.05,
+        normal_strength=1.25,
+        specular_ior=0.24,
+        albedo_dim=min(384, size),
+        normal_dim=256,
+        rough_dim=128,
     )
 
 
-def make_acoustic_fabric_pbr_mat(name: str = "Mat_CharcoalAcousticFabric", tint=(0.095, 0.10, 0.115), size: int = 384):
-    """Dark charcoal architectural ribbed/perforated acoustic fabric for stage fascia & wall panels."""
+def make_rhodesian_teak_plank_pbr_mat(name: str = "Mat_RhodesianTeakPlanks", size: int = 384):
+    """REAL PolyHaven wood_weathered photogrammetry calibrated for dark varnished glossy Rhodesian teak concert stage floor."""
+    return make_fp07_pbr_mat(
+        name,
+        "wood_weathered",
+        tint=(0.30, 0.16, 0.085),
+        uv_scale=(1.25, 1.25, 1.0),
+        roughness_mult=0.44,
+        roughness_bias=-0.04,
+        normal_strength=0.82,
+        specular_ior=0.56,
+        coat_weight=0.68,
+        coat_roughness=0.14,
+        albedo_dim=min(384, size),
+        normal_dim=256,
+        rough_dim=128,
+    )
+
+
+def make_acoustic_carpet_pbr_mat(name: str = "Mat_CharcoalAcousticCarpet", tint=(0.06, 0.065, 0.080), size: int = 256):
+    """REAL PolyHaven fabric_upholstery normal+roughness for dark charcoal acoustic auditorium carpet."""
+    return make_fp07_pbr_mat(
+        name,
+        "fabric_upholstery",
+        tint=tint,
+        uv_scale=(3.2, 3.2, 1.0),
+        roughness_mult=1.08,
+        normal_strength=0.85,
+        specular_ior=0.18,
+        sheen_weight=0.30,
+        sheen_roughness=0.65,
+        albedo_dim=256,
+        normal_dim=256,
+        rough_dim=128,
+    )
+
+
+def make_burgundy_theater_fabric_pbr_mat(name: str = "Mat_DeepBurgundyTheaterFabric", size: int = 256):
+    """REAL PolyHaven fabric_upholstery normal+roughness for plush deep burgundy-crimson theater seats (NEVER bright pink under AgX!)."""
+    return make_fp07_pbr_mat(
+        name,
+        "fabric_upholstery",
+        tint=(0.145, 0.016, 0.025),
+        uv_scale=(4.2, 4.2, 1.0),
+        roughness_mult=1.02,
+        normal_strength=0.90,
+        specular_ior=0.22,
+        sheen_weight=0.65,
+        sheen_roughness=0.48,
+        albedo_dim=256,
+        normal_dim=256,
+        rough_dim=128,
+    )
+
+
+def make_acoustic_fabric_pbr_mat(name: str = "Mat_CharcoalAcousticFabric", tint=(0.048, 0.052, 0.062), size: int = 256):
+    """REAL PolyHaven fabric_upholstery normal+roughness for dark charcoal acoustic fascia & recessed stage walls."""
+    return make_fp07_pbr_mat(
+        name,
+        "fabric_upholstery",
+        tint=tint,
+        uv_scale=(2.8, 2.8, 1.0),
+        roughness_mult=1.06,
+        normal_strength=0.95,
+        specular_ior=0.16,
+        sheen_weight=0.25,
+        sheen_roughness=0.60,
+        albedo_dim=256,
+        normal_dim=256,
+        rough_dim=128,
+    )
+
+
+def make_acoustic_timber_mat(name: str = "Mat_AcousticTimberSlats", size: int = 384):
+    """REAL PolyHaven wood_parquet photogrammetry calibrated for warm oiled Mukwa/Teak architectural acoustic wall slats."""
+    return make_fp07_pbr_mat(
+        name,
+        "wood_parquet",
+        tint=(0.56, 0.34, 0.19),
+        uv_scale=(1.4, 1.4, 1.0),
+        roughness_mult=0.62,
+        normal_strength=1.05,
+        specular_ior=0.48,
+        coat_weight=0.25,
+        coat_roughness=0.22,
+        albedo_dim=min(384, size),
+        normal_dim=256,
+        rough_dim=128,
+    )
+
+
+def make_dnb_speaker_grille_pbr_mat(name: str = "Mat_DnbSpeakerGrille", size: int = 256):
+    """Perforated matte-charcoal acoustic steel speaker grille for flown d&b Y-Series line arrays & stage wedges."""
     if name in _MAT_CACHE:
         return _MAT_CACHE[name]
     y, x = np.mgrid[0:size, 0:size].astype(np.float32)
-    # Fine vertical micro-fluted acoustic mesh texture
-    flute = 0.5 + 0.5 * np.sin(x * math.tau * 48.0 / size)
-    cross = 0.5 + 0.5 * np.sin(y * math.tau * 96.0 / size)
-    noise = _tileable_fbm(size, size, seed=941, octaves=3, freq_x=16, freq_y=16)
-    hmap = 0.50 * flute + 0.25 * cross + 0.25 * noise
-    shade = 0.80 + 0.26 * hmap
-
+    cell = 8.0
+    gx = ((x % cell) / cell) - 0.5
+    gy = ((y % cell) / cell) - 0.5
+    # Staggered hex-like acoustic perforation holes
+    shift = (np.floor(y / cell) % 2) * 0.5
+    gx2 = (((x + shift * cell) % cell) / cell) - 0.5
+    rad = np.sqrt(gx2 * gx2 + gy * gy)
+    metal_web = np.clip((rad - 0.24) / 0.08, 0.0, 1.0)
+    # Subtle acoustic foam behind holes
     albedo = np.empty((size, size, 3), dtype=np.float32)
-    albedo[:, :, 0] = np.clip(tint[0] * shade, 0.02, 0.45)
-    albedo[:, :, 1] = np.clip(tint[1] * shade, 0.02, 0.45)
-    albedo[:, :, 2] = np.clip(tint[2] * shade, 0.02, 0.45)
-
-    nrm = height_to_normal_rgb(hmap, strength=2.8)
-    rgh = np.clip(0.84 + 0.09 * (1.0 - hmap), 0.78, 0.95)
-    return make_procedural_pbr_mat(name, albedo, nrm, rgh, normal_strength=0.85, specular_ior=0.18, sheen_weight=0.2)
-
-
-def make_acoustic_timber_mat(name: str = "Mat_AcousticTimberSlats", size: int = 512):
-    """512px warm Mukwa/Rhodesian Teak vertical acoustic timber slats over dark felt (albedo + normal + roughness)."""
-    if name in _MAT_CACHE:
-        return _MAT_CACHE[name]
-    y, x = np.mgrid[0:size, 0:size].astype(np.float32)
-    slat_period = 24.0
-    phase = (x % slat_period) / slat_period
-    # Crisp vertical wood slats with beveled edges & recessed dark acoustic felt shadow gaps
-    edge_l = np.clip((phase - 0.20) / 0.06, 0.0, 1.0)
-    edge_r = np.clip((0.98 - phase) / 0.06, 0.0, 1.0)
-    is_wood = np.minimum(edge_l, edge_r)
-
-    grain_f = _tileable_fbm(size, size, seed=951, octaves=4, freq_x=24, freq_y=4)
-    grain = 0.5 + 0.5 * np.sin(y * 0.09 + grain_f * 6.0)
-    slat_id = np.floor(x / slat_period)
-    slat_var = 0.82 + 0.28 * ((np.sin(slat_id * 4.31) + 1.0) * 0.5)
-
-    # Deep rich oiled Mukwa hardwood tone
-    r_wood = np.clip((0.36 + 0.14 * grain) * slat_var, 0.0, 1.0)
-    g_wood = np.clip((0.18 + 0.08 * grain) * slat_var, 0.0, 1.0)
-    b_wood = np.clip((0.08 + 0.04 * grain) * slat_var, 0.0, 1.0)
-
-    albedo = np.empty((size, size, 3), dtype=np.float32)
-    albedo[:, :, 0] = is_wood * r_wood + (1.0 - is_wood) * 0.03
-    albedo[:, :, 1] = is_wood * g_wood + (1.0 - is_wood) * 0.03
-    albedo[:, :, 2] = is_wood * b_wood + (1.0 - is_wood) * 0.035
-
-    height = is_wood * (0.88 + 0.12 * grain)
-    nrm = height_to_normal_rgb(height, strength=4.5)
-    rgh = np.clip(is_wood * (0.34 + 0.08 * (1.0 - grain)) + (1.0 - is_wood) * 0.94, 0.26, 0.96)
-    return make_procedural_pbr_mat(name, albedo, nrm, rgh, normal_strength=1.15, specular_ior=0.45)
+    albedo[:, :, 0] = 0.014 + 0.048 * metal_web
+    albedo[:, :, 1] = 0.015 + 0.050 * metal_web
+    albedo[:, :, 2] = 0.018 + 0.055 * metal_web
+    nrm = height_to_normal_rgb(metal_web, strength=3.4)
+    rgh = np.clip(0.42 * metal_web + 0.90 * (1.0 - metal_web), 0.36, 0.92)
+    return make_procedural_pbr_mat(name, albedo, nrm, rgh, metallic=0.45, normal_strength=0.95, specular_ior=0.45)
 
 
 def make_brushed_metal_pbr_mat(
@@ -939,6 +1046,42 @@ def generate_ornamental_hedge_rgba(size: int = 256) -> np.ndarray:
     return rgba
 
 
+def generate_msasa_leaf_card_rgba(size: int = 256) -> np.ndarray:
+    """Alpha-masked lush Zimbabwean Msasa / Highveld canopy tree foliage cluster (deep emerald + warm olive tips)."""
+    y, x = np.mgrid[0:size, 0:size].astype(np.float32)
+    nx = (x / size) * 2.0 - 1.0
+    ny = (y / size) * 2.0 - 1.0
+    rng = np.random.default_rng(5091)
+    rgba = np.zeros((size, size, 4), dtype=np.float32)
+
+    for ang, ox, oy, ln in [(0.0, 0.0, -0.1, 0.78), (0.55, 0.0, 0.04, 0.56), (-0.52, 0.0, 0.0, 0.54)]:
+        dx, dy = nx - ox, ny - oy
+        u = dx * math.cos(ang) + dy * math.sin(ang)
+        v = -dx * math.sin(ang) + dy * math.cos(ang)
+        m = (np.abs(u) < 0.020) & (v > -0.62) & (v < ln)
+        rgba[m] = [0.16, 0.12, 0.09, 1.0]
+
+    for _ in range(180):
+        cx = rng.uniform(-0.84, 0.84)
+        cy = rng.uniform(-0.80, 0.84)
+        if cx * cx + cy * cy > 0.82:
+            continue
+        ang = rng.uniform(0.0, math.pi)
+        rx = rng.uniform(0.055, 0.13)
+        ry = rng.uniform(0.032, 0.075)
+        dx, dy = nx - cx, ny - cy
+        u = dx * math.cos(ang) + dy * math.sin(ang)
+        v = -dx * math.sin(ang) + dy * math.cos(ang)
+        m = (u * u) / (rx * rx) + (v * v) / (ry * ry) < 1.0
+        sun = 0.65 + 0.55 * max(0.0, (cy + 0.85) * 0.55) * rng.uniform(0.82, 1.18)
+        warm = rng.uniform(0.0, 1.0)
+        rgba[m, 0] = np.clip((0.08 + 0.06 * warm) * sun, 0.02, 0.36)
+        rgba[m, 1] = np.clip((0.23 + 0.08 * warm) * sun, 0.05, 0.52)
+        rgba[m, 2] = np.clip((0.06 + 0.03 * (1.0 - warm)) * sun, 0.02, 0.24)
+        rgba[m, 3] = 1.0
+    return rgba
+
+
 def _draw_rect(rgba, x0, y0, x1, y1, color):
     h, w, _ = rgba.shape
     ix0 = max(0, min(w, int(x0 * w)))
@@ -1036,24 +1179,19 @@ def make_dark_honed_granite_pbr_mat(name: str = "Mat_DarkHonedGranite", size: in
 
 
 def make_architectural_white_plaster_pbr_mat(name: str = "Mat_ProsceniumWhitePlaster", size: int = 384):
-    """Monumental crisp matte-white Celebration Centre Harare architectural acoustic plaster surround."""
-    if name in _MAT_CACHE:
-        return _MAT_CACHE[name]
-    macro = _tileable_fbm(size, size, seed=1201, octaves=4, freq_x=6, freq_y=6)
-    fine = _tileable_fbm(size, size, seed=1202, octaves=4, freq_x=28, freq_y=28)
-    y, x = np.mgrid[0:size, 0:size].astype(np.float32)
-    # Subtle architectural drywall/acoustic plaster panel shadow reveal lines
-    seam_v = np.clip(np.abs((y % (size / 3.0)) - 1.5) / 1.8, 0.88, 1.0)
-    tone = (0.85 + 0.05 * macro + 0.025 * fine) * seam_v
-
-    albedo = np.empty((size, size, 3), dtype=np.float32)
-    albedo[:, :, 0] = np.clip(tone * 0.995, 0.72, 0.94)
-    albedo[:, :, 1] = np.clip(tone * 0.990, 0.72, 0.94)
-    albedo[:, :, 2] = np.clip(tone * 0.985, 0.72, 0.94)
-
-    nrm = height_to_normal_rgb(0.35 * macro + 0.65 * fine, strength=1.1)
-    rgh = np.clip(0.70 + 0.09 * (1.0 - macro), 0.60, 0.84)
-    return make_procedural_pbr_mat(name, albedo, nrm, rgh, metallic=0.0, normal_strength=0.42, specular_ior=0.35)
+    """REAL PolyHaven plaster_stucco photogrammetry calibrated for matte-white Celebration Centre proscenium surround."""
+    return make_fp07_pbr_mat(
+        name,
+        "plaster_stucco",
+        tint=(0.90, 0.90, 0.91),
+        uv_scale=(0.85, 0.85, 1.0),
+        roughness_mult=0.92,
+        normal_strength=0.38,
+        specular_ior=0.34,
+        albedo_dim=min(384, size),
+        normal_dim=256,
+        rough_dim=128,
+    )
 
 
 def make_galvanized_steel_pbr_mat(name: str = "Mat_HotDipGalvSteel", size: int = 256):
@@ -1102,67 +1240,78 @@ def make_industrial_enamel_pbr_mat(
 
 
 def generate_celebration_led_left_rgba(w: int = 512, h: int = 256) -> np.ndarray:
-    """Real Celebration Centre Harare Left Stage LED Screen: deep cobalt/electric-cyan worship light wave."""
+    """Real Celebration Centre Harare Left Stage LED Screen (loc10_mondo_1.png): DEEP midnight-cobalt, sapphire streaks & crisp cyan bokeh orb."""
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
     u = x / float(w)
     v = y / float(h)
 
-    wave1 = np.exp(-((v - (0.55 - 0.24 * np.sin(u * 3.8 + 0.5))) * 4.2) ** 2)
-    wave2 = np.exp(-((v - (0.35 + 0.18 * np.cos(u * 5.2 - 0.8))) * 5.5) ** 2)
-    flare = np.exp(-(((u - 0.72) * 1.9) ** 2 + ((v - 0.42) * 3.0) ** 2))
+    wave1 = np.exp(-((v - (0.58 - 0.18 * np.sin(u * 4.2 + 0.4))) * 5.2) ** 2)
+    wave2 = np.exp(-((v - (0.30 + 0.15 * np.cos(u * 5.6 - 0.9))) * 6.5) ** 2)
+    # Crisp luminous cyan-blue lens bokeh orb on right third (matches loc10_mondo_1.png left LED!)
+    flare = np.exp(-(((u - 0.77) * 4.2) ** 2 + ((v - 0.46) * 5.2) ** 2))
+    flare_halo = np.exp(-(((u - 0.77) * 2.0) ** 2 + ((v - 0.46) * 2.6) ** 2))
     neb = _tileable_fbm(h, w, seed=1501, octaves=4, freq_x=5, freq_y=3)
+    fine_lines = np.power(0.5 + 0.5 * np.sin((v * 24.0 + u * 5.0 + neb * 3.0)), 4.0)
 
     rgba = np.ones((h, w, 4), dtype=np.float32)
-    rgba[:, :, 0] = np.clip(0.05 + 0.26 * wave2 + 0.65 * flare + 0.10 * neb, 0.0, 1.0)
-    rgba[:, :, 1] = np.clip(0.14 + 0.52 * wave1 + 0.36 * wave2 + 0.72 * flare + 0.14 * neb, 0.0, 1.0)
-    rgba[:, :, 2] = np.clip(0.42 + 0.55 * wave1 + 0.38 * wave2 + 0.35 * flare + 0.24 * neb, 0.0, 1.0)
+    # Keep red very low & blue deeply saturated so AgX NEVER washes out to pastel white!
+    rgba[:, :, 0] = np.clip(0.008 + 0.045 * wave2 + 0.14 * flare_halo + 0.48 * flare + 0.03 * neb, 0.0, 0.92)
+    rgba[:, :, 1] = np.clip(0.038 + 0.24 * wave1 + 0.16 * wave2 + 0.28 * flare_halo + 0.62 * flare + 0.14 * fine_lines * wave1, 0.0, 0.95)
+    rgba[:, :, 2] = np.clip(0.18 + 0.68 * wave1 + 0.52 * wave2 + 0.55 * flare_halo + 0.32 * flare + 0.22 * neb, 0.0, 1.0)
 
-    # Crisp P3.9 indoor LED pixel scan micro-grid
-    grid = (0.93 + 0.07 * np.sin(y * 2.2)) * (0.96 + 0.04 * np.sin(x * 2.2))
+    # Crisp P3.9 indoor LED pixel scan micro-grid & dark cabinet bezel seams
+    grid = (0.91 + 0.09 * np.sin(y * 2.4)) * (0.95 + 0.05 * np.sin(x * 2.4))
     rgba[:, :, :3] *= grid[:, :, None]
-    _draw_rect(rgba, 0.0, 0.0, 1.0, 0.02, (0.02, 0.02, 0.03))
-    _draw_rect(rgba, 0.0, 0.98, 1.0, 1.0, (0.02, 0.02, 0.03))
+    _draw_rect(rgba, 0.0, 0.0, 1.0, 0.024, (0.01, 0.01, 0.02))
+    _draw_rect(rgba, 0.0, 0.976, 1.0, 1.0, (0.01, 0.01, 0.02))
     return np.clip(rgba, 0.0, 1.0)
 
 
 def generate_celebration_led_right_rgba(w: int = 512, h: int = 256) -> np.ndarray:
-    """Real Celebration Centre Harare Main Stage LED Wall: vivid hot-magenta, violet & cobalt sweeping light streaks."""
+    """Real Celebration Centre Harare Main Stage LED Wall (loc10_mondo_1.png): DEEP indigo-cobalt field slashed by intense hot-magenta fiber streaks!"""
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
     u = x / float(w)
     v = y / float(h)
 
-    # Sweeping diagonal electric-magenta & ultraviolet ribbon streaks matching loc10_mondo_1.png!
-    diag1 = (v - 0.25) - 0.55 * (u - 0.15)
-    diag2 = (v - 0.42) - 0.32 * (u - 0.10)
-    diag3 = (v - 0.65) + 0.28 * (u - 0.50)
+    # Sweeping diagonal hot-magenta & crimson-violet light ribbons bursting from upper-left to lower-center (loc10_mondo_1.png!)
+    diag1 = (v - 0.18) - 0.62 * (u - 0.12)
+    diag2 = (v - 0.36) - 0.42 * (u - 0.08)
+    diag3 = (v - 0.52) - 0.22 * (u - 0.15)
+    diag_blue = (v - 0.70) + 0.35 * (u - 0.58)
 
-    streak_mag = np.exp(-((diag1 * 5.2) ** 2)) * np.exp(-((u - 0.32) * 1.9) ** 2)
-    streak_hot = np.exp(-((diag2 * 9.0) ** 2)) * np.exp(-((u - 0.26) * 2.1) ** 2)
-    streak_blue = np.exp(-((diag3 * 4.5) ** 2)) * (0.4 + 0.6 * u)
-    fine_rays = 0.5 + 0.5 * np.sin((diag1 * 34.0 + u * 8.0))
+    # Deep dramatic dark-indigo background on right side with electric cobalt energy threads
+    streak_mag = np.exp(-((diag1 * 5.8) ** 2)) * np.exp(-((u - 0.26) * 2.0) ** 2)
+    streak_hot = np.exp(-((diag2 * 10.5) ** 2)) * np.exp(-((u - 0.22) * 2.3) ** 2)
+    streak_rib = np.exp(-((diag3 * 14.0) ** 2)) * np.exp(-((u - 0.36) * 1.9) ** 2)
+    streak_blue = np.exp(-((diag_blue * 4.8) ** 2)) * np.clip(u * 1.35, 0.0, 1.0)
+
+    # Razor-sharp fiber-optic worship light rays sweeping diagonally across the magenta & indigo field
     neb = _tileable_fbm(h, w, seed=1509, octaves=4, freq_x=6, freq_y=4)
+    fine_rays = np.power(0.5 + 0.5 * np.sin((diag2 * 48.0 + u * 12.0 + neb * 2.5)), 5.0)
+    gold_spark = np.exp(-(((u - 0.20) * 5.0) ** 2 + ((v - 0.30) * 6.0) ** 2))
 
     rgba = np.ones((h, w, 4), dtype=np.float32)
+    # Ultra-saturated deep cobalt + pure hot-magenta (keep green near ZERO so AgX renders vivid neon-magenta instead of pastel pink!)
     rgba[:, :, 0] = np.clip(
-        0.10 + 0.88 * streak_mag + 0.68 * streak_hot + 0.22 * streak_mag * fine_rays + 0.18 * neb,
+        0.025 + 0.96 * streak_mag + 0.92 * streak_hot + 0.65 * streak_rib + 0.45 * fine_rays * (streak_mag + 0.35) + 0.38 * gold_spark + 0.06 * neb,
         0.0,
         1.0,
     )
     rgba[:, :, 1] = np.clip(
-        0.04 + 0.12 * streak_mag + 0.46 * streak_hot + 0.24 * streak_blue + 0.08 * neb,
+        0.008 + 0.03 * streak_mag + 0.08 * streak_hot + 0.14 * streak_blue + 0.12 * gold_spark + 0.06 * fine_rays * streak_blue,
         0.0,
-        1.0,
+        0.65,
     )
     rgba[:, :, 2] = np.clip(
-        0.30 + 0.58 * streak_mag + 0.36 * streak_hot + 0.68 * streak_blue + 0.20 * neb,
+        0.13 + 0.46 * streak_mag + 0.38 * streak_hot + 0.52 * streak_rib + 0.72 * streak_blue + 0.28 * fine_rays * (streak_blue + 0.25) + 0.10 * neb,
         0.0,
         1.0,
     )
 
-    grid = (0.93 + 0.07 * np.sin(y * 2.2)) * (0.96 + 0.04 * np.sin(x * 2.2))
+    grid = (0.91 + 0.09 * np.sin(y * 2.4)) * (0.95 + 0.05 * np.sin(x * 2.4))
     rgba[:, :, :3] *= grid[:, :, None]
-    _draw_rect(rgba, 0.0, 0.0, 1.0, 0.02, (0.02, 0.02, 0.03))
-    _draw_rect(rgba, 0.0, 0.98, 1.0, 1.0, (0.02, 0.02, 0.03))
+    _draw_rect(rgba, 0.0, 0.0, 1.0, 0.024, (0.01, 0.01, 0.02))
+    _draw_rect(rgba, 0.0, 0.976, 1.0, 1.0, (0.01, 0.01, 0.02))
     return np.clip(rgba, 0.0, 1.0)
 
 
@@ -1888,15 +2037,24 @@ def render_cycles_agx_preview(
     cam_location,
     look_at,
     lens: float = 28.0,
-    samples: int = 48,
+    samples: int = 56,
     width: int = 1280,
     height: int = 720,
     sky_mode: str = "harare_sun",
     exposure: float = None,
     sun_elevation_deg: float = 29.0,
     sun_rotation_deg: float = 132.0,
+    hdri_path: str = None,
+    hdri_rotation_deg: float = 0.0,
+    hdri_strength: float = 1.0,
+    dof_fstop: float = None,
+    dof_focus_distance: float = None,
+    glare_threshold: float = None,
+    glare_mix: float = -0.5,
+    glare_size: int = 7,
+    world_ambient_strength: float = None,
 ):
-    """Render a crisp 1280x720 Cycles AgX denoised architectural preview PNG."""
+    """Render a crisp 1280x720 Cycles AgX denoised photorealistic preview PNG (with optional HDRI, DoF & Fog Glow Glare)."""
     os.makedirs(os.path.dirname(out_png), exist_ok=True)
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
@@ -1911,11 +2069,11 @@ def render_cycles_agx_preview(
         pass
     scene.cycles.max_bounces = 8
     scene.cycles.diffuse_bounces = 4
-    scene.cycles.glossy_bounces = 3
+    scene.cycles.glossy_bounces = 4
     scene.cycles.transmission_bounces = 6
-    scene.cycles.transparent_max_bounces = 12
+    scene.cycles.transparent_max_bounces = 16
     scene.cycles.volume_bounces = 0
-    scene.cycles.volume_step_rate = 2.5
+    scene.cycles.volume_step_rate = 1.8
 
     scene.render.resolution_x = width
     scene.render.resolution_y = height
@@ -1931,7 +2089,7 @@ def render_cycles_agx_preview(
     if exposure is not None:
         scene.view_settings.exposure = exposure
     else:
-        scene.view_settings.exposure = -1.25 if sky_mode == "harare_sun" else -0.10
+        scene.view_settings.exposure = -0.35 if hdri_path else (-1.25 if sky_mode == "harare_sun" else -0.10)
 
     world = bpy.data.worlds.new("PreviewWorld")
     scene.world = world
@@ -1940,7 +2098,18 @@ def render_cycles_agx_preview(
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputWorld")
     bg = nt.nodes.new("ShaderNodeBackground")
-    if sky_mode == "harare_sun":
+
+    if hdri_path and os.path.exists(hdri_path):
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Rotation"].default_value = (0.0, 0.0, math.radians(hdri_rotation_deg))
+        env = nt.nodes.new("ShaderNodeTexEnvironment")
+        env.image = bpy.data.images.load(hdri_path, check_existing=True)
+        bg.inputs["Strength"].default_value = hdri_strength
+        nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"])
+        nt.links.new(mp.outputs["Vector"], env.inputs["Vector"])
+        nt.links.new(env.outputs["Color"], bg.inputs["Color"])
+    elif sky_mode == "harare_sun":
         sky = nt.nodes.new("ShaderNodeTexSky")
         sky.sky_type = "NISHITA"
         sky.sun_elevation = math.radians(sun_elevation_deg)
@@ -1951,22 +2120,47 @@ def render_cycles_agx_preview(
         bg.inputs["Strength"].default_value = 0.55
         nt.links.new(sky.outputs["Color"], bg.inputs["Color"])
     else:
-        bg.inputs["Color"].default_value = (0.018, 0.020, 0.032, 1.0)
-        bg.inputs["Strength"].default_value = 0.25
+        bg.inputs["Color"].default_value = (0.010, 0.012, 0.022, 1.0)
+        bg.inputs["Strength"].default_value = 0.06 if world_ambient_strength is None else world_ambient_strength
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
+
+    # Compositor optical Fog Glow Glare for DSLR realism
+    if glare_threshold is not None:
+        scene.use_nodes = True
+        cnt = scene.node_tree
+        cnt.nodes.clear()
+        rl = cnt.nodes.new("CompositorNodeRLayers")
+        rl.location = (-300, 0)
+        glare = cnt.nodes.new("CompositorNodeGlare")
+        glare.location = (0, 0)
+        glare.glare_type = "FOG_GLOW"
+        glare.quality = "HIGH"
+        glare.threshold = glare_threshold
+        glare.mix = glare_mix
+        glare.size = glare_size
+        comp = cnt.nodes.new("CompositorNodeComposite")
+        comp.location = (320, 0)
+        cnt.links.new(rl.outputs["Image"], glare.inputs["Image"])
+        cnt.links.new(glare.outputs["Image"], comp.inputs["Image"])
+    else:
+        scene.use_nodes = False
 
     cam_data = bpy.data.cameras.new("PreviewCam")
     cam_data.lens = lens
     cam_data.clip_start = 0.1
-    cam_data.clip_end = 800.0
+    cam_data.clip_end = 900.0
+    direction = Vector(look_at) - Vector(cam_location)
+    if dof_fstop is not None:
+        cam_data.dof.use_dof = True
+        cam_data.dof.aperture_fstop = dof_fstop
+        cam_data.dof.focus_distance = direction.length if dof_focus_distance is None else dof_focus_distance
     cam_obj = bpy.data.objects.new("PreviewCam", cam_data)
     scene.collection.objects.link(cam_obj)
     cam_obj.location = Vector(cam_location)
-    direction = Vector(look_at) - Vector(cam_location)
     cam_obj.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
     scene.camera = cam_obj
 
     scene.render.filepath = out_png
     bpy.ops.render.render(write_still=True)
-    print(f"[PREVIEW RENDER] Saved {out_png} ({width}x{height}, {samples} samples, AgX)")
+    print(f"[PREVIEW RENDER] Saved {out_png} ({width}x{height}, {samples} samples, AgX, HDRI={bool(hdri_path)})")
     bpy.data.objects.remove(cam_obj, do_unlink=True)
