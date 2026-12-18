@@ -1435,9 +1435,9 @@
     {
       "task_id": "LOC-04",
       "taskboard": "MISSION_TASKBOARD.md",
-      "status": "CLAIMED",
+      "status": "DONE",
       "agent_id": "gemini-loc04-06-coordinator",
-      "branch": "agent/gemini/LOC-04",
+      "branch": "merged->main (6495f9e)",
       "claimed_at": "2026-12-18T01:05:00Z",
       "subagent_count": 10,
       "missions_supported": [
@@ -1462,14 +1462,17 @@
         "tests/test_loc04_industrial_east.gd",
         "HANDOFFS/LOC04_*.md"
       ],
-      "notes": "Claimed LOC-04 (Graniteside yards, Bheki's Foundry & Lathe Shop interior, Msasa Fuel Depot bulk tanks/Bay 2 gantry/sabotagable valves under ZoneRoot_IndustrialEast). Two-pass PBR quality loop with 10 sub-agents, zero low-poly."
+      "notes": "Claimed LOC-04 (Graniteside yards, Bheki's Foundry & Lathe Shop interior, Msasa Fuel Depot bulk tanks/Bay 2 gantry/sabotagable valves under ZoneRoot_IndustrialEast). Two-pass PBR quality loop with 10 sub-agents, zero low-poly.",
+      "merge_commit": "6495f9e7daa414e2fe9964315deea41ef2198bc6",
+      "completed_at": "2026-12-18T08:50:00Z",
+      "updated_at": "2026-12-18T08:50:00Z"
     },
     {
       "task_id": "LOC-05",
       "taskboard": "MISSION_TASKBOARD.md",
-      "status": "CLAIMED",
+      "status": "DONE",
       "agent_id": "gemini-loc04-06-coordinator",
-      "branch": "agent/gemini/LOC-05",
+      "branch": "merged->main (bc3a0c2)",
       "claimed_at": "2026-12-18T01:05:00Z",
       "subagent_count": 10,
       "missions_supported": [
@@ -1489,14 +1492,17 @@
         "tests/test_loc05_industrial_west.gd",
         "HANDOFFS/LOC05_*.md"
       ],
-      "notes": "Claimed LOC-05 (Southerton/Workington yards on Lytton Rd, Workington ZESA Substation switchgear & turbine hall, rail sidings under ZoneRoot_IndustrialWest). Two-pass PBR quality loop with 10 sub-agents, zero low-poly."
+      "notes": "Claimed LOC-05 (Southerton/Workington yards on Lytton Rd, Workington ZESA Substation switchgear & turbine hall, rail sidings under ZoneRoot_IndustrialWest). Two-pass PBR quality loop with 10 sub-agents, zero low-poly.",
+      "merge_commit": "bc3a0c29e1f94d332cc08d3d01a4c128c9646cf0",
+      "completed_at": "2026-12-18T08:50:00Z",
+      "updated_at": "2026-12-18T08:50:00Z"
     },
     {
       "task_id": "LOC-06",
       "taskboard": "MISSION_TASKBOARD.md",
-      "status": "CLAIMED",
+      "status": "DONE",
       "agent_id": "gemini-loc04-06-coordinator",
-      "branch": "agent/gemini/LOC-06",
+      "branch": "merged->main (a3aeb5a)",
       "claimed_at": "2026-12-18T01:05:00Z",
       "subagent_count": 10,
       "missions_supported": [
@@ -1518,7 +1524,10 @@
         "tests/test_loc06_west_high_density.gd",
         "HANDOFFS/LOC06_*.md"
       ],
-      "notes": "Claimed LOC-06 (KwaMereki open-air gochi-gochi butcheries/braai drums, Highfield Machipisa council homes, Mdhara Chibwe's yard with VEH-07 anchor for 1978 Peugeot 504 under ZoneRoot_WestHighDensity). Two-pass PBR quality loop with 10 sub-agents, zero low-poly."
+      "notes": "Claimed LOC-06 (KwaMereki open-air gochi-gochi butcheries/braai drums, Highfield Machipisa council homes, Mdhara Chibwe's yard with VEH-07 anchor for 1978 Peugeot 504 under ZoneRoot_WestHighDensity). Two-pass PBR quality loop with 10 sub-agents, zero low-poly.",
+      "merge_commit": "a3aeb5ac0f6f3a4056ab811df90b0ba5b39d47f5",
+      "completed_at": "2026-12-18T08:50:00Z",
+      "updated_at": "2026-12-18T08:50:00Z"
     },
     {
       "task_id": "SYS-04",
