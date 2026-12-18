@@ -1605,7 +1605,7 @@
     {
       "task_id": "LOC-08",
       "taskboard": "MISSION_TASKBOARD.md",
-      "status": "CLAIMED",
+      "status": "DONE",
       "agent_id": "sprite-antigravity-coordinator",
       "branch": "agent/sprite-antigravity/LOC-08",
       "claimed_at": "2026-12-18T08:50:00Z",
@@ -1627,7 +1627,9 @@
         "tests/test_loc08_highlands.gd",
         "HANDOFFS/LOC08_*.md"
       ],
-      "notes": "Claimed LOC-08 (Highlands Fortified Solar Mansion w/ 3m electric durawall, 60kVA Generator House, Subterranean Vault, 90s sabotaged blackout + Highlands Park & Queen of Hearts Market 1 Hurworth Rd fairy-lit lounge, Design Quarters & footbridge under ZoneRoot_Highlands) with 5-subagent team."
+      "notes": "Claimed LOC-08 (Highlands Fortified Solar Mansion w/ 3m electric durawall, 60kVA Generator House, Subterranean Vault, 90s sabotaged blackout + Highlands Park & Queen of Hearts Market 1 Hurworth Rd fairy-lit lounge, Design Quarters & footbridge under ZoneRoot_Highlands) with 5-subagent team.",
+      "merged_at": "2026-12-18T09:18:00Z",
+      "verified_godot": "105/105 checks PASS (LOC08_HIGHLANDS_TEST_OK); 4 PBR GLBs <= 1.78 MB (40,288 tris, 0 missing mats); 12s ATS & 90s sabotaged diesel blackout + electric fence disarm + PA relay tap + solo/2P co-op vault & market walkthrough PASS"
     },
     {
       "task_id": "LOC-09",

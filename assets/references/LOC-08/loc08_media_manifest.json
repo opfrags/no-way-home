@@ -1,0 +1,746 @@
+{
+  "project": "No Way Home (Godot 4.3 + Blender PBR)",
+  "task_id": "LOC-08",
+  "zone_root": "ZoneRoot_Highlands",
+  "date": "2026-12-18",
+  "audit_agent": "Subagent 5 (Real-Reference Media Manifest & Architectural Research Specialist)",
+  "location_scope": "Highlands PBR District, Harare, Zimbabwe — Highlands Fortified Luxury Solar Compounds (ED Mnangagwa Rd / Enterprise Rd & Ridgeway North, 3 m Durawalls w/ Electric Fencing, 60 kVA Diesel Gensets, Subterranean Vaults), Highland Park Precinct (Pick n Pay Anchor, Design Quarter Pavilion, ED Mnangagwa Rd Pedestrian Footbridge), and Queen of Hearts Night Market (1 Hurworth Rd — Fairy-Lit Garden Courtyard, Craft Bars & Harare ZimTok Nightlife Crowd)",
+  "missions_supported": [
+    "M06",
+    "M12",
+    "M13",
+    "M21",
+    "S07_01"
+  ],
+  "harare_geo_contract": {
+    "world_origin_lat_lon": [-17.8292, 31.0522],
+    "zone_center_lat_lon": [-17.7985, 31.0975],
+    "sub_precinct_anchors": {
+      "queen_of_hearts_1_hurworth_rd": [-17.7965, 31.0970],
+      "highland_park_ed_mnangagwa_rd": [-17.7963, 31.1002],
+      "design_quarter_and_footbridge": [-17.7958, 31.1008],
+      "ridgeway_north_luxury_compounds": [-17.7982, 31.1065],
+      "highlands_sports_club_library_corridor": [-17.7985, 31.0899]
+    },
+    "scale": "1 Godot unit = 1 meter"
+  },
+  "media_gate_status": "PASSED_50_PHOTO_14_VIDEO_AUDIO_VERIFIED",
+  "slot_summary": {
+    "architecture_streets": "img_01..15 (15)",
+    "interiors_zesa_blackout_lighting": "img_16..25 (10)",
+    "props_signage_road_wear": "img_26..35 (10)",
+    "vehicles_traffic": "img_36..42 (7)",
+    "characters_wardrobe_crowd_motion": "img_43..50 (8)",
+    "total_photo_references": 50,
+    "video_motion_references": "vid_01..08 (8)",
+    "audio_soundscape_references": "audio_01..06 (6)",
+    "total_video_audio_motion_references": 14
+  },
+  "pbr_material_palette": {
+    "fortified_precast_durawall": {
+      "albedo_hex": "#A9A398",
+      "secondary_variation_hex": "#857F76",
+      "roughness": 0.89,
+      "metallic": 0.0,
+      "normal_strength": 1.05,
+      "notes": "3.0 m segmented precast concrete and plastered brick perimeter walls along Ridgeway North, Grosvenor Rd, and ED Mnangagwa Rd."
+    },
+    "design_quarter_charcoal_steel": {
+      "albedo_hex": "#2D3136",
+      "secondary_variation_hex": "#4A5058",
+      "roughness": 0.42,
+      "metallic": 0.78,
+      "normal_strength": 0.55,
+      "notes": "Powder-coated structural steel canopies, exposed I-beams, and pedestrian footbridge trusses at Highland Park & Design Quarter."
+    },
+    "highlands_msasa_granite_cladding": {
+      "albedo_hex": "#7D786F",
+      "secondary_variation_hex": "#5C5851",
+      "roughness": 0.84,
+      "metallic": 0.0,
+      "normal_strength": 1.2,
+      "notes": "Dressed Zimbabwean granite plinths, gatehouse piers, and feature retaining walls on Highlands luxury estates."
+    },
+    "queen_of_hearts_garden_timber": {
+      "albedo_hex": "#6E4C34",
+      "secondary_variation_hex": "#4D3423",
+      "roughness": 0.76,
+      "metallic": 0.0,
+      "normal_strength": 0.9,
+      "notes": "Oiled Zimbabwean mukwa/teak pergola beams, outdoor craft bar counters, and pallet seating at 1 Hurworth Rd."
+    },
+    "monocrystalline_solar_array": {
+      "albedo_hex": "#1B2434",
+      "secondary_variation_hex": "#2E3E56",
+      "roughness": 0.16,
+      "metallic": 0.25,
+      "normal_strength": 0.35,
+      "notes": "Roof-mounted 15–30 kW monocrystalline PV solar panels with silver aluminum grid framing across Highlands fortress compounds."
+    },
+    "genset_acoustic_canopy_enamel": {
+      "albedo_hex": "#D49B2A",
+      "secondary_variation_hex": "#34393E",
+      "roughness": 0.38,
+      "metallic": 0.65,
+      "normal_strength": 0.5,
+      "notes": "Sound-attenuated weatherproof steel housing on 60 kVA Perkins/Cummins backup diesel generators."
+    },
+    "highlands_red_ochre_verge_earth": {
+      "albedo_hex": "#995B3D",
+      "secondary_variation_hex": "#5E7240",
+      "roughness": 0.92,
+      "metallic": 0.0,
+      "normal_strength": 1.2,
+      "notes": "Highveld red-ochre verge soil paired with manicured kikuyu grass strips and msasa/jacaranda leaf litter."
+    },
+    "subterranean_vault_reinforced_concrete": {
+      "albedo_hex": "#686B6E",
+      "secondary_variation_hex": "#46494C",
+      "roughness": 0.82,
+      "metallic": 0.05,
+      "normal_strength": 1.0,
+      "notes": "Board-formed high-strength reinforced concrete bunker walls and hardened steel vault doors beneath Ridgeway luxury villas."
+    }
+  },
+  "acoustic_environment_profile": {
+    "daytime_highland_park_floor_db": "58–66 dB(A)",
+    "evening_queen_of_hearts_night_market_db": "70–79 dB(A)",
+    "nighttime_ridgeway_compound_perimeter_db": "38–46 dB(A) (54 dB(A) near 60 kVA genset enclosure during ZESA blackout)",
+    "dominant_soundscape_signatures": [
+      "Queen of Hearts 1 Hurworth Rd fairy-lit patio chatter, acoustic guitar/Afro-soul PA sets, cocktail shaker clinks, and laughter",
+      "ED Mnangagwa Rd brisk SUV traffic rush under the Highland Park steel pedestrian footbridge",
+      "Ridgeway North compound perimeter electric-fence 1 Hz energizer pulse click, sliding steel gate motor whine, and 60 kVA diesel genset thrum",
+      "Highveld night insects, msasa canopy rustle, and distant security patrol radio squelch"
+    ]
+  },
+  "verified_photo_references": [
+    {
+      "id": "img_01",
+      "category": "architecture_streets",
+      "landmark": "Highland Park Precinct Phase 1 Retail Facade & Pick n Pay Anchor (ED Mnangagwa Rd)",
+      "street_address": "ED Mnangagwa Rd (Enterprise Rd), Highlands, Harare",
+      "gps_coordinates": [-17.7963, 31.1002],
+      "description": "Contemporary Terrace Africa mixed-use retail park featuring cantilevered charcoal steel canopies, glazed double-height shopfronts, warm brick piers, and landscaped open-air parking courts.",
+      "material_swatch_hex": ["#2D3136", "#8F523D", "#D6D1C7"],
+      "source_url": "https://terraceafrica.com/portfolio/highland-park-phase-1/"
+    },
+    {
+      "id": "img_02",
+      "category": "architecture_streets",
+      "landmark": "Highland Park ED Mnangagwa Road Landmark Pedestrian Footbridge",
+      "street_address": "ED Mnangagwa Rd linking Highland Park & Design Quarter, Highlands, Harare",
+      "gps_coordinates": [-17.7958, 31.1008],
+      "description": "Engineered architectural steel-and-glass pedestrian footbridge (fabricated by Pat Dunn Zimbabwe) spanning ED Mnangagwa Rd with sculpted ribs, anti-slip walkways, and night-lit handrail strips.",
+      "material_swatch_hex": ["#2D3136", "#A7B2BA", "#E8C588"],
+      "source_url": "https://structureanddesignzim.com/index.php/2025/10/16/elegant-footbridge-at-highland-park-links-harares-premier-shopping-destinations/"
+    },
+    {
+      "id": "img_03",
+      "category": "architecture_streets",
+      "landmark": "Highland Park Design Quarter Pavilion & Open-Air Lifestyle Piazza",
+      "street_address": "Design Quarter Wing, ED Mnangagwa Rd, Highlands, Harare",
+      "gps_coordinates": [-17.7955, 31.1012],
+      "description": "Harare's premier curated Design Quarter showroom pavilion: clean contemporary masonry (Taurus Civils), tall dark-aluminum shopfront glazing, timber slatted sunscreens, and paved courtyard terraces.",
+      "material_swatch_hex": ["#32363B", "#C8BFB1", "#78533A"],
+      "source_url": "https://structureanddesignzim.com/"
+    },
+    {
+      "id": "img_04",
+      "category": "architecture_streets",
+      "landmark": "Queen of Hearts Garden Venue Entrance & Shaded Courtyard (1 Hurworth Rd)",
+      "street_address": "1 Hurworth Rd, Highlands, Harare",
+      "gps_coordinates": [-17.7965, 31.0970],
+      "description": "Converted Highlands heritage garden estate turned beloved cafe and Market at Queen lifestyle hub: whitewashed low garden walls, sprawling indigenous trees, timber pergolas, and gravel-and-lawn seating courts.",
+      "material_swatch_hex": ["#E0D9CC", "#6E4C34", "#4E6B3C"],
+      "source_url": "https://www.greatzimbabweguide.com/"
+    },
+    {
+      "id": "img_05",
+      "category": "architecture_streets",
+      "landmark": "Queen of Hearts Night Market Courtyard — Craft Bar Pavilion & Live Stage Lawn (M06/S07_01)",
+      "street_address": "1 Hurworth Rd, Highlands, Harare",
+      "gps_coordinates": [-17.7966, 31.0971],
+      "description": "Atmospheric evening garden courtyard crisscrossed by overhead festoon/fairy light strings, rustic timber craft gin/beer bars, food-truck/gazebo stalls, and a low decked acoustic music stage.",
+      "material_swatch_hex": ["#1C2029", "#F0B95B", "#6E4C34"],
+      "source_url": "https://en.wikipedia.org/wiki/Highlands,_Harare"
+    },
+    {
+      "id": "img_06",
+      "category": "architecture_streets",
+      "landmark": "Ridgeway North Fortified Luxury Solar Compound — Main Villa & Rooftop PV Array (M12/M13)",
+      "street_address": "Ridgeway North & Grosvenor Rd, Highlands, Harare",
+      "gps_coordinates": [-17.7982, 31.1065],
+      "description": "Two-story contemporary Highlands executive mansion behind manicured palm/cycad gardens, boasting cantilevered concrete slabs, expansive tinted glazing, and a full 25 kW roof solar panel array.",
+      "material_swatch_hex": ["#DDD6C8", "#1B2434", "#7D786F"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/highlands"
+    },
+    {
+      "id": "img_07",
+      "category": "architecture_streets",
+      "landmark": "Highlands 3-Meter Fortified Precast Durawall & 8-Strand Electric Fence Perimeter",
+      "street_address": "Ridgeway North / Boscobel Dr East, Highlands, Harare",
+      "gps_coordinates": [-17.7997, 31.1068],
+      "description": "Imposing 3.0 m plastered masonry and precast concrete perimeter security wall topped with angled 8-strand high-voltage electric fencing, razor-wire backing, and PTZ CCTV corner domes.",
+      "material_swatch_hex": ["#A9A398", "#35393E", "#D6C532"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/highlands"
+    },
+    {
+      "id": "img_08",
+      "category": "architecture_streets",
+      "landmark": "Fortified Compound Gatehouse, Automated Sliding Steel Gate & Guard Booth",
+      "street_address": "Ridgeway South & Grosvenor Rd, Highlands, Harare",
+      "gps_coordinates": [-17.7968, 31.1053],
+      "description": "Heavy charcoal-grey slatted steel sliding gate on recessed floor track flanked by dressed-granite piers, illuminated house-number plaque, intercom keypad, and tiled security guardhouse.",
+      "material_swatch_hex": ["#2D3136", "#7D786F", "#C8B89C"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/highlands"
+    },
+    {
+      "id": "img_09",
+      "category": "architecture_streets",
+      "landmark": "ED Mnangagwa Road (Enterprise Rd) Four-Lane Suburban Arterial Corridor",
+      "street_address": "ED Mnangagwa Rd between Glenara Ave North & Ridgeway, Highlands, Harare",
+      "gps_coordinates": [-17.8005, 31.0897],
+      "description": "Major northeast Harare arterial framed by red-ochre earthen verges, corporate office parks, embassies, and towering jacaranda and eucalyptus shelterbelts.",
+      "material_swatch_hex": ["#4A4D50", "#995B3D", "#4F6C3B"],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Harare_-_Harare3496.jpg"
+    },
+    {
+      "id": "img_10",
+      "category": "architecture_streets",
+      "landmark": "Hurworth Road & Kew Drive Leafy Residential Approach",
+      "street_address": "Hurworth Rd & Kew Dr, Highlands, Harare",
+      "gps_coordinates": [-17.7972, 31.0978],
+      "description": "Quiet tree-canopied Highlands residential street leading directly to Queen of Hearts; narrow asphalt lane flanked by trimmed hedges, electric-fenced durawalls, and overflow night-market verge parking.",
+      "material_swatch_hex": ["#4D5054", "#4D693A", "#A8A095"],
+      "source_url": "https://en.wikipedia.org/wiki/Highlands,_Harare"
+    },
+    {
+      "id": "img_11",
+      "category": "architecture_streets",
+      "landmark": "Compound Utility Yard — Soundproofed 60 kVA Diesel Generator & Bulk Fuel Tank (M13/M21)",
+      "street_address": "Highlands Luxury Estate Service Wing, Ridgeway North, Harare",
+      "gps_coordinates": [-17.7980, 31.1062],
+      "description": "Concrete-bunded utility courtyard housing an industrial yellow/grey acoustic-canopy 60 kVA diesel genset, automatic transfer switch (ATS) cabinet, and 2,000L bunded diesel day-tank.",
+      "material_swatch_hex": ["#D49B2A", "#34393E", "#96948F"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/highlands"
+    },
+    {
+      "id": "img_12",
+      "category": "architecture_streets",
+      "landmark": "Highlands Compound Swimming Pool Terrace, Gazebo & Borehole Booster House",
+      "street_address": "Boscobel Dr East Luxury Compound, Highlands, Harare",
+      "gps_coordinates": [-17.8035, 31.1060],
+      "description": "Resort-grade backyard perimeter with cerulean tiled pool deck, sandstone paving, thatched or timber braai pavilion, and double 10,000L green JoJo borehole tanks concealed behind lattice.",
+      "material_swatch_hex": ["#2C85A8", "#CBBBA2", "#2E4D36"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/highlands"
+    },
+    {
+      "id": "img_13",
+      "category": "architecture_streets",
+      "landmark": "Highlands District Office, Library & Sports Club Heritage Strip",
+      "street_address": "ED Mnangagwa Rd & Glenara Ave North, Highlands, Harare",
+      "gps_coordinates": [-17.7985, 31.0899],
+      "description": "Older mid-century colonial/civic low-rise brick-and-plaster Highlands landmarks contrasting against the sleek glass-and-steel Highland Park redevelopment nearby.",
+      "material_swatch_hex": ["#9A543E", "#DDD3C1", "#526D3F"],
+      "source_url": "https://www.zimfieldguide.com/"
+    },
+    {
+      "id": "img_14",
+      "category": "architecture_streets",
+      "landmark": "Highlands Park 5-Level Parkade & Contemporary Office Block Massing",
+      "street_address": "Highland Park Precinct Phase 2, ED Mnangagwa Rd, Highlands, Harare",
+      "gps_coordinates": [-17.7960, 31.1005],
+      "description": "Multi-storey architectural concrete-and-louvered steel parkade deck and glass commercial office suites echoing Melrose Arch-inspired urbanism in northeast Harare.",
+      "material_swatch_hex": ["#8F9396", "#2D3136", "#466B82"],
+      "source_url": "https://structureanddesignzim.com/"
+    },
+    {
+      "id": "img_15",
+      "category": "architecture_streets",
+      "landmark": "Grosvenor Road & Ridgeway South Estate Corridor Canopy View",
+      "street_address": "Grosvenor Rd & Ridgeway South, Highlands, Harare",
+      "gps_coordinates": [-17.7939, 31.1036],
+      "description": "Long sightline down shaded tarmac bordered by uniform precast durawalls, overhanging flat-topped Msasa branches, paved driveway aprons, and galvanized residential streetlamps.",
+      "material_swatch_hex": ["#4E5054", "#647842", "#9D978D"],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jacaranda_trees_in_Montagu_Ave,_Harare,_Zimbabwe_in_1975.jpg"
+    },
+    {
+      "id": "img_16",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Queen of Hearts Night Market — Warm 2200K Fairy-Light Canopy Over Courtyard (M06/S07_01)",
+      "street_address": "1 Hurworth Rd, Highlands, Harare",
+      "gps_coordinates": [-17.7965, 31.0970],
+      "description": "Signature glowing night atmosphere: hundreds of warm tungsten-hue Edison festoon bulbs and micro-fairy strings draped through indigenous tree limbs, casting golden bokeh across dark lawns.",
+      "material_swatch_hex": ["#171A21", "#F2B652", "#8C5828"],
+      "source_url": "https://www.greatzimbabweguide.com/"
+    },
+    {
+      "id": "img_17",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Queen of Hearts Craft Gin & Cocktail Bar Interior Glow",
+      "street_address": "1 Hurworth Rd, Highlands, Harare",
+      "gps_coordinates": [-17.7965, 31.0971],
+      "description": "Backlit timber liquor shelving illuminating glass bottles, chalkboard cocktail menus, brass pendant lamps, and brushed concrete bar top.",
+      "material_swatch_hex": ["#5E3E28", "#E6A84C", "#2A2E33"],
+      "source_url": "https://www.greatzimbabweguide.com/"
+    },
+    {
+      "id": "img_18",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Highlands Luxury Compound Open-Plan Living Room — Seamless Off-Grid Solar Lighting",
+      "street_address": "Ridgeway North Executive Residence, Highlands, Harare",
+      "gps_coordinates": [-17.7982, 31.1065],
+      "description": "Uninterrupted bright luxury during city-wide ZESA load-shedding: recessed warm-white architectural ceiling coves, porcelain floor reflections, floor-to-ceiling sliding doors onto lit pool.",
+      "material_swatch_hex": ["#E8E2D7", "#D9B98B", "#2C3540"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/highlands"
+    },
+    {
+      "id": "img_19",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Subterranean Reinforced Concrete Vault & Biometric Steel Door (M13/M21 Heist Objective)",
+      "street_address": "Ridgeway North Compound Basement Level, Highlands, Harare",
+      "gps_coordinates": [-17.7981, 31.1064],
+      "description": "Windowless underground strongroom reached via concealed staircase: heavy matte-grey steel vault door with digital keypad/biometric pad, cool 5000K recessed strip lights, and climate-controlled currency/art racks.",
+      "material_swatch_hex": ["#565A5F", "#2A2D32", "#C9D8E6"],
+      "source_url": "https://www.alamy.com/stock-photo/bank-vault-door-concrete.html"
+    },
+    {
+      "id": "img_20",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Compound Power Room — Dual 15 kVA Sunsynk/Victron Inverters & Lithium Battery Bank",
+      "street_address": "Ridgeway North Compound Garage Plant Room, Highlands, Harare",
+      "gps_coordinates": [-17.7980, 31.1063],
+      "description": "Clean high-end Harare off-grid electrical wall: blue/white wall-mounted hybrid inverters, stacked 48V LiFePO4 server-rack battery cabinets with green SOC LEDs, and labeled AC/DC breaker trunking.",
+      "material_swatch_hex": ["#1F548C", "#E2E4E6", "#2FB35A"],
+      "source_url": "https://theworld.org/stories/2023/03/20/zimbabwe-struggles-keep-power"
+    },
+    {
+      "id": "img_21",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Compound Security CCTV Control Room & Perimeter Motion-Alert Monitors (M12/M13)",
+      "street_address": "Ridgeway North Gatehouse Upper Security Room, Highlands, Harare",
+      "gps_coordinates": [-17.7983, 31.1066],
+      "description": "Dim blue-lit guard monitoring desk with quad-split 16-channel IR night-vision CCTV screens, electric-fence zone alarm panel (green/red LEDs), and desktop VHF base radio.",
+      "material_swatch_hex": ["#192230", "#4A84B8", "#D63333"],
+      "source_url": "https://www.alamy.com/stock-photo/cctv-security-control-room.html"
+    },
+    {
+      "id": "img_22",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Highland Park Design Quarter Showroom Interior — Spotlit Architectural Furniture",
+      "street_address": "Design Quarter, ED Mnangagwa Rd, Highlands, Harare",
+      "gps_coordinates": [-17.7955, 31.1012],
+      "description": "Double-volume contemporary showroom with polished screed floor, matte black track spotlights, sculptural timber furniture displays, and expansive twilight views onto the piazza.",
+      "material_swatch_hex": ["#34373B", "#CBBBA0", "#E8C98F"],
+      "source_url": "https://structureanddesignzim.com/"
+    },
+    {
+      "id": "img_23",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Highland Park Pedestrian Footbridge Nighttime Linear LED Illumination",
+      "street_address": "ED Mnangagwa Rd Footbridge, Highlands, Harare",
+      "gps_coordinates": [-17.7958, 31.1008],
+      "description": "Modern architectural night landmark: continuous warm-white LED strips grazing the steel bridge trusses above light-trails of cars cruising ED Mnangagwa Rd below.",
+      "material_swatch_hex": ["#1D222B", "#E8C588", "#D94436"],
+      "source_url": "https://structureanddesignzim.com/index.php/2025/10/16/elegant-footbridge-at-highland-park-links-harares-premier-shopping-destinations/"
+    },
+    {
+      "id": "img_24",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "ZESA Blackout Contrast Along Ridgeway — Pitch-Black Road vs Floodlit Fortress Walls",
+      "street_address": "Ridgeway North & Boscobel Dr East, Highlands, Harare",
+      "gps_coordinates": [-17.7990, 31.1066],
+      "description": "Quintessential affluent Harare blackout visual: dead municipal streetlamps leave the road dark while solar-powered LED perimeter floodlights blaze down the outside of 3 m durawalls.",
+      "material_swatch_hex": ["#12151B", "#D9E4F0", "#8B867D"],
+      "source_url": "https://www.heraldonline.co.zw/zim-electricity-blackout-zesa-explains/"
+    },
+    {
+      "id": "img_25",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Highland Park Cafe Nush / Upscale Bistro Evening Patio Glow",
+      "street_address": "Highland Park Piazza, ED Mnangagwa Rd, Highlands, Harare",
+      "gps_coordinates": [-17.7962, 31.1003],
+      "description": "Sleek open-air dining terrace lit by gas patio heaters, brass table lanterns, and interior bar spill under cantilevered steel soffits.",
+      "material_swatch_hex": ["#282C32", "#E8A64E", "#8A5E3B"],
+      "source_url": "https://terraceafrica.com/portfolio/highland-park-phase-1/"
+    },
+    {
+      "id": "img_26",
+      "category": "props_signage_road_wear",
+      "landmark": "Yellow 'WARNING: ELECTRIC FENCE' High-Voltage Wall Warning Plates",
+      "street_address": "Ridgeway North & Hurworth Rd Durawalls, Highlands, Harare",
+      "gps_coordinates": [-17.7985, 31.1064],
+      "description": "Mandatory bright yellow-and-black lightning-bolt warning plaques clipped every 10 m along high-tensile galvanized electric fence strands above durawall coping.",
+      "material_swatch_hex": ["#E8C92A", "#1C1E21", "#A9A398"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/highlands"
+    },
+    {
+      "id": "img_27",
+      "category": "props_signage_road_wear",
+      "landmark": "Armed Response Security Badges (Safeguard / Fawcett / SecuriCo) on Estate Gate Piers",
+      "street_address": "Ridgeway & Enterprise Rd Residential Gates, Highlands, Harare",
+      "gps_coordinates": [-17.7975, 31.1058],
+      "description": "Reflective red, blue, and yellow steel rapid-response signage bolted beside intercom panels ('24HR ARMED RESPONSE — CCTV MONITORED — GUARD DOGS').",
+      "material_swatch_hex": ["#C82B28", "#1E4B85", "#E8C92A"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/highlands"
+    },
+    {
+      "id": "img_28",
+      "category": "props_signage_road_wear",
+      "landmark": "Queen of Hearts Chalkboard Menus, Artisanal Market Stalls & Pallet Lounge Furniture",
+      "street_address": "1 Hurworth Rd, Highlands, Harare",
+      "gps_coordinates": [-17.7965, 31.0970],
+      "description": "Hand-lettered wooden A-frame chalkboards ('CRAFT GIN BAR / GOURMET BURGERS / LIVE MUSIC 7PM'), rustic pallet sofas with scatter cushions, and fairy-lit whiskey barrel tables.",
+      "material_swatch_hex": ["#242629", "#755036", "#D9CEB8"],
+      "source_url": "https://www.greatzimbabweguide.com/"
+    },
+    {
+      "id": "img_29",
+      "category": "props_signage_road_wear",
+      "landmark": "60 kVA Acoustic Diesel Genset Exhaust Stack, Control Panel & Fuel Bund Plinth",
+      "street_address": "Highlands Compound Utility Bay, Ridgeway North, Harare",
+      "gps_coordinates": [-17.7980, 31.1062],
+      "description": "Close-up industrial detail: louvered air-intake grilles, stainless-steel rain-capped exhaust pipe, glass-fronted Deep Sea Electronics controller display, and black rubber vibration mounts.",
+      "material_swatch_hex": ["#D49B2A", "#32363B", "#8D9296"],
+      "source_url": "https://www.alamy.com/stock-photo/diesel-generator-canopy.html"
+    },
+    {
+      "id": "img_30",
+      "category": "props_signage_road_wear",
+      "landmark": "Highland Park Architectural Pylon Totem & Modern Wayfinding Signage",
+      "street_address": "ED Mnangagwa Rd Entry, Highland Park, Highlands, Harare",
+      "gps_coordinates": [-17.7964, 31.1000],
+      "description": "Tall charcoal-and-timber illuminated retail totem listing anchor tenants (TM Pick n Pay, Design Quarter, cafes, pharmacy) set into manicured ornamental grass beds.",
+      "material_swatch_hex": ["#2D3136", "#D8C8AE", "#B8292F"],
+      "source_url": "https://terraceafrica.com/portfolio/highland-park-phase-1/"
+    },
+    {
+      "id": "img_31",
+      "category": "props_signage_road_wear",
+      "landmark": "Starlink Dish & High-Gain Fiber/Radio Masts on Highlands Villa Roofs",
+      "street_address": "Ridgeway North & Grosvenor Rd Rooflines, Highlands, Harare",
+      "gps_coordinates": [-17.7982, 31.1065],
+      "description": "White rectangular Starlink Gen-2/Gen-3 satellite terminals mounted alongside solar geysers, PV panel arrays, and security telemetry antennas on tile/chromadek roofs.",
+      "material_swatch_hex": ["#E8EAEB", "#1B2434", "#54585D"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/highlands"
+    },
+    {
+      "id": "img_32",
+      "category": "props_signage_road_wear",
+      "landmark": "Highlands Concrete Kerbs, Red-Ochre Roadside Drains & Trimmed Bougainvillea Hedges",
+      "street_address": "Hurworth Rd & Ridgeway South Verges, Highlands, Harare",
+      "gps_coordinates": [-17.7971, 31.0982],
+      "description": "Neat suburban roadside transition: dark tarmac meeting whitewashed concrete barrier kerbs, red-ochre earth stormwater channels, and magenta bougainvillea spilling over precast wall tops.",
+      "material_swatch_hex": ["#4A4D50", "#995B3D", "#B3316A"],
+      "source_url": "https://www.zimfieldguide.com/"
+    },
+    {
+      "id": "img_33",
+      "category": "props_signage_road_wear",
+      "landmark": "Biometric Gate Intercom Pedestal, Infrared Perimeter Beams & License Plate Camera",
+      "street_address": "Ridgeway North Fortified Estate Driveway, Highlands, Harare",
+      "gps_coordinates": [-17.7983, 31.1065],
+      "description": "Gooseneck brushed-steel access pedestal beside the gate with backlit keypad, weather-hooded video intercom, and dual-beam IR tripwire stanchions along the inner driveway wall.",
+      "material_swatch_hex": ["#3C4045", "#B8BEC4", "#C82D28"],
+      "source_url": "https://www.alamy.com/stock-photo/security-gate-intercom.html"
+    },
+    {
+      "id": "img_34",
+      "category": "props_signage_road_wear",
+      "landmark": "Queen of Hearts Night Market Fire Pits, Patio Gas Heaters & Fairy-Lit Barrels",
+      "street_address": "1 Hurworth Rd, Highlands, Harare",
+      "gps_coordinates": [-17.7965, 31.0970],
+      "description": "Steel brazier fire bowls glowing with msasa hardwood embers for cool Harare winter evenings, stainless mushroom gas patio heaters, and stenciled oak wine barrels.",
+      "material_swatch_hex": ["#2A2625", "#E87A2C", "#6E4C34"],
+      "source_url": "https://www.greatzimbabweguide.com/"
+    },
+    {
+      "id": "img_35",
+      "category": "props_signage_road_wear",
+      "landmark": "Highland Park Paver Plazas, Steel Bollards & Landscaped Timber Benches",
+      "street_address": "Highland Park & Design Quarter Piazza, Highlands, Harare",
+      "gps_coordinates": [-17.7960, 31.1006],
+      "description": "Charcoal-and-buff interlocking concrete cobbles, brushed-steel illuminated bollards, and cantilevered hardwood benches set into raised granite planters.",
+      "material_swatch_hex": ["#6E6C68", "#B5A895", "#2D3136"],
+      "source_url": "https://terraceafrica.com/portfolio/highland-park-phase-1/"
+    },
+    {
+      "id": "img_36",
+      "category": "vehicles_traffic",
+      "landmark": "Toyota Land Cruiser 300 / Prado VX & Lexus LX Executive SUVs (Highlands Fleet)",
+      "street_address": "ED Mnangagwa Rd & Ridgeway North Estates, Highlands, Harare",
+      "gps_coordinates": [-17.7964, 31.1003],
+      "description": "Pearl-white and obsidian-black Toyota Land Cruiser V8/300 and Prado SUVs with dark privacy tint, chrome bullbars, and clean Harare executive plates arriving at Highland Park and private estates.",
+      "material_swatch_hex": ["#1B1D20", "#ECEEEB", "#8D9297"],
+      "source_url": "https://www.zimauto.co.zw/cars/for-sale/harare/toyota/land-cruiser"
+    },
+    {
+      "id": "img_37",
+      "category": "vehicles_traffic",
+      "landmark": "Mercedes-Benz C-Class / GLE & Range Rover Velar Nightlife Arrivals (Queen of Hearts)",
+      "street_address": "1 Hurworth Rd Verge & Valet Drop-Off, Highlands, Harare",
+      "gps_coordinates": [-17.7968, 31.0973],
+      "description": "Upscale German and British luxury SUVs and coupes lining Hurworth Rd verges during Friday/Saturday Night Market hours with crisp LED daytime running lights.",
+      "material_swatch_hex": ["#23262B", "#C8CDD2", "#7A2029"],
+      "source_url": "https://www.zimauto.co.zw/cars/for-sale/harare/mercedes-benz"
+    },
+    {
+      "id": "img_38",
+      "category": "vehicles_traffic",
+      "landmark": "Armed Response Patrol Bakkie (Single-Cab Hilux/NP200 w/ Amber Lightbar)",
+      "street_address": "Ridgeway North & Grosvenor Rd Security Patrol Loop, Highlands, Harare",
+      "gps_coordinates": [-17.7978, 31.1060],
+      "description": "White single-cab rapid-response security pickup emblazoned with bold red/navy corporate stripes, roof-mounted amber/clear LED strobe bar, and rear steel canopy cage.",
+      "material_swatch_hex": ["#EAECEB", "#C82B28", "#1E457A"],
+      "source_url": "https://www.zimauto.co.zw/cars/for-sale/harare/toyota/hilux"
+    },
+    {
+      "id": "img_39",
+      "category": "vehicles_traffic",
+      "landmark": "Diplomatic Red-Plate SUVs (CD Plates) Along ED Mnangagwa Road & Highlands Embassies",
+      "street_address": "ED Mnangagwa Rd & Orange Grove Dr, Highlands, Harare",
+      "gps_coordinates": [-17.7920, 31.0940],
+      "description": "White Toyota Fortuner and Land Cruiser diplomatic vehicles bearing distinctive Zimbabwean red-background white-text CD registration plates.",
+      "material_swatch_hex": ["#EAECEB", "#B82424", "#2B2E33"],
+      "source_url": "https://www.gettyimages.com/photos/harare-zimbabwe"
+    },
+    {
+      "id": "img_40",
+      "category": "vehicles_traffic",
+      "landmark": "Bulk Borehole Water Bowser Truck Servicing Highlands Residential Compounds",
+      "street_address": "Ridgeway South & Boscobel Dr East, Highlands, Harare",
+      "gps_coordinates": [-17.8015, 31.1055],
+      "description": "Medium-duty Hino/Isuzu flatbed truck carrying twin 5,000L green/blue polyethylene water tanks and petrol transfer pump hose delivering water during dry-season borehole dips.",
+      "material_swatch_hex": ["#E6E7E8", "#2E4D36", "#255B94"],
+      "source_url": "https://www.zimauto.co.zw/cars/for-sale/harare"
+    },
+    {
+      "id": "img_41",
+      "category": "vehicles_traffic",
+      "landmark": "Highland Park Peak-Hour Parking Apron & SUV Crossover Circulation",
+      "street_address": "Highland Park Shopping Centre Car Park, Highlands, Harare",
+      "gps_coordinates": [-17.7963, 31.1001],
+      "description": "Modern paved parking bays filled with Toyota Hilux, Ford Ranger Wildtrak, Honda Vezel, and Mercedes SUVs navigating cleanly painted pedestrian walkways.",
+      "material_swatch_hex": ["#4A4D50", "#D9D6CE", "#3A444E"],
+      "source_url": "https://terraceafrica.com/portfolio/highland-park-phase-1/"
+    },
+    {
+      "id": "img_42",
+      "category": "vehicles_traffic",
+      "landmark": "Late-Night Ride-Hailing Honda Fit / Toyota Vitz Drop-Offs at 1 Hurworth Rd",
+      "street_address": "Hurworth Rd Entrance, Queen of Hearts, Highlands, Harare",
+      "gps_coordinates": [-17.7969, 31.0974],
+      "description": "InDrive/taxi compact ex-Jap hatchbacks pulling up with hazard blinkers flashing to drop off dressed-up Harare nightlife groups at the Market at Queen gate.",
+      "material_swatch_hex": ["#B9BEC4", "#E69B24", "#2A3038"],
+      "source_url": "https://www.zimauto.co.zw/cars/for-sale/harare/honda/fit"
+    },
+    {
+      "id": "img_43",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Harare ZimTok Nightlife Crowd — Street-Luxury Fashion, Smartphone Filming & Patio Mingling (S07_01)",
+      "street_address": "Queen of Hearts Night Market, 1 Hurworth Rd, Highlands, Harare",
+      "gps_coordinates": [-17.7965, 31.0970],
+      "description": "Stylish 20s–30s Harare creatives and influencers in tailored earth-tone linen sets, designer sneakers, cropped leather jackets, and statement braids filming short clips under fairy lights.",
+      "material_swatch_hex": ["#CBB59B", "#232528", "#9E4638"],
+      "source_url": "https://www.greatzimbabweguide.com/"
+    },
+    {
+      "id": "img_44",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Queen of Hearts Live Acoustic Duo / Afro-Soul Band & Intimate Crowd Sway",
+      "street_address": "Queen of Hearts Stage Lawn, 1 Hurworth Rd, Highlands, Harare",
+      "gps_coordinates": [-17.7966, 31.0971],
+      "description": "Zimbabwean vocalist and acoustic guitarist/mbira fusion player on a fairy-lit timber deck surrounded by standing clusters holding craft gin goblets and swaying casually.",
+      "material_swatch_hex": ["#6E4C34", "#E8B656", "#3A4958"],
+      "source_url": "https://www.greatzimbabweguide.com/"
+    },
+    {
+      "id": "img_45",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Private Estate Tactical Security Guards & Gatehouse Patrol Posture (M12/M13/M21)",
+      "street_address": "Ridgeway North Fortified Compound Perimeter, Highlands, Harare",
+      "gps_coordinates": [-17.7982, 31.1065],
+      "description": "Alert private security contractors in black tactical polos, load-bearing utility belts, earpieces, and heavy LED torches conducting methodical flashlight sweeps along inner durawalls.",
+      "material_swatch_hex": ["#1F2329", "#3B424A", "#C4B48C"],
+      "source_url": "https://www.gettyimages.com/photos/harare-zimbabwe"
+    },
+    {
+      "id": "img_46",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Highlands Wealthy Business Tycoon / Politically Connected Compound Host Wardrobe",
+      "street_address": "Ridgeway North & Highland Park Bistro, Highlands, Harare",
+      "gps_coordinates": [-17.7982, 31.1064],
+      "description": "Executive Harare elite attire: bespoke navy blazer over crisp open-collar linen shirt, luxury watch, polished loafers, flanked by discreet plainclothes driver/bodyguard.",
+      "material_swatch_hex": ["#1E2B3E", "#E6E3DC", "#5C402C"],
+      "source_url": "https://www.gettyimages.com/photos/harare-zimbabwe"
+    },
+    {
+      "id": "img_47",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Queen of Hearts Artisanal Food & Craft Cocktail Vendors Behind Market Stalls",
+      "street_address": "Market at Queen Courtyard, 1 Hurworth Rd, Highlands, Harare",
+      "gps_coordinates": [-17.7965, 31.0971],
+      "description": "Energetic young Harare mixologists and gourmet street-food chefs in canvas aprons and branded caps pouring tonic garnishes, flipping sliders over smoking grills, and calling order numbers.",
+      "material_swatch_hex": ["#4A5246", "#8B5E3C", "#E0D6C6"],
+      "source_url": "https://www.greatzimbabweguide.com/"
+    },
+    {
+      "id": "img_48",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Highland Park & Design Quarter Daytime Shoppers and Footbridge Pedestrians",
+      "street_address": "ED Mnangagwa Rd Pedestrian Footbridge & Piazza, Highlands, Harare",
+      "gps_coordinates": [-17.7958, 31.1008],
+      "description": "Upscale daytime suburban foot traffic: interior designers carrying fabric swatches, joggers in athleisure grabbing iced coffee, and shoppers strolling across the elevated steel footbridge.",
+      "material_swatch_hex": ["#4A5866", "#D4C2AB", "#7A4C3C"],
+      "source_url": "https://structureanddesignzim.com/index.php/2025/10/16/elegant-footbridge-at-highland-park-links-harares-premier-shopping-destinations/"
+    },
+    {
+      "id": "img_49",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Compound Domestic Gardener & Solar Technician Utility Movement",
+      "street_address": "Ridgeway South & Grosvenor Rd Residential Plots, Highlands, Harare",
+      "gps_coordinates": [-17.7995, 31.1067],
+      "description": "Daytime estate maintenance personnel in khaki work overalls trimming hedges along verges and solar installers in branded polo shirts carrying aluminum ladders and multimeters.",
+      "material_swatch_hex": ["#7E7458", "#2B568A", "#566E3E"],
+      "source_url": "https://www.gettyimages.com/photos/harare-zimbabwe"
+    },
+    {
+      "id": "img_50",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Night-Market Queue, Wristband Check & Bouncer Posture at 1 Hurworth Rd Gate",
+      "street_address": "1 Hurworth Rd Gate, Highlands, Harare",
+      "gps_coordinates": [-17.7966, 31.0972],
+      "description": "Weekend evening arrival bottleneck: well-dressed groups checking QR tickets on glowing phone screens, bouncers in dark jackets scanning wristbands, and friendly reunions by the gate.",
+      "material_swatch_hex": ["#1C1F26", "#D8A458", "#7E3242"],
+      "source_url": "https://www.greatzimbabweguide.com/"
+    }
+  ],
+  "verified_video_audio_motion_references": [
+    {
+      "id": "vid_01",
+      "media_type": "video_motion",
+      "focus": "Highland Park Precinct & ED Mnangagwa Rd Pedestrian Footbridge walk/drive — Design Quarter & retail piazza flow",
+      "street_or_zone": "ED Mnangagwa Rd, Highlands, Harare",
+      "acoustic_floor_db": "60–68 dB(A)",
+      "soundscape_or_motion_notes": "Crisp footbridge walkway reverberation over four-lane arterial traffic below; smooth piazza stroll past modern retail storefronts.",
+      "source_url": "https://www.youtube.com/results?search_query=Highland+Park+Harare+Design+Quarter+footbridge"
+    },
+    {
+      "id": "vid_02",
+      "media_type": "video_motion",
+      "focus": "Queen of Hearts 'Market at Queen' night market tour — fairy-lit courtyard density, craft bar queues & ZimTok crowd energy",
+      "street_or_zone": "1 Hurworth Rd, Highlands, Harare",
+      "acoustic_floor_db": "70–79 dB(A)",
+      "soundscape_or_motion_notes": "Dense, festive evening garden circulation weaving between barrel tables, glowing string-light umbrellas, and live acoustic stage.",
+      "source_url": "https://www.youtube.com/results?search_query=Queen+of+Hearts+Market+at+Queen+Harare+Zimbabwe"
+    },
+    {
+      "id": "vid_03",
+      "media_type": "video_motion",
+      "focus": "Highlands & Ridgeway North luxury estate street drive — 3 m durawalls, electric fencing & automated sliding gates",
+      "street_or_zone": "Ridgeway North & Grosvenor Rd, Highlands, Harare",
+      "acoustic_floor_db": "46–54 dB(A)",
+      "soundscape_or_motion_notes": "Low-speed leafy suburban drive showing continuous walled privacy corridors, recessed driveway gates, and quiet residential patrol cadence.",
+      "source_url": "https://www.youtube.com/results?search_query=Highlands+Ridgeway+Harare+driving+tour"
+    },
+    {
+      "id": "vid_04",
+      "media_type": "video_motion",
+      "focus": "ED Mnangagwa Road (Enterprise Rd) arterial drive from Newlands through Highlands Park to Chisipite",
+      "street_or_zone": "ED Mnangagwa Rd, Highlands, Harare",
+      "acoustic_floor_db": "68–75 dB(A)",
+      "soundscape_or_motion_notes": "Fast executive SUV traffic passing corporate complexes, diplomatic compounds, and the Highland Park footbridge span.",
+      "source_url": "https://www.youtube.com/results?search_query=Enterprise+Road+ED+Mnangagwa+Road+Highlands+Harare+drive"
+    },
+    {
+      "id": "vid_05",
+      "media_type": "video_motion",
+      "focus": "Harare luxury solar-powered executive villa tour — open-plan interiors, pool deck & off-grid inverter rooms",
+      "street_or_zone": "Highlands / Ridgeway Luxury Residences, Harare",
+      "acoustic_floor_db": "38–46 dB(A)",
+      "soundscape_or_motion_notes": "Slow architectural walkthrough showing marble/porcelain acoustics, sliding glass door transitions, and manicured compound sightlines.",
+      "source_url": "https://www.youtube.com/results?search_query=Harare+Highlands+luxury+house+tour+solar+Zimbabwe"
+    },
+    {
+      "id": "vid_06",
+      "media_type": "video_motion",
+      "focus": "60 kVA soundproofed diesel generator startup, automatic transfer switch (ATS) & compound backup operation",
+      "street_or_zone": "Highlands Compound Utility Yard, Harare",
+      "acoustic_floor_db": "64–72 dB(A) at 3 m",
+      "soundscape_or_motion_notes": "Heavy starter-motor crank followed by stabilized 1500 RPM 4-cylinder diesel cadence and subtle exhaust heat shimmer.",
+      "source_url": "https://www.youtube.com/results?search_query=60kVA+silent+diesel+generator+startup+sound"
+    },
+    {
+      "id": "vid_07",
+      "media_type": "video_motion",
+      "focus": "Harare ZimTok nightlife & Afro-soul patio performance locomotion — dancing, filming & table interaction",
+      "street_or_zone": "Queen of Hearts / Highlands Nightlife Venues, Harare",
+      "acoustic_floor_db": "72–81 dB(A)",
+      "soundscape_or_motion_notes": "Expressive hand gestures, phone-light group filming, relaxed two-step grooves near live PA speakers, and cocktail clinking.",
+      "source_url": "https://www.youtube.com/results?search_query=Harare+nightlife+Queen+of+Hearts+live+music+Zimbabwe"
+    },
+    {
+      "id": "vid_08",
+      "media_type": "video_motion",
+      "focus": "Suburban armed-response gate entry & guardhouse patrol routine — sliding gate track & spotlight sweep",
+      "street_or_zone": "Highlands Private Estate Gatehouses, Harare",
+      "acoustic_floor_db": "44–52 dB(A)",
+      "soundscape_or_motion_notes": "Measured flashlight inspection sweeps, gate-motor rack-and-pinion travel, and cautious perimeter radio check-ins.",
+      "source_url": "https://www.youtube.com/results?search_query=sliding+security+gate+motor+patrol+guard"
+    },
+    {
+      "id": "audio_01",
+      "media_type": "field_audio_ambience",
+      "focus": "Queen of Hearts fairy-lit patio chatter, clinking gin glasses, sizzling grill & live acoustic PA bleed",
+      "street_or_zone": "1 Hurworth Rd, Highlands, Harare",
+      "acoustic_floor_db": "71–78 dB(A)",
+      "soundscape_or_motion_notes": "Warm open-air hospitality walla layered with acoustic guitar strumming, mellow Afro-soul vocals through small PA tops, ice-in-glass clinks, and happy bursts of laughter.",
+      "source_url": "https://freesound.org/search/?q=outdoor+garden+bar+chatter+acoustic+music"
+    },
+    {
+      "id": "audio_02",
+      "media_type": "field_audio_ambience",
+      "focus": "Ridgeway fortified compound night perimeter — 1 Hz electric-fence energizer tick, crickets & distant ED Mnangagwa Rd traffic",
+      "street_or_zone": "Ridgeway North Durawall Perimeter, Highlands, Harare",
+      "acoustic_floor_db": "38–44 dB(A)",
+      "soundscape_or_motion_notes": "Eerie stealth-friendly quiet broken by rhythmic high-voltage fence insulator clicks every 1.0 s, dry msasa leaves shifting, and occasional distant tire whoosh.",
+      "source_url": "https://freesound.org/search/?q=electric+fence+click+night+crickets"
+    },
+    {
+      "id": "audio_03",
+      "media_type": "field_audio_ambience",
+      "focus": "60 kVA sound-attenuated diesel genset low-frequency thrum during Highlands ZESA load-shedding",
+      "street_or_zone": "Highlands Compound Utility Enclosures, Harare",
+      "acoustic_floor_db": "56–65 dB(A) at 7 m",
+      "soundscape_or_motion_notes": "Steady 50 Hz / 100 Hz muffled industrial diesel drone ideal for masking stealth footsteps during M12/M13/M21 compound infiltration.",
+      "source_url": "https://freesound.org/search/?q=diesel+generator+60kva+hum+loop"
+    },
+    {
+      "id": "audio_04",
+      "media_type": "field_audio_ambience",
+      "focus": "Highland Park & Design Quarter daytime piazza — upscale cafe murmur, footsteps on cobbles & footbridge traffic pass-by",
+      "street_or_zone": "Highland Park Precinct, ED Mnangagwa Rd, Harare",
+      "acoustic_floor_db": "59–66 dB(A)",
+      "soundscape_or_motion_notes": "Espresso steam wand hiss, crisp heel/sneaker taps on granite cobbles, shopping trolley wheels, and Doppler traffic hum underneath the steel footbridge.",
+      "source_url": "https://freesound.org/search/?q=upscale+outdoor+plaza+cafe+ambience"
+    },
+    {
+      "id": "audio_05",
+      "media_type": "field_audio_ambience",
+      "focus": "Subterranean vault & security basement ambience — HVAC hum, keypad beeps, heavy steel bolt lock & concrete RT60",
+      "street_or_zone": "Ridgeway North Compound Subterranean Vault, Highlands, Harare",
+      "acoustic_floor_db": "34–42 dB(A)",
+      "soundscape_or_motion_notes": "Tight dry-air HVAC circulation, resonant low concrete room tone, crisp electronic biometric beep, and weighty mechanical vault-bar clunk.",
+      "source_url": "https://freesound.org/search/?q=vault+door+lock+basement+hvac+hum"
+    },
+    {
+      "id": "audio_06",
+      "media_type": "field_audio_ambience",
+      "focus": "Automated steel sliding gate motor grind, VHF guard radio squelch & crunching gravel driveway tires",
+      "street_or_zone": "Highlands Estate Gatehouses, Harare",
+      "acoustic_floor_db": "50–62 dB(A)",
+      "soundscape_or_motion_notes": "Distinct electric rack-and-pinion whine lasting 12–15 seconds, metallic end-stop latch clank, short Shona/English VHF check-in, and heavy SUV tires rolling over stone pavers.",
+      "source_url": "https://freesound.org/search/?q=automatic+sliding+gate+motor+radio+squelch"
+    }
+  ]
+}

@@ -1,205 +1,206 @@
-# LOC-08: ZoneRoot_Highlands Master District Controller
-# Coordinates Highlands Fortified Solar Mansion + Highlands Park & Queen of Hearts Market (1 Hurworth Rd),
-# wires ZESA grid blackout hooks, optional PBR GLB asset mounting, and mission socket lookups (M06, M12, M13, M21, S07_01).
-extends Node3D
+# ==============================================================================
+# No Way Home — LOC-08: ZoneRoot_Highlands District Controller
+# ------------------------------------------------------------------------------
+# Zone: ZoneRoot_Highlands (Harare, Zimbabwe) | Engine: Godot 4.3 Forward+
+# Manages Highlands Fortified Solar Mansion, 60kVA Generator House & Vault,
+# Queen of Hearts Night Market (1 Hurworth Rd), Design Quarters & Footbridge,
+# ZESA 12s/90s blackout propagation, and mission socket resolution.
+# ==============================================================================
 class_name HighlandsZoneController
+extends Node3D
 
-signal zesa_state_changed(powered: bool)
-signal mansion_power_cut_triggered(duration_s: float, reason: String)
-signal mission_sockets_loaded(socket_count: int)
+const ZesaBridgeScript = preload("res://scripts/world/highlands_loc08/zesa_highlands_bridge.gd")
+const GensetVaultScript = preload("res://scripts/world/highlands_loc08/highlands_genset_vault_controller.gd")
+const NightlifeScript = preload("res://scripts/world/highlands_loc08/queen_of_hearts_nightlife_controller.gd")
+const AmbienceRigScript = preload("res://scripts/world/highlands_loc08/highlands_ambience_audio_rig.gd")
+const MissionRegistryScript = preload("res://scripts/world/highlands_loc08/highlands_mission_socket_registry.gd")
 
-const ZONE_ID: String = "LOC-08"
-const DISTRICT_ID: String = "highlands_loc08"
-const PRECINCT_SCENE_PATHS: Dictionary = {
-	&"highlands_solar_mansion": "res://scenes/world/zones/highlands_loc08/highlands_solar_mansion.tscn",
-	&"queen_of_hearts_market": "res://scenes/world/zones/highlands_loc08/queen_of_hearts_market.tscn",
-}
-const OPTIONAL_HERO_GLBS: Dictionary = {
-	&"highlands_park_pavilion": "res://assets/blender/highlands_park/highlands_park_mall_pavilion.glb",
-	&"highlands_enterprise_gate": "res://assets/blender/highlands_park/highlands_enterprise_gate.glb",
-	&"solar_mansion_hero": "res://assets/blender/highlands_loc08/highlands_solar_mansion_pbr.glb",
-	&"queen_of_hearts_hero": "res://assets/blender/highlands_loc08/queen_of_hearts_market_pbr.glb",
-}
+signal precinct_mounted(precinct_id: String, instance: Node3D)
+signal zesa_blackout_changed(is_blackout: bool)
+signal mission_socket_resolved(mission_id: String, marker: Marker3D)
+
+const HIGHLANDS_LOCAL_BOUNDS: AABB = AABB(Vector3(-180.0, -20.0, -180.0), Vector3(360.0, 120.0, 360.0))
+const HARARE_GEO_ANCHOR: Vector3 = Vector3(4005.81, 0.0, -3339.33)
+const MANIFEST_JSON_PATH: String = "res://data/zones/loc08_highlands_precincts.json"
+const LOD_NEAR_M: float = 220.0
+const LOD_MID_M: float = 520.0
+const LOD_FAR_M: float = 1050.0
 
 @export var precinct_sockets_path: NodePath = NodePath("PrecinctSockets")
-@export var solar_mansion_path: NodePath = NodePath("PrecinctSockets/HighlandsSolarMansion")
-@export var queen_of_hearts_path: NodePath = NodePath("PrecinctSockets/QueenOfHeartsMarket")
-@export var manifest_json_path: String = "res://data/zones/loc08_highlands_manifest.json"
-@export var mission_sockets_json_path: String = "res://data/zones/loc08_highlands_mission_sockets.json"
-@export var initial_zesa_powered: bool = true
-@export var mount_optional_glbs_on_ready: bool = true
+@export var zesa_root_path: NodePath = NodePath("ZesaHighlandsRoot")
+@export var ambience_root_path: NodePath = NodePath("AmbienceCrowdRoot")
+@export var filler_stripper_path: NodePath = NodePath("FillerStripper")
+@export var mission_registry_path: NodePath = NodePath("MissionSocketRegistry")
+@export var mission_markers_root_path: NodePath = NodePath("MissionSockets")
+@export var manifest_path: String = MANIFEST_JSON_PATH
 
-var zesa_powered: bool = true
 var manifest_data: Dictionary = {}
-var mission_sockets_data: Dictionary = {}
-var _mounted_glbs: Dictionary = {}
+var zesa_powered: bool = true
+var _is_blackout: bool = false
+var _mission_markers: Dictionary = {}
 
 
 func _ready() -> void:
-	add_to_group(&"loc08_zone_root")
-	add_to_group(&"zesa_grid_listener")
-	zesa_powered = initial_zesa_powered
-	_load_zone_json_configs()
-	_connect_mansion_controller()
-	if mount_optional_glbs_on_ready:
-		mount_available_hero_glbs()
-	on_zesa_grid_state_changed(zesa_powered)
+	if not is_in_group(&"loc08_zone_root"):
+		add_to_group(&"loc08_zone_root")
+	if not is_in_group(&"zesa_listener"):
+		add_to_group(&"zesa_listener")
+	_load_manifest()
+	_index_mission_markers()
+	_bind_internal_controllers()
 
 
-func on_zesa_grid_state_changed(powered: bool) -> void:
-	zesa_powered = powered
-	var mansion_ctrl: SolarMansionPowerController = get_mansion_power_controller()
-	if mansion_ctrl != null:
-		mansion_ctrl.on_zesa_grid_state_changed(powered)
-
-	var tree: SceneTree = get_tree()
-	if tree != null:
-		for node: Node in tree.get_nodes_in_group(&"highlands_zesa_lights"):
-			if node is Light3D:
-				(node as Light3D).visible = powered
-		for fairy_node: Node in tree.get_nodes_in_group(&"highlands_fairy_lights"):
-			if fairy_node is OmniLight3D:
-				var fairy_light: OmniLight3D = fairy_node as OmniLight3D
-				# Queen of Hearts fairy-lit lounge stays warmly lit via inverter/battery backup during ZESA cuts.
-				fairy_light.visible = true
-				fairy_light.light_energy = 1.65 if powered else 1.15
-
-	zesa_state_changed.emit(powered)
-
-
-func get_mansion_power_controller() -> SolarMansionPowerController:
-	var node: Node = get_node_or_null(solar_mansion_path)
-	if node is SolarMansionPowerController:
-		return node as SolarMansionPowerController
+func get_zesa_bridge() -> Node3D:
+	var zroot: Node = get_node_or_null(zesa_root_path)
+	if zroot == null:
+		return null
+	if zroot is ZesaBridgeScript:
+		return zroot as Node3D
+	for child: Node in zroot.get_children():
+		if child is ZesaBridgeScript:
+			return child as Node3D
 	return null
 
 
-func trigger_mansion_blackout_protocol(duration_s: float = 90.0, reason: String = "m13_blackout_protocol") -> bool:
-	var mansion_ctrl: SolarMansionPowerController = get_mansion_power_controller()
-	if mansion_ctrl == null:
-		return false
-	mansion_ctrl.trigger_sabotaged_power_cut(duration_s, reason)
-	return true
+func get_genset_vault_controller() -> Node3D:
+	var proot: Node = get_node_or_null(precinct_sockets_path)
+	if proot == null:
+		return null
+	var node: Node = proot.get_node_or_null("HighlandsGensetVault")
+	if node is GensetVaultScript:
+		return node as Node3D
+	return null
 
 
-func get_precinct_nodes() -> Array[Node3D]:
-	var result: Array[Node3D] = []
-	var root: Node = get_node_or_null(precinct_sockets_path)
-	if root == null:
-		return result
-	for child: Node in root.get_children():
-		if child is Node3D:
-			result.append(child as Node3D)
-	return result
+func get_nightlife_controller() -> Node3D:
+	var proot: Node = get_node_or_null(precinct_sockets_path)
+	if proot == null:
+		return null
+	var node: Node = proot.get_node_or_null("QueenOfHeartsMarket")
+	if node is NightlifeScript:
+		return node as Node3D
+	return null
+
+
+func get_ambience_rig() -> Node3D:
+	var aroot: Node = get_node_or_null(ambience_root_path)
+	if aroot == null:
+		return null
+	if aroot is AmbienceRigScript:
+		return aroot as Node3D
+	for child: Node in aroot.get_children():
+		if child is AmbienceRigScript:
+			return child as Node3D
+	return null
+
+
+func get_mission_registry() -> Node:
+	var node: Node = get_node_or_null(mission_registry_path)
+	if node is MissionRegistryScript:
+		return node
+	return null
 
 
 func find_mission_socket_marker(mission_id: String) -> Marker3D:
-	var tree: SceneTree = get_tree()
-	if tree == null:
-		return null
-	for node: Node in tree.get_nodes_in_group(&"loc08_mission_socket"):
-		if node is Marker3D and str(node.get_meta(&"mission_id", "")) == mission_id:
-			return node as Marker3D
+	if _mission_markers.is_empty():
+		_index_mission_markers()
+	var found: Variant = _mission_markers.get(mission_id, null)
+	if found is Marker3D:
+		var m: Marker3D = found as Marker3D
+		mission_socket_resolved.emit(mission_id, m)
+		return m
 	return null
 
 
-func find_all_mission_socket_markers(mission_id: String) -> Array[Marker3D]:
-	var matches: Array[Marker3D] = []
-	var tree: SceneTree = get_tree()
-	if tree == null:
-		return matches
-	for node: Node in tree.get_nodes_in_group(&"loc08_mission_socket"):
-		if node is Marker3D and str(node.get_meta(&"mission_id", "")) == mission_id:
-			matches.append(node as Marker3D)
-	return matches
-
-
-func get_mission_socket_config(mission_id: String) -> Dictionary:
-	var missions_variant: Variant = mission_sockets_data.get("missions", {})
-	if missions_variant is Dictionary:
-		var missions_dict: Dictionary = missions_variant as Dictionary
-		var entry: Variant = missions_dict.get(mission_id, {})
-		if entry is Dictionary:
-			return entry as Dictionary
-	return {}
-
-
-func mount_available_hero_glbs() -> int:
-	var mounted_count: int = 0
-	var tree: SceneTree = get_tree()
-	if tree == null:
-		return 0
-	for node: Node in tree.get_nodes_in_group(&"loc08_glb_mount"):
-		if not (node is Node3D):
-			continue
-		var mount_point: Node3D = node as Node3D
-		var glb_path: String = str(mount_point.get_meta(&"glb_path", ""))
-		if glb_path.is_empty():
-			continue
-		if _mounted_glbs.has(mount_point.get_path()):
-			continue
-		var instance: Node3D = _load_optional_glb(glb_path)
-		if instance != null:
-			instance.add_to_group(&"pbr_landmark")
-			instance.add_to_group(&"loc08_mounted")
-			mount_point.add_child(instance)
-			_mounted_glbs[mount_point.get_path()] = instance
-			mounted_count += 1
-	return mounted_count
-
-
-func _connect_mansion_controller() -> void:
-	var mansion_ctrl: SolarMansionPowerController = get_mansion_power_controller()
-	if mansion_ctrl == null:
+func set_zesa_blackout(is_blackout: bool) -> void:
+	if _is_blackout == is_blackout:
 		return
-	if not mansion_ctrl.power_cut_started.is_connected(_on_mansion_power_cut_started):
-		mansion_ctrl.power_cut_started.connect(_on_mansion_power_cut_started)
+	_is_blackout = is_blackout
+	zesa_powered = not is_blackout
+	zesa_blackout_changed.emit(_is_blackout)
+	var ambience: Node3D = get_ambience_rig()
+	if ambience != null:
+		ambience.call("on_zesa_blackout", _is_blackout)
+	var gv: Node3D = get_genset_vault_controller()
+	if gv != null:
+		gv.call("on_zesa_blackout", _is_blackout)
+	var qoh: Node3D = get_nightlife_controller()
+	if qoh != null:
+		qoh.call("on_zesa_blackout", _is_blackout)
 
 
-func _on_mansion_power_cut_started(duration_s: float, reason: String) -> void:
-	mansion_power_cut_triggered.emit(duration_s, reason)
+func on_zesa_blackout(is_blackout: bool) -> void:
+	set_zesa_blackout(is_blackout)
 
 
-func _load_zone_json_configs() -> void:
-	manifest_data = _read_json_dict(manifest_json_path)
-	mission_sockets_data = _read_json_dict(mission_sockets_json_path)
-	var missions_variant: Variant = mission_sockets_data.get("missions", {})
-	var socket_count: int = 0
-	if missions_variant is Dictionary:
-		socket_count = (missions_variant as Dictionary).size()
-	mission_sockets_loaded.emit(socket_count)
+func is_zesa_blackout() -> bool:
+	return _is_blackout
 
 
-func _read_json_dict(res_path: String) -> Dictionary:
-	if res_path.is_empty() or not FileAccess.file_exists(res_path):
-		return {}
-	var file: FileAccess = FileAccess.open(res_path, FileAccess.READ)
+func _load_manifest() -> void:
+	manifest_data.clear()
+	if not FileAccess.file_exists(manifest_path):
+		return
+	var file: FileAccess = FileAccess.open(manifest_path, FileAccess.READ)
 	if file == null:
-		return {}
+		return
 	var raw_text: String = file.get_as_text()
 	file.close()
 	var parsed: Variant = JSON.parse_string(raw_text)
 	if parsed is Dictionary:
-		return parsed as Dictionary
-	return {}
+		manifest_data = parsed as Dictionary
 
 
-func _load_optional_glb(glb_path: String) -> Node3D:
-	var inst: Node = null
-	if ResourceLoader.exists(glb_path, "PackedScene"):
-		var res: Resource = ResourceLoader.load(glb_path)
-		if res is PackedScene:
-			inst = (res as PackedScene).instantiate()
-	elif FileAccess.file_exists(glb_path):
-		var gltf_doc: GLTFDocument = GLTFDocument.new()
-		var gltf_state: GLTFState = GLTFState.new()
-		var abs_path: String = ProjectSettings.globalize_path(glb_path)
-		if gltf_doc.append_from_file(abs_path, gltf_state) == OK:
-			inst = gltf_doc.generate_scene(gltf_state)
+func _index_mission_markers() -> void:
+	_mission_markers.clear()
+	var mroot: Node = get_node_or_null(mission_markers_root_path)
+	if mroot != null:
+		for child: Node in mroot.get_children():
+			if child is Marker3D:
+				var marker: Marker3D = child as Marker3D
+				var mid: String = str(marker.get_meta("mission_id", ""))
+				if mid.is_empty():
+					mid = _extract_mission_id_from_name(String(marker.name))
+				if not mid.is_empty() and not _mission_markers.has(mid):
+					_mission_markers[mid] = marker
 
-	if inst == null:
-		return null
-	if not (inst is Node3D):
-		inst.queue_free()
-		return null
-	return inst as Node3D
+
+func _extract_mission_id_from_name(node_name: String) -> String:
+	for token: String in ["S07_01", "M06", "M12", "M13", "M21"]:
+		if node_name.contains(token):
+			return token
+	return ""
+
+
+func _bind_internal_controllers() -> void:
+	var bridge: Node3D = get_zesa_bridge()
+	var gv: Node3D = get_genset_vault_controller()
+	var qoh: Node3D = get_nightlife_controller()
+	var proot: Node = get_node_or_null(precinct_sockets_path)
+
+	if bridge != null:
+		if not bridge.is_connected("highlands_blackout_changed", Callable(self, "_on_bridge_blackout_changed")):
+			bridge.connect("highlands_blackout_changed", Callable(self, "_on_bridge_blackout_changed"))
+		if gv != null:
+			gv.call("bind_zesa_bridge", bridge)
+			if not bridge.is_connected("vault_emergency_strobe_changed", Callable(gv, "set_vault_emergency_strobe")):
+				bridge.connect("vault_emergency_strobe_changed", Callable(gv, "set_vault_emergency_strobe"))
+		if proot != null:
+			var mansion: Node = proot.get_node_or_null("HighlandsSolarMansion")
+			if mansion != null:
+				bridge.call("register_mansion_node", mansion)
+			var dq: Node = proot.get_node_or_null("DesignQuartersFootbridge")
+			if qoh != null and dq != null:
+				qoh.call("bind_footbridge_node", dq)
+
+	if proot != null:
+		for child: Node in proot.get_children():
+			if child is Node3D:
+				var n3d: Node3D = child as Node3D
+				if not n3d.is_in_group(&"loc08_mounted"):
+					n3d.add_to_group(&"loc08_mounted")
+				precinct_mounted.emit(String(n3d.name), n3d)
+
+
+func _on_bridge_blackout_changed(is_blackout: bool, _source: String, _remaining_s: float) -> void:
+	set_zesa_blackout(is_blackout)
