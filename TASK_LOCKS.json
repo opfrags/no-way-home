@@ -1,6 +1,6 @@
 {
   "schema_version": "v5_full_city_harare_taskboard",
-  "updated_at": "2026-12-18T00:59:13Z",
+  "updated_at": "2026-12-18T01:05:00Z",
   "policy": {
     "active_phase": "V5_FULL_CITY_HARARE_AND_GAMEPLAY",
     "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT_4_3_OPENGL3",
@@ -1354,6 +1354,94 @@
         "HANDOFFS/SYS03_SHADOW_HEAT_AI.md"
       ],
       "notes": "SYS-03 4-Tier Shadow Heat AI Director delivered on the live V13 build: heat 0..100 with sustained-qualifier escalation (2.5 s) and hysteresis de-escalation (4 s), Tier 1 Static Spotters (seeded at 4 CBD corners), Tier 2 Silent ZRP Box-In (120 m ring at last known position, no sirens), Tier 3 Viper's Sweep (squad dispatch + RF trace killed by Air-Gap Mode), Tier 4 Citywide Blackout (bridged to SYS-02 ZesaGridController trigger_citywide_blackout). Mounted by scripts/v5/v5_cbd_showcase_loader.gd step 31 ([B] +30 heat, [Y] clear). Tests: SYS03_SHADOW_HEAT_TEST_OK (26/26), SYS03_LIVE_SCENE_OK (18/18)."
+    },
+    {
+      "task_id": "LOC-04",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "gemini-loc04-06-coordinator",
+      "branch": "agent/gemini/LOC-04",
+      "claimed_at": "2026-12-18T01:05:00Z",
+      "subagent_count": 10,
+      "missions_supported": [
+        "M03",
+        "M04",
+        "M10",
+        "M12",
+        "M24",
+        "M29",
+        "S05_01",
+        "S05_02",
+        "S05_03",
+        "S05_04"
+      ],
+      "locked_paths": [
+        "assets/references/LOC-04/",
+        "assets/blender/industrial_east_loc04/",
+        "assets/models/industrial_east_loc04/",
+        "scenes/world/zones/industrial_east_loc04/",
+        "scripts/world/industrial_east_loc04/",
+        "data/zones/loc04_industrial_east_*.json",
+        "tests/test_loc04_industrial_east.gd",
+        "HANDOFFS/LOC04_*.md"
+      ],
+      "notes": "Claimed LOC-04 (Graniteside yards, Bheki's Foundry & Lathe Shop interior, Msasa Fuel Depot bulk tanks/Bay 2 gantry/sabotagable valves under ZoneRoot_IndustrialEast). Two-pass PBR quality loop with 10 sub-agents, zero low-poly."
+    },
+    {
+      "task_id": "LOC-05",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "gemini-loc04-06-coordinator",
+      "branch": "agent/gemini/LOC-05",
+      "claimed_at": "2026-12-18T01:05:00Z",
+      "subagent_count": 10,
+      "missions_supported": [
+        "M09",
+        "M12",
+        "M13",
+        "M24",
+        "S05_02"
+      ],
+      "locked_paths": [
+        "assets/references/LOC-05/",
+        "assets/blender/industrial_west_loc05/",
+        "assets/models/industrial_west_loc05/",
+        "scenes/world/zones/industrial_west_loc05/",
+        "scripts/world/industrial_west_loc05/",
+        "data/zones/loc05_industrial_west_*.json",
+        "tests/test_loc05_industrial_west.gd",
+        "HANDOFFS/LOC05_*.md"
+      ],
+      "notes": "Claimed LOC-05 (Southerton/Workington yards on Lytton Rd, Workington ZESA Substation switchgear & turbine hall, rail sidings under ZoneRoot_IndustrialWest). Two-pass PBR quality loop with 10 sub-agents, zero low-poly."
+    },
+    {
+      "task_id": "LOC-06",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "gemini-loc04-06-coordinator",
+      "branch": "agent/gemini/LOC-06",
+      "claimed_at": "2026-12-18T01:05:00Z",
+      "subagent_count": 10,
+      "missions_supported": [
+        "M07",
+        "M21",
+        "M29",
+        "E05",
+        "S01_01",
+        "S02_01",
+        "S02_04"
+      ],
+      "locked_paths": [
+        "assets/references/LOC-06/",
+        "assets/blender/west_high_density_loc06/",
+        "assets/models/west_high_density_loc06/",
+        "scenes/world/zones/west_high_density_loc06/",
+        "scripts/world/west_high_density_loc06/",
+        "data/zones/loc06_west_high_density_*.json",
+        "tests/test_loc06_west_high_density.gd",
+        "HANDOFFS/LOC06_*.md"
+      ],
+      "notes": "Claimed LOC-06 (KwaMereki open-air gochi-gochi butcheries/braai drums, Highfield Machipisa council homes, Mdhara Chibwe's yard with VEH-07 anchor for 1978 Peugeot 504 under ZoneRoot_WestHighDensity). Two-pass PBR quality loop with 10 sub-agents, zero low-poly."
     }
   ],
   "V15-01": {
