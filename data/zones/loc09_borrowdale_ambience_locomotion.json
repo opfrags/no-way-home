@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "zone_id": "LOC-09",
+  "zone_root": "ZoneRoot_Borrowdale",
+  "city": "Harare, Zimbabwe",
+  "acoustic_profiles": {
+    "DAY_VILLAGE_ESTATE": {
+      "village_fountain_courtyard": -10.5,
+      "wine_bar_lounge_jazz": -16.0,
+      "brooke_gatehouse_radio": -14.0,
+      "golf_fairway_birds": -9.0,
+      "fortress_genset_hum": -80.0
+    },
+    "EVENING_TERRACE": {
+      "village_fountain_courtyard": -12.0,
+      "wine_bar_lounge_jazz": -7.5,
+      "brooke_gatehouse_radio": -11.5,
+      "golf_fairway_birds": -18.0,
+      "fortress_genset_hum": -80.0
+    },
+    "ZESA_BLACKOUT": {
+      "village_fountain_courtyard": -20.0,
+      "wine_bar_lounge_jazz": -24.0,
+      "brooke_gatehouse_radio": -9.0,
+      "golf_fairway_birds": -15.0,
+      "fortress_genset_hum": -6.0
+    }
+  },
+  "crowd_patrol_routes": [
+    {
+      "route_id": "village_promenade_shoppers",
+      "archetype": "affluent_borrowdale_shopper",
+      "gait": "unhurried_stroll",
+      "waypoints": [
+        [-8.0, 0.0, 4.5],
+        [0.0, 0.0, 6.0],
+        [10.0, 0.0, 4.5],
+        [18.0, 0.0, 5.5]
+      ]
+    },
+    {
+      "route_id": "wine_bar_terrace_patrons",
+      "archetype": "harare_business_socialite",
+      "gait": "conversational_linger",
+      "waypoints": [
+        [20.5, 0.0, 6.2],
+        [24.0, 0.0, 4.0],
+        [27.5, 0.0, 6.2]
+      ]
+    },
+    {
+      "route_id": "brooke_gate_security_patrol",
+      "archetype": "estate_private_security",
+      "gait": "measured_security_pace",
+      "waypoints": [
+        [102.0, 0.0, -91.0],
+        [110.0, 0.0, -92.5],
+        [118.0, 0.0, -91.0],
+        [110.0, 0.0, -99.0]
+      ]
+    },
+    {
+      "route_id": "fortress_perimeter_guards",
+      "archetype": "board_executive_protection",
+      "gait": "tactical_perimeter_sweep",
+      "waypoints": [
+        [143.0, 0.0, -155.0],
+        [161.0, 0.0, -155.0],
+        [163.0, 0.0, -170.0],
+        [142.0, 0.0, -170.0]
+      ]
+    }
+  ]
+}

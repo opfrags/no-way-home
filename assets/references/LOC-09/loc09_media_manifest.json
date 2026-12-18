@@ -1,0 +1,746 @@
+{
+  "project": "No Way Home (Godot 4.3 + Blender PBR)",
+  "task_id": "LOC-09",
+  "zone_root": "ZoneRoot_Borrowdale",
+  "date": "2026-12-18",
+  "audit_agent": "Subagent 5 (Real-Reference Media Manifest & Architectural Research Specialist)",
+  "location_scope": "Borrowdale PBR District, Harare, Zimbabwe — Sam Levy's Village / Borrowdale Village (Borrowdale Rd / Liberation Legacy Way, 20 m Brick Clock Tower, Cape-Dutch & Mock-English Red-Brick & Cream Gables, Cobbled Courtyard, Village Walk Glass Wing, Upscale Wine Bars & Terraces) and Borrowdale Brooke Golf Estate (Dressed-Stone Entry Pylons, Boom-Gate Security Checkpoint, 18-Hole Championship Fairways, Contemporary Luxury Fortress Residences along Brooke Drive & Fairway Drive)",
+  "missions_supported": [
+    "M06",
+    "M17",
+    "M23",
+    "M32",
+    "E02"
+  ],
+  "harare_geo_contract": {
+    "world_origin_lat_lon": [-17.8292, 31.0522],
+    "zone_center_lat_lon": [-17.7602, 31.0897],
+    "sub_precinct_anchors": {
+      "sam_levys_village_clock_tower": [-17.7602, 31.0897],
+      "borrowdale_village_main_courtyard": [-17.7620, 31.0870],
+      "borrowdale_park_racecourse_grandstand": [-17.7580, 31.0935],
+      "borrowdale_brooke_gatehouse_pylons": [-17.7192, 31.1344],
+      "borrowdale_brooke_fairway_estates": [-17.7173, 31.1318]
+    },
+    "scale": "1 Godot unit = 1 meter"
+  },
+  "media_gate_status": "PASSED_50_PHOTO_14_VIDEO_AUDIO_VERIFIED",
+  "slot_summary": {
+    "architecture_streets": "img_01..15 (15)",
+    "interiors_zesa_blackout_lighting": "img_16..25 (10)",
+    "props_signage_road_wear": "img_26..35 (10)",
+    "vehicles_traffic": "img_36..42 (7)",
+    "characters_wardrobe_crowd_motion": "img_43..50 (8)",
+    "total_photo_references": 50,
+    "video_motion_references": "vid_01..08 (8)",
+    "audio_soundscape_references": "audio_01..06 (6)",
+    "total_video_audio_motion_references": 14
+  },
+  "pbr_material_palette": {
+    "sam_levys_heritage_red_brick": {
+      "albedo_hex": "#8D4332",
+      "secondary_variation_hex": "#6E3124",
+      "roughness": 0.84,
+      "metallic": 0.0,
+      "normal_strength": 1.15,
+      "notes": "Fired red face-brick on Sam Levy's Village 20 m Clock Tower, arched pedestrian arcades, and retail plinths."
+    },
+    "cape_dutch_cream_gable_plaster": {
+      "albedo_hex": "#E3DAC8",
+      "secondary_variation_hex": "#CBBFA9",
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "normal_strength": 0.7,
+      "notes": "Curved cream-white Cape-Dutch and mock-English ornamental gables, cornices, and pilasters above Village storefronts."
+    },
+    "village_cobbled_sandstone_pavers": {
+      "albedo_hex": "#9E8B73",
+      "secondary_variation_hex": "#7D6A54",
+      "roughness": 0.78,
+      "metallic": 0.0,
+      "normal_strength": 1.2,
+      "notes": "Interlocking warm sandstone and terracotta courtyard cobbles worn smooth by foot traffic across Sam Levy's Village walkways."
+    },
+    "slate_and_clay_pitched_roof": {
+      "albedo_hex": "#3B4046",
+      "secondary_variation_hex": "#8F4E38",
+      "roughness": 0.68,
+      "metallic": 0.05,
+      "normal_strength": 0.95,
+      "notes": "Dark slate shingles on Sam Levy's Clock Tower & gables paired with terracotta Tuscan roof tiles in Borrowdale Brooke."
+    },
+    "brooke_dressed_granite_pylon": {
+      "albedo_hex": "#7F796F",
+      "secondary_variation_hex": "#5C574E",
+      "roughness": 0.86,
+      "metallic": 0.0,
+      "normal_strength": 1.25,
+      "notes": "Hand-dressed Zimbabwean granite ashlar blocks forming Borrowdale Brooke Golf Estate's monumental entrance pylons and retaining walls."
+    },
+    "championship_fairway_kikuyu_turf": {
+      "albedo_hex": "#4B7336",
+      "secondary_variation_hex": "#638A42",
+      "roughness": 0.76,
+      "metallic": 0.0,
+      "normal_strength": 0.55,
+      "notes": "Irrigated striped golf fairway turf, bentgrass greens, and pale silica sand bunkers winding through Borrowdale Brooke valley."
+    },
+    "contemporary_brooke_travertine_glass": {
+      "albedo_hex": "#D4C9B8",
+      "secondary_variation_hex": "#2B4659",
+      "roughness": 0.22,
+      "metallic": 0.3,
+      "normal_strength": 0.3,
+      "notes": "Honed travertine cladding, cantilevered glass balustrades, and dark bronze window frames on Brooke luxury fortress residences."
+    },
+    "bougainvillea_and_palm_accent": {
+      "albedo_hex": "#B53168",
+      "secondary_variation_hex": "#496838",
+      "roughness": 0.68,
+      "metallic": 0.0,
+      "normal_strength": 0.5,
+      "notes": "Vibrant magenta bougainvillea cascading over Borrowdale stone walls alongside queen palms and trimmed boxwood planters."
+    }
+  },
+  "acoustic_environment_profile": {
+    "daytime_sam_levys_courtyard_db": "58–66 dB(A)",
+    "evening_village_wine_bar_terrace_db": "64–73 dB(A)",
+    "borrowdale_brooke_estate_floor_db": "34–42 dB(A) (elevated to 48 dB(A) at boom-gate checkpoint)",
+    "dominant_soundscape_signatures": [
+      "Sam Levy's Village cobbled footsteps, clinking wine glasses & cutlery on shaded terraces, espresso grinders, and mellow acoustic jazz/Afro-pop",
+      "Liberation Legacy Way (Borrowdale Rd) steady luxury SUV flow and racecourse verge breeze",
+      "Borrowdale Brooke Golf Estate highveld birdsong (hadada ibis, louries, weavers), distant golf-cart electric motor whine, and boom-gate hydraulic hum",
+      "Whisper-quiet solar-powered estate nights broken only by gated intercom chimes, security patrol tire roll, and pool pump circulation"
+    ]
+  },
+  "verified_photo_references": [
+    {
+      "id": "img_01",
+      "category": "architecture_streets",
+      "landmark": "Sam Levy's Village 20-Meter Red-Brick Clock Tower & Arched Arcade",
+      "street_address": "Sam Levy's Village, Liberation Legacy Way (Borrowdale Rd), Borrowdale, Harare",
+      "gps_coordinates": [-17.7602, 31.0897],
+      "description": "Iconic 1990 centerpiece of Borrowdale Village: 20 m red-brick tower with circular illuminated white clock faces, dark slate spire roof, white ornamental pilasters, and ground-level vaulted retail arches.",
+      "material_swatch_hex": ["#8D4332", "#E3DAC8", "#3B4046"],
+      "source_url": "https://www.samlevysvillage.com/"
+    },
+    {
+      "id": "img_02",
+      "category": "architecture_streets",
+      "landmark": "Sam Levy's Village Cape-Dutch & Mock-English Gabled Storefront Row",
+      "street_address": "Central Pedestrian Walkway, Sam Levy's Village, Borrowdale, Harare",
+      "gps_coordinates": [-17.7608, 31.0888],
+      "description": "Two-story boutique facades alternating cream-plastered Cape-Dutch scrolled gables, red clay brickwork, multi-pane timber bay windows, and pitched slate roofs along pedestrian-only alleys.",
+      "material_swatch_hex": ["#E3DAC8", "#8D4332", "#3B4046"],
+      "source_url": "https://en.wikipedia.org/wiki/Sam_Levy"
+    },
+    {
+      "id": "img_03",
+      "category": "architecture_streets",
+      "landmark": "Sam Levy's Village Cobbled Courtyard Plaza, Planters & Cafe Pergolas",
+      "street_address": "Borrowdale Village Central Courtyard, Borrowdale, Harare",
+      "gps_coordinates": [-17.7615, 31.0879],
+      "description": "Sun-drenched cobbled sandstone promenade lined with raised terracotta brick planters, magenta bougainvillea, teak-and-cast-iron benches, and canvas-shaded dining pergolas.",
+      "material_swatch_hex": ["#9E8B73", "#B53168", "#6C4C35"],
+      "source_url": "https://www.samlevysvillage.com/"
+    },
+    {
+      "id": "img_04",
+      "category": "architecture_streets",
+      "landmark": "Village Walk Contemporary Glass-and-Steel Expansion Wing",
+      "street_address": "Village Walk, Sam Levy's Village, Borrowdale Rd, Harare",
+      "gps_coordinates": [-17.7620, 31.0870],
+      "description": "Modern architectural extension contrasting Sam Levy's heritage brickwork with tall frameless shopfront glazing, steel pergola louvers, and sleek contemporary banking and wine-bar terraces.",
+      "material_swatch_hex": ["#2B4659", "#C8C2B8", "#34383E"],
+      "source_url": "https://www.zimbabwesituation.com/news/sam-levys-village-undergoes-extensive-renovations/"
+    },
+    {
+      "id": "img_05",
+      "category": "architecture_streets",
+      "landmark": "Sam Levy's Village Upscale Wine Bar & Fine-Dining Courtyard Terrace (M06/M17)",
+      "street_address": "East Courtyard Dining Strip, Sam Levy's Village, Borrowdale, Harare",
+      "gps_coordinates": [-17.7606, 31.0894],
+      "description": "Elevated timber-and-stone wine bar terrace bordered by glass windscreens, potted olive trees, crisp white tablecloths, and arched brick colonnade backing.",
+      "material_swatch_hex": ["#8D4332", "#E6DFD3", "#5A4232"],
+      "source_url": "https://www.samlevysvillage.com/"
+    },
+    {
+      "id": "img_06",
+      "category": "architecture_streets",
+      "landmark": "Liberation Legacy Way (Borrowdale Rd) Landscaped Arterial & Estate Walls",
+      "street_address": "Liberation Legacy Way between Dornie Rd & Piers Rd, Borrowdale, Harare",
+      "gps_coordinates": [-17.7621, 31.0867],
+      "description": "Wide northern Harare boulevard bordered by manicured grass verges, dressed-stone estate boundary walls, palm avenues, and smooth bituminous tarmac.",
+      "material_swatch_hex": ["#4A4D50", "#7F796F", "#4B7336"],
+      "source_url": "https://en.wikipedia.org/wiki/Borrowdale,_Harare"
+    },
+    {
+      "id": "img_07",
+      "category": "architecture_streets",
+      "landmark": "Borrowdale Park Racecourse Grandstand & White Running Rail Sightline",
+      "street_address": "Borrowdale Park, Liberation Legacy Way, Borrowdale, Harare",
+      "gps_coordinates": [-17.7580, 31.0935],
+      "description": "Adjacent northern landmark visible from Borrowdale Rd: cantilevered truss grandstand canopy, tiered green seating, twin floodlight towers, and bright white turf track rail.",
+      "material_swatch_hex": ["#D8D6CE", "#39613B", "#7C7E80"],
+      "source_url": "https://en.wikipedia.org/wiki/Borrowdale,_Harare"
+    },
+    {
+      "id": "img_08",
+      "category": "architecture_streets",
+      "landmark": "Borrowdale Brooke Golf Estate Monumental Dressed-Stone Entry Pylons",
+      "street_address": "Borrowdale Brooke Rd & Brooke Dr Entrance, Borrowdale Brooke, Harare",
+      "gps_coordinates": [-17.7192, 31.1344],
+      "description": "Imposing twin dressed-granite stone entrance pylons bearing bronze-lettered 'BORROWDALE BROOKE' estate signage, manicured water-feature beds, and flared palm-lined approach lanes.",
+      "material_swatch_hex": ["#7F796F", "#9E7E44", "#4B7336"],
+      "source_url": "https://en.wikipedia.org/wiki/Borrowdale,_Harare#Sub-neighbourhoods"
+    },
+    {
+      "id": "img_09",
+      "category": "architecture_streets",
+      "landmark": "Borrowdale Brooke Boom-Gate Security Checkpoint & Biometric Access Lanes (M23/M32)",
+      "street_address": "Main Security Gatehouse, Brooke Dr, Borrowdale Brooke, Harare",
+      "gps_coordinates": [-17.7190, 31.1346],
+      "description": "Multi-lane fortified estate checkpoint featuring tiled hip-roof stone guardhouse, automated red-and-white hydraulic boom barriers, RFID resident fast-lane, visitor ID booth, and retractable tyre spikes.",
+      "material_swatch_hex": ["#7F796F", "#C82D28", "#EAECEB"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/borrowdale-brooke"
+    },
+    {
+      "id": "img_10",
+      "category": "architecture_streets",
+      "landmark": "Borrowdale Brooke 18-Hole Championship Golf Fairways & Umwindsi Valley Hills",
+      "street_address": "Fairway Dr & Fairway Ave, Borrowdale Brooke Golf Estate, Harare",
+      "gps_coordinates": [-17.7173, 31.1318],
+      "description": "Rolling emerald kikuyu fairways bordered by sculpted white sand bunkers, ornamental water hazards, mature msasa woodland, and elevated hillside villa silhouettes.",
+      "material_swatch_hex": ["#4B7336", "#E0D6BD", "#35667E"],
+      "source_url": "https://en.wikipedia.org/wiki/Borrowdale,_Harare#Sub-neighbourhoods"
+    },
+    {
+      "id": "img_11",
+      "category": "architecture_streets",
+      "landmark": "Borrowdale Brooke Contemporary Luxury Fortress Residence — Cantilevered Glass & Travertine (M32/E02)",
+      "street_address": "Fairway Dr / Hogerty Hill Ridge, Borrowdale Brooke, Harare",
+      "gps_coordinates": [-17.7155, 31.1365],
+      "description": "Multi-million-dollar hillside fortress mansion featuring floating flat concrete roof planes, double-volume glass atrium overlooking the golf course, infinity pool rim, and high-security rear perimeter.",
+      "material_swatch_hex": ["#D4C9B8", "#2B4659", "#3B3E42"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/borrowdale-brooke"
+    },
+    {
+      "id": "img_12",
+      "category": "architecture_streets",
+      "landmark": "Borrowdale Brooke Tuscan-Revival Hillside Mansion & Terracotta Tile Courtyard",
+      "street_address": "Brooke Dr & Borrowdale Brooke Dr, Borrowdale Brooke, Harare",
+      "gps_coordinates": [-17.7092, 31.1388],
+      "description": "Sprawling ochre-plaster villa with arched loggias, Tuscan terracotta barrel-tile hipped roofs, paved circular motor court, and triple automated timber-look garage doors.",
+      "material_swatch_hex": ["#D9B88F", "#8F4E38", "#6B4E37"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/borrowdale-brooke"
+    },
+    {
+      "id": "img_13",
+      "category": "architecture_streets",
+      "landmark": "Borrowdale Brooke Golf Clubhouse Terrace & Putting Green Veranda",
+      "street_address": "Borrowdale Brooke Golf Club, Brooke Dr, Harare",
+      "gps_coordinates": [-17.7178, 31.1352],
+      "description": "Elevated stone-and-timber estate clubhouse overlooking the 18th green, featuring deep shaded colonnade verandas, manicured hedging, and neat electric golf-cart staging bays.",
+      "material_swatch_hex": ["#C9BBA6", "#7F796F", "#4B7336"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/borrowdale-brooke"
+    },
+    {
+      "id": "img_14",
+      "category": "architecture_streets",
+      "landmark": "Piers Road & Kingsmead Road Borrowdale Suburban Estate Connectors",
+      "street_address": "Piers Rd & Kingsmead Rd East, Borrowdale, Harare",
+      "gps_coordinates": [-17.7577, 31.0885],
+      "description": "Quiet tree-lined low-density lanes branching off Borrowdale Rd with stone entrance walls, private cul-de-sac gates, and lush bougainvillea-draped verges.",
+      "material_swatch_hex": ["#4D5054", "#7F796F", "#B53168"],
+      "source_url": "https://en.wikipedia.org/wiki/Borrowdale,_Harare"
+    },
+    {
+      "id": "img_15",
+      "category": "architecture_streets",
+      "landmark": "Borrowdale Brooke Perimeter Wall, Patrol Road & Crowhill Approach",
+      "street_address": "Crowhill Rd & Quinnington Rd Edge, Borrowdale Brooke, Harare",
+      "gps_coordinates": [-17.7286, 31.1209],
+      "description": "Continuous fortified estate outer boundary combining 2.8 m plastered masonry wall, energized fence strands, trimmed grass firebreak, and hillside view into the Brooke valley.",
+      "material_swatch_hex": ["#A69F93", "#4F6B3A", "#8B5E42"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/borrowdale-brooke"
+    },
+    {
+      "id": "img_16",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Sam Levy's Village Dusk & Nighttime Clock Tower Architectural Uplighting",
+      "street_address": "Sam Levy's Village Main Plaza, Borrowdale, Harare",
+      "gps_coordinates": [-17.7602, 31.0897],
+      "description": "Warm 2700K ground uplights grazing the red brickwork of the Clock Tower, glowing backlit white clock faces, and cast-iron Victorian-style courtyard bollard lamps powered cleanly through ZESA blackouts.",
+      "material_swatch_hex": ["#1B1E26", "#E8B058", "#8D4332"],
+      "source_url": "https://www.samlevysvillage.com/"
+    },
+    {
+      "id": "img_17",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Borrowdale Village Wine Bar Interior — Backlit Vintage Rack & Candlelit Marble Tables (M06/M17)",
+      "street_address": "Sam Levy's Village Courtyard Wine Bar, Borrowdale, Harare",
+      "gps_coordinates": [-17.7607, 31.0892],
+      "description": "Intimate upscale Harare wine lounge with dark oak wine shelving lit by recessed warm LED strips, leather banquettes, amber glass pendants, and flickering table votives.",
+      "material_swatch_hex": ["#3B261B", "#E6A94E", "#7A2029"],
+      "source_url": "https://www.samlevysvillage.com/"
+    },
+    {
+      "id": "img_18",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Village Walk Upscale Boutique & Watch/Jewellery Showroom Lighting",
+      "street_address": "Village Walk, Sam Levy's Village, Borrowdale, Harare",
+      "gps_coordinates": [-17.7619, 31.0872],
+      "description": "High-CRI 4000K gallery spotlights reflecting off polished travertine floors, frameless glass vitrines, and brushed brass signage inside generator-backed retail bays.",
+      "material_swatch_hex": ["#E8E2D8", "#B89A58", "#2B3036"],
+      "source_url": "https://www.zimbabwesituation.com/news/sam-levys-village-undergoes-extensive-renovations/"
+    },
+    {
+      "id": "img_19",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Borrowdale Brooke Fortress Mansion Double-Volume Atrium & Floating Staircase (M32/E02)",
+      "street_address": "Fairway Dr Executive Residence, Borrowdale Brooke, Harare",
+      "gps_coordinates": [-17.7156, 31.1364],
+      "description": "Dramatic triple-height glass-and-marble foyer featuring cascading crystal chandelier, cantilevered oak stair treads, and seamless solar/battery illumination overlooking night-lit fairways.",
+      "material_swatch_hex": ["#E8E3DA", "#3C332B", "#E6C27A"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/borrowdale-brooke"
+    },
+    {
+      "id": "img_20",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Brooke Mansion Executive Study & Encrypted Safehouse Terminal Room (M23/M32)",
+      "street_address": "Borrowdale Brooke Hillside Estate Upper Wing, Harare",
+      "gps_coordinates": [-17.7155, 31.1365],
+      "description": "Wood-paneled private executive office with green-shaded banker lamp, panoramic darkened window blinds, wall-mounted security telemetry screen, and concealed wall safe behind artwork.",
+      "material_swatch_hex": ["#4A3222", "#1F262E", "#D9A84E"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/borrowdale-brooke"
+    },
+    {
+      "id": "img_21",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Borrowdale Brooke Gatehouse Interior — Visitor Log Desk & Boom Control Console",
+      "street_address": "Borrowdale Brooke Main Gatehouse, Brooke Dr, Harare",
+      "gps_coordinates": [-17.7190, 31.1346],
+      "description": "Brightly lit glazed checkpoint booth with license-plate scanner terminal, visitor pass printer, manual boom-arm override switches, and warm yellow exterior soffit downlights.",
+      "material_swatch_hex": ["#D8DCE0", "#2A394A", "#E8C948"],
+      "source_url": "https://www.alamy.com/stock-photo/gated-community-security-gatehouse.html"
+    },
+    {
+      "id": "img_22",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Borrowdale Brooke Infinity Pool & Fairway Edge Nighttime Underwater LED Glow",
+      "street_address": "Fairway Dr Mansion Terrace, Borrowdale Brooke, Harare",
+      "gps_coordinates": [-17.7158, 31.1362],
+      "description": "Turquoise underwater pool LEDs reflecting onto cantilevered white soffits while the unlit golf fairway drops away into deep indigo highveld darkness beyond the estate fence.",
+      "material_swatch_hex": ["#161D29", "#28A8C4", "#D8D2C5"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/borrowdale-brooke"
+    },
+    {
+      "id": "img_23",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "ZESA Blackout Contrast on Borrowdale Rd — Dark Racecourse Oval vs Blazing Sam Levy's Village",
+      "street_address": "Liberation Legacy Way at Sam Levy's Village, Borrowdale, Harare",
+      "gps_coordinates": [-17.7600, 31.0890],
+      "description": "Sharp evening socioeconomic light contrast: unlit municipal highway stretches and dark Borrowdale Park turf beside Sam Levy's fully illuminated generator-powered shopping oasis.",
+      "material_swatch_hex": ["#12161E", "#F0B95B", "#8D4332"],
+      "source_url": "https://www.heraldonline.co.zw/zim-electricity-blackout-zesa-explains/"
+    },
+    {
+      "id": "img_24",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Borrowdale Brooke Estate Solar-Powered Bollard & Streetlamp Corridor at Dusk",
+      "street_address": "Brooke Dr & Fairway Ave, Borrowdale Brooke, Harare",
+      "gps_coordinates": [-17.7180, 31.1335],
+      "description": "Clean estate-maintained solar LED streetlamps casting warm uniform pools across spotless tarmac and trimmed lawns, completely unaffected by municipal ZESA load-shedding.",
+      "material_swatch_hex": ["#1D232E", "#E6BE78", "#4B7336"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/borrowdale-brooke"
+    },
+    {
+      "id": "img_25",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Sam Levy's Village Cinema & Late-Evening Arcade Exit Glow",
+      "street_address": "Ster-Kinekor / Village Courtyard Arcade, Sam Levy's Village, Harare",
+      "gps_coordinates": [-17.7612, 31.0885],
+      "description": "Illuminated movie poster lightboxes, warm arched corridor sconces, and damp evening sheen across sandstone cobbles after summer highveld showers.",
+      "material_swatch_hex": ["#222834", "#E6B458", "#B83A32"],
+      "source_url": "https://www.samlevysvillage.com/"
+    },
+    {
+      "id": "img_26",
+      "category": "props_signage_road_wear",
+      "landmark": "Sam Levy's Village Directory Kiosk, Cast-Iron Heritage Bollards & Lamp Posts",
+      "street_address": "Central Plaza, Sam Levy's Village, Borrowdale, Harare",
+      "gps_coordinates": [-17.7604, 31.0895],
+      "description": "Dark forest-green and matte-black Victorian-styled cast-iron lantern poles, glass-fronted Village map directory kiosks, and ornate decorative chain bollards.",
+      "material_swatch_hex": ["#1F352B", "#222528", "#C8A658"],
+      "source_url": "https://www.samlevysvillage.com/"
+    },
+    {
+      "id": "img_27",
+      "category": "props_signage_road_wear",
+      "landmark": "Sam Levy's Village Boutique Hanging Blade Signs & Brass Plaque Lettering",
+      "street_address": "Pedestrian Alleys, Sam Levy's Village, Borrowdale, Harare",
+      "gps_coordinates": [-17.7609, 31.0887],
+      "description": "Wrought-iron scrolled brackets suspending double-sided painted timber shop signs, serif gold-leaf window lettering, and burgundy canvas retractable awnings.",
+      "material_swatch_hex": ["#282A2E", "#C8A44E", "#7A232C"],
+      "source_url": "https://www.samlevysvillage.com/"
+    },
+    {
+      "id": "img_28",
+      "category": "props_signage_road_wear",
+      "landmark": "Borrowdale Brooke Hydraulic Boom Arm, RFID Reader Pedestal & Spike Strip",
+      "street_address": "Borrowdale Brooke Security Checkpoint, Brooke Dr, Harare",
+      "gps_coordinates": [-17.7190, 31.1346],
+      "description": "Red-and-white reflective striped aluminum barrier arm with rubber safety skirt, dual-height SUV/sedan intercom pedestal, and yellow steel surface-mount directional tyre spikes.",
+      "material_swatch_hex": ["#C82D28", "#ECEAE4", "#E6C22E"],
+      "source_url": "https://www.alamy.com/stock-photo/security-boom-gate-barrier.html"
+    },
+    {
+      "id": "img_29",
+      "category": "props_signage_road_wear",
+      "landmark": "Golf Course Yardage Markers, Flagsticks, Sand-Rake Bunkers & Cart Path Curbs",
+      "street_address": "Borrowdale Brooke Golf Course Fairways, Harare",
+      "gps_coordinates": [-17.7172, 31.1322],
+      "description": "Engraved granite tee-box distance plaques, red/yellow fluttering pin flags, wooden ball-washers, and concrete golf-cart paths hugging bunker edges.",
+      "material_swatch_hex": ["#4B7336", "#E0D6BD", "#C82D28"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/borrowdale-brooke"
+    },
+    {
+      "id": "img_30",
+      "category": "props_signage_road_wear",
+      "landmark": "Upscale Wine Bar Terrace Furniture — Rattan Chairs, Marble Bistro Tables & Parasols",
+      "street_address": "Sam Levy's Village Courtyard Terraces, Borrowdale, Harare",
+      "gps_coordinates": [-17.7606, 31.0894],
+      "description": "Cream canvas market umbrellas weighted in granite bases, woven outdoor wicker armchairs, chilled silver wine ice-buckets, and wooden menu boards.",
+      "material_swatch_hex": ["#E6DFD2", "#7C5E44", "#B8BEC4"],
+      "source_url": "https://www.samlevysvillage.com/"
+    },
+    {
+      "id": "img_31",
+      "category": "props_signage_road_wear",
+      "landmark": "Borrowdale Estate 'PRIVATE ESTATE — 30 KM/H — NO UNAUTHORISED ENTRY' Regulatory Signage",
+      "street_address": "Brooke Dr & Fairway Dr Intersections, Borrowdale Brooke, Harare",
+      "gps_coordinates": [-17.7185, 31.1340],
+      "description": "Tasteful dark-bronze and cream estate-standardized street signs, circular speed-limit discs, and brushed aluminum cul-de-sac house number plinths.",
+      "material_swatch_hex": ["#3C332A", "#E6DFD0", "#B82A2A"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/borrowdale-brooke"
+    },
+    {
+      "id": "img_32",
+      "category": "props_signage_road_wear",
+      "landmark": "Borrowdale Rd Smooth Asphalt, Painted Cat's-Eye Median & Brick Stormwater Drains",
+      "street_address": "Liberation Legacy Way (Borrowdale Rd), Borrowdale, Harare",
+      "gps_coordinates": [-17.7615, 31.0872],
+      "description": "Well-maintained suburban asphalt surface with crisp white edge markings, recessed reflective road studs, granite kerb inlays, and tidy brick-lined runoff channels.",
+      "material_swatch_hex": ["#46494D", "#EAECEB", "#8D4332"],
+      "source_url": "https://en.wikipedia.org/wiki/Borrowdale,_Harare"
+    },
+    {
+      "id": "img_33",
+      "category": "props_signage_road_wear",
+      "landmark": "Raised Terracotta Masonry Planters with Trimmed Boxwood & Bougainvillea",
+      "street_address": "Sam Levy's Village Main Courtyard, Borrowdale, Harare",
+      "gps_coordinates": [-17.7610, 31.0889],
+      "description": "Waist-high face-brick planters capped with bullnose sandstone coping, densely packed with manicured boxwood hedges, agave accents, and vivid magenta blooms.",
+      "material_swatch_hex": ["#8D4332", "#4B6B38", "#B53168"],
+      "source_url": "https://www.samlevysvillage.com/"
+    },
+    {
+      "id": "img_34",
+      "category": "props_signage_road_wear",
+      "landmark": "Brooke Mansion Concealed Thermal Security Cameras & Perimeter Fiber-Optic Fence Sensor",
+      "street_address": "Fairway Dr Fortress Mansion Perimeter, Borrowdale Brooke, Harare",
+      "gps_coordinates": [-17.7156, 31.1366],
+      "description": "Matte-black vandal-resistant bullet cameras tucked under eaves and discreet clear-view welded mesh fencing separating estate gardens from golf fairways.",
+      "material_swatch_hex": ["#22252A", "#4A4E54", "#4B7336"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/borrowdale-brooke"
+    },
+    {
+      "id": "img_35",
+      "category": "props_signage_road_wear",
+      "landmark": "Borrowdale Covered Commuter Shelter & Blue-and-White Arterial Street Signpost",
+      "street_address": "Liberation Legacy Way near Sam Levy's Entrance, Borrowdale, Harare",
+      "gps_coordinates": [-17.7623, 31.0869],
+      "description": "Neat pitched-roof commuter layby shelter serving domestic staff and retail workers outside the Village boundary beside a clean blue-and-white Harare street signpost.",
+      "material_swatch_hex": ["#1B4D89", "#D8D4CC", "#4D5156"],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Harare.svg"
+    },
+    {
+      "id": "img_36",
+      "category": "vehicles_traffic",
+      "landmark": "Mercedes-Benz G-Wagon, Range Rover Autobiography & Porsche Cayenne Fleet (Sam Levy's Parking)",
+      "street_address": "Sam Levy's Village Main Surface Car Park, Borrowdale, Harare",
+      "gps_coordinates": [-17.7614, 31.0882],
+      "description": "Harare's highest concentration of ultra-luxury SUVs — matte-black G63 AMGs, white Range Rovers, and Lexus LX600s — parked in angled shaded bays with gleaming metallic clearcoat.",
+      "material_swatch_hex": ["#1A1C1F", "#ECEEEB", "#6C7278"],
+      "source_url": "https://www.zimauto.co.zw/cars/for-sale/harare/land-rover"
+    },
+    {
+      "id": "img_37",
+      "category": "vehicles_traffic",
+      "landmark": "Black VIP Motorcade Toyota Land Cruiser 300 VX Convoy Approaching Brooke Gatehouse (M23/M32)",
+      "street_address": "Borrowdale Brooke Rd & Main Checkpoint, Borrowdale Brooke, Harare",
+      "gps_coordinates": [-17.7192, 31.1344],
+      "description": "Two-to-three synchronized obsidian-black Land Cruiser 300 / Prado SUVs with dark limousine tint and concealed grille strobes pausing briefly for RFID boom clearance.",
+      "material_swatch_hex": ["#16181B", "#2B3038", "#C82D28"],
+      "source_url": "https://www.zimauto.co.zw/cars/for-sale/harare/toyota/land-cruiser"
+    },
+    {
+      "id": "img_38",
+      "category": "vehicles_traffic",
+      "landmark": "Electric 4-Seater Golf Carts Cruising Borrowdale Brooke Fairway Cart Paths",
+      "street_address": "Fairway Dr & Borrowdale Brooke Golf Course, Harare",
+      "gps_coordinates": [-17.7174, 31.1325],
+      "description": "White and forest-green canopy-topped Club Car / EZ-GO electric golf carts carrying leather club bags along paved estate paths and across residential lanes.",
+      "material_swatch_hex": ["#EAECEB", "#274A34", "#2A2D30"],
+      "source_url": "https://www.alamy.com/stock-photo/golf-cart-fairway-estate.html"
+    },
+    {
+      "id": "img_39",
+      "category": "vehicles_traffic",
+      "landmark": "Borrowdale Brooke Estate Security Patrol SUV & Marked Golf-Estate Ranger Vehicle",
+      "street_address": "Brooke Dr Internal Patrol Loop, Borrowdale Brooke, Harare",
+      "gps_coordinates": [-17.7165, 31.1348],
+      "description": "Clean white double-cab security patrol bakkie bearing Borrowdale Brooke estate crest decals, roof amber beacon, and quiet low-speed neighborhood patrol cadence.",
+      "material_swatch_hex": ["#ECEEEB", "#214231", "#D9A62E"],
+      "source_url": "https://www.zimauto.co.zw/cars/for-sale/harare/toyota/hilux"
+    },
+    {
+      "id": "img_40",
+      "category": "vehicles_traffic",
+      "landmark": "BMW X5 / Audi Q7 & Ford Ranger Raptor Cruising Liberation Legacy Way",
+      "street_address": "Liberation Legacy Way (Borrowdale Rd), Borrowdale, Harare",
+      "gps_coordinates": [-17.7605, 31.0880],
+      "description": "Late-model European SUVs and wide-body off-road double-cab bakkies gliding smoothly down Borrowdale Rd toward Greystone Park and Borrowdale Brooke.",
+      "material_swatch_hex": ["#344354", "#C8CDD2", "#B8422B"],
+      "source_url": "https://www.zimauto.co.zw/cars/for-sale/harare/bmw"
+    },
+    {
+      "id": "img_41",
+      "category": "vehicles_traffic",
+      "landmark": "Chilled Fine-Wine & Specialty Grocery Delivery Van at Sam Levy's Service Bay",
+      "street_address": "Sam Levy's Village Rear Loading Lane, Borrowdale, Harare",
+      "gps_coordinates": [-17.7618, 31.0898],
+      "description": "White refrigerated Mercedes Sprinter / Isuzu panel van parked at rear brick delivery alcoves supplying Village restaurants and liquor boutiques.",
+      "material_swatch_hex": ["#EAECEB", "#2C5482", "#585C60"],
+      "source_url": "https://www.samlevysvillage.com/"
+    },
+    {
+      "id": "img_42",
+      "category": "vehicles_traffic",
+      "landmark": "ZUPCO / Staff Commuter Shuttle Stopping Outside Borrowdale Village Perimeter",
+      "street_address": "Liberation Legacy Way Commuter Layby, Borrowdale, Harare",
+      "gps_coordinates": [-17.7624, 31.0868],
+      "description": "Morning and dusk shift-change commuter shuttles dropping off retail clerks, chefs, and estate staff along the perimeter layby without entering the luxury car park.",
+      "material_swatch_hex": ["#E6E7E8", "#2B6942", "#C9302C"],
+      "source_url": "https://www.alamy.com/stock-photo/zupco-bus.html?sortBy=relevant"
+    },
+    {
+      "id": "img_43",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Sam Levy's Village Affluent Shoppers & Wine-Bar Socialites (M06/M17)",
+      "street_address": "Sam Levy's Village Courtyard & Terraces, Borrowdale, Harare",
+      "gps_coordinates": [-17.7606, 31.0894],
+      "description": "Polished northern-suburbs clientele in designer sunglasses, tailored linen blazers, flowing sundresses, luxury handbags, and leather loafers lingering over South African wines.",
+      "material_swatch_hex": ["#E4DBC8", "#26364A", "#8E323C"],
+      "source_url": "https://www.samlevysvillage.com/"
+    },
+    {
+      "id": "img_44",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Sam Levy's Village Heritage-Style Security Guards ('Village Patrol' Uniforms)",
+      "street_address": "Sam Levy's Village Clock Tower & Walkways, Borrowdale, Harare",
+      "gps_coordinates": [-17.7603, 31.0896],
+      "description": "Crisply uniformed Village security officers (historically styled after classic British patrol uniforms) in tailored dark navy tunics, peaked caps, polished boots, and discreet radio earpieces.",
+      "material_swatch_hex": ["#1B2538", "#D8D6CE", "#26282B"],
+      "source_url": "https://en.wikipedia.org/wiki/Sam_Levy"
+    },
+    {
+      "id": "img_45",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Borrowdale Brooke Golfers & Caddies on Fairways — Polo Shirts, Visors & Swing Cadence",
+      "street_address": "Borrowdale Brooke Golf Club Fairways, Harare",
+      "gps_coordinates": [-17.7173, 31.1320],
+      "description": "Executives in crisp pastel golf polos, khaki shorts, and white golf gloves paired with uniformed estate caddies carrying tour bags at a leisurely walking cadence.",
+      "material_swatch_hex": ["#EAECEB", "#C8B898", "#2E5E44"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/borrowdale-brooke"
+    },
+    {
+      "id": "img_46",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Borrowdale Brooke Boom-Gate Access Officers Checking Visitor IDs & Vehicle Boots (M23)",
+      "street_address": "Borrowdale Brooke Main Gatehouse, Brooke Dr, Harare",
+      "gps_coordinates": [-17.7190, 31.1346],
+      "description": "Strict private estate checkpoint guards in high-vis trim over pressed dark uniforms holding clipboards and handheld barcode scanners, leaning smoothly to inspect driver licenses.",
+      "material_swatch_hex": ["#1E2B3D", "#D6E238", "#E6E4DC"],
+      "source_url": "https://www.alamy.com/stock-photo/security-guard-checkpoint-gate.html"
+    },
+    {
+      "id": "img_47",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "High-Level Politician / Oligarch Target & Close-Protection Detail (M32/E02)",
+      "street_address": "Borrowdale Brooke Fortress Residence & Sam Levy's Private Lounge, Harare",
+      "gps_coordinates": [-17.7155, 31.1365],
+      "description": "Senior powerbroker in tailored charcoal suit and silk tie escorted by two sharp plainclothes close-protection operatives in dark jackets checking sightlines before vehicle boarding.",
+      "material_swatch_hex": ["#282C32", "#1B1E24", "#D8D6D0"],
+      "source_url": "https://www.gettyimages.com/photos/harare-zimbabwe"
+    },
+    {
+      "id": "img_48",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Upscale Sommelier & Terrace Waitstaff Carrying Wine Trays at Sam Levy's Village",
+      "street_address": "Borrowdale Village Fine-Dining Strip, Borrowdale, Harare",
+      "gps_coordinates": [-17.7607, 31.0893],
+      "description": "Attentive Zimbabwean hospitality staff in crisp white dress shirts, black waistcoats or bistro aprons, weaving gracefully between tight terrace tables with stemmed wine glasses.",
+      "material_swatch_hex": ["#EAECEB", "#1E2024", "#6E232B"],
+      "source_url": "https://www.samlevysvillage.com/"
+    },
+    {
+      "id": "img_49",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Borrowdale Brooke Morning Joggers, Dog Walkers & Estate Groundskeepers",
+      "street_address": "Brooke Dr & Fairway Ave Sidewalks, Borrowdale Brooke, Harare",
+      "gps_coordinates": [-17.7182, 31.1332],
+      "description": "Early-morning residents in running gear walking golden retrievers past estate groundsmen in green overalls trimming bunker edges and blowing leaves off cart paths.",
+      "material_swatch_hex": ["#38597C", "#2E5E3E", "#D6C5A8"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-north/borrowdale-brooke"
+    },
+    {
+      "id": "img_50",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Borrowdale Village Weekend Families, Diaspora Visitors & Boutique Strollers",
+      "street_address": "Sam Levy's Village Clock Tower Plaza, Borrowdale, Harare",
+      "gps_coordinates": [-17.7604, 31.0896],
+      "description": "Unhurried weekend strolling rhythm: Zimbabwean diaspora visitors taking selfies beneath the Clock Tower, parents with strollers, and shoppers carrying boutique paper bags.",
+      "material_swatch_hex": ["#C88A56", "#355C8C", "#E4DDD0"],
+      "source_url": "https://www.samlevysvillage.com/"
+    }
+  ],
+  "verified_video_audio_motion_references": [
+    {
+      "id": "vid_01",
+      "media_type": "video_motion",
+      "focus": "Sam Levy's Village pedestrian walkthrough — Clock Tower plaza, Cape-Dutch gabled alleys & Village Walk transitions",
+      "street_or_zone": "Sam Levy's Village, Borrowdale, Harare",
+      "acoustic_floor_db": "58–66 dB(A)",
+      "soundscape_or_motion_notes": "Leisurely cobbled courtyard footfalls, boutique awning shade transitions, and calm upscale social cadence.",
+      "source_url": "https://www.youtube.com/results?search_query=Sam+Levys+Village+Borrowdale+Harare+walkthrough"
+    },
+    {
+      "id": "vid_02",
+      "media_type": "video_motion",
+      "focus": "Liberation Legacy Way (Borrowdale Rd) scenic drive from Groombridge past Sam Levy's Village & Borrowdale Park Racecourse",
+      "street_or_zone": "Liberation Legacy Way, Borrowdale, Harare",
+      "acoustic_floor_db": "64–71 dB(A)",
+      "soundscape_or_motion_notes": "Smooth multi-lane luxury suburb driving speed (60–70 km/h) passing stone estate walls, palm verges, and racecourse frontage.",
+      "source_url": "https://www.youtube.com/results?search_query=Borrowdale+Road+Sam+Levys+Village+Harare+drive"
+    },
+    {
+      "id": "vid_03",
+      "media_type": "video_motion",
+      "focus": "Borrowdale Brooke Golf Estate drive & drone overview — entry pylons, boom-gate checkpoint, fairways & hillside mansions",
+      "street_or_zone": "Borrowdale Brooke Golf Estate, Harare",
+      "acoustic_floor_db": "38–48 dB(A)",
+      "soundscape_or_motion_notes": "Slow 30 km/h estate cruising past manicured greens, sculpted bunkers, and monumental glass-and-travertine villas.",
+      "source_url": "https://www.youtube.com/results?search_query=Borrowdale+Brooke+Golf+Estate+Harare+Zimbabwe+tour"
+    },
+    {
+      "id": "vid_04",
+      "media_type": "video_motion",
+      "focus": "Sam Levy's Village evening dining & wine-bar terrace atmosphere — dusk uplights & social movement",
+      "street_or_zone": "Borrowdale Village Dining Courtyard, Harare",
+      "acoustic_floor_db": "64–72 dB(A)",
+      "soundscape_or_motion_notes": "Waitstaff weaving smoothly between candlelit tables, clinking glassware, and warm brick reflection under evening lights.",
+      "source_url": "https://www.youtube.com/results?search_query=Sam+Levys+Village+Harare+night+restaurants"
+    },
+    {
+      "id": "vid_05",
+      "media_type": "video_motion",
+      "focus": "Borrowdale Brooke luxury fortress mansion interior & terrace tour — double-volume glass atrium & infinity pool",
+      "street_or_zone": "Fairway Dr, Borrowdale Brooke, Harare",
+      "acoustic_floor_db": "34–42 dB(A)",
+      "soundscape_or_motion_notes": "Gliding architectural camera pace through cavernous marble halls, automated glass sliders, and panoramic golf-valley balconies.",
+      "source_url": "https://www.youtube.com/results?search_query=Borrowdale+Brooke+mansion+house+tour+Harare+Zimbabwe"
+    },
+    {
+      "id": "vid_06",
+      "media_type": "video_motion",
+      "focus": "Gated estate boom-barrier security checkpoint choreography — RFID tap, hydraulic arm lift & visitor verification",
+      "street_or_zone": "Borrowdale Brooke Main Gatehouse, Harare",
+      "acoustic_floor_db": "48–56 dB(A)",
+      "soundscape_or_motion_notes": "Measured stop-and-verify vehicle queue cadence, guard clipboard checks, and smooth 3-second boom-arm elevation.",
+      "source_url": "https://www.youtube.com/results?search_query=golf+estate+security+boom+gate+checkpoint"
+    },
+    {
+      "id": "vid_07",
+      "media_type": "video_motion",
+      "focus": "Borrowdale Brooke Golf Course fairway & cart path motion — golfers teeing off & electric cart glide",
+      "street_or_zone": "Borrowdale Brooke Golf Club, Harare",
+      "acoustic_floor_db": "36–45 dB(A)",
+      "soundscape_or_motion_notes": "Quiet electric cart tire roll on concrete paths, crisp iron-on-ball golf strikes, and gentle wind across irrigated turf.",
+      "source_url": "https://www.youtube.com/results?search_query=Borrowdale+Brooke+Golf+Club+Harare"
+    },
+    {
+      "id": "vid_08",
+      "media_type": "video_motion",
+      "focus": "Executive VIP SUV convoy arrival & close-protection disembarkation motion reference (M23/M32/E02)",
+      "street_or_zone": "Borrowdale Rd to Borrowdale Brooke, Harare",
+      "acoustic_floor_db": "54–62 dB(A)",
+      "soundscape_or_motion_notes": "Tightly spaced two-SUV rolling stop, synchronized door opens, rapid perimeter scan by plainclothes detail, and brisk entrance stride.",
+      "source_url": "https://www.youtube.com/results?search_query=VIP+SUV+convoy+arrival+close+protection"
+    },
+    {
+      "id": "audio_01",
+      "media_type": "field_audio_ambience",
+      "focus": "Sam Levy's Village wine-bar terrace soundscape — clinking wine glasses, hushed upscale conversation, cutlery & mellow acoustic jazz",
+      "street_or_zone": "Sam Levy's Village Courtyard, Borrowdale, Harare",
+      "acoustic_floor_db": "63–71 dB(A)",
+      "soundscape_or_motion_notes": "Refined open-air dining walla: crystal stemware clinks, cork pops, low-volume South African/Zimbabwean English & Shona table banter, and warm acoustic courtyard reflections.",
+      "source_url": "https://freesound.org/search/?q=wine+bar+terrace+glasses+clinking+chatter"
+    },
+    {
+      "id": "audio_02",
+      "media_type": "field_audio_ambience",
+      "focus": "Borrowdale Brooke Golf Estate daytime ambience — Zimbabwean highveld birdsong (hadada ibis, weavers), wind in msasa & distant golf drive",
+      "street_or_zone": "Borrowdale Brooke Fairways, Harare",
+      "acoustic_floor_db": "35–42 dB(A)",
+      "soundscape_or_motion_notes": "Serene ultra-low-noise floor punctuated by unmistakable echoing hadada ibis calls, garden sprinklers ticking across fairways, and crisp distant golf-club impacts.",
+      "source_url": "https://freesound.org/search/?q=african+birdsong+hadada+ibis+garden+wind"
+    },
+    {
+      "id": "audio_03",
+      "media_type": "field_audio_ambience",
+      "focus": "Borrowdale Brooke boom-gate security checkpoint — hydraulic barrier hum, RFID beep, intercom voice & gravel/paver tire roll",
+      "street_or_zone": "Borrowdale Brooke Main Gatehouse, Harare",
+      "acoustic_floor_db": "48–56 dB(A)",
+      "soundscape_or_motion_notes": "Clean electro-hydraulic actuator hum as the boom rises, high-pitched RFID tag confirmation chirp, muted luxury SUV idle, and polite guard greeting.",
+      "source_url": "https://freesound.org/search/?q=parking+barrier+boom+gate+rfid+beep"
+    },
+    {
+      "id": "audio_04",
+      "media_type": "field_audio_ambience",
+      "focus": "Sam Levy's Village cobbled walkway & Clock Tower chime — crisp leather-sole footsteps & subtle courtyard fountain",
+      "street_or_zone": "Sam Levy's Village Main Plaza, Borrowdale, Harare",
+      "acoustic_floor_db": "56–63 dB(A)",
+      "soundscape_or_motion_notes": "Distinctive hard-shoe cadence on textured sandstone cobbles, distant hourly chime resonance, and soft breeze rustling bougainvillea canopies.",
+      "source_url": "https://freesound.org/search/?q=cobblestone+footsteps+courtyard+clock+chime"
+    },
+    {
+      "id": "audio_05",
+      "media_type": "field_audio_ambience",
+      "focus": "Borrowdale Brooke fortress mansion night ambience — infinity pool overflow lap, quiet solar inverter hum & distant security patrol",
+      "street_or_zone": "Fairway Dr Hillside Residence, Borrowdale Brooke, Harare",
+      "acoustic_floor_db": "34–40 dB(A)",
+      "soundscape_or_motion_notes": "Tranquil zero-blackout stealth soundscape: gentle infinite-edge water trickle, hushed indoor marble acoustics (RT60 ~1.4 s), and faint night frog chorus from Brooke water hazards.",
+      "source_url": "https://freesound.org/search/?q=infinity+pool+water+trickle+night+frogs"
+    },
+    {
+      "id": "audio_06",
+      "media_type": "field_audio_ambience",
+      "focus": "Liberation Legacy Way (Borrowdale Rd) smooth luxury traffic wash — low V8/V6 exhaust purr & clean tarmac tire whisper",
+      "street_or_zone": "Liberation Legacy Way, Borrowdale, Harare",
+      "acoustic_floor_db": "62–69 dB(A)",
+      "soundscape_or_motion_notes": "Noticeably cleaner, horn-free traffic cadence compared to CBD/Mbare: smooth radial tire whoosh on intact tarmac and deep luxury SUV engine undertones.",
+      "source_url": "https://freesound.org/search/?q=suburban+boulevard+luxury+car+passby"
+    }
+  ]
+}

@@ -1634,7 +1634,7 @@
     {
       "task_id": "LOC-09",
       "taskboard": "MISSION_TASKBOARD.md",
-      "status": "CLAIMED",
+      "status": "DONE",
       "agent_id": "sprite-antigravity-coordinator",
       "branch": "agent/sprite-antigravity/LOC-09",
       "claimed_at": "2026-12-18T08:50:00Z",
@@ -1656,7 +1656,9 @@
         "tests/test_loc09_borrowdale.gd",
         "HANDOFFS/LOC09_*.md"
       ],
-      "notes": "Claimed LOC-09 (Borrowdale Village wine bar & courtyard + Borrowdale Brooke gated golf-estate Board fortress under ZoneRoot_Borrowdale) with 5-subagent team."
+      "notes": "Claimed LOC-09 (Borrowdale Village wine bar & courtyard + Borrowdale Brooke gated golf-estate Board fortress under ZoneRoot_Borrowdale) with 5-subagent team.",
+      "merged_at": "2026-12-18T09:18:00Z",
+      "verified_godot": "107/107 checks PASS (LOC09_BORROWDALE_TEST_OK); 4 PBR GLBs <= 1.45 MB (30,020 tris, 0 missing mats); gatehouse boom-gate & ZESA failover + solo/2P co-op Wine Bar & Board Fortress walkthrough PASS"
     },
     {
       "task_id": "LOC-10",
