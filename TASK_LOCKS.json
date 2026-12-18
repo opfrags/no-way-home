@@ -1,6 +1,6 @@
 {
   "schema_version": "v5_full_city_harare_taskboard",
-  "updated_at": "2026-12-18T00:57:00Z",
+  "updated_at": "2026-12-18T00:59:13Z",
   "policy": {
     "active_phase": "V5_FULL_CITY_HARARE_AND_GAMEPLAY",
     "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT_4_3_OPENGL3",
@@ -1312,7 +1312,7 @@
     {
       "task_id": "LOC-03",
       "taskboard": "MISSION_TASKBOARD.md",
-      "status": "CLAIMED",
+      "status": "DONE",
       "agent_id": "gemini-loc03-coordinator",
       "branch": "agent/gemini/LOC-03",
       "claimed_at": "2026-12-17T23:44:30Z",
@@ -1333,7 +1333,10 @@
         "data/zones/loc03_mbare_*.json",
         "HANDOFFS/LOC03_*.md"
       ],
-      "notes": "Claimed next open task on MISSION_TASKBOARD.md (LOC-03: Mbare PBR District \u2014 Mbare Musika stalls, Magaba/Siyaso metalworking yards, Matapi Flats, Stodart Hall, Mbare Flyover, crowd-blend navmesh, and Mbare vendor movement/audio refs under ZoneRoot_Mbare)."
+      "notes": "Claimed next open task on MISSION_TASKBOARD.md (LOC-03: Mbare PBR District \u2014 Mbare Musika stalls, Magaba/Siyaso metalworking yards, Matapi Flats, Stodart Hall, Mbare Flyover, crowd-blend navmesh, and Mbare vendor movement/audio refs under ZoneRoot_Mbare). Rebuilt all 5 Mbare landmarks and street props with Poly Haven CC0 PBR maps; removed all low-poly vehicles (Kombi_Harare, ZUPCO_Coach_Bus) per user review; user approved car-free Cycles previews; merged to main (1228785) and deleted branch agent/gemini/LOC-03.",
+      "subagent_count": 10,
+      "merged_at": "2026-12-18T00:59:13Z",
+      "merge_commit": "12287858203e4ac4c6a732e231274f38be7b286c"
     },
     {
       "task_id": "SYS-03",
