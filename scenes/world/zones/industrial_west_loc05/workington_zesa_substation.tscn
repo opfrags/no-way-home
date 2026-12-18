@@ -1,0 +1,180 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/industrial_west_loc05/workington_substation_controller.gd" id="1_sub_ctrl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_substation_pad"]
+size = Vector3(56, 0.4, 44)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_turbine_hall"]
+size = Vector3(26, 11.5, 16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_switchgear_room"]
+size = Vector3(14, 4.8, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_transformer_bay"]
+size = Vector3(18, 4.2, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aux_genset"]
+size = Vector3(4.2, 2.6, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_perimeter_fence_ns"]
+size = Vector3(56, 3.0, 0.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_perimeter_fence_ew"]
+size = Vector3(0.35, 3.0, 44)
+
+[node name="WorkingtonZesaSubstation" type="Node3D" groups=["pbr_landmark", "loc05_mounted", "zesa_grid_controllers", "zesa_grid_listener", "zesa_power_consumer"]]
+script = ExtResource("1_sub_ctrl")
+switchgear_light_paths = Array[NodePath]([NodePath("SwitchgearHall/SwitchgearLight_West"), NodePath("SwitchgearHall/SwitchgearLight_East")])
+turbine_hall_light_paths = Array[NodePath]([NodePath("TurbineHall/TurbineOverheadLight_North"), NodePath("TurbineHall/TurbineOverheadLight_South")])
+emergency_light_paths = Array[NodePath]([NodePath("SwitchgearHall/EmergencyBulkhead_Switchgear"), NodePath("TurbineHall/EmergencyBulkhead_Turbine")])
+breaker_indicator_paths = Array[NodePath]([NodePath("SwitchgearHall/BreakerIndicator_132kV"), NodePath("SwitchgearHall/BreakerIndicator_33kV")])
+transformer_hum_audio_path = NodePath("TransformerYard/TransformerHumAudio")
+turbine_hum_audio_path = NodePath("TurbineHall/TurbineHallAudio")
+aux_genset_capacity_kva = 1250.0
+initial_grid_powered = true
+metadata/precinct_id = &"workington_zesa_substation"
+metadata/display_name = "Workington ZESA 132kV/33kV Substation"
+
+[node name="SubstationGroundPad" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubstationGroundPad"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("BoxShape3D_substation_pad")
+
+[node name="PerimeterFence" type="Node3D" parent="."]
+
+[node name="FenceNorth" type="StaticBody3D" parent="PerimeterFence"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PerimeterFence/FenceNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -21.8)
+shape = SubResource("BoxShape3D_perimeter_fence_ns")
+
+[node name="FenceWest" type="StaticBody3D" parent="PerimeterFence"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PerimeterFence/FenceWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.8, 1.5, 0)
+shape = SubResource("BoxShape3D_perimeter_fence_ew")
+
+[node name="FenceEast" type="StaticBody3D" parent="PerimeterFence"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PerimeterFence/FenceEast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 1.5, 0)
+shape = SubResource("BoxShape3D_perimeter_fence_ew")
+
+[node name="TurbineHall" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -8)
+
+[node name="TurbineHallCollider" type="StaticBody3D" parent="TurbineHall"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TurbineHall/TurbineHallCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.75, 0)
+shape = SubResource("BoxShape3D_turbine_hall")
+
+[node name="TurbineOverheadLight_North" type="OmniLight3D" parent="TurbineHall" groups=["loc05_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 9.5, -3)
+light_color = Color(0.96, 0.92, 0.78, 1)
+light_energy = 2.6
+omni_range = 24.0
+
+[node name="TurbineOverheadLight_South" type="OmniLight3D" parent="TurbineHall" groups=["loc05_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 9.5, 3)
+light_color = Color(0.96, 0.92, 0.78, 1)
+light_energy = 2.6
+omni_range = 24.0
+
+[node name="EmergencyBulkhead_Turbine" type="OmniLight3D" parent="TurbineHall" groups=["loc05_emergency_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 7.6)
+visible = false
+light_color = Color(1, 0.22, 0.16, 1)
+light_energy = 1.8
+omni_range = 14.0
+
+[node name="TurbineHallAudio" type="AudioStreamPlayer3D" parent="TurbineHall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.0, 0)
+max_distance = 48.0
+
+[node name="SwitchgearHall" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+
+[node name="SwitchgearCollider" type="StaticBody3D" parent="SwitchgearHall"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SwitchgearHall/SwitchgearCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+shape = SubResource("BoxShape3D_switchgear_room")
+
+[node name="SwitchgearLight_West" type="OmniLight3D" parent="SwitchgearHall" groups=["loc05_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 4.0, 0)
+light_color = Color(0.92, 0.96, 1, 1)
+light_energy = 2.2
+omni_range = 16.0
+
+[node name="SwitchgearLight_East" type="OmniLight3D" parent="SwitchgearHall" groups=["loc05_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 4.0, 0)
+light_color = Color(0.92, 0.96, 1, 1)
+light_energy = 2.2
+omni_range = 16.0
+
+[node name="EmergencyBulkhead_Switchgear" type="OmniLight3D" parent="SwitchgearHall" groups=["loc05_emergency_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 4.8)
+visible = false
+light_color = Color(1, 0.2, 0.14, 1)
+light_energy = 1.9
+omni_range = 14.0
+
+[node name="BreakerIndicator_132kV" type="OmniLight3D" parent="SwitchgearHall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 2.2, 4.9)
+light_color = Color(0.22, 0.92, 0.45, 1)
+light_energy = 1.6
+omni_range = 6.0
+
+[node name="BreakerIndicator_33kV" type="OmniLight3D" parent="SwitchgearHall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 2.2, 4.9)
+light_color = Color(0.22, 0.92, 0.45, 1)
+light_energy = 1.6
+omni_range = 6.0
+
+[node name="TransformerYard" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -6)
+
+[node name="TransformerBayCollider" type="StaticBody3D" parent="TransformerYard"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TransformerYard/TransformerBayCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("BoxShape3D_transformer_bay")
+
+[node name="TransformerHumAudio" type="AudioStreamPlayer3D" parent="TransformerYard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+max_distance = 40.0
+
+[node name="AuxDieselGensetPad" type="StaticBody3D" parent="TransformerYard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 10)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TransformerYard/AuxDieselGensetPad"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+shape = SubResource("BoxShape3D_aux_genset")
+
+[node name="MissionSockets" type="Node3D" parent="."]
+
+[node name="Socket_M13_SubstationSwitchgear" type="Marker3D" parent="MissionSockets" groups=["loc05_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 6)
+gizmo_extents = 1.8
+metadata/mission_id = "M13"
+metadata/precinct_id = &"workington_zesa_substation"
+metadata/socket_id = "Socket_M13_SubstationSwitchgear"

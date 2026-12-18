@@ -1,0 +1,193 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_market_ground"]
+size = Vector3(68, 0.4, 54)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lounge_deck"]
+size = Vector3(24, 0.3, 18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_craft_bar"]
+size = Vector3(8.5, 2.8, 4.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_market_stalls"]
+size = Vector3(16.0, 2.8, 4.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_design_quarters"]
+size = Vector3(14.0, 4.8, 22.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_footbridge_deck"]
+size = Vector3(18.0, 0.35, 3.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_footbridge_rail"]
+size = Vector3(18.0, 1.15, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_footbridge_ramp"]
+size = Vector3(7.5, 0.35, 3.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lounge_trigger"]
+size = Vector3(26.0, 4.0, 20.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pa_relay_trigger"]
+size = Vector3(4.5, 3.0, 4.0)
+
+[node name="QueenOfHeartsMarket" type="Node3D" groups=["pbr_landmark", "loc08_mounted", "nightlife_precinct"]]
+metadata/precinct_id = &"queen_of_hearts_market"
+metadata/display_name = "Highlands Park & Queen of Hearts Market (1 Hurworth Rd)"
+metadata/street_address = "1 Hurworth Rd, Highlands, Harare"
+
+[node name="QueenOfHeartsModelMount" type="Node3D" parent="." groups=["loc08_glb_mount", "pbr_landmark"]]
+metadata/glb_path = "res://assets/blender/highlands_loc08/queen_of_hearts_market_pbr.glb"
+
+[node name="HighlandsParkPavilionMount" type="Node3D" parent="." groups=["loc08_glb_mount", "pbr_landmark"]]
+transform = Transform3D(0.951057, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.951057, 18, 0, 22)
+metadata/glb_path = "res://assets/blender/highlands_park/highlands_park_mall_pavilion.glb"
+
+[node name="MarketGroundCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MarketGroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("BoxShape3D_market_ground")
+
+[node name="FairyLitLounge" type="Node3D" parent="." groups=["queen_of_hearts_lounge"]]
+
+[node name="LoungeDeckCollider" type="StaticBody3D" parent="FairyLitLounge"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="TimberDeck" type="CollisionShape3D" parent="FairyLitLounge/LoungeDeckCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+shape = SubResource("BoxShape3D_lounge_deck")
+
+[node name="CraftBarCollider" type="StaticBody3D" parent="FairyLitLounge"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="BarPavilion" type="CollisionShape3D" parent="FairyLitLounge/CraftBarCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.4, -6)
+shape = SubResource("BoxShape3D_craft_bar")
+
+[node name="ArtisanStallsCollider" type="StaticBody3D" parent="FairyLitLounge"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="StallRowNorth" type="CollisionShape3D" parent="FairyLitLounge/ArtisanStallsCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.4, -8)
+shape = SubResource("BoxShape3D_market_stalls")
+
+[node name="FairyLightCanopy" type="Node3D" parent="FairyLitLounge"]
+
+[node name="FairyString_WestLounge" type="OmniLight3D" parent="FairyLitLounge/FairyLightCanopy" groups=["highlands_fairy_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.8, -2)
+light_color = Color(1, 0.82, 0.52, 1)
+light_energy = 1.65
+omni_range = 14.0
+
+[node name="FairyString_CenterGarden" type="OmniLight3D" parent="FairyLitLounge/FairyLightCanopy" groups=["highlands_fairy_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.0, 2)
+light_color = Color(1, 0.84, 0.56, 1)
+light_energy = 1.75
+omni_range = 16.0
+
+[node name="FairyString_EastStalls" type="OmniLight3D" parent="FairyLitLounge/FairyLightCanopy" groups=["highlands_fairy_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3.8, -5)
+light_color = Color(1, 0.8, 0.48, 1)
+light_energy = 1.65
+omni_range = 14.0
+
+[node name="LoungeSocialStealthArea" type="Area3D" parent="FairyLitLounge" groups=["nightlife_crowd_zone", "mission_interactable"]]
+collision_layer = 0
+collision_mask = 1
+monitoring = true
+monitorable = true
+metadata/mission_ids = PackedStringArray("S07_01")
+metadata/action_id = "aria_badge_clone_lounge"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FairyLitLounge/LoungeSocialStealthArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+shape = SubResource("BoxShape3D_lounge_trigger")
+
+[node name="DesignQuarters" type="Node3D" parent="." groups=["design_quarters_wing"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -4)
+
+[node name="DesignQuartersCollider" type="StaticBody3D" parent="DesignQuarters"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="StudioWingBody" type="CollisionShape3D" parent="DesignQuarters/DesignQuartersCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+shape = SubResource("BoxShape3D_design_quarters")
+
+[node name="GalleryWarmLight" type="OmniLight3D" parent="DesignQuarters" groups=["highlands_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3.6, 2)
+light_color = Color(1, 0.9, 0.72, 1)
+light_energy = 1.9
+omni_range = 16.0
+
+[node name="PedestrianFootbridge" type="Node3D" parent="." groups=["highlands_footbridge"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 18)
+metadata/span_m = 18.0
+metadata/deck_height_m = 3.6
+
+[node name="FootbridgeCollider" type="StaticBody3D" parent="PedestrianFootbridge"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="BridgeDeck" type="CollisionShape3D" parent="PedestrianFootbridge/FootbridgeCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0)
+shape = SubResource("BoxShape3D_footbridge_deck")
+
+[node name="BridgeRailNorth" type="CollisionShape3D" parent="PedestrianFootbridge/FootbridgeCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3, -1.55)
+shape = SubResource("BoxShape3D_footbridge_rail")
+
+[node name="BridgeRailSouth" type="CollisionShape3D" parent="PedestrianFootbridge/FootbridgeCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3, 1.55)
+shape = SubResource("BoxShape3D_footbridge_rail")
+
+[node name="RampWest" type="CollisionShape3D" parent="PedestrianFootbridge/FootbridgeCollider"]
+transform = Transform3D(0.894427, -0.447214, 0, 0.447214, 0.894427, 0, 0, 0, 1, -12.3, 1.8, 0)
+shape = SubResource("BoxShape3D_footbridge_ramp")
+
+[node name="RampEast" type="CollisionShape3D" parent="PedestrianFootbridge/FootbridgeCollider"]
+transform = Transform3D(0.894427, 0.447214, 0, -0.447214, 0.894427, 0, 0, 0, 1, 12.3, 1.8, 0)
+shape = SubResource("BoxShape3D_footbridge_ramp")
+
+[node name="FootbridgeBeaconLight" type="OmniLight3D" parent="PedestrianFootbridge" groups=["highlands_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4, 0)
+light_color = Color(1, 0.88, 0.68, 1)
+light_energy = 1.8
+omni_range = 16.0
+
+[node name="PARelayTapArea" type="Area3D" parent="PedestrianFootbridge" groups=["mission_interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.8, 0)
+collision_layer = 0
+collision_mask = 1
+monitoring = true
+monitorable = true
+metadata/mission_ids = PackedStringArray("S07_01")
+metadata/action_id = "tendai_pa_relay_tap"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PedestrianFootbridge/PARelayTapArea"]
+shape = SubResource("BoxShape3D_pa_relay_trigger")
+
+[node name="MissionSockets" type="Node3D" parent="."]
+
+[node name="Socket_S07_01_QueenOfHeartsLounge" type="Marker3D" parent="MissionSockets" groups=["loc08_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.2, -4)
+gizmo_extents = 1.5
+metadata/mission_id = "S07_01"
+metadata/precinct_id = &"queen_of_hearts_market"
+
+[node name="Socket_S07_01_FootbridgePARelay" type="Marker3D" parent="MissionSockets" groups=["loc08_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.8, 18)
+gizmo_extents = 1.5
+metadata/mission_id = "S07_01"
+metadata/precinct_id = &"queen_of_hearts_market"
+
+[node name="Socket_S07_01_DesignQuartersVantage" type="Marker3D" parent="MissionSockets" groups=["loc08_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.2, -2)
+gizmo_extents = 1.5
+metadata/mission_id = "S07_01"
+metadata/precinct_id = &"queen_of_hearts_market"

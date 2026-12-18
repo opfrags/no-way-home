@@ -1,91 +1,84 @@
 {
   "zone_id": "LOC-05",
   "zone_root": "ZoneRoot_IndustrialWest",
-  "district_id": "industrial_west",
-  "display_name": "Industrial West — Southerton, Workington & NRZ Sidings",
-  "corridor": "Lytton Rd / NRZ Freight Spur",
-  "scene_root": "res://scenes/world/zones/industrial_west_loc05/zone_root_industrial_west.tscn",
-  "bounds_aabb": {
-    "position": [-480.0, -20.0, -480.0],
-    "size": [960.0, 180.0, 960.0]
+  "district_id": "industrial_west_workington",
+  "display_name": "Southerton / Workington Industrial West (Lytton Rd & ZESA Substation)",
+  "engine_target": "Godot 4.3 Forward+",
+  "coordinate_system": {
+    "units": "metres",
+    "axis_convention": "+X East, -Z North, +Y Up",
+    "center_lat_lon": [-17.8660, 31.0220],
+    "bbox_lat_lon": [-17.8900, -17.8420, 30.9980, 31.0460],
+    "load_radius_m": 3200.0,
+    "unload_radius_m": 3700.0
   },
-  "precincts": {
-    "workington_zesa_substation": {
-      "node_name": "WorkingtonZesaSubstationPrecinct",
-      "scene_path": "res://scenes/world/zones/industrial_west_loc05/workington_zesa_substation_precinct.tscn",
-      "glb_path": "res://assets/models/industrial_west_loc05/workington_zesa_substation_pbr.glb",
-      "offset": [-42.0, 0.0, -18.0],
-      "hv_transformer_bays": ["hv_bay_01", "hv_bay_02", "hv_bay_03"],
-      "gameplay_role": "132kV ZESA substation switchgear, turbine hall & sabotage breaker panel for M12/M13 blackout cascade."
+  "corridors": [
+    "Lytton Road",
+    "Paisley Road",
+    "Birmingham Road",
+    "Highfield Road",
+    "Simon Mazorodze Road (West Spur)"
+  ],
+  "root_scene": "res://scenes/world/zones/industrial_west_loc05/zone_root_industrial_west.tscn",
+  "controller_script": "res://scripts/world/industrial_west_loc05/industrial_west_zone_controller.gd",
+  "mission_sockets_manifest": "res://data/zones/loc05_industrial_west_mission_sockets.json",
+  "precincts": [
+    {
+      "precinct_id": "workington_zesa_substation",
+      "display_name": "Workington ZESA 132kV/33kV Substation (Switchgear & Turbine Hall)",
+      "scene_path": "res://scenes/world/zones/industrial_west_loc05/workington_zesa_substation.tscn",
+      "controller_script": "res://scripts/world/industrial_west_loc05/workington_substation_controller.gd",
+      "local_offset": [-42.0, 0.0, -18.0],
+      "zesa_grid_group": "zesa_grid_controllers",
+      "aux_genset_id": "workington_substation_aux_genset",
+      "aux_genset_capacity_kva": 1250.0,
+      "ats_blind_spot_s": 12.0,
+      "contaminated_diesel_blackout_s": 90.0,
+      "load_shedding_windows_24h": [
+        [5.0, 8.0],
+        [17.0, 21.0]
+      ],
+      "features": [
+        "132kV/33kV outdoor busbar & transformer bay",
+        "Control & switchgear relay room with 4 isolatable breakers",
+        "Brick-and-steel turbine hall with overhead gantry catwalk",
+        "Perimeter palisade security fence & high-voltage warning signage",
+        "Emergency red bulkhead lighting on ZESA trip"
+      ]
     },
-    "southerton_lytton_yards": {
-      "node_name": "SouthertonLyttonYardsPrecinct",
-      "scene_path": "res://scenes/world/zones/industrial_west_loc05/southerton_lytton_yards_precinct.tscn",
-      "glb_path": "res://assets/models/industrial_west_loc05/southerton_lytton_rail_pbr.glb",
-      "offset": [36.0, 0.0, -8.0],
-      "yard_gates": ["lytton_rd_north_gate", "lytton_rd_south_gate"],
-      "loading_docks": ["lytton_dock_01", "lytton_dock_02", "lytton_dock_03"],
-      "gameplay_role": "Lytton Rd industrial freight yards, vehicle staging gates, and warehouse loading dock sockets."
-    },
-    "nrz_rail_sidings": {
-      "node_name": "NrzRailSidingsCorridor",
-      "scene_path": "res://scenes/world/zones/industrial_west_loc05/nrz_rail_sidings_corridor.tscn",
-      "glb_path": "",
-      "offset": [0.0, 0.0, 34.0],
-      "rail_switches": ["nrz_lytton_siding_switch_01"],
-      "gameplay_role": "NRZ goods rail siding switch lever and parked-wagon stealth/escape corridor."
+    {
+      "precinct_id": "lytton_rd_rail_yards",
+      "display_name": "Southerton / Workington Yards & NRZ Rail Sidings (Lytton Rd)",
+      "scene_path": "res://scenes/world/zones/industrial_west_loc05/lytton_rd_rail_yards.tscn",
+      "local_offset": [36.0, 0.0, 14.0],
+      "features": [
+        "Lytton Rd dual-lane industrial frontage & concrete apron",
+        "NRZ 1067mm Cape-gauge parallel rail sidings & buffer stops",
+        "Bonded ex-Jap import container & vehicle yard (M09)",
+        "10,000L Diesel Bowser staging bay & fuel transfer rack (M12)",
+        "Sawtooth-roof Workington logistics warehouse & Southerton scrap/lathe yard (S05_02)"
+      ]
     }
-  },
-  "zesa_substation": {
-    "substation_id": "workington_zesa_substation",
-    "primary_feeder_id": "feeder_workington_132kv",
-    "bridge_groups": ["zesa_grid_controllers", "loc05_substation_switchgear", "zesa_grid_listener"],
-    "cascade_target_districts": ["industrial_west", "cbd", "highlands"],
-    "arc_flash_peak_energy": 16.0,
-    "arc_flash_duration_seconds": 1.6,
-    "default_cascade_duration_seconds": 90.0
-  },
-  "rail_sidings": {
-    "switch_id": "nrz_lytton_siding_switch_01",
-    "states": ["MAIN_LINE", "SIDING_SPUR"],
-    "default_state": "MAIN_LINE",
-    "stealth_corridor_length_m": 72.0
-  },
-  "missions": {
-    "M09": {
-      "title": "Ex-Jap Express",
-      "precinct": "southerton_lytton_yards",
-      "socket": "Socket_M09_LyttonYardStaging",
-      "position": [18.0, 0.2, 6.0],
-      "notes": "Lytton Rd north gate staging & bonded import vehicle handoff in Southerton yards."
-    },
-    "M12": {
-      "title": "Diesel and Dust",
-      "precinct": "workington_zesa_substation",
-      "socket": "Socket_M12_SubstationFeeder",
-      "position": [-54.0, 0.2, -8.0],
-      "notes": "Workington 132kV HV transformer bay recon & diesel bowser sabotage setup ahead of blackout."
-    },
-    "M13": {
-      "title": "The Blackout Protocol",
-      "precinct": "workington_zesa_substation",
-      "socket": "Socket_M13_BlackoutSwitchgear",
-      "position": [-42.0, 0.2, -19.5],
-      "notes": "Trip Workington ZESA switchgear breaker panel to trigger arc flash & 90s cascading blackout across Industrial West, CBD & Highlands."
-    },
-    "M24": {
-      "title": "Industrial West Extraction (Act IV)",
-      "precinct": "nrz_rail_sidings",
-      "socket": "Socket_M24_NrzSidingEscape",
-      "position": [24.0, 0.2, 34.0],
-      "notes": "Throw NRZ siding switch to SIDING_SPUR and slip past searchlights along the parked goods wagons."
-    },
-    "S05_02": {
-      "title": "Bheki's Iron — Part 2",
-      "precinct": "southerton_lytton_yards",
-      "socket": "Socket_S05_02_LoadingDockSalvage",
-      "position": [44.0, 1.2, -9.0],
-      "notes": "Recover salvaged foundry steel and lathe components from Lytton Rd Loading Dock Bay 03."
-    }
+  ],
+  "hero_glb_references": [
+    "res://assets/blender/southerton_workington/southerton_grain_silos.glb",
+    "res://assets/blender/southerton_workington/workington_foundry_hall.glb",
+    "res://assets/blender/industrial_west_loc05/workington_zesa_substation_pbr.glb",
+    "res://assets/blender/industrial_west_loc05/lytton_rd_rail_yards_pbr.glb"
+  ],
+  "supported_missions": [
+    "M09",
+    "M12",
+    "M13",
+    "M24",
+    "S05_02"
+  ],
+  "groups": {
+    "zone_root": "loc05_zone_root",
+    "zesa_bridge": "zesa_grid_controllers",
+    "zesa_lights": "loc05_zesa_lights",
+    "emergency_lights": "loc05_emergency_lights",
+    "rail_signals": "loc05_rail_signals",
+    "mission_sockets": "loc05_mission_socket"
   }
 }

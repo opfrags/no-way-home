@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/highlands_loc08/highlands_zone_controller.gd" id="1_zone_ctrl"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/highlands_loc08/highlands_solar_mansion.tscn" id="2_solar_mansion"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/highlands_loc08/queen_of_hearts_market.tscn" id="3_qoh_market"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_highlands"]
+agent_height = 1.8
+agent_radius = 0.45
+agent_max_climb = 0.4
+agent_max_slope = 45.0
+
+[node name="ZoneRoot_Highlands" type="Node3D" groups=["loc08_zone_root", "zesa_grid_listener"]]
+script = ExtResource("1_zone_ctrl")
+precinct_sockets_path = NodePath("PrecinctSockets")
+solar_mansion_path = NodePath("PrecinctSockets/HighlandsSolarMansion")
+queen_of_hearts_path = NodePath("PrecinctSockets/QueenOfHeartsMarket")
+manifest_json_path = "res://data/zones/loc08_highlands_manifest.json"
+mission_sockets_json_path = "res://data/zones/loc08_highlands_mission_sockets.json"
+initial_zesa_powered = true
+mount_optional_glbs_on_ready = true
+metadata/zone_id = "LOC-08"
+metadata/district_id = "highlands_loc08"
+metadata/display_name = "Highlands — Fortified Solar Mansion & Queen of Hearts Market"
+
+[node name="HighlandsNavRegion" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_highlands")
+
+[node name="PrecinctSockets" type="Node3D" parent="."]
+
+[node name="HighlandsSolarMansion" parent="PrecinctSockets" instance=ExtResource("2_solar_mansion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 0, -28)
+
+[node name="QueenOfHeartsMarket" parent="PrecinctSockets" instance=ExtResource("3_qoh_market")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 0, 22)
+
+[node name="HighlandsEnterpriseGateMount" type="Node3D" parent="PrecinctSockets" groups=["loc08_glb_mount", "pbr_landmark"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 44)
+metadata/glb_path = "res://assets/blender/highlands_park/highlands_enterprise_gate.glb"

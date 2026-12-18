@@ -1,10 +1,9 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=6 format=3]
 
-[ext_resource type="Script" path="res://scripts/world/west_high_density_loc06/west_high_density_zone_controller.gd" id="1_ctrl"]
-[ext_resource type="Script" path="res://scripts/world/west_high_density_loc06/west_high_density_filler_stripper.gd" id="2_strip"]
-[ext_resource type="PackedScene" path="res://scenes/world/zones/west_high_density_loc06/kwamereki_gochigochi_precinct.tscn" id="3_kwamereki"]
-[ext_resource type="PackedScene" path="res://scenes/world/zones/west_high_density_loc06/highfield_machipisa_precinct.tscn" id="4_machipisa"]
-[ext_resource type="PackedScene" path="res://scenes/world/zones/west_high_density_loc06/mdhara_chibwe_yard_precinct.tscn" id="5_chibwe"]
+[ext_resource type="Script" path="res://scripts/world/west_high_density_loc06/west_high_density_zone_controller.gd" id="1_zone_ctrl"]
+[ext_resource type="Script" path="res://scripts/world/west_high_density_loc06/kwamereki_ambience_controller.gd" id="2_amb_ctrl"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/west_high_density_loc06/kwamereki_braai_yard.tscn" id="3_mereki"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/west_high_density_loc06/highfield_chibwe_yard.tscn" id="4_highfield"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_west_high_density"]
 agent_height = 1.8
@@ -12,38 +11,46 @@ agent_radius = 0.45
 agent_max_climb = 0.4
 agent_max_slope = 45.0
 
-[node name="ZoneRoot_WestHighDensity" type="Node3D" groups=["loc06_zone_root", "zesa_grid_listener", "zesa_power_consumer"]]
-script = ExtResource("1_ctrl")
+[node name="ZoneRoot_WestHighDensity" type="Node3D" groups=["loc06_zone_root", "zesa_grid_listener"]]
+script = ExtResource("1_zone_ctrl")
 precinct_sockets_path = NodePath("PrecinctSockets")
-filler_stripper_path = NodePath("FillerStripper")
-mission_sockets_path = NodePath("MissionSockets")
+ambience_controller_path = NodePath("KwaMerekiAmbienceController")
+crowd_nav_path = NodePath("CrowdBlendNavMesh")
 manifest_path = "res://data/zones/loc06_west_high_density_manifest.json"
+mission_sockets_path = "res://data/zones/loc06_west_high_density_mission_sockets.json"
 strip_fillers_on_ready = true
+auto_mount_optional_glbs = true
 initial_zesa_powered = true
+zone_bounds = AABB(-480, -25, -480, 960, 180, 960)
+metadata/zone_id = &"LOC-06"
+metadata/district_name = "West High-Density (Warren Park / KwaMereki & Highfield Machipisa)"
 
-[node name="FillerStripper" type="Node" parent="."]
-script = ExtResource("2_strip")
-scan_root_path = NodePath("../..")
-protected_zone_root_path = NodePath("..")
-west_high_density_bounds = AABB(-520, -20, -520, 1040, 180, 1040)
-target_name_prefixes = PackedStringArray("WestHighDensity_Filler", "KwaMereki_Filler", "Highfield_Filler", "FillerBlock", "Placeholder_", "Blockout_", "LegacyHighfield_", "Greybox_")
-target_groups = PackedStringArray("west_high_density_filler", "legacy_placeholder", "blockout_mesh")
-protected_groups = PackedStringArray("pbr_landmark", "loc06_mounted", "loc06_zone_root")
-dry_run = false
+[node name="KwaMerekiAmbienceController" type="Node3D" parent="." groups=["loc06_ambience_controller"]]
+script = ExtResource("2_amb_ctrl")
+manifest_path = "res://data/zones/loc06_west_high_density_manifest.json"
+ember_light_group = &"kwamereki_braai_ember_light"
+smoke_emitter_group = &"kwamereki_braai_smoke"
+base_noise_floor_db = 68.0
+evening_rush_bonus_db = 8.5
+zesa_blackout_delta_db = -3.5
+wiretap_cover_threshold_db = 64.0
+ember_flicker_speed_hz = 6.5
+ember_energy_min = 1.6
+ember_energy_max = 2.9
+current_hour_24 = 19.5
 
-[node name="WestHighDensityNavMesh" type="NavigationRegion3D" parent="."]
+[node name="CrowdBlendNavMesh" type="NavigationRegion3D" parent="."]
 navigation_mesh = SubResource("NavigationMesh_west_high_density")
+
+[node name="DistrictStreamingAnchor" type="Marker3D" parent="."]
+metadata/warren_park_kwamereki_lat_lon = Vector2(-17.8458, 30.9896)
+metadata/highfield_machipisa_lat_lon = Vector2(-17.8825, 30.999)
+metadata/harare_geo_alignment = "HarareGeo.to_world(lat, lon)"
 
 [node name="PrecinctSockets" type="Node3D" parent="."]
 
-[node name="KwaMerekiGochiGochiPrecinct" parent="PrecinctSockets" instance=ExtResource("3_kwamereki")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 0, -14)
+[node name="KwaMerekiBraaiYard" parent="PrecinctSockets" instance=ExtResource("3_mereki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, -14)
 
-[node name="HighfieldMachipisaPrecinct" parent="PrecinctSockets" instance=ExtResource("4_machipisa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 0, -12)
-
-[node name="MdharaChibweYardPrecinct" parent="PrecinctSockets" instance=ExtResource("5_chibwe")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 36)
-
-[node name="MissionSockets" type="Node3D" parent="."]
-metadata/supported_missions = PackedStringArray("M07", "M21", "M29", "E05", "S01_01", "S02_01", "S02_04")
+[node name="HighfieldChibweYard" parent="PrecinctSockets" instance=ExtResource("4_highfield")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 18)

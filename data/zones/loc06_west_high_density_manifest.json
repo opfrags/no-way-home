@@ -1,105 +1,95 @@
 {
   "zone_id": "LOC-06",
   "zone_root": "ZoneRoot_WestHighDensity",
-  "district_id": "west_high_density",
-  "display_name": "West High Density — KwaMereki, Highfield Machipisa & Mdhara Chibwe's Yard",
-  "corridor": "Warren Park D / Highfield Machipisa",
-  "scene_root": "res://scenes/world/zones/west_high_density_loc06/zone_root_west_high_density.tscn",
-  "bounds_aabb": {
-    "position": [-520.0, -20.0, -520.0],
-    "size": [1040.0, 180.0, 1040.0]
-  },
-  "precincts": {
-    "kwamereki_gochigochi": {
-      "node_name": "KwaMerekiGochiGochiPrecinct",
-      "scene_path": "res://scenes/world/zones/west_high_density_loc06/kwamereki_gochigochi_precinct.tscn",
-      "glb_path": "res://assets/models/west_high_density_loc06/kwamereki_gochigochi_pbr.glb",
-      "offset": [-44.0, 0.0, -14.0],
-      "gameplay_role": "Warren Park D open-air gochi-gochi butcheries, split-drum braai pits, ember lighting, and acoustic wiretap cover."
+  "district_name": "West High-Density (Warren Park / KwaMereki & Highfield Machipisa)",
+  "godot_version": "4.3",
+  "renderer": "Forward+",
+  "scene_path": "res://scenes/world/zones/west_high_density_loc06/zone_root_west_high_density.tscn",
+  "controller_script": "res://scripts/world/west_high_density_loc06/west_high_density_zone_controller.gd",
+  "ambience_script": "res://scripts/world/west_high_density_loc06/kwamereki_ambience_controller.gd",
+  "mission_sockets_path": "res://data/zones/loc06_west_high_density_mission_sockets.json",
+  "geo_anchors": {
+    "kwamereki_warren_park_d": {
+      "lat": -17.8458,
+      "lon": 30.9896,
+      "local_offset": [-28.0, 0.0, -14.0]
     },
     "highfield_machipisa": {
-      "node_name": "HighfieldMachipisaPrecinct",
-      "scene_path": "res://scenes/world/zones/west_high_density_loc06/highfield_machipisa_precinct.tscn",
-      "glb_path": "res://assets/models/west_high_density_loc06/highfield_machipisa_chibwe_pbr.glb",
-      "offset": [38.0, 0.0, -12.0],
-      "gameplay_role": "1950s-60s Highfield Machipisa council homes, precast durawalls, and community shopping frontage."
-    },
-    "mdhara_chibwe_yard": {
-      "node_name": "MdharaChibweYardPrecinct",
-      "scene_path": "res://scenes/world/zones/west_high_density_loc06/mdhara_chibwe_yard_precinct.tscn",
-      "glb_path": "res://assets/models/west_high_density_loc06/highfield_machipisa_chibwe_pbr.glb",
-      "offset": [6.0, 0.0, 36.0],
-      "gameplay_role": "Mdhara Chibwe's Highfield homestead yard hosting the clean VEH-07 anchor for his 1978 Peugeot 504 (zero low-poly cars)."
+      "lat": -17.8825,
+      "lon": 30.9990,
+      "local_offset": [24.0, 0.0, 18.0]
     }
   },
-  "braai_ambience": {
-    "powered_noise_floor_db": 72.0,
-    "blackout_noise_floor_db": 69.0,
-    "ember_light_count": 3,
-    "embers_persist_during_blackout": true
-  },
-  "vehicle_anchors": {
-    "veh07_peugeot_504_1978": {
-      "node_name": "VEH07_Peugeot504_Anchor",
-      "precinct": "mdhara_chibwe_yard",
-      "veh_task_id": "VEH-07",
-      "display_name": "Mdhara Chibwe's 1978 Peugeot 504",
-      "expected_scene_path": "res://scenes/vehicles/veh07_peugeot_504.tscn",
-      "expected_vehicle_glb_path": "res://assets/models/vehicles/veh07_peugeot_504_pbr.glb",
-      "expected_glb_path": "res://assets/models/vehicles/veh07_peugeot_504_pbr.glb",
-      "allow_low_poly_placeholder": false,
-      "position": [10.5, 0.0, 39.0]
+  "precincts": [
+    {
+      "id": "kwamereki_braai_yard",
+      "display_name": "KwaMereki Open-Air Gochi-Gochi & Butcheries",
+      "scene_path": "res://scenes/world/zones/west_high_density_loc06/kwamereki_braai_yard.tscn",
+      "local_offset": [-28.0, 0.0, -14.0],
+      "optional_glbs": [
+        "res://assets/blender/west_high_density_loc06/kwamereki_butchery_strip_pbr.glb",
+        "res://assets/blender/west_high_density_loc06/kwamereki_braai_drums_pbr.glb"
+      ],
+      "zesa_light_groups": ["loc06_zesa_lights", "zesa_grid_light"],
+      "backup_light_groups": ["loc06_backup_lights"],
+      "persistent_fx_groups": ["kwamereki_braai_ember_light", "kwamereki_braai_smoke"]
+    },
+    {
+      "id": "highfield_chibwe_yard",
+      "display_name": "Highfield (Machipisa) Council Homes & Mdhara Chibwe's Yard",
+      "scene_path": "res://scenes/world/zones/west_high_density_loc06/highfield_chibwe_yard.tscn",
+      "local_offset": [24.0, 0.0, 18.0],
+      "optional_glbs": [
+        "res://assets/blender/west_high_density_loc06/highfield_council_homes_pbr.glb",
+        "res://assets/blender/west_high_density_loc06/chibwe_yard_workshop_pbr.glb",
+        "res://assets/blender/west_high_density_loc06/peugeot_504_1978_pbr.glb"
+      ],
+      "zesa_light_groups": ["loc06_zesa_lights", "zesa_grid_light"],
+      "backup_light_groups": ["loc06_backup_lights"]
     }
-  },
-  "missions": {
-    "M07": {
-      "title": "Gochi-Gochi Wiretap",
-      "precinct": "kwamereki_gochigochi",
-      "socket": "Socket_M07_GochiGochiWiretap",
-      "position": [-40.0, 0.2, -17.0],
-      "notes": "Plant directional wiretap near KwaMereki braai stalls under charcoal-smoke & crowd noise cover."
-    },
-    "M21": {
-      "title": "The Chikwanda Tape",
-      "precinct": "highfield_machipisa",
-      "socket": "Socket_M21_ChikwandaTapeDrop",
-      "position": [30.0, 0.2, -6.0],
-      "notes": "Dead-drop retrieval along Machipisa council home lanes in Highfield."
-    },
-    "M29": {
-      "title": "Highfield Rally Prep (Act V)",
-      "precinct": "highfield_machipisa",
-      "socket": "Socket_M29_HighfieldRallyPrep",
-      "position": [44.0, 0.2, -16.0],
-      "notes": "Coordinate community witnesses across Machipisa prior to Act V push."
-    },
-    "E05": {
-      "title": "Ending 5 — Community Shield",
-      "precinct": "highfield_machipisa",
-      "socket": "Socket_E05_MachipisaSolidarity",
-      "position": [38.0, 0.2, 0.0],
-      "notes": "Highfield Machipisa community mobilization anchor for Ending 5."
-    },
-    "S01_01": {
-      "title": "Echoes of the Bush — Part 1",
-      "precinct": "mdhara_chibwe_yard",
-      "socket": "Socket_S01_01_ChibweYardEchoes",
-      "position": [3.0, 0.2, 38.0],
-      "notes": "Meet Mdhara Chibwe in his Highfield yard beside his 1978 Peugeot 504 (VEH-07 anchor)."
-    },
-    "S02_01": {
-      "title": "KwaMereki Nights — Part 1",
-      "precinct": "kwamereki_gochigochi",
-      "socket": "Socket_S02_01_KwaMerekiBraaiMeet",
-      "position": [-50.0, 0.2, -9.0],
-      "notes": "Evening braai informant rendezvous at KwaMereki open-air tables."
-    },
-    "S02_04": {
-      "title": "KwaMereki Nights — Part 4",
-      "precinct": "kwamereki_gochigochi",
-      "socket": "Socket_S02_04_KwaMerekiFinale",
-      "position": [-34.0, 0.2, -6.0],
-      "notes": "KwaMereki Nights arc finale and Ending 5 prerequisite lock-in."
+  ],
+  "vehicle_bays": [
+    {
+      "id": "peugeot_504_1978_chibwe",
+      "vehicle_task_id": "VEH-07",
+      "precinct": "highfield_chibwe_yard",
+      "marker_node": "PrecinctSockets/HighfieldChibweYard/Peugeot504Bay",
+      "zone_position": [36.5, 0.05, 19.2],
+      "yaw_deg": -10.0,
+      "clearance_m": [3.6, 2.8, 6.0],
+      "notes": "Mdhara Chibwe's corrugated-iron carport inspection bay for his 1978 Peugeot 504."
     }
+  ],
+  "acoustic_zones": [
+    {
+      "id": "kwamereki_braai_yard",
+      "noise_floor_db": 68.0,
+      "evening_rush_bonus_db": 8.5,
+      "zesa_blackout_delta_db": -3.5,
+      "crowd_blend_density": 4,
+      "cues": [
+        "kwamereki_braai_sizzle",
+        "car_boot_zimdancehall_bass",
+        "butchery_counter_chatter"
+      ]
+    },
+    {
+      "id": "highfield_chibwe_yard",
+      "noise_floor_db": 52.0,
+      "evening_rush_bonus_db": 4.0,
+      "zesa_blackout_delta_db": -6.0,
+      "crowd_blend_density": 2,
+      "cues": [
+        "highfield_machipisa_neighborhood",
+        "chibwe_shortwave_and_wrench"
+      ]
+    }
+  ],
+  "zesa_grid_profile": {
+    "feeder_id": "harare_west_high_density_feeder_06",
+    "listener_group": "zesa_grid_listener",
+    "grid_light_group": "loc06_zesa_lights",
+    "backup_light_group": "loc06_backup_lights",
+    "charcoal_drums_persist_in_blackout": true
   }
 }

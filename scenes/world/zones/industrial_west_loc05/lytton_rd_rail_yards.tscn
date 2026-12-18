@@ -1,0 +1,168 @@
+[gd_scene load_steps=7 format=3]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yard_apron"]
+size = Vector3(74, 0.4, 52)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_logistics_warehouse"]
+size = Vector3(28, 7.5, 16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_scrap_lathe_bay"]
+size = Vector3(14, 5.2, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_container_stack"]
+size = Vector3(12.2, 5.2, 2.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bowser_pad"]
+size = Vector3(12, 0.3, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rail_buffer"]
+size = Vector3(2.2, 1.4, 1.6)
+
+[node name="LyttonRdRailYards" type="Node3D" groups=["pbr_landmark", "loc05_mounted"]]
+metadata/precinct_id = &"lytton_rd_rail_yards"
+metadata/display_name = "Southerton / Workington Yards & NRZ Rail Sidings (Lytton Rd)"
+
+[node name="YardApronCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="YardApronCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("BoxShape3D_yard_apron")
+
+[node name="WorkingtonLogisticsWarehouse" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 16)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorkingtonLogisticsWarehouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, 0)
+shape = SubResource("BoxShape3D_logistics_warehouse")
+
+[node name="SouthertonScrapLatheBay" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -14)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SouthertonScrapLatheBay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+shape = SubResource("BoxShape3D_scrap_lathe_bay")
+
+[node name="RailSidings" type="Node3D" parent="."]
+
+[node name="SidingTrack_North" type="Node3D" parent="RailSidings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+metadata/gauge_mm = 1067
+metadata/operator = "NRZ"
+
+[node name="BufferStop_NorthEast" type="StaticBody3D" parent="RailSidings/SidingTrack_North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RailSidings/SidingTrack_North/BufferStop_NorthEast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("BoxShape3D_rail_buffer")
+
+[node name="SidingTrack_South" type="Node3D" parent="RailSidings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+metadata/gauge_mm = 1067
+metadata/operator = "NRZ"
+
+[node name="BufferStop_SouthEast" type="StaticBody3D" parent="RailSidings/SidingTrack_South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RailSidings/SidingTrack_South/BufferStop_SouthEast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("BoxShape3D_rail_buffer")
+
+[node name="ContainerStack_BondedWest" type="StaticBody3D" parent="RailSidings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 10)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RailSidings/ContainerStack_BondedWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+shape = SubResource("BoxShape3D_container_stack")
+
+[node name="ContainerStack_MarshallingEast" type="StaticBody3D" parent="RailSidings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RailSidings/ContainerStack_MarshallingEast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+shape = SubResource("BoxShape3D_container_stack")
+
+[node name="DieselBowserStagingPad" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -12)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DieselBowserStagingPad"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+shape = SubResource("BoxShape3D_bowser_pad")
+
+[node name="YardFloodlights" type="Node3D" parent="." groups=["harare_streetlights"]]
+
+[node name="Floodlight_LyttonWest" type="OmniLight3D" parent="YardFloodlights" groups=["loc05_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 9.5, 4)
+light_color = Color(1, 0.84, 0.56, 1)
+light_energy = 3.0
+omni_range = 32.0
+
+[node name="Floodlight_RailMarshalling" type="OmniLight3D" parent="YardFloodlights" groups=["loc05_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 10.5, 0)
+light_color = Color(1, 0.84, 0.56, 1)
+light_energy = 3.2
+omni_range = 36.0
+
+[node name="Floodlight_BowserSiding" type="OmniLight3D" parent="YardFloodlights" groups=["loc05_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 9.5, -10)
+light_color = Color(1, 0.84, 0.56, 1)
+light_energy = 3.0
+omni_range = 32.0
+
+[node name="RailSignal_WestEntry" type="OmniLight3D" parent="RailSidings" groups=["loc05_rail_signals"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 4.6, -1)
+light_color = Color(1, 0.55, 0.12, 1)
+light_energy = 2.4
+omni_range = 12.0
+
+[node name="RailSignal_EastSiding" type="OmniLight3D" parent="RailSidings" groups=["loc05_rail_signals"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 4.6, -1)
+light_color = Color(0.95, 0.2, 0.16, 1)
+light_energy = 2.4
+omni_range = 12.0
+
+[node name="MissionSockets" type="Node3D" parent="."]
+
+[node name="Socket_M09_ExJapBondedYard" type="Marker3D" parent="MissionSockets" groups=["loc05_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.2, 10)
+gizmo_extents = 1.8
+metadata/mission_id = "M09"
+metadata/precinct_id = &"lytton_rd_rail_yards"
+metadata/socket_id = "Socket_M09_ExJapBondedYard"
+
+[node name="Socket_M12_BowserFuelSiding" type="Marker3D" parent="MissionSockets" groups=["loc05_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.2, -12)
+gizmo_extents = 1.8
+metadata/mission_id = "M12"
+metadata/precinct_id = &"lytton_rd_rail_yards"
+metadata/socket_id = "Socket_M12_BowserFuelSiding"
+
+[node name="Socket_M24_RailSidingMarshalling" type="Marker3D" parent="MissionSockets" groups=["loc05_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 2)
+gizmo_extents = 1.8
+metadata/mission_id = "M24"
+metadata/precinct_id = &"lytton_rd_rail_yards"
+metadata/socket_id = "Socket_M24_RailSidingMarshalling"
+
+[node name="Socket_S05_02_WorkingtonScrapBay" type="Marker3D" parent="MissionSockets" groups=["loc05_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0.2, -10)
+gizmo_extents = 1.8
+metadata/mission_id = "S05_02"
+metadata/precinct_id = &"lytton_rd_rail_yards"
+metadata/socket_id = "Socket_S05_02_WorkingtonScrapBay"

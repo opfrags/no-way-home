@@ -1,0 +1,157 @@
+[gd_scene load_steps=11 format=3 uid="uid://loc07avondalectr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_forecourt"]
+size = Vector3(68, 0.2, 54)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plinth"]
+size = Vector3(36, 0.4, 32)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_seven_arts"]
+size = Vector3(26, 9, 18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cafe_terrace"]
+size = Vector3(24, 5, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_genset_bay"]
+size = Vector3(6, 3.2, 4.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_parking_apron"]
+size = Vector3(44, 0.2, 22)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_flea_sock"]
+size = Vector3(4.5, 2.4, 4.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cafe_sock"]
+size = Vector3(3.6, 2.2, 3.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cinema_sock"]
+size = Vector3(3.2, 2.6, 2.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_genset_sock"]
+size = Vector3(2.4, 2.2, 2.4)
+
+[node name="AvondaleShoppingCentre" type="Node3D" groups=["loc07_precinct", "zesa_listener"]]
+
+[node name="HeroMount_AvondaleClockPavilion" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="WorldCollision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="ForecourtFloorCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_forecourt")
+
+[node name="ClockPavilionPlinthCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("BoxShape3D_plinth")
+
+[node name="SevenArtsBlockCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 4.5, -18)
+shape = SubResource("BoxShape3D_seven_arts")
+
+[node name="CafeTerraceBlockCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2.5, -16)
+shape = SubResource("BoxShape3D_cafe_terrace")
+
+[node name="GensetEnclosureCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 1.6, 18)
+shape = SubResource("BoxShape3D_genset_bay")
+
+[node name="ParkingApronFloorCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, -0.1, 28)
+shape = SubResource("BoxShape3D_parking_apron")
+
+[node name="PrecinctZones" type="Node3D" parent="."]
+
+[node name="FleaMarketPergola_West" type="Marker3D" parent="PrecinctZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 16)
+
+[node name="FleaMarketPergola_Center" type="Marker3D" parent="PrecinctZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 18)
+
+[node name="SevenArtsMainEntrance" type="Marker3D" parent="PrecinctZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -9)
+
+[node name="CafeNushTerraceAnchor" type="Marker3D" parent="PrecinctZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -10)
+
+[node name="KingGeorgeKombiBay" type="Marker3D" parent="PrecinctZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 26)
+
+[node name="ExJapParkingSlot_01" type="Marker3D" parent="PrecinctZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 24)
+
+[node name="ExJapParkingSlot_02" type="Marker3D" parent="PrecinctZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 24)
+
+[node name="JacarandaTreePit_NE" type="Marker3D" parent="PrecinctZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 8)
+
+[node name="JacarandaTreePit_SW" type="Marker3D" parent="PrecinctZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, 8)
+
+[node name="InteractionSockets" type="Node3D" parent="."]
+
+[node name="FleaMarketStallSocket" type="Area3D" parent="InteractionSockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 1.2, 17)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionSockets/FleaMarketStallSocket"]
+shape = SubResource("BoxShape3D_flea_sock")
+
+[node name="CafeTerraceIntelSocket" type="Area3D" parent="InteractionSockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1.1, -10)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionSockets/CafeTerraceIntelSocket"]
+shape = SubResource("BoxShape3D_cafe_sock")
+
+[node name="SevenArtsEntrySocket" type="Area3D" parent="InteractionSockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.3, -9)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionSockets/SevenArtsEntrySocket"]
+shape = SubResource("BoxShape3D_cinema_sock")
+
+[node name="GensetSwitchSocket" type="Area3D" parent="InteractionSockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 1.1, 18)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionSockets/GensetSwitchSocket"]
+shape = SubResource("BoxShape3D_genset_sock")
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="ForecourtMainsLamp_North" type="OmniLight3D" parent="Lighting" groups=["harare_streetlights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -14)
+light_color = Color(1, 0.86, 0.65, 1)
+light_energy = 2.4
+omni_range = 24.0
+
+[node name="ForecourtMainsLamp_South" type="OmniLight3D" parent="Lighting" groups=["harare_streetlights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 6.5, 22)
+light_color = Color(1, 0.86, 0.65, 1)
+light_energy = 2.2
+omni_range = 24.0
+
+[node name="CafeGensetTerraceLamp" type="OmniLight3D" parent="Lighting" groups=["zesa_backup_power"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 3.6, -10)
+light_color = Color(1, 0.8, 0.52, 1)
+light_energy = 1.6
+omni_range = 14.0
+
+[node name="PavilionSolarBollardLight" type="OmniLight3D" parent="Lighting" groups=["zesa_backup_power"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 12)
+light_color = Color(0.95, 0.96, 1, 1)
+light_energy = 1.1
+omni_range = 12.0
