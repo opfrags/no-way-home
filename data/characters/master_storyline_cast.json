@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0.0",
+  "setting": "Harare, Zimbabwe",
+  "visual_benchmark": "docs/visual_targets/",
+  "core_storyline_characters": [
+    {
+      "id": "char_tendai",
+      "name": "Tendai Moyo",
+      "role": "Co-Protagonist (Phone Tech & Bench Engineer)",
+      "home_zone": "LOC-02 (Avenues Flat 3B)",
+      "wardrobe": "Dark Ama2K/Harare varsity jacket, charcoal cargo pants, crossbody tech sling, worn white leather sneakers",
+      "animations": [
+        "ANIM-01",
+        "ANIM-02",
+        "ANIM-03",
+        "ANIM-09",
+        "ANIM-10",
+        "ANIM-12"
+      ]
+    },
+    {
+      "id": "char_aria",
+      "name": "Aria Ndlovu",
+      "role": "Co-Protagonist (Social Engineer & Fast-Talk Specialist)",
+      "home_zone": "LOC-07 (Avondale)",
+      "wardrobe": "Tailored olive utility jacket over black ribbed top, dark denim, gold hoop earrings, leather tote",
+      "animations": [
+        "ANIM-04",
+        "ANIM-03",
+        "ANIM-10",
+        "ANIM-11"
+      ]
+    },
+    {
+      "id": "char_viper",
+      "name": "Viper (Kudzai Chikomo)",
+      "role": "Primary Antagonist \u2014 Syndicate Tactical Sweep Commander",
+      "home_zone": "LOC-09 (Borrowdale Brooke)",
+      "wardrobe": "Matte-black tactical overcoat, ballistic vest underneath, dark polarized shades, RF triangulator",
+      "animations": [
+        "ANIM-07",
+        "ANIM-13",
+        "ANIM-14"
+      ]
+    },
+    {
+      "id": "char_papa_gold",
+      "name": "Papa Gold (Prophet Garikai)",
+      "role": "Antagonist \u2014 Megachurch & Gold-Laundering Financier",
+      "home_zone": "LOC-10 (Mount Pleasant Megachurch)",
+      "wardrobe": "Bespoke cream-and-gold double-breasted suit, heavy gold signet ring, crocodile loafers",
+      "animations": [
+        "ANIM-07",
+        "ANIM-15"
+      ]
+    },
+    {
+      "id": "char_the_architect",
+      "name": "The Architect (Chairman Dube)",
+      "role": "Antagonist \u2014 Head of the Borrowdale Board",
+      "home_zone": "LOC-09 (Borrowdale Brooke)",
+      "wardrobe": "Charcoal three-piece suit, silver watch, calm upright posture",
+      "animations": [
+        "ANIM-15"
+      ]
+    },
+    {
+      "id": "char_mai_moyo",
+      "name": "Mai Moyo",
+      "role": "Tendai's Mother (Emotional Anchor & E04/E05 Key)",
+      "home_zone": "LOC-07 (Avondale Garden Flat)",
+      "wardrobe": "Warm patterned wrap skirt, knit cardigan, practical flat shoes, woven market basket",
+      "animations": [
+        "ANIM-16"
+      ]
+    },
+    {
+      "id": "char_bheki",
+      "name": "Bheki Sibanda",
+      "role": "Graniteside Foundry Master & Bench-Tech Mentor",
+      "home_zone": "LOC-04 (Graniteside)",
+      "wardrobe": "Oil-stained canvas welding apron over blue work overalls, steel-toe boots, welding goggles",
+      "animations": [
+        "ANIM-06",
+        "ANIM-17"
+      ]
+    },
+    {
+      "id": "char_mdhara_chibwe",
+      "name": "Mdhara Chibwe",
+      "role": "Highfield Elder & 1978 Peugeot 504 Keeper",
+      "home_zone": "LOC-06 (Highfield / Machipisa)",
+      "wardrobe": "Pressed khaki safari shirt, wool flat cap, vintage leather belt, weathered loafers",
+      "animations": [
+        "ANIM-16",
+        "ANIM-17"
+      ]
+    },
+    {
+      "id": "char_rumbi",
+      "name": "Rumbi Marufu",
+      "role": "Investigative Journalist & Whistleblower Ally (M18, E01/E05)",
+      "home_zone": "LOC-01 (CBD / Africa Unity Square)",
+      "wardrobe": "Structured navy blazer, press lanyard, canvas camera shoulder bag, white trainers",
+      "animations": [
+        "ANIM-04",
+        "ANIM-16"
+      ]
+    },
+    {
+      "id": "char_chikwanda",
+      "name": "Inspector Chikwanda",
+      "role": "Compromised Senior ZRP/CID Liaison (M11, M21)",
+      "home_zone": "LOC-01 (CBD)",
+      "wardrobe": "Crisp dark civilian suit over ZRP badge clip, dress shoes, encrypted radio earpiece",
+      "animations": [
+        "ANIM-07",
+        "ANIM-13"
+      ]
+    }
+  ]
+}

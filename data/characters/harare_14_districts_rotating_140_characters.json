@@ -1,0 +1,1090 @@
+{
+  "schema_version": "1.0.0",
+  "setting": "Harare, Zimbabwe",
+  "visual_benchmark": "docs/visual_targets/",
+  "rotation_policy": {
+    "characters_per_location": 10,
+    "active_window_per_visit": 6,
+    "rotate_on_revisit": true
+  },
+  "locations": {
+    "LOC-01": {
+      "zone_root": "ZoneRoot_CBD",
+      "display_name": "Harare CBD",
+      "character_count": 10,
+      "characters": [
+        {
+          "char_id": "loc01_npc_01",
+          "name": "Blessing Muti",
+          "role": "Copacabana Kombi Hwindi",
+          "primary_animation_pack": "ANIM-06",
+          "rotation_slot": 1
+        },
+        {
+          "char_id": "loc01_npc_02",
+          "name": "Tariro Chitate",
+          "role": "First St Boutique Clerk",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 2
+        },
+        {
+          "char_id": "loc01_npc_03",
+          "name": "Simbarashe Dondo",
+          "role": "Joina Phone Repair Tech",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 3
+        },
+        {
+          "char_id": "loc01_npc_04",
+          "name": "Rudo Kaseke",
+          "role": "Samora Machel Analyst",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 4
+        },
+        {
+          "char_id": "loc01_npc_05",
+          "name": "Munashe Pfumbi",
+          "role": "Inez Terrace Airtime Vendor",
+          "primary_animation_pack": "ANIM-06",
+          "rotation_slot": 5
+        },
+        {
+          "char_id": "loc01_npc_06",
+          "name": "Nyasha Chirwa",
+          "role": "Africa Unity Square Busker",
+          "primary_animation_pack": "ANIM-18",
+          "rotation_slot": 6
+        },
+        {
+          "char_id": "loc01_npc_07",
+          "name": "Garikai Hove",
+          "role": "Market Square Shoe Shiner",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 7
+        },
+        {
+          "char_id": "loc01_npc_08",
+          "name": "Chiedza Mberi",
+          "role": "CBD Courier",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 8
+        },
+        {
+          "char_id": "loc01_npc_09",
+          "name": "Takudzwa Nkomo",
+          "role": "Fourth St Dispatcher",
+          "primary_animation_pack": "ANIM-06",
+          "rotation_slot": 9
+        },
+        {
+          "char_id": "loc01_npc_10",
+          "name": "Vimbai Shumba",
+          "role": "Joina Plaza Barista",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 10
+        }
+      ]
+    },
+    "LOC-02": {
+      "zone_root": "ZoneRoot_Avenues",
+      "display_name": "The Avenues",
+      "character_count": 10,
+      "characters": [
+        {
+          "char_id": "loc02_npc_01",
+          "name": "Tafadzwa 'Fadz' Gora",
+          "role": "King's Cutz Master Barber",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 1
+        },
+        {
+          "char_id": "loc02_npc_02",
+          "name": "Memory Chikwava",
+          "role": "Avenues Flat Caretaker",
+          "primary_animation_pack": "ANIM-16",
+          "rotation_slot": 2
+        },
+        {
+          "char_id": "loc02_npc_03",
+          "name": "Kudzai Bvuma",
+          "role": "Late-Shift Medical Intern",
+          "primary_animation_pack": "ANIM-01",
+          "rotation_slot": 3
+        },
+        {
+          "char_id": "loc02_npc_04",
+          "name": "Tonderai Mupunga",
+          "role": "Night Security Guard",
+          "primary_animation_pack": "ANIM-07",
+          "rotation_slot": 4
+        },
+        {
+          "char_id": "loc02_npc_05",
+          "name": "Sibusiso Mpofu",
+          "role": "Graphic Designer",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 5
+        },
+        {
+          "char_id": "loc02_npc_06",
+          "name": "Ruvimbo Nyika",
+          "role": "Corner Tuckshop Owner",
+          "primary_animation_pack": "ANIM-16",
+          "rotation_slot": 6
+        },
+        {
+          "char_id": "loc02_npc_07",
+          "name": "Panache Choto",
+          "role": "Avenues Runner",
+          "primary_animation_pack": "ANIM-01",
+          "rotation_slot": 7
+        },
+        {
+          "char_id": "loc02_npc_08",
+          "name": "Nokuthula Ncube",
+          "role": "Nursing Student",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 8
+        },
+        {
+          "char_id": "loc02_npc_09",
+          "name": "Tinotenda Ruva",
+          "role": "Solar Inverter Installer",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 9
+        },
+        {
+          "char_id": "loc02_npc_10",
+          "name": "Gogo Maidei",
+          "role": "3rd-Floor Neighbour",
+          "primary_animation_pack": "ANIM-16",
+          "rotation_slot": 10
+        }
+      ]
+    },
+    "LOC-03": {
+      "zone_root": "ZoneRoot_Mbare",
+      "display_name": "Mbare",
+      "character_count": 10,
+      "characters": [
+        {
+          "char_id": "loc03_npc_01",
+          "name": "Tawanda 'Mbare' Zizhou",
+          "role": "Musika Produce Wholesaler",
+          "primary_animation_pack": "ANIM-06",
+          "rotation_slot": 1
+        },
+        {
+          "char_id": "loc03_npc_02",
+          "name": "Mai Kudzi",
+          "role": "Tomato Stall Matriarch",
+          "primary_animation_pack": "ANIM-06",
+          "rotation_slot": 2
+        },
+        {
+          "char_id": "loc03_npc_03",
+          "name": "Pardon Mlambo",
+          "role": "Magaba Metal Welder",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 3
+        },
+        {
+          "char_id": "loc03_npc_04",
+          "name": "Josphat Ndlovu",
+          "role": "Siyaso Pushcart Porter",
+          "primary_animation_pack": "ANIM-06",
+          "rotation_slot": 4
+        },
+        {
+          "char_id": "loc03_npc_05",
+          "name": "Rutendo Gomo",
+          "role": "Bhero Trader",
+          "primary_animation_pack": "ANIM-06",
+          "rotation_slot": 5
+        },
+        {
+          "char_id": "loc03_npc_06",
+          "name": "Tashinga Moyo",
+          "role": "Matapi Street Footballer",
+          "primary_animation_pack": "ANIM-18",
+          "rotation_slot": 6
+        },
+        {
+          "char_id": "loc03_npc_07",
+          "name": "Fungai Marimo",
+          "role": "Flyover Kombi Touter",
+          "primary_animation_pack": "ANIM-06",
+          "rotation_slot": 7
+        },
+        {
+          "char_id": "loc03_npc_08",
+          "name": "Shingirai Banda",
+          "role": "Stodart Hall Coach",
+          "primary_animation_pack": "ANIM-16",
+          "rotation_slot": 8
+        },
+        {
+          "char_id": "loc03_npc_09",
+          "name": "Tsitsi Mandaza",
+          "role": "Roasted Maize Vendor",
+          "primary_animation_pack": "ANIM-06",
+          "rotation_slot": 9
+        },
+        {
+          "char_id": "loc03_npc_10",
+          "name": "Admire Chikura",
+          "role": "Magaba Scrap Recycler",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 10
+        }
+      ]
+    },
+    "LOC-04": {
+      "zone_root": "ZoneRoot_IndustrialEast",
+      "display_name": "Graniteside & Msasa",
+      "character_count": 10,
+      "characters": [
+        {
+          "char_id": "loc04_npc_01",
+          "name": "Lovemore Sithole",
+          "role": "Msasa Fuel Safety Officer",
+          "primary_animation_pack": "ANIM-07",
+          "rotation_slot": 1
+        },
+        {
+          "char_id": "loc04_npc_02",
+          "name": "Precious Mupeti",
+          "role": "Graniteside Logistics Clerk",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 2
+        },
+        {
+          "char_id": "loc04_npc_03",
+          "name": "Clive Mutsvangwa",
+          "role": "Diesel Tanker Driver",
+          "primary_animation_pack": "ANIM-03",
+          "rotation_slot": 3
+        },
+        {
+          "char_id": "loc04_npc_04",
+          "name": "Brighton Chimuka",
+          "role": "Panel-Beater",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 4
+        },
+        {
+          "char_id": "loc04_npc_05",
+          "name": "Tadiwa Kwaramba",
+          "role": "Auto-Electrician",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 5
+        },
+        {
+          "char_id": "loc04_npc_06",
+          "name": "Nhamoinesu Gunda",
+          "role": "Forklift Operator",
+          "primary_animation_pack": "ANIM-03",
+          "rotation_slot": 6
+        },
+        {
+          "char_id": "loc04_npc_07",
+          "name": "Lorraine Moyo",
+          "role": "Msasa Wholesale Buyer",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 7
+        },
+        {
+          "char_id": "loc04_npc_08",
+          "name": "Dumisani Khumalo",
+          "role": "Industrial Gate Watchman",
+          "primary_animation_pack": "ANIM-07",
+          "rotation_slot": 8
+        },
+        {
+          "char_id": "loc04_npc_09",
+          "name": "Edmore Chipanga",
+          "role": "Steel Fabricator",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 9
+        },
+        {
+          "char_id": "loc04_npc_10",
+          "name": "Sikhulile Nkomo",
+          "role": "Canteen Cook",
+          "primary_animation_pack": "ANIM-16",
+          "rotation_slot": 10
+        }
+      ]
+    },
+    "LOC-05": {
+      "zone_root": "ZoneRoot_IndustrialWest",
+      "display_name": "Southerton & Workington",
+      "character_count": 10,
+      "characters": [
+        {
+          "char_id": "loc05_npc_01",
+          "name": "Eng. Walter Mashingaidze",
+          "role": "ZESA Substation Tech",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 1
+        },
+        {
+          "char_id": "loc05_npc_02",
+          "name": "Tendekai Muropa",
+          "role": "Lytton Rd Rail Switchman",
+          "primary_animation_pack": "ANIM-07",
+          "rotation_slot": 2
+        },
+        {
+          "char_id": "loc05_npc_03",
+          "name": "Portia Chinyama",
+          "role": "Freight Dispatcher",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 3
+        },
+        {
+          "char_id": "loc05_npc_04",
+          "name": "Godfrey Mabhena",
+          "role": "Heavy-Rig Tyre Fitter",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 4
+        },
+        {
+          "char_id": "loc05_npc_05",
+          "name": "Kumbirai Zhou",
+          "role": "ZESA Grid Linesman",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 5
+        },
+        {
+          "char_id": "loc05_npc_06",
+          "name": "Mavis Hlatshwayo",
+          "role": "Lytton Rd Sadza Vendor",
+          "primary_animation_pack": "ANIM-06",
+          "rotation_slot": 6
+        },
+        {
+          "char_id": "loc05_npc_07",
+          "name": "Innocent Makaza",
+          "role": "Crane Spotter",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 7
+        },
+        {
+          "char_id": "loc05_npc_08",
+          "name": "Ronald Dube",
+          "role": "Night Freight Watchman",
+          "primary_animation_pack": "ANIM-07",
+          "rotation_slot": 8
+        },
+        {
+          "char_id": "loc05_npc_09",
+          "name": "Brenda Chikowore",
+          "role": "Packaging Supervisor",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 9
+        },
+        {
+          "char_id": "loc05_npc_10",
+          "name": "Tarisai Nyamande",
+          "role": "Genset Mechanic",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 10
+        }
+      ]
+    },
+    "LOC-06": {
+      "zone_root": "ZoneRoot_WestHighDensity",
+      "display_name": "Warren Park & Highfield",
+      "character_count": 10,
+      "characters": [
+        {
+          "char_id": "loc06_npc_01",
+          "name": "Tinashe 'T-Man' Moyo",
+          "role": "KwaMereki Butcher",
+          "primary_animation_pack": "ANIM-06",
+          "rotation_slot": 1
+        },
+        {
+          "char_id": "loc06_npc_02",
+          "name": "Chenai Mutero",
+          "role": "Machipisa Salon Braider",
+          "primary_animation_pack": "ANIM-16",
+          "rotation_slot": 2
+        },
+        {
+          "char_id": "loc06_npc_03",
+          "name": "Sekuru Gwatidzo",
+          "role": "Highfield Draughts Elder",
+          "primary_animation_pack": "ANIM-16",
+          "rotation_slot": 3
+        },
+        {
+          "char_id": "loc06_npc_04",
+          "name": "Makanaka Zhou",
+          "role": "High School Student (Blazer)",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 4
+        },
+        {
+          "char_id": "loc06_npc_05",
+          "name": "Kudzaishe Biti",
+          "role": "KwaMereki Car-Wash Lead",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 5
+        },
+        {
+          "char_id": "loc06_npc_06",
+          "name": "Ropafadzo Mhlanga",
+          "role": "Gango Hostess",
+          "primary_animation_pack": "ANIM-06",
+          "rotation_slot": 6
+        },
+        {
+          "char_id": "loc06_npc_07",
+          "name": "Tafara Chikwanda",
+          "role": "Zimdancehall Selector",
+          "primary_animation_pack": "ANIM-18",
+          "rotation_slot": 7
+        },
+        {
+          "char_id": "loc06_npc_08",
+          "name": "Nyembesi Ncube",
+          "role": "Machipisa Hawker",
+          "primary_animation_pack": "ANIM-06",
+          "rotation_slot": 8
+        },
+        {
+          "char_id": "loc06_npc_09",
+          "name": "Anesu Mupariwa",
+          "role": "School Boy (Blazer)",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 9
+        },
+        {
+          "char_id": "loc06_npc_10",
+          "name": "Clever Muroyiwa",
+          "role": "Backyard Mechanic",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 10
+        }
+      ]
+    },
+    "LOC-07": {
+      "zone_root": "ZoneRoot_MidRingWest",
+      "display_name": "Avondale, Westgate & Belvedere",
+      "character_count": 10,
+      "characters": [
+        {
+          "char_id": "loc07_npc_01",
+          "name": "Craig Mutasa",
+          "role": "Ex-Jap Car Broker",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 1
+        },
+        {
+          "char_id": "loc07_npc_02",
+          "name": "Anopa Chigwedere",
+          "role": "Avondale Flea Artisan",
+          "primary_animation_pack": "ANIM-06",
+          "rotation_slot": 2
+        },
+        {
+          "char_id": "loc07_npc_03",
+          "name": "Michelle Sibanda",
+          "role": "Coffee Roaster",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 3
+        },
+        {
+          "char_id": "loc07_npc_04",
+          "name": "Naison Mupfumi",
+          "role": "Belvedere Pharmacist",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 4
+        },
+        {
+          "char_id": "loc07_npc_05",
+          "name": "Krystal Ndlovu",
+          "role": "Westgate Fashion Vlogger",
+          "primary_animation_pack": "ANIM-05",
+          "rotation_slot": 5
+        },
+        {
+          "char_id": "loc07_npc_06",
+          "name": "Terrence Goredema",
+          "role": "Cinema Projectionist",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 6
+        },
+        {
+          "char_id": "loc07_npc_07",
+          "name": "Fadzai Makoni",
+          "role": "Belvedere Tenant",
+          "primary_animation_pack": "ANIM-16",
+          "rotation_slot": 7
+        },
+        {
+          "char_id": "loc07_npc_08",
+          "name": "Tapiwa Chimedza",
+          "role": "Ex-Jap Car Detailer",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 8
+        },
+        {
+          "char_id": "loc07_npc_09",
+          "name": "Dr. Samuel Moyo",
+          "role": "Avondale Clinic Doctor",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 9
+        },
+        {
+          "char_id": "loc07_npc_10",
+          "name": "Yolanda Khumalo",
+          "role": "Avondale Florist",
+          "primary_animation_pack": "ANIM-16",
+          "rotation_slot": 10
+        }
+      ]
+    },
+    "LOC-08": {
+      "zone_root": "ZoneRoot_Highlands",
+      "display_name": "Highlands",
+      "character_count": 10,
+      "characters": [
+        {
+          "char_id": "loc08_npc_01",
+          "name": "Tanya Machingura",
+          "role": "Queen of Hearts Bartender",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 1
+        },
+        {
+          "char_id": "loc08_npc_02",
+          "name": "Sean Muzenda",
+          "role": "Design Quarters Architect",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 2
+        },
+        {
+          "char_id": "loc08_npc_03",
+          "name": "Kirsten Moyo",
+          "role": "Highlands Boutique Owner",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 3
+        },
+        {
+          "char_id": "loc08_npc_04",
+          "name": "Simba 'DJ Vibes' Choto",
+          "role": "Night Market DJ",
+          "primary_animation_pack": "ANIM-18",
+          "rotation_slot": 4
+        },
+        {
+          "char_id": "loc08_npc_05",
+          "name": "Caleb Nyoni",
+          "role": "Highlands Patrol Guard",
+          "primary_animation_pack": "ANIM-07",
+          "rotation_slot": 5
+        },
+        {
+          "char_id": "loc08_npc_06",
+          "name": "Natasha Gumbo",
+          "role": "ZimTok Lifestyle Creator",
+          "primary_animation_pack": "ANIM-05",
+          "rotation_slot": 6
+        },
+        {
+          "char_id": "loc08_npc_07",
+          "name": "Rory Chikomo",
+          "role": "Wood-Fired Pizza Chef",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 7
+        },
+        {
+          "char_id": "loc08_npc_08",
+          "name": "Palesa Dube",
+          "role": "Espresso Bar Patron",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 8
+        },
+        {
+          "char_id": "loc08_npc_09",
+          "name": "Gavin Mupunga",
+          "role": "Solar-Grid Contractor",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 9
+        },
+        {
+          "char_id": "loc08_npc_10",
+          "name": "Lindiwe Nkomo",
+          "role": "Acoustic Vocalist",
+          "primary_animation_pack": "ANIM-18",
+          "rotation_slot": 10
+        }
+      ]
+    },
+    "LOC-09": {
+      "zone_root": "ZoneRoot_Borrowdale",
+      "display_name": "Borrowdale",
+      "character_count": 10,
+      "characters": [
+        {
+          "char_id": "loc09_npc_01",
+          "name": "Victor Macheka",
+          "role": "Borrowdale Wine Sommelier",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 1
+        },
+        {
+          "char_id": "loc09_npc_02",
+          "name": "Chidochashe Rwodzi",
+          "role": "Brooke Golf Member",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 2
+        },
+        {
+          "char_id": "loc09_npc_03",
+          "name": "Marcus Banda",
+          "role": "VIP Motorcade Chauffeur",
+          "primary_animation_pack": "ANIM-03",
+          "rotation_slot": 3
+        },
+        {
+          "char_id": "loc09_npc_04",
+          "name": "Samantha Moyo",
+          "role": "Gallery Curator",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 4
+        },
+        {
+          "char_id": "loc09_npc_05",
+          "name": "Derrick Chikwanda",
+          "role": "Brooke Security Chief",
+          "primary_animation_pack": "ANIM-07",
+          "rotation_slot": 5
+        },
+        {
+          "char_id": "loc09_npc_06",
+          "name": "Tino 'Luxury' Maposa",
+          "role": "Car-Spotter Creator",
+          "primary_animation_pack": "ANIM-05",
+          "rotation_slot": 6
+        },
+        {
+          "char_id": "loc09_npc_07",
+          "name": "Amina Patel",
+          "role": "Patisserie Chef",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 7
+        },
+        {
+          "char_id": "loc09_npc_08",
+          "name": "Jonathan Ndlovu",
+          "role": "Private Wealth Broker",
+          "primary_animation_pack": "ANIM-15",
+          "rotation_slot": 8
+        },
+        {
+          "char_id": "loc09_npc_09",
+          "name": "Kudakwashe Gomo",
+          "role": "Estate Gardener",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 9
+        },
+        {
+          "char_id": "loc09_npc_10",
+          "name": "Vanessa Chirwa",
+          "role": "Pilates Instructor",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 10
+        }
+      ]
+    },
+    "LOC-10": {
+      "zone_root": "ZoneRoot_MountPleasant",
+      "display_name": "Mount Pleasant",
+      "character_count": 10,
+      "characters": [
+        {
+          "char_id": "loc10_npc_01",
+          "name": "Deacon Ephraim Moyo",
+          "role": "Megachurch Head Usher",
+          "primary_animation_pack": "ANIM-15",
+          "rotation_slot": 1
+        },
+        {
+          "char_id": "loc10_npc_02",
+          "name": "Rutendo Chibaya",
+          "role": "UZ CS Student",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 2
+        },
+        {
+          "char_id": "loc10_npc_03",
+          "name": "Pastor-in-Training Joel",
+          "role": "AV & Lighting Tech",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 3
+        },
+        {
+          "char_id": "loc10_npc_04",
+          "name": "Mercy Ncube",
+          "role": "Choir Soprano Lead",
+          "primary_animation_pack": "ANIM-18",
+          "rotation_slot": 4
+        },
+        {
+          "char_id": "loc10_npc_05",
+          "name": "Prof. Herbert Makoni",
+          "role": "UZ Lecturer",
+          "primary_animation_pack": "ANIM-16",
+          "rotation_slot": 5
+        },
+        {
+          "char_id": "loc10_npc_06",
+          "name": "Tadiwanashe Mupeti",
+          "role": "Bookshop Clerk",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 6
+        },
+        {
+          "char_id": "loc10_npc_07",
+          "name": "Esther Zizhou",
+          "role": "Ushering Volunteer",
+          "primary_animation_pack": "ANIM-16",
+          "rotation_slot": 7
+        },
+        {
+          "char_id": "loc10_npc_08",
+          "name": "Munashe Kaseke",
+          "role": "Broadcast Camera Op",
+          "primary_animation_pack": "ANIM-05",
+          "rotation_slot": 8
+        },
+        {
+          "char_id": "loc10_npc_09",
+          "name": "Danai Mberi",
+          "role": "UZ Law Student",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 9
+        },
+        {
+          "char_id": "loc10_npc_10",
+          "name": "Abel Chikura",
+          "role": "Parking Marshal",
+          "primary_animation_pack": "ANIM-07",
+          "rotation_slot": 10
+        }
+      ]
+    },
+    "LOC-11": {
+      "zone_root": "ZoneRoot_SouthHighDensity",
+      "display_name": "South High Density",
+      "character_count": 10,
+      "characters": [
+        {
+          "char_id": "loc11_npc_01",
+          "name": "Tinashe 'Tech' Moyo",
+          "role": "Unit L Solar Installer",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 1
+        },
+        {
+          "char_id": "loc11_npc_02",
+          "name": "Mai Panashe",
+          "role": "KuGusha Festive Homeowner",
+          "primary_animation_pack": "ANIM-16",
+          "rotation_slot": 2
+        },
+        {
+          "char_id": "loc11_npc_03",
+          "name": "Blessing Gora",
+          "role": "Glen View Carpenter",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 3
+        },
+        {
+          "char_id": "loc11_npc_04",
+          "name": "Seke Rd Kombi Conductor",
+          "role": "Seke Express Hwindi",
+          "primary_animation_pack": "ANIM-06",
+          "rotation_slot": 4
+        },
+        {
+          "char_id": "loc11_npc_05",
+          "name": "Vimbai Choto",
+          "role": "Glowstick & Ice-Cream Vendor",
+          "primary_animation_pack": "ANIM-06",
+          "rotation_slot": 5
+        },
+        {
+          "char_id": "loc11_npc_06",
+          "name": "Kudzi & Tino",
+          "role": "KuGusha Light-Walkers",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 6
+        },
+        {
+          "char_id": "loc11_npc_07",
+          "name": "Mdhara Phiri",
+          "role": "Neighbourhood Watch",
+          "primary_animation_pack": "ANIM-07",
+          "rotation_slot": 7
+        },
+        {
+          "char_id": "loc11_npc_08",
+          "name": "Rumbidzai Ndlovu",
+          "role": "Unit L Hair Stylist",
+          "primary_animation_pack": "ANIM-16",
+          "rotation_slot": 8
+        },
+        {
+          "char_id": "loc11_npc_09",
+          "name": "Farirai Mlambo",
+          "role": "Seke Rd Tyre Mechanic",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 9
+        },
+        {
+          "char_id": "loc11_npc_10",
+          "name": "Tafadzwa Mhene",
+          "role": "Night Bus Commuter",
+          "primary_animation_pack": "ANIM-01",
+          "rotation_slot": 10
+        }
+      ]
+    },
+    "LOC-12": {
+      "zone_root": "ZoneRoot_Airport",
+      "display_name": "Airport Rd & RGM Intl",
+      "character_count": 10,
+      "characters": [
+        {
+          "char_id": "loc12_npc_01",
+          "name": "Capt. Tendai Dube",
+          "role": "Private Charter Pilot",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 1
+        },
+        {
+          "char_id": "loc12_npc_02",
+          "name": "Nomatter Sithole",
+          "role": "RGM Customs Inspector",
+          "primary_animation_pack": "ANIM-07",
+          "rotation_slot": 2
+        },
+        {
+          "char_id": "loc12_npc_03",
+          "name": "Farai Mupunga",
+          "role": "Tarmac Forklift Handler",
+          "primary_animation_pack": "ANIM-03",
+          "rotation_slot": 3
+        },
+        {
+          "char_id": "loc12_npc_04",
+          "name": "Chipo Chigumba",
+          "role": "Lounge Concierge",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 4
+        },
+        {
+          "char_id": "loc12_npc_05",
+          "name": "Lazarus Nkomo",
+          "role": "Airport Shuttle Driver",
+          "primary_animation_pack": "ANIM-03",
+          "rotation_slot": 5
+        },
+        {
+          "char_id": "loc12_npc_06",
+          "name": "Racheal Moyo",
+          "role": "Air-Freight Broker",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 6
+        },
+        {
+          "char_id": "loc12_npc_07",
+          "name": "Gideon Mabhena",
+          "role": "Avionics Tech",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 7
+        },
+        {
+          "char_id": "loc12_npc_08",
+          "name": "Tonderai Zhou",
+          "role": "Perimeter Security",
+          "primary_animation_pack": "ANIM-07",
+          "rotation_slot": 8
+        },
+        {
+          "char_id": "loc12_npc_09",
+          "name": "Nadia Patel",
+          "role": "International Traveller",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 9
+        },
+        {
+          "char_id": "loc12_npc_10",
+          "name": "Shepherd Marimo",
+          "role": "Fuel Ramp Attendant",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 10
+        }
+      ]
+    },
+    "LOC-13": {
+      "zone_root": "ZoneRoot_OuterGranite",
+      "display_name": "Outer Granite",
+      "character_count": 10,
+      "characters": [
+        {
+          "char_id": "loc13_npc_01",
+          "name": "Tawanda Nyathi",
+          "role": "Domboshava Trail Guide",
+          "primary_animation_pack": "ANIM-01",
+          "rotation_slot": 1
+        },
+        {
+          "char_id": "loc13_npc_02",
+          "name": "Miriam Kaseke",
+          "role": "Epworth Stone Sculptor",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 2
+        },
+        {
+          "char_id": "loc13_npc_03",
+          "name": "Patson Gunda",
+          "role": "Mabvuku Quarry Foreman",
+          "primary_animation_pack": "ANIM-07",
+          "rotation_slot": 3
+        },
+        {
+          "char_id": "loc13_npc_04",
+          "name": "Grace Chinyama",
+          "role": "Mazowe Tollgate Attendant",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 4
+        },
+        {
+          "char_id": "loc13_npc_05",
+          "name": "Kuda 'View' Mberi",
+          "role": "Kopje Photographer",
+          "primary_animation_pack": "ANIM-05",
+          "rotation_slot": 5
+        },
+        {
+          "char_id": "loc13_npc_06",
+          "name": "Obert Chikwava",
+          "role": "Quarry Truck Driver",
+          "primary_animation_pack": "ANIM-03",
+          "rotation_slot": 6
+        },
+        {
+          "char_id": "loc13_npc_07",
+          "name": "Sithabile Dube",
+          "role": "Mazowe Citrus Vendor",
+          "primary_animation_pack": "ANIM-06",
+          "rotation_slot": 7
+        },
+        {
+          "char_id": "loc13_npc_08",
+          "name": "Munashe Hlatshwayo",
+          "role": "Kopje Jogger",
+          "primary_animation_pack": "ANIM-01",
+          "rotation_slot": 8
+        },
+        {
+          "char_id": "loc13_npc_09",
+          "name": "Sekuru Mutsvangwa",
+          "role": "Heritage Custodian",
+          "primary_animation_pack": "ANIM-16",
+          "rotation_slot": 9
+        },
+        {
+          "char_id": "loc13_npc_10",
+          "name": "Tino Banda",
+          "role": "Epworth Bicycle Courier",
+          "primary_animation_pack": "ANIM-01",
+          "rotation_slot": 10
+        }
+      ]
+    },
+    "LOC-14": {
+      "zone_root": "ZoneRoot_ChiveroLeisure",
+      "display_name": "Lake Chivero, Donnybrook & Old Hararians",
+      "character_count": 10,
+      "characters": [
+        {
+          "char_id": "loc14_npc_01",
+          "name": "Tafadzwa 'Drift' Moyo",
+          "role": "Donnybrook E30 Spinner",
+          "primary_animation_pack": "ANIM-03",
+          "rotation_slot": 1
+        },
+        {
+          "char_id": "loc14_npc_02",
+          "name": "Kudakwashe 'K-Dogg'",
+          "role": "Ama2K Mainstage MC",
+          "primary_animation_pack": "ANIM-18",
+          "rotation_slot": 2
+        },
+        {
+          "char_id": "loc14_npc_03",
+          "name": "Shalom Ndlovu",
+          "role": "Old Hararians VIP Hostess",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 3
+        },
+        {
+          "char_id": "loc14_npc_04",
+          "name": "Bongani Sibanda",
+          "role": "Chivero Jetty Keeper",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 4
+        },
+        {
+          "char_id": "loc14_npc_05",
+          "name": "Tadiwa 'Skitz' Gora",
+          "role": "Pit Livestreamer",
+          "primary_animation_pack": "ANIM-05",
+          "rotation_slot": 5
+        },
+        {
+          "char_id": "loc14_npc_06",
+          "name": "Mellisa Chitate",
+          "role": "Ama2K Amapiano Dancer",
+          "primary_animation_pack": "ANIM-18",
+          "rotation_slot": 6
+        },
+        {
+          "char_id": "loc14_npc_07",
+          "name": "Panashe 'PitCrew' Zhou",
+          "role": "Tyre-Swap Mechanic",
+          "primary_animation_pack": "ANIM-17",
+          "rotation_slot": 7
+        },
+        {
+          "char_id": "loc14_npc_08",
+          "name": "Ruvimbo Makaza",
+          "role": "Chivero Lodge Manager",
+          "primary_animation_pack": "ANIM-08",
+          "rotation_slot": 8
+        },
+        {
+          "char_id": "loc14_npc_09",
+          "name": "Biggie Mupeti",
+          "role": "VIP Lounge Bouncer",
+          "primary_animation_pack": "ANIM-07",
+          "rotation_slot": 9
+        },
+        {
+          "char_id": "loc14_npc_10",
+          "name": "Anesu 'Lens' Chirwa",
+          "role": "Festival Videographer",
+          "primary_animation_pack": "ANIM-05",
+          "rotation_slot": 10
+        }
+      ]
+    }
+  }
+}
