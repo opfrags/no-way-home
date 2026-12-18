@@ -1,6 +1,6 @@
 {
   "schema_version": "v5_full_city_harare_taskboard",
-  "updated_at": "2026-12-18T03:15:00Z",
+  "updated_at": "2026-12-18T08:40:30Z",
   "policy": {
     "active_phase": "V5_FULL_CITY_HARARE_AND_GAMEPLAY",
     "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT_4_3_OPENGL3",
@@ -256,48 +256,52 @@
       "updated_utc": "2026-12-17T21:27:00Z"
     },
     "CHAR-01": {
-      "status": "OPEN",
-      "ready_to_claim": true,
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "ready_to_claim": false,
+      "owner": "gemini-v17-char-anim-coordinator",
+      "branch": "agent/gemini/CHAR-01",
       "priority": "P2_CHARACTERS_AND_ANIMATIONS",
       "title": "Protagonist Full Locomotion & Action Animation Pack (Zero Gliding, Natural Weight)",
       "scope": "assets/characters/animations/protagonist/, scripts/v5/v5_player_controller.gd",
       "reference_requirements": "Full baked + procedural blendtree animations: idle variations, walk, jog, sprint, turn-in-place, jump/land, crouch, phone check, shop interact, enter/exit car.",
-      "updated_utc": "2026-12-17T21:27:00Z"
+      "updated_utc": "2026-12-17T21:27:00Z",
+      "claimed_at": "2026-12-18T08:40:30Z"
     },
     "CHAR-02": {
-      "status": "OPEN",
-      "ready_to_claim": true,
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "ready_to_claim": false,
+      "owner": "gemini-v17-char-anim-coordinator",
+      "branch": "agent/gemini/CHAR-02",
       "priority": "P2_CHARACTERS_AND_ANIMATIONS",
       "title": "Hero Story NPC Cast & Expressive Dialogue/Cutscene Animations (Aria, Tariro, Gary, Vendors)",
       "scope": "assets/characters/heroes/, assets/characters/animations/heroes/",
       "reference_requirements": "Natural facial/head-turn, hand gestures, talking loops, shopkeeper counter gestures, and realistic Zimbabwean streetwear/attire.",
-      "updated_utc": "2026-12-17T21:27:00Z"
+      "updated_utc": "2026-12-17T21:27:00Z",
+      "claimed_at": "2026-12-18T08:40:30Z"
     },
     "CHAR-03": {
-      "status": "OPEN",
-      "ready_to_claim": true,
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "ready_to_claim": false,
+      "owner": "gemini-v17-char-anim-coordinator",
+      "branch": "agent/gemini/CHAR-03",
       "priority": "P2_CHARACTERS_AND_ANIMATIONS",
       "title": "25+ Authentic Zimbabwean Harare Citizen Archetypes & Baked Animation Library",
       "scope": "assets/characters/npcs/, assets/characters/animations/npcs/",
       "reference_requirements": "Diverse Black Zimbabwean Harare citizens (commuters, office workers, vendors, kombi hwindi, students, elders) with varied natural walks, carrying bags/phones, seated/leaning idles.",
-      "updated_utc": "2026-12-17T21:27:00Z"
+      "updated_utc": "2026-12-17T21:27:00Z",
+      "claimed_at": "2026-12-18T08:40:30Z"
     },
     "CHAR-04": {
-      "status": "OPEN",
-      "ready_to_claim": true,
-      "owner": null,
-      "branch": null,
+      "status": "CLAIMED",
+      "ready_to_claim": false,
+      "owner": "gemini-v17-char-anim-coordinator",
+      "branch": "agent/gemini/CHAR-04",
       "priority": "P2_CHARACTERS_AND_ANIMATIONS",
       "title": "Interactive Crowd, Foot-IK Grounding & Kombi-Boarding Behavior System",
       "scope": "scripts/v5/v5_npc_behaviors/",
       "reference_requirements": "Zero floor gliding, terrain/stair foot grounding, pedestrian obstacle avoidance, crosswalk waiting, shop browsing, and kombi boarding/alighting.",
-      "updated_utc": "2026-12-17T21:27:00Z"
+      "updated_utc": "2026-12-17T21:27:00Z",
+      "claimed_at": "2026-12-18T08:40:30Z"
     },
     "ZONE-00A": {
       "status": "V5_CORE_DONE",
@@ -1013,6 +1017,78 @@
       "dependencies": [],
       "summary": "Implement spatialized Harare ambience, kombi horns, diesel bus/traffic audio, surface-aware footsteps, and CC0/licensed in-car radio hooks.",
       "updated_utc": "2026-12-16T21:50:00Z"
+    },
+    "NPC-01": {
+      "status": "CLAIMED",
+      "owner": "gemini-v17-char-anim-coordinator",
+      "branch": "agent/gemini/NPC-01",
+      "claimed_at": "2026-12-18T08:40:30Z",
+      "ready_to_claim": false,
+      "title": "6 Core Protagonists & Antagonists Blender PBR rigs w/ facial blendshapes & authentic Harare movement/gestures",
+      "source_board": "MISSION_TASKBOARD.md"
+    },
+    "NPC-02": {
+      "status": "CLAIMED",
+      "owner": "gemini-v17-char-anim-coordinator",
+      "branch": "agent/gemini/NPC-02",
+      "claimed_at": "2026-12-18T08:40:30Z",
+      "ready_to_claim": false,
+      "title": "9 Faction Leads & Supporting PBR rigs",
+      "source_board": "MISSION_TASKBOARD.md"
+    },
+    "NPC-03": {
+      "status": "CLAIMED",
+      "owner": "gemini-v17-char-anim-coordinator",
+      "branch": "agent/gemini/NPC-03",
+      "claimed_at": "2026-12-18T08:40:30Z",
+      "ready_to_claim": false,
+      "title": "Zimbabwean TikTok Influencers & Skit Creators",
+      "source_board": "MISSION_TASKBOARD.md"
+    },
+    "NPC-04": {
+      "status": "CLAIMED",
+      "owner": "gemini-v17-char-anim-coordinator",
+      "branch": "agent/gemini/NPC-04",
+      "claimed_at": "2026-12-18T08:40:30Z",
+      "ready_to_claim": false,
+      "title": "Government Officials, Motorcade Escorts & Corrupt ZRP Officers",
+      "source_board": "MISSION_TASKBOARD.md"
+    },
+    "NPC-05": {
+      "status": "CLAIMED",
+      "owner": "gemini-v17-char-anim-coordinator",
+      "branch": "agent/gemini/NPC-05",
+      "claimed_at": "2026-12-18T08:40:30Z",
+      "ready_to_claim": false,
+      "title": "Gold Mafia Enforcers, Street Spotters & Viper's Tactical Hit Squad",
+      "source_board": "MISSION_TASKBOARD.md"
+    },
+    "NPC-06": {
+      "status": "CLAIMED",
+      "owner": "gemini-v17-char-anim-coordinator",
+      "branch": "agent/gemini/NPC-06",
+      "claimed_at": "2026-12-18T08:40:30Z",
+      "ready_to_claim": false,
+      "title": "Ghetto Mafia, Ghetto Boys, Copacabana Hwindis, KwaMereki Braai Masters & Magaba Welders",
+      "source_board": "MISSION_TASKBOARD.md"
+    },
+    "NPC-07": {
+      "status": "CLAIMED",
+      "owner": "gemini-v17-char-anim-coordinator",
+      "branch": "agent/gemini/NPC-07",
+      "claimed_at": "2026-12-18T08:40:30Z",
+      "ready_to_claim": false,
+      "title": "Uptown Kids (Borrowdale/Highlands/Avondale Ama2K / Salads crowd)",
+      "source_board": "MISSION_TASKBOARD.md"
+    },
+    "NPC-08": {
+      "status": "CLAIMED",
+      "owner": "gemini-v17-char-anim-coordinator",
+      "branch": "agent/gemini/NPC-08",
+      "claimed_at": "2026-12-18T08:40:30Z",
+      "ready_to_claim": false,
+      "title": "Zimbabwean School Kids, Street Vendors, Everyday Harare Pedestrians & 25+ street interaction scripts",
+      "source_board": "MISSION_TASKBOARD.md"
     }
   },
   "summary": {
