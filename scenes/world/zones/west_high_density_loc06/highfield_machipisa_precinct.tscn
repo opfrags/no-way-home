@@ -1,0 +1,86 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/west_high_density_loc06/west_high_density_optional_glb_mount.gd" id="1_glb_mount"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_machipisa_ground"]
+size = Vector3(58, 0.4, 48)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_council_row_north"]
+size = Vector3(36, 3.8, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_council_row_south"]
+size = Vector3(36, 3.8, 10)
+
+[node name="HighfieldMachipisaPrecinct" type="Node3D" groups=["pbr_landmark", "loc06_mounted"]]
+metadata/precinct_id = &"highfield_machipisa"
+metadata/display_name = "Highfield (Machipisa) 1950s-60s Council Homes & Shopping Centre"
+
+[node name="HighfieldMachipisaModel" type="Node3D" parent="." groups=["pbr_landmark", "loc06_mounted"]]
+script = ExtResource("1_glb_mount")
+glb_path = "res://assets/models/west_high_density_loc06/highfield_machipisa_chibwe_pbr.glb"
+auto_mount_on_ready = true
+metadata/glb_path = "res://assets/models/west_high_density_loc06/highfield_machipisa_chibwe_pbr.glb"
+
+[node name="MachipisaGroundCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MachipisaGroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("BoxShape3D_machipisa_ground")
+
+[node name="CouncilHomesNorthCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CouncilHomesNorthCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, -14)
+shape = SubResource("BoxShape3D_council_row_north")
+
+[node name="CouncilHomesSouthCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CouncilHomesSouthCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 16)
+shape = SubResource("BoxShape3D_council_row_south")
+
+[node name="ZesaMachipisaLights" type="Node3D" parent="." groups=["harare_streetlights"]]
+
+[node name="MachipisaStreetLamp_West" type="OmniLight3D" parent="ZesaMachipisaLights" groups=["west_high_density_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 6.2, 0)
+light_color = Color(1, 0.8, 0.48, 1)
+light_energy = 2.2
+omni_range = 22.0
+
+[node name="MachipisaStreetLamp_Center" type="OmniLight3D" parent="ZesaMachipisaLights" groups=["west_high_density_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.4, 2)
+light_color = Color(1, 0.84, 0.58, 1)
+light_energy = 2.4
+omni_range = 24.0
+
+[node name="MachipisaStreetLamp_East" type="OmniLight3D" parent="ZesaMachipisaLights" groups=["west_high_density_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 6.2, 0)
+light_color = Color(1, 0.8, 0.48, 1)
+light_energy = 2.2
+omni_range = 22.0
+
+[node name="MissionSockets" type="Node3D" parent="."]
+
+[node name="Socket_M21_ChikwandaTapeDrop" type="Marker3D" parent="MissionSockets" groups=["loc06_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.2, 6)
+gizmo_extents = 1.5
+metadata/mission_id = "M21"
+metadata/precinct_id = &"highfield_machipisa"
+
+[node name="Socket_M29_HighfieldRallyPrep" type="Marker3D" parent="MissionSockets" groups=["loc06_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.2, -4)
+gizmo_extents = 1.5
+metadata/mission_id = "M29"
+metadata/precinct_id = &"highfield_machipisa"
+
+[node name="Socket_E05_MachipisaSolidarity" type="Marker3D" parent="MissionSockets" groups=["loc06_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 12)
+gizmo_extents = 1.5
+metadata/mission_id = "E05"
+metadata/precinct_id = &"highfield_machipisa"
