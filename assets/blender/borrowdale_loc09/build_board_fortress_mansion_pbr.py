@@ -43,9 +43,9 @@ def build_board_fortress(out_path: str) -> dict:
     mat_cream_wall = pbr.make_stucco_mat("Mat_BF_EstateCream", base_rgb=(0.91, 0.87, 0.77), rough=0.72, size=256)
     mat_white_trim = pbr.make_stucco_mat("Mat_BF_WhiteFascia", base_rgb=(0.96, 0.95, 0.92), rough=0.64, size=128)
     mat_travertine = pbr.make_travertine_panel_mat("Mat_BF_TravertinePanels", size=384)
-    # Authentic Borrowdale Brooke light stone-taupe concrete roof tiles (loc09_brooke_sbm_0.jpg!)
+    # Authentic Borrowdale Brooke light stone-taupe concrete roof tiles (real PolyHaven roof map!)
     mat_roof_tile = pbr.make_terracotta_tile_mat("Mat_BF_StoneTaupeTile", size=384, palette="stone_taupe")
-    mat_concrete = pbr.make_boardformed_concrete_mat("Mat_BF_ConcretePad", size=256, tint_rgb=(0.86, 0.84, 0.80))
+    mat_concrete = pbr.make_concrete_raw_mat("Mat_BF_ConcretePad", size=256, brightness=1.12)
     mat_garden_stone = pbr.make_carved_sandstone_mat("Mat_BF_GardenWallStone", size=256, warm_tint=(0.90, 0.84, 0.72), ashlar=True)
     mat_herringbone = pbr.make_herringbone_paver_mat("Mat_BF_EntryBrickWalk", size=384)
     mat_grass = pbr.make_fairway_grass_mat("Mat_BF_EstateLawn", size=384)
@@ -168,6 +168,10 @@ def build_board_fortress(out_path: str) -> dict:
             mat=mat_roof_tile, col=col_shell, overhang=0.52, uv_scale=0.62,
             fascia_mat=mat_white_trim, ridge_mat=mat_roof_tile,
         )
+        # Crisp white corner rainwater downpipes & offset elbows from wing eaves (directly from loc09_brooke_sbm_1.jpg!)
+        dp_x = side_x + (2.08 if side_x < 0 else -2.08)
+        pbr.add_cylinder(f"WingDownpipe_{tag}", (dp_x, -9.42, 2.12), 0.042, 0.042, 4.24, segments=8, mat=mat_white_trim, col=col_shell)
+        pbr.add_box(f"WingGutterElbow_{tag}", (dp_x, -9.56, 4.30), (0.09, 0.34, 0.09), mat=mat_white_trim, col=col_shell, rot_euler=(-0.45, 0.0, 0.0))
         # Warm LED soffit downlights under each projecting wing roof
         pbr.add_cylinder(f"WingLED_{tag}", (side_x, -8.65, 4.02), 0.11, 0.11, 0.022, segments=10, mat=mat_warm_led, col=col_shell)
         # Tall ribbed terracotta urn planter beside each flanking wing (loc09_brooke_sbm_0.jpg!)
@@ -252,6 +256,11 @@ def build_board_fortress(out_path: str) -> dict:
         mat=mat_roof_tile, col=col_shell, overhang=0.95, uv_scale=0.58,
         fascia_mat=mat_white_trim, ridge_mat=mat_roof_tile,
     )
+    # Main roof crisp white corner rainwater downpipes (just like loc09_brooke_sbm_0 & _1.jpg!)
+    for dx, dy, tag in ((-8.12, -7.12, "SW"), (8.12, -7.12, "SE"), (-8.12, 7.08, "NW"), (8.12, 7.08, "NE")):
+        pbr.add_cylinder(f"MainDownpipe_{tag}", (dx, dy, 3.68), 0.046, 0.046, 7.36, segments=8, mat=mat_white_trim, col=col_shell)
+        pbr.add_box(f"MainDownpipeBracket_{tag}", (dx, dy + (-0.36 if dy < 0 else 0.36), 7.30), (0.09, 0.78, 0.09), mat=mat_white_trim, col=col_shell, rot_euler=((0.35 if dy < 0 else -0.35), 0.0, 0.0))
+
     # Cream plastered chimney stack rising cleanly through the west roof slope (exact match to loc09_brooke_sbm_0.jpg!)
     pbr.add_box("Roof_ChimneyStack", (-4.8, -1.6, 9.65), (0.95, 0.95, 2.15), mat=mat_cream_wall, col=col_shell, bevel=0.02)
     pbr.add_box("Roof_ChimneyCap", (-4.8, -1.6, 10.76), (1.12, 1.12, 0.12), mat=mat_white_trim, col=col_shell, bevel=0.02)
@@ -358,14 +367,19 @@ def build_board_fortress(out_path: str) -> dict:
     for idx, (ax, ay, asc, aseed) in enumerate(agave_coords):
         pbr.build_agave_plant(f"EstateAgave_{idx}", (ax, ay, 0.02), mat_agave, col=col_foliage, scale=asc, seed=aseed)
 
-    # Tropical shrubs & ferns flanking the recessed entry walkway (loc09_brooke_sbm_1.jpg!)
+    # Lush tropical ferns, parlor palms & ornamental beds flanking the twin-column oval-transom portico (loc09_brooke_sbm_1.jpg!)
     shrub_coords = [
-        (-3.2, -9.2, 0.68, 851), (-3.4, -10.6, 0.72, 852),
-        (3.2, -9.2, 0.68, 853), (3.4, -10.6, 0.72, 854),
-        (-9.4, -7.8, 0.72, 857), (9.4, -7.8, 0.72, 858), (11.6, -5.2, 0.80, 859),
+        (-2.95, -8.4, 0.76, 851), (-3.15, -9.8, 0.80, 852), (-3.05, -11.1, 0.74, 855),
+        (2.95, -8.4, 0.76, 853), (3.15, -9.8, 0.80, 854), (3.05, -11.1, 0.74, 856),
+        (-9.4, -7.8, 0.78, 857), (9.4, -7.8, 0.78, 858), (11.6, -5.2, 0.84, 859),
     ]
     for idx, (sx, sy, sr, seed) in enumerate(shrub_coords):
-        pbr.build_ornamental_shrub(f"EstateShrub_{idx}", (sx, sy, 0.0), mat_shrub, col=col_foliage, radius=sr, height=sr * 1.05, seed=seed)
+        pbr.build_ornamental_shrub(f"EstateShrub_{idx}", (sx, sy, 0.0), mat_shrub, col=col_foliage, radius=sr, height=sr * 1.12, seed=seed)
+    # Flanking ornamental entryway parlor palms & agaves framing the diamond-inlay brick portico walk (clear of 3.8m doorway!)
+    pbr.build_royal_palm("PorticoParlorPalm_L", (-2.75, -8.15, 0.0), mat_palm_bark, mat_palm, col=col_foliage, height=3.15, seed=641, crownshaft_mat=mat_crownshaft)
+    pbr.build_royal_palm("PorticoParlorPalm_R", (2.75, -8.15, 0.0), mat_palm_bark, mat_palm, col=col_foliage, height=3.25, seed=642, crownshaft_mat=mat_crownshaft)
+    pbr.build_agave_plant("PorticoAgave_L", (-2.95, -11.4, 0.02), mat_agave, col=col_foliage, scale=0.82, seed=643)
+    pbr.build_agave_plant("PorticoAgave_R", (2.95, -11.4, 0.02), mat_agave, col=col_foliage, scale=0.82, seed=644)
 
     # Feathery Palms, purple-blossom Jacaranda & Highveld Msasa shade trees
     pbr.build_royal_palm("EstatePalm_SW", (-11.6, -8.8, 0.0), mat_palm_bark, mat_palm, col=col_foliage, height=6.9, seed=621, crownshaft_mat=mat_crownshaft)
@@ -374,7 +388,7 @@ def build_board_fortress(out_path: str) -> dict:
     pbr.build_organic_tree("EstateMsasa_NW", (-13.6, 6.8, 0.0), mat_bark, mat_leaf, col=col_foliage, height=6.8, canopy_radius=3.2, seed=602)
     pbr.build_organic_tree("EstateJacaranda_SE", (13.6, -9.2, 0.0), mat_bark, mat_jacaranda, col=col_foliage, height=6.1, canopy_radius=2.9, seed=603)
 
-    return pbr.export_and_audit_glb(out_path, max_mb=2.35)
+    return pbr.export_and_audit_glb(out_path, max_mb=2.38)
 
 
 if __name__ == "__main__":

@@ -264,13 +264,13 @@ def main():
     pbr.clear_scene()
     col = pbr.ensure_collection("MountPleasant_AV_Booth_And_Vault")
 
-    # Full PBR Material Library (repo textures + procedural brushed metals + real Celebration Centre d&b 30D & Yamaha CL textures)
+    # Full REAL PolyHaven Photogrammetry PBR Material Library (concrete_raw, fabric_upholstery, wood_parquet, wood_weathered + d&b 30D & Yamaha CL)
     mats = {
-        "concrete": pbr.make_repo_pbr_mat("Mat_VaultConcrete", "facades/modern_concrete", tint=(0.64, 0.65, 0.68), uv_scale=(1.2, 1.2, 1.0), roughness_mult=0.94, max_dim=320),
-        "acoustic_fabric": pbr.make_acoustic_fabric_pbr_mat("Mat_AvAcousticFabric", tint=(0.085, 0.090, 0.105), size=256),
-        "carpet": pbr.make_acoustic_carpet_pbr_mat("Mat_AvBoothCarpet", tint=(0.095, 0.10, 0.115), size=256),
-        "timber_slats": pbr.make_acoustic_timber_mat("Mat_AvTimberSlats", size=256),
-        "teak": pbr.make_rhodesian_teak_plank_pbr_mat("Mat_AvConsoleTeak", size=256),
+        "concrete": pbr.make_fp07_pbr_mat("Mat_VaultConcrete", "concrete_raw", tint=(0.66, 0.67, 0.70), uv_scale=(1.1, 1.1, 1.0), roughness_mult=0.92, normal_strength=0.95, albedo_dim=384, normal_dim=256, rough_dim=128),
+        "acoustic_fabric": pbr.make_acoustic_fabric_pbr_mat("Mat_AvAcousticFabric", tint=(0.065, 0.070, 0.085), size=256),
+        "carpet": pbr.make_acoustic_carpet_pbr_mat("Mat_AvBoothCarpet", tint=(0.070, 0.074, 0.088), size=256),
+        "timber_slats": pbr.make_acoustic_timber_mat("Mat_AvTimberSlats", size=384),
+        "teak": pbr.make_rhodesian_teak_plank_pbr_mat("Mat_AvConsoleTeak", size=384),
         "dark_metal": pbr.make_brushed_metal_pbr_mat("Mat_RackDarkAnodized", (0.065, 0.070, 0.080), metallic=0.80, rough_base=0.34, size=192),
         "steel_brushed": pbr.make_brushed_metal_pbr_mat("Mat_VaultBrushedSteel", (0.58, 0.61, 0.65), metallic=0.90, rough_base=0.26, size=256),
         "chrome": pbr.make_solid_pbr_mat("Mat_ChromeHardware", (0.88, 0.90, 0.92), metallic=0.96, roughness=0.14),

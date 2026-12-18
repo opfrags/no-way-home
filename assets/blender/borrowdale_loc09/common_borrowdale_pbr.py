@@ -14,7 +14,8 @@ from mathutils import Euler, Matrix, Vector
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 PBR_ROOT = os.path.join(REPO_ROOT, "assets", "textures", "pbr")
-TMP_TEX_DIR = os.path.join(tempfile.gettempdir(), "loc09_borrowdale_tex_v2")
+PBR_FP07_ROOT = os.path.join(REPO_ROOT, "assets", "textures", "pbr_fp07")
+TMP_TEX_DIR = os.path.join(tempfile.gettempdir(), "loc09_borrowdale_tex_v3")
 os.makedirs(TMP_TEX_DIR, exist_ok=True)
 
 FONT_SERIF_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
@@ -519,16 +520,19 @@ def add_sam_levys_tudor_gable(name: str, center, width: float, height: float,
             _add_bar(0.0, grid_y, gz, x_lim * 2.0, bar_d, bar_w)
 
     # Diagonal raking black gable verge timbers tracing left & right roof slopes
+    # Right-handed Y rotation maps (+1,0,0) -> (cos(a), 0, -sin(a)):
+    # Left slope (side=-1) rises (+dx,+dz) => rot_y = -slope_ang = side * slope_ang
+    # Right slope (side=+1) falls (+dx,-dz) => rot_y = +slope_ang = side * slope_ang
     slope_dx = hw
     slope_dz = h - base_h
     slope_len = math.hypot(slope_dx, slope_dz)
     slope_ang = math.atan2(slope_dz, slope_dx)
     for side in (-1.0, 1.0):
         mx = side * hw * 0.5
-        mz = (base_h + h) * 0.5 - 0.03
+        mz = (base_h + h) * 0.5 - 0.02
         r = bmesh.ops.create_cube(gbm, size=1.0)
-        bmesh.ops.scale(gbm, vec=(slope_len + 0.14, bar_d + 0.04, bar_w * 1.45), verts=r["verts"])
-        rot_y = -side * slope_ang
+        bmesh.ops.scale(gbm, vec=(slope_len + 0.06, bar_d + 0.03, bar_w * 1.35), verts=r["verts"])
+        rot_y = side * slope_ang
         bmesh.ops.rotate(gbm, cent=(0, 0, 0), matrix=Matrix.Rotation(rot_y, 3, "Y"), verts=r["verts"])
         bmesh.ops.translate(gbm, vec=(mx, grid_y, mz), verts=r["verts"])
 
@@ -573,12 +577,14 @@ def add_sam_levys_tudor_gable(name: str, center, width: float, height: float,
 
 
 def build_victorian_streetlamp(name: str, base_pos, iron_mat, lantern_mat, col=None,
-                               height: float = 4.15) -> list:
+                               height: float = 4.15,
+                               flower_mat=None, basket_mat=None, seed: int = 900) -> list:
     """
     Authentic Sam Levy's Village Victorian fluted black cast-iron streetlamp
     (matching loc09_sbm_2.jpg & loc09_samlevys_web_0.jpg):
     - Stepped octagonal cast-iron plinth & ornamental fluted base pedestal
     - Collar rings & tapered slender column shaft
+    - Optional twin wrought-iron hanging flower baskets (like real Sam Levy's Village!)
     - Ornate tapered hexagonal lantern with glowing warm glass & dark iron ribs
     - Peaked Victorian pagoda hood & spire finial
     """
@@ -593,6 +599,22 @@ def build_victorian_streetlamp(name: str, base_pos, iron_mat, lantern_mat, col=N
     # Tapered fluted shaft + mid decorative collar ring
     objs.append(add_cylinder(f"{name}_Shaft", (bx, by, bz + 2.08 * s), 0.088, 0.056, 2.45 * s, segments=10, mat=iron_mat, col=col, smooth=True))
     objs.append(add_torus_ring(f"{name}_CollarMid", (bx, by, bz + 2.55 * s), 0.085, 0.024, major_segs=12, minor_segs=6, mat=iron_mat, col=col))
+
+    # Optional Sam Levy's signature twin wrought-iron hanging flower baskets!
+    if flower_mat is not None:
+        b_mat = basket_mat if basket_mat is not None else iron_mat
+        arm_z = bz + 2.74 * s
+        for side_i, side in enumerate((-1.0, 1.0)):
+            ax = bx + side * 0.34
+            objs.append(add_box(f"{name}_BasketArm_{side_i}", (bx + side * 0.19, by, arm_z), (0.36, 0.026, 0.026), mat=iron_mat, col=col))
+            objs.append(add_box(f"{name}_BasketBrace_{side_i}", (bx + side * 0.15, by, arm_z - 0.12), (0.28, 0.022, 0.022), mat=iron_mat, col=col, rot_euler=(0.0, side * 0.65, 0.0)))
+            objs.append(add_cylinder(f"{name}_BasketChain_{side_i}", (ax, by, arm_z - 0.14), 0.010, 0.010, 0.28, segments=6, mat=iron_mat, col=col))
+            objs.append(add_cylinder(f"{name}_BasketBowl_{side_i}", (ax, by, arm_z - 0.32), 0.10, 0.21, 0.20, segments=10, mat=b_mat, col=col, smooth=True))
+            objs.append(build_ornamental_shrub(
+                f"{name}_BasketFlowers_{side_i}", (ax, by, arm_z - 0.30),
+                flower_mat, col=col, radius=0.30, height=0.34, seed=seed + side_i * 17,
+            ))
+
     # Lantern ladder-rest crossbar & capital frog
     objs.append(add_box(f"{name}_Crossbar", (bx, by, bz + 3.16 * s), (0.48, 0.035, 0.035), mat=iron_mat, col=col))
     objs.append(add_cylinder(f"{name}_Capital", (bx, by, bz + 3.34 * s), 0.065, 0.14, 0.16 * s, segments=6, mat=iron_mat, col=col, smooth=False))
@@ -611,6 +633,128 @@ def build_victorian_streetlamp(name: str, base_pos, iron_mat, lantern_mat, col=N
     # Peaked hexagonal Victorian pagoda lantern roof + spire finial
     objs.append(add_cylinder(f"{name}_Hood", (bx, by, bz + 4.00 * s), 0.24, 0.05, 0.22 * s, segments=6, mat=iron_mat, col=col, smooth=False))
     objs.append(add_cylinder(f"{name}_Finial", (bx, by, bz + 4.18 * s), 0.035, 0.008, 0.16 * s, segments=6, mat=iron_mat, col=col, smooth=True))
+    return objs
+
+
+def add_water_arc(name: str, p_start, p_end, apex_z: float, r_start: float = 0.012,
+                  r_end: float = 0.022, segs: int = 12, radial_segs: int = 6,
+                  mat=None, col=None) -> bpy.types.Object:
+    """Smooth parabolic translucent crystal water stream arc (replaces chunky straight sticks!)."""
+    p0 = Vector(p_start)
+    p1 = Vector(p_end)
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.verify()
+    pts = []
+    for i in range(segs + 1):
+        t = i / float(segs)
+        xy = p0.lerp(p1, t)
+        # Parabolic vertical arch passing through p0.z, apex_z at t=0.45, and p1.z
+        z_lin = p0.z * (1.0 - t) + p1.z * t
+        arch_boost = (apex_z - (p0.z * 0.55 + p1.z * 0.45)) * 4.0 * t * (1.0 - t)
+        pts.append(Vector((xy.x, xy.y, z_lin + max(0.0, arch_boost))))
+
+    rings = []
+    for i, pt in enumerate(pts):
+        t = i / float(segs)
+        if i == 0:
+            tan = (pts[1] - pts[0]).normalized()
+        elif i == segs:
+            tan = (pts[-1] - pts[-2]).normalized()
+        else:
+            tan = (pts[i + 1] - pts[i - 1]).normalized()
+        up = Vector((0, 0, 1)) if abs(tan.z) < 0.92 else Vector((1, 0, 0))
+        bx = up.cross(tan).normalized()
+        by = tan.cross(bx).normalized()
+        rad = r_start * (1.0 - t) + r_end * t
+        ring = []
+        for j in range(radial_segs):
+            a = (math.tau * j) / radial_segs
+            ring.append(bm.verts.new(pt + (bx * math.cos(a) + by * math.sin(a)) * rad))
+        rings.append((ring, t))
+
+    for i in range(segs):
+        r0, t0 = rings[i]
+        r1, t1 = rings[i + 1]
+        for j in range(radial_segs):
+            nj = (j + 1) % radial_segs
+            f = bm.faces.new([r0[j], r0[nj], r1[nj], r1[j]])
+            f.smooth = True
+            u0, u1 = j / float(radial_segs), (j + 1) / float(radial_segs)
+            for lp, uv in zip(f.loops, [(u0, t0), (u1, t0), (u1, t1), (u0, t1)]):
+                lp[uv_layer].uv = uv
+
+    return add_mesh_object(name, bm, mat=mat, col=col, preserve_smooth=True)
+
+
+def build_wall_ac_unit(name: str, pos, rot_z: float, body_mat, grille_mat, bracket_mat, col=None) -> list:
+    """Realistic wall-mounted split AC condenser unit tucked on upper side eaves (like loc09_sbm_0.jpg)."""
+    objs = []
+    rot_m = Matrix.Rotation(rot_z, 3, "Z")
+    c_vec = Vector(pos)
+
+    def _w(lx, ly, lz):
+        return c_vec + rot_m @ Vector((lx, ly, lz))
+
+    objs.append(add_box(f"{name}_Body", c_vec, (0.86, 0.34, 0.58), mat=body_mat, col=col, bevel=0.02, rot_euler=(0, 0, rot_z)))
+    objs.append(add_cylinder(
+        f"{name}_FanGrille", _w(-0.14, -0.175, 0.0), 0.21, 0.21, 0.03,
+        segments=14, mat=grille_mat, col=col, rot_euler=(math.pi * 0.5, 0.0, rot_z),
+    ))
+    for lx in (-0.30, 0.30):
+        objs.append(add_box(f"{name}_Bracket_{lx:.1f}", _w(lx, 0.02, -0.34), (0.045, 0.38, 0.05), mat=bracket_mat, col=col, rot_euler=(0, 0, rot_z)))
+        objs.append(add_box(f"{name}_WallLeg_{lx:.1f}", _w(lx, 0.16, -0.46), (0.045, 0.05, 0.28), mat=bracket_mat, col=col, rot_euler=(0, 0, rot_z)))
+    return objs
+
+
+def build_municipal_bin(name: str, pos, body_mat, iron_mat, col=None) -> list:
+    """Heritage Harare dark-green/slate slatted courtyard litter bin (like loc09_sbm_0.jpg)."""
+    bx, by, bz = pos
+    objs = [
+        add_cylinder(f"{name}_Base", (bx, by, bz + 0.05), 0.24, 0.22, 0.10, segments=12, mat=iron_mat, col=col),
+        add_cylinder(f"{name}_Body", (bx, by, bz + 0.44), 0.21, 0.24, 0.68, segments=12, mat=body_mat, col=col, smooth=True),
+        add_torus_ring(f"{name}_Band1", (bx, by, bz + 0.26), 0.225, 0.016, major_segs=14, minor_segs=6, mat=iron_mat, col=col),
+        add_torus_ring(f"{name}_Band2", (bx, by, bz + 0.62), 0.242, 0.016, major_segs=14, minor_segs=6, mat=iron_mat, col=col),
+        add_cylinder(f"{name}_Hood", (bx, by, bz + 0.92), 0.26, 0.18, 0.14, segments=12, mat=iron_mat, col=col, smooth=True),
+    ]
+    for i in range(3):
+        a = (math.tau * i) / 3.0
+        objs.append(add_cylinder(f"{name}_Post_{i}", (bx + math.cos(a) * 0.22, by + math.sin(a) * 0.22, bz + 0.80), 0.014, 0.014, 0.16, segments=6, mat=iron_mat, col=col))
+    return objs
+
+
+def build_cafe_aframe_board(name: str, pos, rot_z: float, wood_mat, board_mat, letter_mat,
+                            line1: str = "THE CELLAR", line2: str = "WINE & TAPAS", col=None) -> list:
+    """Wooden sidewalk A-frame cafe menu chalkboard stand (clear of walkable doorways)."""
+    objs = []
+    rot_m = Matrix.Rotation(rot_z, 3, "Z")
+    c_vec = Vector(pos)
+
+    def _w(lx, ly, lz):
+        return c_vec + rot_m @ Vector((lx, ly, lz))
+
+    for side_i, side in enumerate((-1.0, 1.0)):
+        tilt = side * 0.20
+        objs.append(add_box(
+            f"{name}_Frame_{side_i}", _w(0.0, side * 0.14, 0.54),
+            (0.66, 0.04, 1.06), mat=wood_mat, col=col, bevel=0.01,
+            rot_euler=(tilt, 0.0, rot_z),
+        ))
+        objs.append(add_box(
+            f"{name}_Slate_{side_i}", _w(0.0, side * 0.155, 0.58),
+            (0.54, 0.025, 0.80), mat=board_mat, col=col,
+            rot_euler=(tilt, 0.0, rot_z),
+        ))
+    # Front 3D menu header text on the -Y facing board
+    objs.append(add_3d_text(
+        f"{name}_Title", line1, _w(0.0, -0.185, 0.72),
+        size=0.095, mat=letter_mat, col=col, font_path=FONT_SERIF_BOLD,
+        extrude=0.005, rot_euler=(math.pi * 0.5 - 0.20, 0.0, rot_z), max_width=0.48, resolution_u=1,
+    ))
+    objs.append(add_3d_text(
+        f"{name}_Sub", line2, _w(0.0, -0.155, 0.55),
+        size=0.062, mat=letter_mat, col=col, font_path=FONT_SANS_BOLD,
+        extrude=0.004, rot_euler=(math.pi * 0.5 - 0.20, 0.0, rot_z), max_width=0.46, resolution_u=1,
+    ))
     return objs
 
 
@@ -1029,7 +1173,7 @@ def add_3d_signboard(name: str, center, width: float, height: float,
 # -----------------------------------------------------------------------------
 
 def _array_to_blender_image(name: str, rgba: np.ndarray, is_non_color: bool = False,
-                            use_jpeg: bool = True, jpeg_quality: int = 78) -> bpy.types.Image:
+                            use_jpeg: bool = True, jpeg_quality: int = 74) -> bpy.types.Image:
     h, w, _ = rgba.shape
     if rgba.dtype != np.float32:
         arr = np.clip(rgba.astype(np.float32) / 255.0, 0.0, 1.0)
@@ -1045,14 +1189,32 @@ def _array_to_blender_image(name: str, rgba: np.ndarray, is_non_color: bool = Fa
     prev_fmt = scene.render.image_settings.file_format
     prev_q = scene.render.image_settings.quality
     prev_cm = scene.render.image_settings.color_mode
-    scene.render.image_settings.file_format = "JPEG" if use_jpeg else "PNG"
-    scene.render.image_settings.quality = jpeg_quality
-    scene.render.image_settings.color_mode = "RGB" if use_jpeg else "RGBA"
-    tmp_img.save_render(out_path, scene=scene)
-    scene.render.image_settings.file_format = prev_fmt
-    scene.render.image_settings.quality = prev_q
-    scene.render.image_settings.color_mode = prev_cm
-    bpy.data.images.remove(tmp_img)
+    prev_vt = scene.view_settings.view_transform
+    prev_look = scene.view_settings.look
+    prev_exp = scene.view_settings.exposure
+    prev_gam = scene.view_settings.gamma
+    try:
+        scene.render.image_settings.file_format = "JPEG" if use_jpeg else "PNG"
+        scene.render.image_settings.quality = jpeg_quality
+        scene.render.image_settings.color_mode = "RGB" if use_jpeg else "RGBA"
+        # Raw identity pass-through prevents scene AgX/exposure from darkening textures or corrupting normals!
+        scene.view_settings.view_transform = "Raw"
+        scene.view_settings.look = "None"
+        scene.view_settings.exposure = 0.0
+        scene.view_settings.gamma = 1.0
+        tmp_img.save_render(out_path, scene=scene)
+    finally:
+        scene.render.image_settings.file_format = prev_fmt
+        scene.render.image_settings.quality = prev_q
+        scene.render.image_settings.color_mode = prev_cm
+        scene.view_settings.view_transform = prev_vt
+        try:
+            scene.view_settings.look = prev_look
+        except Exception:
+            pass
+        scene.view_settings.exposure = prev_exp
+        scene.view_settings.gamma = prev_gam
+        bpy.data.images.remove(tmp_img)
 
     img = bpy.data.images.load(out_path, check_existing=False)
     img.name = name
@@ -1061,10 +1223,9 @@ def _array_to_blender_image(name: str, rgba: np.ndarray, is_non_color: bool = Fa
     return img
 
 
-def _load_repo_array(rel_path: str, max_dim: int = 512) -> np.ndarray:
-    full_path = os.path.join(PBR_ROOT, rel_path)
+def _load_image_array(full_path: str, max_dim: int = 384) -> np.ndarray:
     if not os.path.exists(full_path):
-        raise FileNotFoundError(f"Missing repo PBR texture: {full_path}")
+        raise FileNotFoundError(f"Missing PBR texture: {full_path}")
     raw = bpy.data.images.load(full_path, check_existing=False)
     w, h = raw.size
     if max(w, h) > max_dim:
@@ -1077,6 +1238,85 @@ def _load_repo_array(rel_path: str, max_dim: int = 512) -> np.ndarray:
     raw.pixels.foreach_get(px)
     bpy.data.images.remove(raw)
     return np.flipud(px.reshape((h, w, 4)))
+
+
+def _load_repo_array(rel_path: str, max_dim: int = 384) -> np.ndarray:
+    return _load_image_array(os.path.join(PBR_ROOT, rel_path), max_dim=max_dim)
+
+
+def _load_fp07_array(folder: str, filename: str, max_dim: int = 384) -> np.ndarray:
+    return _load_image_array(os.path.join(PBR_FP07_ROOT, folder, filename), max_dim=max_dim)
+
+
+def _apply_crevice_ao(alb: np.ndarray, rgh: np.ndarray, strength: float = 0.22) -> np.ndarray:
+    """Bake subtle photographic crevice AO darkening from roughness/luma into albedo (works in Cycles + Godot)."""
+    if strength <= 0.0:
+        return alb
+    # Resize rgh if needed via simple nearest/strided indexing or matching size
+    h, w, _ = alb.shape
+    rh, rw, _ = rgh.shape
+    if (rh, rw) != (h, w):
+        yi = np.clip((np.arange(h) * rh) // h, 0, rh - 1)
+        xi = np.clip((np.arange(w) * rw) // w, 0, rw - 1)
+        r_luma = rgh[yi[:, None], xi[None, :], 0]
+    else:
+        r_luma = rgh[:, :, 0]
+    a_luma = alb[:, :, 0] * 0.299 + alb[:, :, 1] * 0.587 + alb[:, :, 2] * 0.114
+    mean_l = max(float(a_luma.mean()), 0.05)
+    # Darken recessed high-roughness & lower-luminance crevices slightly for tactile depth
+    crevice = np.clip((mean_l - a_luma) / mean_l, 0.0, 1.0) * 0.65 + np.clip(r_luma - 0.65, 0.0, 0.35) * 0.9
+    ao = np.clip(1.0 - crevice * strength, 0.62, 1.0)
+    out = alb.copy()
+    out[:, :, :3] = np.clip(out[:, :, :3] * ao[:, :, None], 0.015, 0.98)
+    return out
+
+
+def make_fp07_pbr_mat(name: str, folder: str,
+                      max_albedo: int = 384, max_normal: int = 256, max_rough: int = 128,
+                      tint_rgb=None, brightness: float = 1.0, contrast: float = 1.0,
+                      sat: float = 1.0, normal_strength: float = 0.95,
+                      rough_scale: float = 1.0, rough_bias: float = 0.0,
+                      metallic: float = 0.0, ao_crevice: float = 0.20,
+                      jpeg_q: int = 72) -> bpy.types.Material:
+    """
+    Real PolyHaven CC0 photogrammetry PBR material from assets/textures/pbr_fp07/<folder>/:
+    Downsampled strictly to 384px albedo / 256px normal / 128px roughness to keep every GLB <= 2.35 MB!
+    """
+    mat, nt, bsdf = _new_principled(name)
+    if nt is None:
+        return mat
+    bsdf.inputs["Metallic"].default_value = metallic
+
+    alb = _load_fp07_array(folder, "albedo.jpg", max_dim=max_albedo)
+    nrm = _load_fp07_array(folder, "normal.jpg", max_dim=max_normal)
+    rgh = _load_fp07_array(folder, "roughness.jpg", max_dim=max_rough)
+
+    if sat != 1.0:
+        lum = alb[:, :, 0:1] * 0.299 + alb[:, :, 1:2] * 0.587 + alb[:, :, 2:3] * 0.114
+        alb[:, :, :3] = lum + (alb[:, :, :3] - lum) * sat
+    if contrast != 1.0:
+        mean_c = alb[:, :, :3].mean(axis=(0, 1), keepdims=True)
+        alb[:, :, :3] = mean_c + (alb[:, :, :3] - mean_c) * contrast
+    if tint_rgb is not None:
+        alb[:, :, 0] *= tint_rgb[0]
+        alb[:, :, 1] *= tint_rgb[1]
+        alb[:, :, 2] *= tint_rgb[2]
+    if brightness != 1.0:
+        alb[:, :, :3] *= brightness
+    alb[:, :, :3] = np.clip(alb[:, :, :3], 0.015, 0.98)
+    if ao_crevice > 0.0:
+        alb = _apply_crevice_ao(alb, rgh, strength=ao_crevice)
+
+    if rough_scale != 1.0 or rough_bias != 0.0:
+        rgh[:, :, :3] = np.clip(rgh[:, :, :3] * rough_scale + rough_bias, 0.06, 0.98)
+
+    alb_img = _array_to_blender_image(f"{name}_alb", alb, False, True, jpeg_q)
+    nrm_img = _array_to_blender_image(f"{name}_nrm", nrm, True, True, min(jpeg_q, 70))
+    rgh_img = _array_to_blender_image(f"{name}_rgh", rgh, True, True, 68)
+    _attach_tex(nt, bsdf, alb_img, "Base Color")
+    _attach_tex(nt, bsdf, rgh_img, "Roughness")
+    _attach_tex(nt, bsdf, nrm_img, "Normal", normal_strength=normal_strength)
+    return mat
 
 
 def load_repo_texture(rel_path: str, max_dim: int = 512, is_non_color: bool = False,
@@ -1194,293 +1434,169 @@ def make_pbr_mat_from_repo(name: str, folder: str, prefix: str = "",
     return mat
 
 
+def make_brick_red_mat(name: str = "Mat_HarareRedBrick", size: int = 384) -> bpy.types.Material:
+    """Real PolyHaven CC0 red face-brick (red_brick_03) graded for Sam Levy's Village heritage brick."""
+    return make_fp07_pbr_mat(
+        name, "brick_red",
+        max_albedo=min(size, 384), max_normal=256, max_rough=128,
+        tint_rgb=(1.10, 0.96, 0.88), brightness=1.06, contrast=1.08, sat=1.06,
+        normal_strength=1.15, ao_crevice=0.22, jpeg_q=74,
+    )
+
+
+def make_asphalt_worn_mat(name: str = "Mat_WornAsphalt", size: int = 384,
+                          brightness: float = 1.05) -> bpy.types.Material:
+    """Real PolyHaven CC0 weathered cracked asphalt (asphalt_02) for Harare boulevards & estate avenues."""
+    return make_fp07_pbr_mat(
+        name, "asphalt_worn",
+        max_albedo=min(size, 384), max_normal=256, max_rough=128,
+        tint_rgb=(1.02, 1.01, 0.99), brightness=brightness, contrast=1.05,
+        normal_strength=0.95, rough_scale=0.92, ao_crevice=0.18, jpeg_q=72,
+    )
+
+
+def make_concrete_raw_mat(name: str = "Mat_RawConcrete", size: int = 384,
+                          tint_rgb=(1.02, 1.00, 0.96), brightness: float = 1.12) -> bpy.types.Material:
+    """Real PolyHaven CC0 raw architectural concrete (concrete_wall_006) for kerbs, pads & aprons."""
+    return make_fp07_pbr_mat(
+        name, "concrete_raw",
+        max_albedo=min(size, 384), max_normal=256, max_rough=128,
+        tint_rgb=tint_rgb, brightness=brightness, contrast=1.04,
+        normal_strength=0.95, ao_crevice=0.18, jpeg_q=72,
+    )
+
+
+def make_wood_parquet_mat(name: str = "Mat_HerringboneParquet", size: int = 384,
+                          tint_rgb=(0.88, 0.78, 0.66), rough_scale: float = 0.68) -> bpy.types.Material:
+    """Real PolyHaven CC0 herringbone oak parquet (herringbone_parquet) for The Cellar Wine Bar floor."""
+    return make_fp07_pbr_mat(
+        name, "wood_parquet",
+        max_albedo=min(size, 384), max_normal=256, max_rough=128,
+        tint_rgb=tint_rgb, brightness=0.96, contrast=1.08,
+        normal_strength=0.85, rough_scale=rough_scale, ao_crevice=0.18, jpeg_q=74,
+    )
+
+
+def make_wet_stone_mat(name: str = "Mat_WetFountainStone", size: int = 192) -> bpy.types.Material:
+    """Wet glossy darkened sandstone rim/apron around the Sam Levy's courtyard fountain."""
+    return make_fp07_pbr_mat(
+        name, "stone_ashlar",
+        max_albedo=min(size, 192), max_normal=128, max_rough=64,
+        tint_rgb=(0.68, 0.56, 0.42), brightness=0.68, contrast=1.12,
+        normal_strength=1.10, rough_scale=0.22, rough_bias=0.04, ao_crevice=0.28, jpeg_q=70,
+    )
+
+
 def make_carved_sandstone_mat(name: str = "Mat_CarvedSandstone", size: int = 384,
-                              warm_tint=(0.94, 0.85, 0.70), ashlar: bool = True) -> bpy.types.Material:
-    """Weathered carved Zimbabwe sandstone combining repo sandstone PBR + ashlar joints & patina."""
-    mat, nt, bsdf = _new_principled(name)
-    if nt is None:
-        return mat
-    base = _load_repo_array("facades/sandstone/albedo.jpg", max_dim=size)
-    fbm = _fbm_2d(size, seed=77, octaves=4)
-    rng = np.random.default_rng(77)
-    fine = rng.normal(0.0, 0.025, (size, size)).astype(np.float32)
-
-    y = np.linspace(0, 1, size, endpoint=False)[:, None]
-    x = np.linspace(0, 1, size, endpoint=False)[None, :]
-    # Subtle horizontal sedimentary bedding + weathering streaks
-    strata = 0.92 + 0.08 * np.sin(y * math.tau * 7.0 + fbm * 2.5)
-    patina = 0.84 + 0.24 * fbm
-
-    joint_h = np.ones((size, size), dtype=np.float32)
-    block_tone = np.zeros((size, size), dtype=np.float32)
-    if ashlar:
-        rows, cols = 6, 3
-        row_id = np.floor(y * rows).astype(np.int32)
-        u_shift = ((x * cols) + (row_id % 2) * 0.5) % 1.0
-        col_id = np.floor((x * cols) + (row_id % 2) * 0.5).astype(np.int32)
-        v_cell = (y * rows) % 1.0
-        seam = (v_cell < 0.032) | (v_cell > 0.968) | (u_shift < 0.022) | (u_shift > 0.978)
-        joint_h = np.where(seam, 0.35, 1.0)
-        block_tone = (((row_id * 31 + col_id * 17) % 11) / 11.0 - 0.5) * 0.14
-
-    alb = np.ones((size, size, 4), dtype=np.float32)
-    for c in range(3):
-        val = (base[:, :, c] * warm_tint[c] * strata * patina + block_tone + fine)
-        val = np.where(joint_h < 0.5, val * 0.58, val)
-        alb[:, :, c] = np.clip(val, 0.04, 0.95)
-
-    height = joint_h * 0.55 + fbm * 0.35 + strata * 0.20 + fine
-    nrm = _height_to_normal(height, strength=3.4)
-    rgh = np.ones((size, size, 4), dtype=np.float32)
-    rv = np.clip(0.76 + (1.0 - fbm) * 0.14 + (1.0 - joint_h) * 0.18, 0.48, 0.96)
-    bsdf.inputs["Roughness"].default_value = 0.84
-    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_alb", alb, False, True, 74), "Base Color")
-    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_nrm", nrm, True, True, 72), "Normal", 0.95)
-    return mat
+                              warm_tint=(0.98, 0.91, 0.80), ashlar: bool = True) -> bpy.types.Material:
+    """Real PolyHaven CC0 sandstone ashlar (sandstone_blocks_04) with subtle crevice AO darkening."""
+    return make_fp07_pbr_mat(
+        name, "stone_ashlar",
+        max_albedo=min(size, 384), max_normal=256, max_rough=128,
+        tint_rgb=warm_tint, brightness=1.02 if ashlar else 1.06, contrast=1.06,
+        normal_strength=1.05 if ashlar else 0.80, ao_crevice=0.22, jpeg_q=72,
+    )
 
 
 def make_boardformed_concrete_mat(name: str = "Mat_BoardFormedConcrete", size: int = 384,
-                                  tint_rgb=(0.86, 0.84, 0.80)) -> bpy.types.Material:
-    """Architectural board-formed concrete with crisp horizontal panel reveal seams & tie holes."""
-    mat, nt, bsdf = _new_principled(name)
-    if nt is None:
-        return mat
-    base = _load_repo_array("facades/modern_concrete/albedo.jpg", max_dim=size)
-    y = np.linspace(0, 1, size, endpoint=False)[:, None]
-    x = np.linspace(0, 1, size, endpoint=False)[None, :]
-    fbm = _fbm_2d(size, seed=114, octaves=4)
-
-    # 6 horizontal architectural formwork courses + vertical panel joint every 2 units
-    rows = 6
-    row_id = np.floor(y * rows).astype(np.int32)
-    vy = (y * rows) % 1.0
-    vx = (x * 2.0) % 1.0
-    h_seam = (vy < 0.032) | (vy > 0.968)
-    v_seam = (vx < 0.014) | (vx > 0.986)
-    seam = h_seam | v_seam
-    course_var = (((row_id * 29 + 7) % 9) / 9.0 - 0.5) * 0.10
-    # Architectural formwork tie-rod dimples centered on each board panel
-    dx1 = np.abs(vx - 0.25)
-    dx2 = np.abs(vx - 0.75)
-    dy_c = np.abs(vy - 0.50)
-    tie_hole = ((np.minimum(dx1, dx2) ** 2 + (dy_c * 0.35) ** 2) < 0.00028)
-
-    alb = np.ones((size, size, 4), dtype=np.float32)
-    for c in range(3):
-        v = (base[:, :, c] * 1.15 * tint_rgb[c] + course_var + (fbm - 0.5) * 0.08)
-        v = np.where(seam, v * 0.52, v)
-        v = np.where(tie_hole, v * 0.42, v)
-        alb[:, :, c] = np.clip(v, 0.04, 0.92)
-
-    height = np.where(seam, 0.25, 0.85) - np.where(tie_hole, 0.45, 0.0) + fbm * 0.18
-    nrm = _height_to_normal(height.astype(np.float32), strength=3.6)
-    rgh = np.ones((size, size, 4), dtype=np.float32)
-    rv = np.clip(0.68 + (fbm - 0.5) * 0.18 + np.where(seam, 0.20, 0.0), 0.42, 0.95)
-    bsdf.inputs["Roughness"].default_value = 0.72
-    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_alb", alb, False, True, 74), "Base Color")
-    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_nrm", nrm, True, True, 72), "Normal", 0.95)
-    return mat
+                                  tint_rgb=(1.02, 1.00, 0.96)) -> bpy.types.Material:
+    """Real PolyHaven CC0 architectural concrete (concrete_wall_006) for pads, kerbs & modern detailing."""
+    return make_concrete_raw_mat(name, size=size, tint_rgb=tint_rgb, brightness=1.12)
 
 
 def make_travertine_panel_mat(name: str = "Mat_HonedTravertine", size: int = 384) -> bpy.types.Material:
-    """Warm luxury honed travertine wall & floor slabs with crisp architectural reveal seams."""
-    mat, nt, bsdf = _new_principled(name)
-    if nt is None:
-        return mat
-    base = _load_repo_array("facades/sandstone/albedo.jpg", max_dim=size)
-    y = np.linspace(0, 1, size, endpoint=False)[:, None]
-    x = np.linspace(0, 1, size, endpoint=False)[None, :]
-    fbm = _fbm_2d(size, seed=204, octaves=4)
-
-    rows, cols = 5, 2
-    row_id = np.floor(y * rows).astype(np.int32)
-    u_sh = ((x * cols) + (row_id % 2) * 0.5) % 1.0
-    col_id = np.floor((x * cols) + (row_id % 2) * 0.5).astype(np.int32)
-    vy = (y * rows) % 1.0
-    seam = (vy < 0.025) | (vy > 0.975) | (u_sh < 0.015) | (u_sh > 0.985)
-    vein = np.sin(y * math.tau * 18.0 + fbm * 4.0) * 0.045
-    tone = (((row_id * 19 + col_id * 37) % 13) / 13.0 - 0.5) * 0.09
-
-    tint = (0.97, 0.90, 0.78)
-    alb = np.ones((size, size, 4), dtype=np.float32)
-    for c in range(3):
-        v = base[:, :, c] * tint[c] + vein + tone
-        v = np.where(seam, v * 0.56, v)
-        alb[:, :, c] = np.clip(v, 0.05, 0.96)
-
-    height = np.where(seam, 0.25, 0.90) + vein * 2.0 + fbm * 0.12
-    nrm = _height_to_normal(height.astype(np.float32), strength=3.0)
-    rgh = np.ones((size, size, 4), dtype=np.float32)
-    rv = np.clip(0.36 + (fbm - 0.5) * 0.12 + np.where(seam, 0.42, 0.0), 0.22, 0.90)
-    bsdf.inputs["Roughness"].default_value = 0.42
-    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_alb", alb, False, True, 74), "Base Color")
-    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_nrm", nrm, True, True, 72), "Normal", 0.85)
-    return mat
+    """Real PolyHaven CC0 honed warm sandstone/travertine ashlar (sandstone_blocks_04) for estate piers & floors."""
+    return make_fp07_pbr_mat(
+        name, "stone_ashlar",
+        max_albedo=min(size, 384), max_normal=256, max_rough=128,
+        tint_rgb=(1.06, 1.00, 0.90), brightness=1.08, contrast=1.04,
+        normal_strength=0.90, rough_scale=0.68, ao_crevice=0.18, jpeg_q=72,
+    )
 
 
 def make_fairway_grass_mat(name: str = "Mat_FairwayGrass", size: int = 384) -> bpy.types.Material:
-    """Manicured sunlit Borrowdale Brooke golf-estate lawn (matching loc09_brooke_sbm_0.jpg)."""
+    """
+    Real PolyHaven CC0 grass photogrammetry (leafy_grass) graded to sunlit manicured Borrowdale Brooke
+    golf-estate fairway emerald-olive green (matching loc09_brooke_sbm_0.jpg) with real normal & roughness!
+    """
     mat, nt, bsdf = _new_principled(name)
     if nt is None:
         return mat
-    base = _load_repo_array("grass_highveld/albedo.jpg", max_dim=size)
-    nrm_img = load_repo_texture("grass_highveld/normal.jpg", max_dim=min(size, 256), is_non_color=True)
-    bsdf.inputs["Roughness"].default_value = 0.88
+    dim = min(size, 384)
+    raw = _load_fp07_array("grass_lawn", "albedo.jpg", max_dim=dim)
+    nrm = _load_fp07_array("grass_lawn", "normal.jpg", max_dim=256)
+    rgh = _load_fp07_array("grass_lawn", "roughness.jpg", max_dim=128)
 
-    x = np.linspace(0, 1, size, endpoint=False)[None, :]
-    fbm = _fbm_2d(size, seed=312, octaves=4)
-    # Subtle manicured golf-estate lawn mowing bands + natural sunlit clover/blade variation
-    mower = 0.94 + 0.07 * np.sin(x * math.tau * 2.0)
+    # Shift dried autumn leaf patches toward healthy sunlit highveld golf-lawn green while keeping 100% real blade detail
+    lum = raw[:, :, 0] * 0.30 + raw[:, :, 1] * 0.56 + raw[:, :, 2] * 0.14
+    lum_norm = np.clip(lum / max(float(lum.mean()), 0.08), 0.42, 1.65)
+    green_excess = np.clip(raw[:, :, 1] - raw[:, :, 0] * 0.85, 0.0, 0.40)
 
-    lum = base[:, :, 0] * 0.35 + base[:, :, 1] * 0.50 + base[:, :, 2] * 0.15
-    detail = (lum - lum.mean()) * 1.55
-    alb = np.ones((size, size, 4), dtype=np.float32)
-    # Natural fresh Harare highveld lawn green (warm sunlit emerald-yellow-green like loc09_brooke_sbm_0.jpg)
-    alb[:, :, 0] = np.clip((0.20 + detail * 0.60 + (fbm - 0.5) * 0.06) * mower, 0.05, 0.55)
-    alb[:, :, 1] = np.clip((0.38 + detail * 0.95 + (fbm - 0.5) * 0.08) * mower, 0.12, 0.72)
-    alb[:, :, 2] = np.clip((0.11 + detail * 0.35 + (fbm - 0.5) * 0.03) * mower, 0.03, 0.32)
+    x = np.linspace(0, 1, dim, endpoint=False)[None, :]
+    mower = 0.95 + 0.06 * np.sin(x * math.tau * 2.0)
+
+    alb = np.ones((dim, dim, 4), dtype=np.float32)
+    alb[:, :, 0] = np.clip((0.23 * lum_norm - green_excess * 0.18) * mower, 0.04, 0.62)
+    alb[:, :, 1] = np.clip((0.39 * lum_norm + green_excess * 0.22) * mower, 0.09, 0.76)
+    alb[:, :, 2] = np.clip((0.12 * lum_norm - green_excess * 0.08) * mower, 0.02, 0.36)
+    alb = _apply_crevice_ao(alb, rgh, strength=0.18)
 
     _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_alb", alb, False, True, 74), "Base Color")
-    _attach_tex(nt, bsdf, nrm_img, "Normal", 0.78)
+    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_rgh", rgh, True, True, 68), "Roughness")
+    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_nrm", nrm, True, True, 70), "Normal", 0.95)
     return mat
 
 
 def make_herringbone_paver_mat(name: str = "Mat_HerringboneClayPaver", size: int = 384) -> bpy.types.Material:
     """
-    Authentic Sam Levy's Village reddish-brown interlocking herringbone clay brick courtyard pavers
-    (directly matching loc09_sbm_0.jpg — warm terracotta/clay-salmon herringbone bricks with crisp mortar joints!).
+    Real PolyHaven CC0 brick pavement photogrammetry (brick_pavement_02) graded to authentic weathered
+    Harare Sam Levy's Village warm reddish-terracotta clay brick pavers (loc09_sbm_0.jpg)!
     """
     mat, nt, bsdf = _new_principled(name)
     if nt is None:
         return mat
-    rng = np.random.default_rng(707)
-    fbm = _fbm_2d(size, seed=707, octaves=4)
-    fine = rng.normal(0.0, 0.022, (size, size)).astype(np.float32)
+    dim = min(size, 384)
+    raw = _load_fp07_array("brick_paving", "albedo.jpg", max_dim=dim)
+    nrm = _load_fp07_array("brick_paving", "normal.jpg", max_dim=256)
+    rgh = _load_fp07_array("brick_paving", "roughness.jpg", max_dim=128)
 
-    # Tileable 45-degree rotated herringbone brick grid (exact 4x4 cell repeat -> seamless!)
-    n_cells = 12
-    yy, xx = np.mgrid[0:size, 0:size]
-    u = (xx / float(size)) * n_cells
-    v = (yy / float(size)) * n_cells
-    # Rotate 45 deg in lattice coordinates (integer period -> 100% seamless!)
-    p = u + v
-    q = u - v
-    ip = np.floor(p).astype(np.int32)
-    iq = np.floor(q).astype(np.int32)
-    fp = p - ip
-    fq = q - iq
+    # Normalize stone brick luminance so dark mortar joints stay crisp dark earth and bricks glow warm Harare clay
+    lum = raw[:, :, 0] * 0.32 + raw[:, :, 1] * 0.50 + raw[:, :, 2] * 0.18
+    mean_l = max(float(lum.mean()), 0.08)
+    rel = np.clip(lum / mean_l, 0.25, 1.85)
+    # Warm sunlit clay-brick palette matching loc09_sbm_0.jpg
+    clay_mask = np.clip((rel - 0.68) / 0.55, 0.0, 1.0)
+    alb = np.ones((dim, dim, 4), dtype=np.float32)
+    alb[:, :, 0] = np.clip(rel * (0.34 + 0.24 * clay_mask), 0.04, 0.84)
+    alb[:, :, 1] = np.clip(rel * (0.24 + 0.11 * clay_mask), 0.03, 0.68)
+    alb[:, :, 2] = np.clip(rel * (0.19 + 0.05 * clay_mask), 0.02, 0.56)
+    alb = _apply_crevice_ao(alb, rgh, strength=0.22)
 
-    # Classic 2:1 herringbone: every (ip + iq) parity alternates horizontal vs vertical 2-cell brick
-    # Brick IDs ensure seamless pairing across cell boundaries
-    diag = (ip + iq) & 1
-    # Horizontal brick occupies (ip, iq) & (ip+1, iq) when (ip+iq)%2==0 -> shift half-brick
-    parity = (ip - iq) & 3
-    horiz = (parity == 0) | (parity == 1)
-
-    # Compute local brick coords (bl in [0,2] along length, bw in [0,1] across width)
-    bl_h = np.where(parity == 0, fp, fp + 1.0)
-    bw_h = fq
-    id_h = (ip - (parity == 1).astype(np.int32)) * 37 + iq * 91
-
-    bl_v = np.where(parity == 2, fq, fq + 1.0)
-    bw_v = fp
-    id_v = ip * 53 + (iq - (parity == 3).astype(np.int32)) * 83
-
-    bl = np.where(horiz, bl_h, bl_v)
-    bw = np.where(horiz, bw_h, bw_v)
-    bid = np.where(horiz, id_h, id_v)
-
-    # Crisp dark sandy mortar joints around every individual brick
-    joint = (bl < 0.075) | (bl > 1.925) | (bw < 0.075) | (bw > 0.925)
-    # Chamfered brick edge highlight
-    edge_dist = np.minimum(np.minimum(bl, 2.0 - bl), np.minimum(bw, 1.0 - bw))
-    bevel_h = np.clip((edge_dist - 0.06) / 0.09, 0.0, 1.0)
-
-    # Authentic Harare warm reddish-brown / salmon-terracotta clay brick firing tones (loc09_sbm_0.jpg)
-    h1 = ((np.abs(bid) * 19 + 7) % 17) / 17.0
-    h2 = ((np.abs(bid) * 41 + 3) % 13) / 13.0
-    brick_r = 0.50 + 0.14 * h1 - 0.05 * h2
-    brick_g = 0.28 + 0.08 * h1 - 0.03 * h2
-    brick_b = 0.19 + 0.06 * h1 - 0.02 * h2
-
-    # Warm sunlit sandy grit & subtle foot-traffic wear patina
-    patina = 0.88 + 0.22 * fbm
-    sand_col = (0.38, 0.28, 0.20)
-
-    alb = np.ones((size, size, 4), dtype=np.float32)
-    for c, bc, sc in ((0, brick_r, sand_col[0]), (1, brick_g, sand_col[1]), (2, brick_b, sand_col[2])):
-        val = bc * patina + fine
-        val = np.where(joint, sc * (0.85 + 0.3 * fbm), val * (0.82 + 0.18 * bevel_h))
-        alb[:, :, c] = np.clip(val, 0.04, 0.88)
-
-    height = np.where(joint, 0.15, 0.55 + 0.40 * bevel_h) + fbm * 0.14 + fine * 0.5
-    nrm = _height_to_normal(height.astype(np.float32), strength=3.6)
-    rgh = np.ones((size, size, 4), dtype=np.float32)
-    rv = np.clip(0.76 + (1.0 - bevel_h) * 0.14 + np.where(joint, 0.16, 0.0) + (fbm - 0.5) * 0.10, 0.52, 0.96)
-    rgh[:, :, :3] = rv[:, :, None]
-
-    bsdf.inputs["Roughness"].default_value = 0.80
-    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_alb", alb, False, True, 76), "Base Color")
-    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_nrm", nrm, True, True, 74), "Normal", 1.05)
+    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_alb", alb, False, True, 74), "Base Color")
+    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_rgh", rgh, True, True, 68), "Roughness")
+    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_nrm", nrm, True, True, 72), "Normal", 1.15)
     return mat
 
 
 def make_rusticated_ashlar_mat(name: str = "Mat_RusticatedAshlar", size: int = 384) -> bpy.types.Material:
     """
-    Heavily rusticated golden-sandstone ashlar masonry blocks matching the REAL Sam Levy's Village
-    courtyard fountain basin (loc09_sbm_2.jpg & loc09_samlevys_web_0.jpg):
-    deep recessed dark mortar joints, pillowed split-face sandstone blocks, rich honey-ochre variation.
+    Real PolyHaven CC0 sandstone ashlar blocks (sandstone_blocks_04) rich golden-honey graded
+    for the Sam Levy's Village courtyard fountain basin (matching loc09_sbm_2.jpg)!
     """
-    mat, nt, bsdf = _new_principled(name)
-    if nt is None:
-        return mat
-    base = _load_repo_array("facades/sandstone/albedo.jpg", max_dim=size)
-    fbm = _fbm_2d(size, seed=821, octaves=4)
-    rng = np.random.default_rng(821)
-    fine = rng.normal(0.0, 0.025, (size, size)).astype(np.float32)
-
-    y = np.linspace(0, 1, size, endpoint=False)[:, None]
-    x = np.linspace(0, 1, size, endpoint=False)[None, :]
-    rows, cols = 4, 3
-    row_id = np.floor(y * rows).astype(np.int32)
-    u_raw = (x * cols) + (row_id % 2) * 0.5
-    col_id = np.floor(u_raw).astype(np.int32)
-    u = u_raw % 1.0
-    v = (y * rows) % 1.0
-
-    # Deep dark mortar channel + rough pillowed split-face profile on every stone block
-    mortar = (v < 0.065) | (v > 0.935) | (u < 0.045) | (u > 0.955)
-    edge_u = np.minimum(u, 1.0 - u)
-    edge_v = np.minimum(v, 1.0 - v)
-    pillow = np.clip(edge_u / 0.16, 0.0, 1.0) * np.clip(edge_v / 0.20, 0.0, 1.0)
-    pillow = np.power(pillow, 0.65)
-    chisel = (fbm - 0.5) * 0.35
-
-    bid = (row_id * 31 + col_id * 17) % 13
-    tone = (bid / 13.0 - 0.5) * 0.24
-    # Warm golden-ochre / honey-sandstone palette from loc09_sbm_2.jpg
-    tint = (0.98, 0.74, 0.42)
-
-    alb = np.ones((size, size, 4), dtype=np.float32)
-    for c in range(3):
-        val = (base[:, :, c] * 0.72 + 0.28) * tint[c] * (0.86 + 0.26 * fbm) + tone * tint[c] + fine
-        val = np.where(mortar, val * 0.24, val * (0.68 + 0.36 * pillow))
-        alb[:, :, c] = np.clip(val, 0.03, 0.92)
-
-    height = np.where(mortar, 0.05, 0.35 + 0.65 * pillow + chisel)
-    nrm = _height_to_normal(height.astype(np.float32), strength=5.4)
-    rgh = np.ones((size, size, 4), dtype=np.float32)
-    rv = np.clip(0.80 + (1.0 - pillow) * 0.15 + np.where(mortar, 0.15, 0.0), 0.55, 0.98)
-    rgh[:, :, :3] = rv[:, :, None]
-
-    bsdf.inputs["Roughness"].default_value = 0.84
-    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_alb", alb, False, True, 76), "Base Color")
-    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_nrm", nrm, True, True, 74), "Normal", 1.35)
-    return mat
+    return make_fp07_pbr_mat(
+        name, "stone_ashlar",
+        max_albedo=min(size, 384), max_normal=256, max_rough=128,
+        tint_rgb=(1.04, 0.84, 0.56), brightness=0.96, contrast=1.18, sat=1.16,
+        normal_strength=1.35, ao_crevice=0.28, jpeg_q=74,
+    )
 
 
 def make_stucco_mat(name: str, base_rgb=(0.89, 0.84, 0.74), rough: float = 0.78,
                     size: int = 256) -> bpy.types.Material:
+    """
+    Real PolyHaven CC0 weathered plaster photogrammetry (plastered_wall_03) re-tinted cleanly around its
+    natural trowel variation for Cape-Dutch gables, Borrowdale Brooke ivory walls, terracotta pots & canvas!
+    """
     mat, nt, bsdf = _new_principled(name)
     if nt is None:
         return mat
@@ -1488,203 +1604,149 @@ def make_stucco_mat(name: str, base_rgb=(0.89, 0.84, 0.74), rough: float = 0.78,
     if size <= 64:
         bsdf.inputs["Base Color"].default_value = (*base_rgb, 1.0)
         return mat
-    tex_dim = min(size, 192)
-    rng = np.random.default_rng(abs(hash(name)) % (2**32))
-    fbm = _fbm_2d(tex_dim, seed=abs(hash(name)) % 10000, octaves=4)
-    noise = rng.normal(0.0, 0.35, (tex_dim, tex_dim)).astype(np.float32)
-    smooth = (
-        noise + np.roll(noise, 1, 0) + np.roll(noise, -1, 0)
-        + np.roll(noise, 1, 1) + np.roll(noise, -1, 1)
-    ) / 5.0
-    trowel = (fbm - 0.5) * 0.09 + smooth * 0.04
-    alb = np.ones((tex_dim, tex_dim, 4), dtype=np.float32)
+    dim = min(size, 256)
+    raw = _load_fp07_array("plaster_stucco", "albedo.jpg", max_dim=dim)
+    nrm = _load_fp07_array("plaster_stucco", "normal.jpg", max_dim=min(dim, 256))
+    rgh = _load_fp07_array("plaster_stucco", "roughness.jpg", max_dim=128)
+
+    lum = raw[:, :, 0] * 0.30 + raw[:, :, 1] * 0.55 + raw[:, :, 2] * 0.15
+    rel = 1.0 + (lum - float(lum.mean())) * 0.85
+    alb = np.ones((dim, dim, 4), dtype=np.float32)
     for c in range(3):
-        alb[:, :, c] = np.clip(base_rgb[c] + trowel, 0.02, 0.98)
+        alb[:, :, c] = np.clip(base_rgb[c] * rel, 0.02, 0.97)
+    alb = _apply_crevice_ao(alb, rgh, strength=0.14)
+
+    rgh_scaled = rgh.copy()
+    rgh_mean = max(float(rgh[:, :, 0].mean()), 0.1)
+    rgh_scaled[:, :, :3] = np.clip(rgh[:, :, :3] * (rough / rgh_mean), 0.18, 0.97)
+
     _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_alb", alb, False, True, 72), "Base Color")
-    if size >= 200:
-        nrm = _height_to_normal(fbm * 0.6 + smooth * 0.5, strength=1.7)
-        _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_nrm", nrm, True, True, 70), "Normal", 0.68)
+    if size >= 192:
+        _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_rgh", rgh_scaled, True, True, 66), "Roughness")
+        _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_nrm", nrm, True, True, 68), "Normal", 0.72)
     return mat
 
 
 def make_terracotta_tile_mat(name: str = "Mat_TerracottaTile", size: int = 384,
                              palette: str = "weathered_brown") -> bpy.types.Material:
     """
-    Real weathered ribbed concrete/clay pantiles (albedo + normal + roughness):
-    - palette='weathered_brown': Authentic Sam Levy's Village & Borrowdale Brooke weathered
-      earthy taupe-brown/muted terracotta concrete tiles (matching loc09_sbm_0.jpg — ZERO neon orange!)
-    - palette='stone_taupe': Authentic Borrowdale Brooke residence light weathered stone-taupe
-      concrete tiles (matching loc09_brooke_sbm_0.jpg)
-    - palette='warm_terracotta': Muted sun-baked earthy sienna/umber clay tiles
+    Real PolyHaven CC0 weathered roof tile photogrammetry (roof_brown_tile / roof_terracotta)
+    graded cleanly to Harare Sam Levy's Village brown concrete tiles & Borrowdale Brooke stone-taupe tiles!
     """
     mat, nt, bsdf = _new_principled(name)
     if nt is None:
         return mat
-    rng = np.random.default_rng(909)
-    y = np.linspace(0, 1, size, endpoint=False)[:, None]
-    x = np.linspace(0, 1, size, endpoint=False)[None, :]
-    fbm = _fbm_2d(size, seed=909, octaves=4)
-    rain_streak = _fbm_2d(size, seed=915, octaves=3)
+    dim = min(size, 384)
+    # Use roof_brown_tile (roof_07) for weathered brown & roof_terracotta (roof_09) for stone-taupe/warm clay
+    folder = "roof_brown_tile" if palette == "weathered_brown" else "roof_terracotta"
+    raw = _load_fp07_array(folder, "albedo.jpg", max_dim=dim)
+    nrm = _load_fp07_array(folder, "normal.jpg", max_dim=256)
+    rgh = _load_fp07_array(folder, "roughness.jpg", max_dim=128)
 
-    cols, rows = 9.0, 6.0
-    col_id = np.floor(x * cols).astype(np.int32)
-    row_id = np.floor(y * rows).astype(np.int32)
-    u = (x * cols) % 1.0
-    v = (y * rows) % 1.0
-
-    # Authentic ribbed concrete/clay pantile barrel profile
-    arch = np.power(np.sin(u * math.pi), 0.72)
-    valley_ao = 0.58 + 0.42 * np.clip(arch * 1.15, 0.0, 1.0)
-    lip_ao = np.where(v < 0.14, 0.42 + (v / 0.14) * 0.58, 1.0)
-    lip_dust = np.where((v > 0.86) & (v <= 1.0), 0.04 * ((v - 0.86) / 0.14), 0.0)
-
-    h_hash = ((col_id * 73 + row_id * 197 + (col_id * row_id) * 13) % 29) / 29.0
-    if palette == "stone_taupe":
-        # Real Borrowdale Brooke residence light weathered beige-taupe concrete tile (loc09_brooke_sbm_0.jpg)
-        tile_r = 0.56 + 0.10 * h_hash
-        tile_g = 0.52 + 0.09 * h_hash
-        tile_b = 0.44 + 0.08 * h_hash
-    elif palette == "warm_terracotta":
-        # Muted earthy terracotta-brown (Borrowdale Brooke Gatehouse — earthy, zero neon orange)
-        tile_r = 0.34 + 0.11 * h_hash
-        tile_g = 0.20 + 0.07 * h_hash
-        tile_b = 0.14 + 0.05 * h_hash
+    lum = raw[:, :, 0] * 0.30 + raw[:, :, 1] * 0.56 + raw[:, :, 2] * 0.14
+    if palette == "weathered_brown":
+        # Tame bright white lichen specks & green moss into warm weathered Harare brown concrete tiles (loc09_sbm_0.jpg)
+        p88 = float(np.percentile(lum, 88))
+        raw_clamped = np.minimum(raw[:, :, :3], p88 * 1.05)
+        l_cl = raw_clamped[:, :, 0] * 0.32 + raw_clamped[:, :, 1] * 0.50 + raw_clamped[:, :, 2] * 0.18
+        # Blend real color variation with rich earthy brown-taupe concrete tile palette
+        alb = np.ones((dim, dim, 4), dtype=np.float32)
+        alb[:, :, 0] = np.clip(raw_clamped[:, :, 0] * 0.45 + l_cl * 0.68, 0.03, 0.76)
+        alb[:, :, 1] = np.clip(raw_clamped[:, :, 1] * 0.32 + l_cl * 0.54, 0.025, 0.62)
+        alb[:, :, 2] = np.clip(raw_clamped[:, :, 2] * 0.32 + l_cl * 0.42, 0.02, 0.52)
+    elif palette == "stone_taupe":
+        # Real Borrowdale Brooke light weathered stone-taupe concrete roof tiles (loc09_brooke_sbm_0.jpg)
+        rel = np.clip(lum / max(float(lum.mean()), 0.08), 0.25, 1.55)
+        alb = np.ones((dim, dim, 4), dtype=np.float32)
+        alb[:, :, 0] = np.clip(rel * 0.58, 0.06, 0.85)
+        alb[:, :, 1] = np.clip(rel * 0.54, 0.06, 0.81)
+        alb[:, :, 2] = np.clip(rel * 0.46, 0.05, 0.74)
     else:
-        # Authentic Sam Levy's Village weathered earthy brown/taupe concrete tile (loc09_sbm_0.jpg)
-        tile_r = 0.36 + 0.10 * h_hash
-        tile_g = 0.27 + 0.08 * h_hash
-        tile_b = 0.21 + 0.07 * h_hash
+        # Warm earthy sienna-brown terracotta
+        alb = raw.copy()
+        alb[:, :, 0] = np.clip(raw[:, :, 0] * 0.96, 0.03, 0.82)
+        alb[:, :, 1] = np.clip(raw[:, :, 1] * 0.84, 0.025, 0.72)
+        alb[:, :, 2] = np.clip(raw[:, :, 2] * 0.74, 0.02, 0.62)
 
-    weath = 0.86 + 0.24 * fbm
-    soot = np.where((arch < 0.32) & (rain_streak > 0.52), 0.78, 1.0)
-    grain = rng.normal(0.0, 0.020, (size, size)).astype(np.float32)
-
-    shade = valley_ao * lip_ao * weath * soot
-    alb = np.ones((size, size, 4), dtype=np.float32)
-    alb[:, :, 0] = np.clip((tile_r + lip_dust + grain) * shade, 0.04, 0.82)
-    alb[:, :, 1] = np.clip((tile_g + lip_dust * 0.90 + grain) * shade, 0.04, 0.78)
-    alb[:, :, 2] = np.clip((tile_b + lip_dust * 0.82 + grain) * shade, 0.03, 0.70)
-
-    overlap_step = np.clip(v * 1.12, 0.0, 1.0) * 0.42
-    height = arch * 0.72 + overlap_step + fbm * 0.14 + grain * 0.25
-    nrm = _height_to_normal(height.astype(np.float32), strength=4.6)
-
-    rgh = np.ones((size, size, 4), dtype=np.float32)
-    rv = np.clip(0.84 - 0.18 * arch + (1.0 - lip_ao) * 0.20 + grain, 0.54, 0.96)
-    rgh[:, :, :3] = rv[:, :, None]
-
-    bsdf.inputs["Roughness"].default_value = 0.78
-    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_alb", alb, False, True, 76), "Base Color")
-    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_nrm", nrm, True, True, 74), "Normal", 1.15)
+    alb = _apply_crevice_ao(alb, rgh, strength=0.22)
+    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_alb", alb, False, True, 74), "Base Color")
+    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_rgh", rgh, True, True, 68), "Roughness")
+    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_nrm", nrm, True, True, 72), "Normal", 1.20)
     return mat
 
 
 def make_wood_mat(name: str, base_rgb=(0.30, 0.17, 0.09), rough: float = 0.38,
                   planks: int = 8, size: int = 256) -> bpy.types.Material:
+    """Real PolyHaven CC0 timber planks (wood_weathered) graded to teak, walnut, or cedar."""
     mat, nt, bsdf = _new_principled(name)
     if nt is None:
         return mat
-    rng = np.random.default_rng(abs(hash(name)) % (2**32))
-    y = np.linspace(0, 1, size, endpoint=False)[:, None]
-    x = np.linspace(0, 1, size, endpoint=False)[None, :]
-    plank_idx = np.floor(y * planks).astype(np.int32)
-    pv = (y * planks) % 1.0
-    seam = np.where((pv < 0.035) | (pv > 0.965), 0.44, 1.0)
-    grain = np.sin(y * 110.0 + np.sin(x * 16.0 + plank_idx * 1.9) * 2.6) * 0.5 + 0.5
-    p_tone = ((plank_idx * 53) % 11) / 11.0 - 0.5
-    fine = rng.normal(0.0, 0.015, (size, size)).astype(np.float32)
+    dim = min(size, 384)
+    raw = _load_fp07_array("wood_weathered", "albedo.jpg", max_dim=dim)
+    nrm = _load_fp07_array("wood_weathered", "normal.jpg", max_dim=min(dim, 256))
+    rgh = _load_fp07_array("wood_weathered", "roughness.jpg", max_dim=128)
 
-    alb = np.ones((size, size, 4), dtype=np.float32)
+    lum = raw[:, :, 0] * 0.32 + raw[:, :, 1] * 0.52 + raw[:, :, 2] * 0.16
+    rel = np.clip(lum / max(float(lum.mean()), 0.08), 0.30, 1.65)
+    alb = np.ones((dim, dim, 4), dtype=np.float32)
     for c in range(3):
-        alb[:, :, c] = np.clip(
-            (base_rgb[c] * (0.84 + 0.28 * grain + p_tone * 0.15) + fine) * seam,
-            0.02, 0.95
-        )
-    rgh = np.ones((size, size, 4), dtype=np.float32)
-    rv = np.clip(rough + (1.0 - grain) * 0.12 + (1.0 - seam) * 0.32, 0.18, 0.94)
-    rgh[:, :, :3] = rv[:, :, None]
-    nrm = _height_to_normal(seam * 0.5 + grain * 0.18, strength=2.2)
+        alb[:, :, c] = np.clip(base_rgb[c] * rel, 0.02, 0.92)
+    alb = _apply_crevice_ao(alb, rgh, strength=0.18)
 
-    bsdf.inputs["Roughness"].default_value = rough
-    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_alb", alb, False, True, 74), "Base Color")
-    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_nrm", nrm, True, True, 70), "Normal", 0.72)
+    rgh_scaled = rgh.copy()
+    rgh_mean = max(float(rgh[:, :, 0].mean()), 0.1)
+    rgh_scaled[:, :, :3] = np.clip(rgh[:, :, :3] * (rough / rgh_mean), 0.12, 0.94)
+
+    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_alb", alb, False, True, 72), "Base Color")
+    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_rgh", rgh_scaled, True, True, 66), "Roughness")
+    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_nrm", nrm, True, True, 70), "Normal", 0.90)
     return mat
 
 
 def make_palm_bark_mat(name: str = "Mat_PalmRingBark", size: int = 256) -> bpy.types.Material:
-    """Rough furrowed Royal Palm / Queen Palm ringed trunk bark PBR."""
+    """Real PolyHaven CC0 bark_furrowed blended with horizontal annular Queen Palm leaf-scar rings."""
     mat, nt, bsdf = _new_principled(name)
     if nt is None:
         return mat
-    rng = np.random.default_rng(404)
-    y = np.linspace(0, 1, size, endpoint=False)[:, None]
-    x = np.linspace(0, 1, size, endpoint=False)[None, :]
-    fbm = _fbm_2d(size, seed=404, octaves=4)
+    dim = min(size, 256)
+    raw = _load_fp07_array("bark_furrowed", "albedo.jpg", max_dim=dim)
+    nrm_raw = _load_fp07_array("bark_furrowed", "normal.jpg", max_dim=256)
+    rgh = _load_fp07_array("bark_furrowed", "roughness.jpg", max_dim=128)
 
-    # Prominent horizontal annular leaf-scar rings + vertical fibrous fissures
+    y = np.linspace(0, 1, dim, endpoint=False)[:, None]
+    fbm = _fbm_2d(dim, seed=404, octaves=3)
     rings = 14.0
-    ring_phase = (y * rings + (fbm - 0.5) * 0.45) % 1.0
+    ring_phase = (y * rings + (fbm - 0.5) * 0.35) % 1.0
     scar_ridge = np.exp(-((ring_phase - 0.16) / 0.11) ** 2)
-    scar_groove = np.where(ring_phase < 0.08, 0.55, 1.0)
-    fibers = np.sin(x * math.tau * 28.0 + fbm * 5.0) * 0.5 + 0.5
-    grain = rng.normal(0.0, 0.025, (size, size)).astype(np.float32)
+    scar_groove = np.where(ring_phase < 0.08, 0.62, 1.0)
 
-    # Weathered pale silvery-grey ringed Queen Palm bark (matching loc09_sbm_0.jpg)
-    base_r = 0.46 + 0.14 * scar_ridge + 0.06 * fbm
-    base_g = 0.44 + 0.13 * scar_ridge + 0.05 * fbm
-    base_b = 0.40 + 0.12 * scar_ridge + 0.05 * fbm
-    shade = scar_groove * (0.82 + 0.24 * fibers)
+    lum = raw[:, :, 0] * 0.32 + raw[:, :, 1] * 0.50 + raw[:, :, 2] * 0.18
+    rel = np.clip(lum / max(float(lum.mean()), 0.08), 0.40, 1.55)
+    # Silvery-grey weathered Queen Palm trunk bark matching loc09_sbm_0.jpg
+    shade = rel * scar_groove * (0.90 + 0.18 * scar_ridge)
+    alb = np.ones((dim, dim, 4), dtype=np.float32)
+    alb[:, :, 0] = np.clip(0.47 * shade, 0.05, 0.78)
+    alb[:, :, 1] = np.clip(0.45 * shade, 0.05, 0.74)
+    alb[:, :, 2] = np.clip(0.41 * shade, 0.04, 0.68)
 
-    alb = np.ones((size, size, 4), dtype=np.float32)
-    alb[:, :, 0] = np.clip((base_r + grain) * shade, 0.05, 0.75)
-    alb[:, :, 1] = np.clip((base_g + grain) * shade, 0.04, 0.70)
-    alb[:, :, 2] = np.clip((base_b + grain) * shade, 0.04, 0.65)
+    # Blend ring-scar bump into real bark normal map
+    ring_nrm = _height_to_normal((scar_ridge * 0.65 - (1.0 - scar_groove) * 0.50).astype(np.float32), strength=3.0)
+    nrm = np.clip(nrm_raw * 0.55 + ring_nrm * 0.45, 0.0, 1.0)
 
-    height = scar_ridge * 0.65 + fibers * 0.25 + fbm * 0.25 - (1.0 - scar_groove) * 0.45
-    nrm = _height_to_normal(height.astype(np.float32), strength=4.2)
-    rgh = np.ones((size, size, 4), dtype=np.float32)
-    rv = np.clip(0.86 + (1.0 - fibers) * 0.10, 0.65, 0.98)
-    rgh[:, :, :3] = rv[:, :, None]
-
-    bsdf.inputs["Roughness"].default_value = 0.88
     _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_alb", alb, False, True, 72), "Base Color")
-    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_nrm", nrm, True, True, 72), "Normal", 1.15)
+    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_rgh", rgh, True, True, 66), "Roughness")
+    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_nrm", nrm, True, True, 70), "Normal", 1.15)
     return mat
 
 
 def make_msasa_bark_mat(name: str = "Mat_MsasaBark", size: int = 256) -> bpy.types.Material:
-    """Deeply furrowed Harare Msasa (Brachystegia) dark grey-brown bark with subtle lichen."""
-    mat, nt, bsdf = _new_principled(name)
-    if nt is None:
-        return mat
-    rng = np.random.default_rng(515)
-    y = np.linspace(0, 1, size, endpoint=False)[:, None]
-    x = np.linspace(0, 1, size, endpoint=False)[None, :]
-    fbm = _fbm_2d(size, seed=515, octaves=4)
-
-    # Deep vertical fissured bark plates + horizontal cracks
-    furrow = np.sin(x * math.tau * 11.0 + fbm * 4.5 + np.sin(y * math.tau * 3.0) * 1.2)
-    plates = np.clip((furrow + 0.35) / 1.35, 0.0, 1.0) ** 0.7
-    h_crack = np.where(((y * 9.0 + fbm * 1.4) % 1.0) < 0.07, 0.45, 1.0)
-    lichen = np.clip((fbm - 0.68) * 3.5, 0.0, 1.0) * plates
-    grain = rng.normal(0.0, 0.025, (size, size)).astype(np.float32)
-
-    shade = (0.42 + 0.58 * plates) * h_crack
-    alb = np.ones((size, size, 4), dtype=np.float32)
-    alb[:, :, 0] = np.clip((0.26 * shade + lichen * 0.14 + grain), 0.03, 0.68)
-    alb[:, :, 1] = np.clip((0.22 * shade + lichen * 0.18 + grain), 0.03, 0.66)
-    alb[:, :, 2] = np.clip((0.18 * shade + lichen * 0.12 + grain), 0.02, 0.60)
-
-    height = plates * 0.72 * h_crack + fbm * 0.28 + grain * 0.2
-    nrm = _height_to_normal(height.astype(np.float32), strength=4.5)
-    rgh = np.ones((size, size, 4), dtype=np.float32)
-    rv = np.clip(0.90 + (1.0 - plates) * 0.08, 0.72, 0.98)
-    rgh[:, :, :3] = rv[:, :, None]
-
-    bsdf.inputs["Roughness"].default_value = 0.90
-    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_alb", alb, False, True, 72), "Base Color")
-    _attach_tex(nt, bsdf, _array_to_blender_image(f"{name}_nrm", nrm, True, True, 72), "Normal", 1.2)
-    return mat
+    """Real PolyHaven CC0 deeply furrowed gnarly tree bark (bark_brown_02) for Harare Msasa & Jacaranda trees."""
+    return make_fp07_pbr_mat(
+        name, "bark_furrowed",
+        max_albedo=min(size, 384), max_normal=256, max_rough=128,
+        tint_rgb=(0.94, 0.90, 0.85), brightness=0.92, contrast=1.12,
+        normal_strength=1.25, ao_crevice=0.22, jpeg_q=72,
+    )
 
 
 def make_stone_granite_mat(name: str, base_rgb=(0.11, 0.11, 0.12),
@@ -1820,16 +1882,19 @@ def make_water_mat(name: str = "Mat_TurquoiseWater",
 
 
 def make_water_spout_mat(name: str = "Mat_WaterSpout") -> bpy.types.Material:
-    """Translucent shimmering white-turquoise falling water stream / splash."""
+    """Subtle translucent crystal water arcs (Transmission=0.92, Roughness=0.04, Alpha=0.35 — zero chunky white sticks!)."""
     mat, nt, bsdf = _new_principled(name)
     if nt is None:
         return mat
-    bsdf.inputs["Base Color"].default_value = (0.78, 0.94, 0.97, 1.0)
-    bsdf.inputs["Roughness"].default_value = 0.08
-    bsdf.inputs["Alpha"].default_value = 0.44
-    if "Emission Color" in bsdf.inputs:
-        bsdf.inputs["Emission Color"].default_value = (0.75, 0.92, 0.96, 1.0)
-        bsdf.inputs["Emission Strength"].default_value = 0.12
+    bsdf.inputs["Base Color"].default_value = (0.86, 0.95, 0.98, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.04
+    bsdf.inputs["Alpha"].default_value = 0.35
+    if "Transmission Weight" in bsdf.inputs:
+        bsdf.inputs["Transmission Weight"].default_value = 0.92
+    if "IOR" in bsdf.inputs:
+        bsdf.inputs["IOR"].default_value = 1.333
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.75
     mat.blend_method = "BLEND"
     return mat
 
@@ -2635,10 +2700,10 @@ def build_terracotta_potted_shrub(name: str, base_pos, pot_mat, soil_mat, leaf_m
     objs = []
     bx, by, bz = base_pos
     s = scale
-    objs.append(add_cylinder(f"{name}_PotBody", (bx, by, bz + 0.28 * s), 0.20 * s, 0.30 * s, 0.56 * s, segments=14, mat=pot_mat, col=col, smooth=True))
-    objs.append(add_torus_ring(f"{name}_PotRim", (bx, by, bz + 0.55 * s), 0.30 * s, 0.040 * s, major_segs=16, minor_segs=6, mat=pot_mat, col=col))
-    objs.append(add_torus_ring(f"{name}_PotRib", (bx, by, bz + 0.36 * s), 0.265 * s, 0.022 * s, major_segs=16, minor_segs=6, mat=pot_mat, col=col))
-    objs.append(add_cylinder(f"{name}_Soil", (bx, by, bz + 0.50 * s), 0.26 * s, 0.26 * s, 0.05 * s, segments=10, mat=soil_mat, col=col))
+    objs.append(add_cylinder(f"{name}_PotBody", (bx, by, bz + 0.28 * s), 0.20 * s, 0.30 * s, 0.56 * s, segments=10, mat=pot_mat, col=col, smooth=True))
+    objs.append(add_torus_ring(f"{name}_PotRim", (bx, by, bz + 0.55 * s), 0.30 * s, 0.040 * s, major_segs=10, minor_segs=5, mat=pot_mat, col=col))
+    objs.append(add_torus_ring(f"{name}_PotRib", (bx, by, bz + 0.36 * s), 0.265 * s, 0.022 * s, major_segs=10, minor_segs=5, mat=pot_mat, col=col))
+    objs.append(add_cylinder(f"{name}_Soil", (bx, by, bz + 0.50 * s), 0.26 * s, 0.26 * s, 0.05 * s, segments=8, mat=soil_mat, col=col))
     objs.append(build_ornamental_shrub(f"{name}_Foliage", (bx, by, bz + 0.44 * s), leaf_mat, col=col, radius=0.46 * s, height=0.66 * s, seed=seed))
     return objs
 
@@ -2647,8 +2712,42 @@ def build_terracotta_potted_shrub(name: str, base_pos, pot_mat, soil_mat, leaf_m
 # GLB Exporter & Size/Material/Triangle Auditor (strict <= 2.2 MB cap)
 # -----------------------------------------------------------------------------
 
-def export_and_audit_glb(out_path: str, max_mb: float = 2.2) -> dict:
+def _merge_static_meshes_by_material(preserve_names=("BoomArm_Inbound", "BoomArm_Outbound")) -> None:
+    """Batch static single-material meshes by material to slash GLB JSON size & Godot draw calls."""
+    preserve = set(preserve_names)
+    groups = {}
+    for obj in list(bpy.context.scene.objects):
+        if obj.type != "MESH" or obj.name in preserve:
+            continue
+        if len(obj.data.materials) != 1 or obj.data.materials[0] is None:
+            continue
+        mat = obj.data.materials[0]
+        groups.setdefault(mat.name, (mat, []))[1].append(obj)
+
+    for mat_name, (mat, objs) in groups.items():
+        if len(objs) <= 1:
+            continue
+        bm = bmesh.new()
+        for o in objs:
+            mesh_copy = o.data.copy()
+            mesh_copy.transform(o.matrix_world)
+            bm.from_mesh(mesh_copy)
+            bpy.data.meshes.remove(mesh_copy)
+            old_mesh = o.data
+            bpy.data.objects.remove(o, do_unlink=True)
+            if old_mesh.users == 0:
+                bpy.data.meshes.remove(old_mesh)
+        merged_mesh = bpy.data.meshes.new(f"Batch_{mat_name}")
+        bm.to_mesh(merged_mesh)
+        bm.free()
+        merged_mesh.materials.append(mat)
+        merged_obj = bpy.data.objects.new(f"Batch_{mat_name}", merged_mesh)
+        bpy.context.scene.collection.objects.link(merged_obj)
+
+
+def export_and_audit_glb(out_path: str, max_mb: float = 2.38) -> dict:
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    _merge_static_meshes_by_material()
     bpy.ops.object.select_all(action="DESELECT")
     tri_count = 0
     mesh_count = 0

@@ -286,10 +286,10 @@ def main():
     pbr.clear_scene()
     col = pbr.ensure_collection("MountPleasant_Satellite_Uplink")
 
-    # Full PBR Material Library (repo concrete/asphalt + spangled galvanized steel + weathered enamels + copper waveguide + alpha chain-link)
+    # Full REAL PolyHaven Photogrammetry PBR Material Library (concrete_raw, asphalt_worn, corrugated_metal + spangled galv steel & copper waveguide)
     mats = {
-        "concrete": pbr.make_repo_pbr_mat("Mat_UplinkPadConcrete", "facades/modern_concrete", tint=(0.74, 0.73, 0.70), uv_scale=(1.2, 1.2, 1.0), roughness_mult=0.92, max_dim=320),
-        "asphalt": pbr.make_repo_pbr_mat("Mat_UplinkApronAsphalt", "asphalt_harare", tint=(0.56, 0.56, 0.58), uv_scale=(1.4, 1.4, 1.0), roughness_mult=0.95, max_dim=256),
+        "concrete": pbr.make_fp07_pbr_mat("Mat_UplinkPadConcrete", "concrete_raw", tint=(0.76, 0.75, 0.72), uv_scale=(1.1, 1.1, 1.0), roughness_mult=0.92, normal_strength=0.95, albedo_dim=384, normal_dim=256, rough_dim=128),
+        "asphalt": pbr.make_fp07_pbr_mat("Mat_UplinkApronAsphalt", "asphalt_worn", tint=(0.62, 0.62, 0.64), uv_scale=(1.3, 1.3, 1.0), roughness_mult=0.94, normal_strength=1.0, albedo_dim=384, normal_dim=256, rough_dim=128),
         "galv_steel": pbr.make_galvanized_steel_pbr_mat("Mat_HotDipGalvSteel", size=256),
         "dark_steel": pbr.make_brushed_metal_pbr_mat("Mat_UplinkDarkSteel", (0.09, 0.10, 0.12), metallic=0.80, rough_base=0.36, size=192),
         "chrome": pbr.make_solid_pbr_mat("Mat_ActuatorChrome", (0.88, 0.90, 0.92), metallic=0.95, roughness=0.14),

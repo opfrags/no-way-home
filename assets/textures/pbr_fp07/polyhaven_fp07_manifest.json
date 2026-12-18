@@ -1,0 +1,121 @@
+{
+  "brick_red": {
+    "polyhaven_id": "red_brick_03",
+    "files": {
+      "albedo.jpg": 694500,
+      "normal.jpg": 955430,
+      "roughness.jpg": 286623
+    }
+  },
+  "brick_paving": {
+    "polyhaven_id": "brick_pavement_02",
+    "files": {
+      "albedo.jpg": 961154,
+      "normal.jpg": 1050532,
+      "roughness.jpg": 466345
+    }
+  },
+  "plaster_stucco": {
+    "polyhaven_id": "plastered_wall_03",
+    "files": {
+      "albedo.jpg": 555233,
+      "normal.jpg": 530434,
+      "roughness.jpg": 301836
+    }
+  },
+  "concrete_raw": {
+    "polyhaven_id": "concrete_wall_006",
+    "files": {
+      "albedo.jpg": 769415,
+      "normal.jpg": 1195078,
+      "roughness.jpg": 255004
+    }
+  },
+  "asphalt_worn": {
+    "polyhaven_id": "asphalt_02",
+    "files": {
+      "albedo.jpg": 731707,
+      "normal.jpg": 1240122,
+      "roughness.jpg": 544032
+    }
+  },
+  "roof_terracotta": {
+    "polyhaven_id": "roof_09",
+    "files": {
+      "albedo.jpg": 553309,
+      "normal.jpg": 325412,
+      "roughness.jpg": 503295
+    }
+  },
+  "roof_brown_tile": {
+    "polyhaven_id": "roof_07",
+    "files": {
+      "albedo.jpg": 584122,
+      "normal.jpg": 344106,
+      "roughness.jpg": 526327
+    }
+  },
+  "wood_parquet": {
+    "polyhaven_id": "herringbone_parquet",
+    "files": {
+      "albedo.jpg": 829046,
+      "normal.jpg": 373438,
+      "roughness.jpg": 515202
+    }
+  },
+  "wood_weathered": {
+    "polyhaven_id": "weathered_brown_planks",
+    "files": {
+      "albedo.jpg": 226049,
+      "normal.jpg": 223250,
+      "roughness.jpg": 234672
+    }
+  },
+  "bark_furrowed": {
+    "polyhaven_id": "bark_brown_02",
+    "files": {
+      "albedo.jpg": 659592,
+      "normal.jpg": 1015623,
+      "roughness.jpg": 337946
+    }
+  },
+  "stone_ashlar": {
+    "polyhaven_id": "sandstone_blocks_04",
+    "files": {
+      "albedo.jpg": 499843,
+      "normal.jpg": 602750,
+      "roughness.jpg": 379392
+    }
+  },
+  "pavers_interlock": {
+    "polyhaven_id": "concrete_pavers_02",
+    "files": {
+      "albedo.jpg": 699805,
+      "normal.jpg": 704346,
+      "roughness.jpg": 332936
+    }
+  },
+  "grass_lawn": {
+    "polyhaven_id": "leafy_grass",
+    "files": {
+      "albedo.jpg": 1195394,
+      "normal.jpg": 1466049,
+      "roughness.jpg": 511385
+    }
+  },
+  "fabric_upholstery": {
+    "polyhaven_id": "fabric_pattern_07",
+    "files": {
+      "normal.jpg": 828071,
+      "roughness.jpg": 488744
+    }
+  },
+  "corrugated_metal": {
+    "polyhaven_id": "corrugated_iron",
+    "files": {
+      "albedo.jpg": 719557,
+      "normal.jpg": 755185,
+      "roughness.jpg": 455677
+    }
+  }
+}

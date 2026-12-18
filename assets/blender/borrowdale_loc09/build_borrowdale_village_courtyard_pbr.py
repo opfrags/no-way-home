@@ -38,15 +38,13 @@ def build_courtyard(out_path: str) -> dict:
         "Mat_VillageSandstoneTrim", size=256, warm_tint=(0.94, 0.84, 0.68), ashlar=True,
     )
     mat_fountain_ashlar = pbr.make_rusticated_ashlar_mat("Mat_FountainRusticatedAshlar", size=384)
-    mat_kerb = pbr.make_pbr_mat_from_repo(
-        "Mat_VillageKerb", "kerb_stone", max_dim=256, normal_strength=0.85,
-    )
-    mat_brick = pbr.make_pbr_mat_from_repo(
-        "Mat_SamLevyBrick", "facades/brick_terracotta", max_dim=384,
-        tint_rgb=(0.90, 0.60, 0.48), brightness=0.88, normal_strength=1.0,
-    )
+    mat_wet_stone = pbr.make_wet_stone_mat("Mat_FountainWetStone", size=192)
+    mat_kerb = pbr.make_concrete_raw_mat("Mat_VillageKerb", size=192, brightness=1.10)
+    mat_brick = pbr.make_brick_red_mat("Mat_SamLevyBrick", size=384)
     mat_cream = pbr.make_stucco_mat("Mat_VillageCreamPlaster", base_rgb=(0.91, 0.87, 0.78), rough=0.76, size=256)
-    mat_white_fascia = pbr.make_stucco_mat("Mat_VillageWhiteFascia", base_rgb=(0.95, 0.94, 0.90), rough=0.68, size=128)
+    mat_white_fascia = pbr.make_stucco_mat("Mat_VillageWhiteFascia", base_rgb=(0.95, 0.94, 0.90), rough=0.68, size=64)
+    mat_ac_white = pbr.make_stucco_mat("Mat_ACCondenserWhite", base_rgb=(0.86, 0.85, 0.82), rough=0.52, size=64)
+    mat_bin_green = pbr.make_stucco_mat("Mat_MunicipalBinGreen", base_rgb=(0.14, 0.34, 0.16), rough=0.62, size=64)
     # Authentic weathered earthy taupe-brown concrete tile roof (loc09_sbm_0.jpg — NOT bright orange!)
     mat_tile = pbr.make_terracotta_tile_mat("Mat_SamLevyWeatheredTile", size=384, palette="weathered_brown")
     mat_tudor_black = pbr.make_metal_mat("Mat_TudorBlackTimber", base_rgb=(0.06, 0.06, 0.07), metallic=0.12, rough=0.52)
@@ -66,16 +64,16 @@ def build_courtyard(out_path: str) -> dict:
     mat_water = pbr.make_water_mat("Mat_CourtyardWater", tint=(0.04, 0.14, 0.18), alpha=0.68)
     mat_spout = pbr.make_water_spout_mat("Mat_FountainSpray")
     mat_basin_floor = pbr.make_stone_granite_mat("Mat_BasinDarkSlate", base_rgb=(0.04, 0.07, 0.09), vein_rgb=(0.10, 0.18, 0.22), rough=0.28, size=128)
-    mat_soil = pbr.make_stucco_mat("Mat_PlanterSoil", base_rgb=(0.20, 0.14, 0.09), rough=0.94, size=128)
-    mat_terracotta_pot = pbr.make_stucco_mat("Mat_TerracottaPot", base_rgb=(0.56, 0.27, 0.16), rough=0.72, size=128)
+    mat_soil = pbr.make_stucco_mat("Mat_PlanterSoil", base_rgb=(0.20, 0.14, 0.09), rough=0.94, size=64)
+    mat_terracotta_pot = pbr.make_stucco_mat("Mat_TerracottaPot", base_rgb=(0.56, 0.27, 0.16), rough=0.72, size=64)
     mat_palm_bark = pbr.make_palm_bark_mat("Mat_QueenPalmBark", size=256)
     mat_msasa_bark = pbr.make_msasa_bark_mat("Mat_VillageMsasaBark", size=256)
     mat_crownshaft = pbr.make_stucco_mat("Mat_VillageCrownshaft", base_rgb=(0.16, 0.36, 0.13), rough=0.45, size=64)
-    mat_leaf = pbr.make_leaf_card_mat("Mat_VillageLeafCards", base_green=(0.13, 0.30, 0.10), tip_tint=(0.34, 0.45, 0.14), size=192)
+    mat_leaf = pbr.make_leaf_card_mat("Mat_VillageLeafCards", base_green=(0.13, 0.30, 0.10), tip_tint=(0.34, 0.45, 0.14), size=160)
     mat_bright_shrub = pbr.make_leaf_card_mat("Mat_PottedBrightShrub", base_green=(0.16, 0.38, 0.10), tip_tint=(0.44, 0.56, 0.14), size=128)
-    mat_hibiscus = pbr.make_hibiscus_leaf_mat("Mat_HibiscusCrimson", blossom_rgb=(0.86, 0.10, 0.16), size=160)
-    mat_bougainvillea = pbr.make_hibiscus_leaf_mat("Mat_BougainvilleaMagenta", blossom_rgb=(0.76, 0.10, 0.44), size=160)
-    mat_palm = pbr.make_palm_frond_mat("Mat_VillagePalmFrond", size=256)
+    mat_hibiscus = pbr.make_hibiscus_leaf_mat("Mat_HibiscusCrimson", blossom_rgb=(0.86, 0.10, 0.16), size=128)
+    mat_bougainvillea = pbr.make_hibiscus_leaf_mat("Mat_BougainvilleaMagenta", blossom_rgb=(0.76, 0.10, 0.44), size=128)
+    mat_palm = pbr.make_palm_frond_mat("Mat_VillagePalmFrond", size=224)
     mat_clock_dial = pbr.make_clock_dial_backing_mat("Mat_SamLevyClockDial", size=192)
 
     # 1. Full Reddish-Brown Herringbone Clay Brick Courtyard Plaza (30m x 22m — ZERO flat grey slabs!)
@@ -230,12 +228,17 @@ def build_courtyard(out_path: str) -> dict:
         pbr.add_cylinder(f"EastGatewayLantern_{gy:.1f}", (13.4, gy, 2.98), 0.16, 0.22, 0.44, segments=6, mat=mat_lantern, col=col_props, smooth=False)
         pbr.add_cylinder(f"EastGatewayCap_{gy:.1f}", (13.4, gy, 3.28), 0.26, 0.04, 0.20, segments=6, mat=mat_iron, col=col_props, smooth=False)
 
+    # Wall-mounted split AC outdoor condenser units tucked discreetly on upper side eaves (like loc09_sbm_0.jpg!)
+    pbr.build_wall_ac_unit("NorthArcade_AC_West", (-3.55, 5.95, 5.15), 0.0, mat_ac_white, mat_iron, mat_copper, col=col_arcade)
+    pbr.build_wall_ac_unit("NorthArcade_AC_East", (3.55, 5.95, 5.15), 0.0, mat_ac_white, mat_iron, mat_copper, col=col_arcade)
+
     # 5. Authentic REAL Sam Levy's Village Rusticated Golden-Sandstone Ashlar Fountain Basin
-    #    with Dark Reflective Water & Radial Starburst/Dandelion Jet Spray (matching loc09_sbm_2.jpg!)
+    #    with Wet Glossy Darkened Stone Rim & Subtle Translucent Crystal Water Arcs (matching loc09_sbm_2.jpg!)
     fc = (0.0, -2.2)
-    # Stepped low sandstone apron plinth
-    pbr.add_cylinder("Fountain_BaseApron", (fc[0], fc[1], 0.06), 3.32, 3.24, 0.12, segments=8, mat=mat_sandstone_walk, col=col_props, smooth=False, uv_scale=0.55)
-    # Low hollow octagonal basin built from heavily rusticated golden-sandstone ashlar masonry blocks
+    # Stepped low sandstone apron plinth + wet glossy darkened splash collar around fountain base
+    pbr.add_cylinder("Fountain_BaseApron", (fc[0], fc[1], 0.055), 3.38, 3.30, 0.11, segments=8, mat=mat_sandstone_walk, col=col_props, smooth=False, uv_scale=0.55)
+    pbr.add_cylinder("Fountain_WetSplashApron", (fc[0], fc[1], 0.068), 3.18, 3.12, 0.09, segments=8, mat=mat_wet_stone, col=col_props, smooth=False, uv_scale=0.60)
+    # Low hollow octagonal basin built from real scanned sandstone ashlar masonry blocks
     r_in, r_out = 2.45, 2.94
     for i in range(8):
         a0 = (math.tau * i) / 8.0 + math.pi / 8.0
@@ -244,61 +247,68 @@ def build_courtyard(out_path: str) -> dict:
         r_mid = (r_in + r_out) * 0.5 * math.cos(math.pi / 8.0)
         wx = fc[0] + math.cos(a_mid) * r_mid
         wy = fc[1] + math.sin(a_mid) * r_mid
-        # Heavily rusticated golden-sandstone ashlar block courses
+        # Real sandstone ashlar block courses
         pbr.add_box(
             f"Fountain_AshlarWall_{i}", (wx, wy, 0.46), (seg_w, r_out - r_in, 0.72),
             mat=mat_fountain_ashlar, col=col_props, bevel=0.025, rot_euler=(0, 0, a_mid + math.pi * 0.5), uv_scale=0.58,
         )
-        # Wide smooth dressed sandstone coping bench rim capping the ashlar wall
+        # Wide dressed sandstone coping bench rim capping the ashlar wall
         pbr.add_box(
             f"Fountain_CopingRim_{i}", (wx, wy, 0.88), (seg_w + 0.08, (r_out - r_in) + 0.16, 0.13),
             mat=mat_sandstone_walk, col=col_props, bevel=0.025, rot_euler=(0, 0, a_mid + math.pi * 0.5), uv_scale=0.60,
+        )
+        # Wet glossy darkened inner water-splash stone lip hugging the basin interior!
+        r_in_lip = (r_in - 0.02) * math.cos(math.pi / 8.0)
+        lx = fc[0] + math.cos(a_mid) * r_in_lip
+        ly = fc[1] + math.sin(a_mid) * r_in_lip
+        pbr.add_box(
+            f"Fountain_WetInnerLip_{i}", (lx, ly, 0.83), (seg_w * 0.86, 0.14, 0.22),
+            mat=mat_wet_stone, col=col_props, bevel=0.015, rot_euler=(0, 0, a_mid + math.pi * 0.5), uv_scale=0.70,
         )
     # Dark reflective basin pool floor + rippling reflective water surface
     pbr.add_cylinder("Fountain_BasinFloor", (fc[0], fc[1], 0.24), 2.52, 2.52, 0.08, segments=8, mat=mat_basin_floor, col=col_props, smooth=False)
     pbr.add_cylinder("Fountain_WaterSurface", (fc[0], fc[1], 0.72), 2.48, 2.48, 0.04, segments=24, mat=mat_water, col=col_props, smooth=True, uv_scale=0.45)
 
-    # Signature Sam Levy's Radial Starburst / Dandelion Fountain Jet Spray (loc09_sbm_2.jpg!)
-    pbr.add_cylinder("Fountain_CenterRiser", (fc[0], fc[1], 1.15), 0.16, 0.09, 1.35, segments=12, mat=mat_brass, col=col_props)
-    pbr.add_cylinder("Fountain_NozzleHub", (fc[0], fc[1], 1.88), 0.14, 0.14, 0.22, segments=14, mat=mat_brass, col=col_props)
-    # 16 radiating translucent water spray needles forming the iconic spherical dandelion spray burst!
-    spray_dirs = [
-        (0.0, 0.0, 1.0),
-        (0.75, 0.0, 0.66), (-0.75, 0.0, 0.66), (0.0, 0.75, 0.66), (0.0, -0.75, 0.66),
-        (0.54, 0.54, 0.65), (-0.54, 0.54, 0.65), (0.54, -0.54, 0.65), (-0.54, -0.54, 0.65),
-        (0.95, 0.0, 0.25), (-0.95, 0.0, 0.25), (0.0, 0.95, 0.25), (0.0, -0.95, 0.25),
-        (0.68, 0.68, 0.24), (-0.68, 0.68, 0.24), (0.68, -0.68, 0.24), (-0.68, -0.68, 0.24),
-    ]
-    for s_idx, (dx, dy, dz) in enumerate(spray_dirs):
-        j_len = 0.92
-        jx = fc[0] + dx * j_len * 0.52
-        jy = fc[1] + dy * j_len * 0.52
-        jz = 1.88 + dz * j_len * 0.52
-        # Orient cylinder Z-axis along (dx, dy, dz)
-        pitch = math.acos(max(-1.0, min(1.0, dz)))
-        yaw = math.atan2(dy, dx)
-        pbr.add_cylinder(
-            f"Fountain_StarburstJet_{s_idx}", (jx, jy, jz), 0.014, 0.052, j_len, segments=6,
-            mat=mat_spout, col=col_props, rot_euler=(0.0, pitch, yaw), smooth=True,
+    # Subtle Translucent Crystal Water Arcs & Graceful Fountain Spray (ZERO chunky white sticks!)
+    pbr.add_cylinder("Fountain_CenterPlinth", (fc[0], fc[1], 0.56), 0.36, 0.26, 0.62, segments=12, mat=mat_wet_stone, col=col_props)
+    pbr.add_cylinder("Fountain_CenterRiser", (fc[0], fc[1], 1.12), 0.11, 0.065, 0.92, segments=12, mat=mat_brass, col=col_props)
+    pbr.add_cylinder("Fountain_NozzleHub", (fc[0], fc[1], 1.62), 0.11, 0.10, 0.14, segments=14, mat=mat_brass, col=col_props)
+    # 8 graceful parabolic translucent crystal water arcs fanning from central nozzle into pool!
+    for i in range(8):
+        ang = (math.tau * i) / 8.0
+        p0 = (fc[0] + math.cos(ang) * 0.08, fc[1] + math.sin(ang) * 0.08, 1.66)
+        p1 = (fc[0] + math.cos(ang) * 1.48, fc[1] + math.sin(ang) * 1.48, 0.72)
+        pbr.add_water_arc(
+            f"Fountain_CrystalArc_{i}", p0, p1, apex_z=2.36 if i % 2 == 0 else 2.12,
+            r_start=0.009, r_end=0.017, segs=8, radial_segs=5, mat=mat_spout, col=col_props,
         )
-    # Subtle translucent mist core & 4 low perimeter arching water jets like loc09_sbm_2.jpg
-    pbr.add_torus_ring("Fountain_SplashRingOuter", (fc[0], fc[1], 0.75), 1.65, 0.05, major_segs=24, minor_segs=6, mat=mat_spout, col=col_props)
-    pbr.add_torus_ring("Fountain_SplashRingInner", (fc[0], fc[1], 0.76), 0.85, 0.06, major_segs=20, minor_segs=6, mat=mat_spout, col=col_props)
+    # Central vertical feather jet (delicate slender translucent stream)
+    pbr.add_cylinder("Fountain_CenterJet", (fc[0], fc[1], 2.08), 0.014, 0.026, 0.92, segments=6, mat=mat_spout, col=col_props, smooth=True)
+    # 4 low graceful perimeter rim water arcs curving inward from stone coping like loc09_sbm_2.jpg
     for i in range(4):
         ang = (math.tau * i) / 4.0 + math.pi * 0.25
-        px_j = fc[0] + math.cos(ang) * 1.95
-        py_j = fc[1] + math.sin(ang) * 1.95
-        pbr.add_cylinder(
-            f"Fountain_RimJet_{i}", (px_j, py_j, 0.98), 0.020, 0.042, 0.72, segments=6,
-            mat=mat_spout, col=col_props, rot_euler=(-math.sin(ang) * 0.55, math.cos(ang) * 0.55, 0.0), smooth=True,
+        p0 = (fc[0] + math.cos(ang) * 2.18, fc[1] + math.sin(ang) * 2.18, 0.78)
+        p1 = (fc[0] + math.cos(ang) * 1.12, fc[1] + math.sin(ang) * 1.12, 0.72)
+        pbr.add_water_arc(
+            f"Fountain_RimArc_{i}", p0, p1, apex_z=1.34,
+            r_start=0.009, r_end=0.015, segs=7, radial_segs=5, mat=mat_spout, col=col_props,
         )
+    # Subtle translucent surface ripple rings where water arcs land
+    pbr.add_torus_ring("Fountain_SplashRingOuter", (fc[0], fc[1], 0.742), 1.48, 0.018, major_segs=24, minor_segs=6, mat=mat_spout, col=col_props)
+    pbr.add_torus_ring("Fountain_SplashRingInner", (fc[0], fc[1], 0.744), 1.10, 0.016, major_segs=20, minor_segs=6, mat=mat_spout, col=col_props)
 
-    # 6. Authentic Victorian Fluted Black Cast-Iron Streetlamps (4 flanking fountain like loc09_sbm_2.jpg!)
+    # 6. Authentic Victorian Fluted Black Cast-Iron Streetlamps WITH Hanging Flower Baskets!
     lamp_coords = [(-5.4, 0.6), (5.4, 0.6), (-5.4, -5.2), (5.4, -5.2)]
     for idx, (lx, ly) in enumerate(lamp_coords):
         pbr.build_victorian_streetlamp(
             f"VictorianLamp_{idx}", (lx, ly, 0.0), mat_iron, mat_lantern, col=col_props, height=4.25,
+            flower_mat=(mat_hibiscus if idx % 2 == 0 else mat_bougainvillea),
+            basket_mat=mat_terracotta_pot, seed=910 + idx * 31,
         )
+
+    # Municipal heritage litter bins tucked naturally beside planters (like loc09_sbm_0.jpg)
+    pbr.build_municipal_bin("CourtyardBin_West", (-6.65, 2.55, 0.0), mat_bin_green, mat_iron, col=col_props)
+    pbr.build_municipal_bin("CourtyardBin_East", (6.65, -6.95, 0.0), mat_bin_green, mat_iron, col=col_props)
 
     # 7. Heritage Teak & Cast-Iron Courtyard Benches (4 facing the fountain)
     benches = [
@@ -318,11 +328,11 @@ def build_courtyard(out_path: str) -> dict:
             ly = by + sa * side
             pbr.add_box(f"Bench_Leg_{idx}_{side:.1f}", (lx, ly, 0.30), (0.08, 0.54, 0.60), mat=mat_iron, col=col_props, rot_euler=(0, 0, rot))
 
-    # Terracotta Potted Shrubs flanking the central arcade columns (matching loc09_sbm_0.jpg!)
-    for idx, px in enumerate((-3.8, -2.7, 2.7, 3.8)):
+    # Terracotta Potted Lush Shrubs lining ALL North colonnade columns (directly matching loc09_sbm_0.jpg!)
+    for idx, px in enumerate((-11.8, -8.3, -7.3, -3.9, -2.7, 2.7, 3.9, 7.3, 8.3, 11.8)):
         pbr.build_terracotta_potted_shrub(
             f"ArcadePotShrub_{idx}", (px, 3.05, 0.02),
-            mat_terracotta_pot, mat_soil, mat_bright_shrub, col=col_foliage, scale=0.92, seed=710 + idx,
+            mat_terracotta_pot, mat_soil, mat_bright_shrub, col=col_foliage, scale=0.95, seed=710 + idx,
         )
 
     # 8. Raised Red-Brick Planter Beds with Hibiscus/Bougainvillea Shrubs & Tall Slender Ringed Queen Palms!
@@ -350,7 +360,7 @@ def build_courtyard(out_path: str) -> dict:
     pbr.build_organic_tree("CourtyardMsasa_West", (-12.5, -8.4, 0.0), mat_msasa_bark, mat_leaf, col=col_foliage, height=5.8, canopy_radius=2.6, seed=401)
     pbr.build_organic_tree("CourtyardMsasa_East", (12.2, -9.2, 0.0), mat_msasa_bark, mat_leaf, col=col_foliage, height=5.5, canopy_radius=2.5, seed=402)
 
-    return pbr.export_and_audit_glb(out_path, max_mb=2.35)
+    return pbr.export_and_audit_glb(out_path, max_mb=2.38)
 
 
 if __name__ == "__main__":

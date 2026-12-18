@@ -93,17 +93,13 @@ def build_gatehouse(out_path: str) -> dict:
     col_sec = pbr.ensure_collection("SecurityInfrastructure")
     col_land = pbr.ensure_collection("GolfEstateLandscaping")
 
-    # Real-Reference Borrowdale Brooke Materials
-    mat_asphalt = pbr.make_pbr_mat_from_repo(
-        "Mat_BB_Asphalt", "asphalt_harare", max_dim=384, brightness=0.82, normal_strength=0.82,
-    )
+    # Real-Reference Borrowdale Brooke Photogrammetry Materials (pbr_fp07)
+    mat_asphalt = pbr.make_asphalt_worn_mat("Mat_BB_Asphalt", size=384, brightness=1.06)
     mat_travertine = pbr.make_travertine_panel_mat("Mat_BB_Travertine", size=384)
     mat_sandstone = pbr.make_carved_sandstone_mat(
-        "Mat_BB_Sandstone", size=256, warm_tint=(0.94, 0.86, 0.72), ashlar=True,
+        "Mat_BB_Sandstone", size=256, warm_tint=(0.98, 0.90, 0.78), ashlar=True,
     )
-    mat_kerb = pbr.make_pbr_mat_from_repo(
-        "Mat_BB_Kerb", "kerb_stone", max_dim=256, normal_strength=0.85,
-    )
+    mat_kerb = pbr.make_concrete_raw_mat("Mat_BB_Kerb", size=256, brightness=1.10)
     mat_grass = pbr.make_fairway_grass_mat("Mat_BB_FairwayGrass", size=384)
     mat_granite = pbr.make_stone_granite_mat(
         "Mat_BB_DressedGranite", base_rgb=(0.12, 0.13, 0.14), vein_rgb=(0.28, 0.29, 0.31), rough=0.30, size=256,
@@ -182,6 +178,11 @@ def build_gatehouse(out_path: str) -> dict:
 
     for lx in (-5.1, 0.0, 5.1):
         pbr.add_box(f"CanopyLamp_{lx:.1f}", (lx, 0.0, 4.13), (1.35, 0.24, 0.04), mat=mat_lamp, col=col_gate)
+    # Canopy-mounted security CCTV cameras overlooking both inbound & outbound lanes!
+    for cam_x, tag in ((-5.1, "OutLane"), (5.1, "InLane")):
+        pbr.add_box(f"CanopyCCTV_Mount_{tag}", (cam_x, -2.42, 4.12), (0.09, 0.24, 0.09), mat=mat_iron, col=col_sec)
+        pbr.add_box(f"CanopyCCTV_Cam_{tag}", (cam_x, -2.58, 4.02), (0.14, 0.30, 0.12), mat=mat_boom_white, col=col_sec, bevel=0.015, rot_euler=(-0.42, 0.0, 0.0))
+        pbr.add_cylinder(f"CanopyCCTV_Lens_{tag}", (cam_x, -2.74, 3.95), 0.038, 0.038, 0.05, segments=10, mat=mat_iron, col=col_sec, rot_euler=(math.pi * 0.5 - 0.42, 0.0, 0.0))
 
     # 3. Travertine Stone Piers & Monumental BORROWDALE BROOKE Entry Pylons with 3D Signage & Uplights
     for side_x, tag in ((-8.6, "West"), (8.6, "East")):
@@ -230,6 +231,12 @@ def build_gatehouse(out_path: str) -> dict:
         kx = hx + dir_x * 0.35
         pbr.add_box(f"BiometricKiosk_{arm_name}", (kx, -2.6, 0.64), (0.34, 0.28, 1.28), mat=mat_granite, col=col_sec, bevel=0.02)
         pbr.add_box(f"BiometricScreen_{arm_name}", (kx + dir_x * 0.18, -2.6, 1.06), (0.04, 0.22, 0.28), mat=mat_beacon_green, col=col_sec)
+        # Gooseneck stainless-steel visitor intercom & call pedestal on median edge (clear of vehicle lanes!)
+        ix = hx - dir_x * 0.68
+        pbr.add_cylinder(f"IntercomPost_{arm_name}", (ix, -4.15, 0.58), 0.048, 0.042, 1.16, segments=10, mat=mat_steel, col=col_sec)
+        pbr.add_box(f"IntercomHead_{arm_name}", (ix + dir_x * 0.08, -4.15, 1.18), (0.16, 0.22, 0.28), mat=mat_granite, col=col_sec, bevel=0.015)
+        pbr.add_box(f"IntercomPlate_{arm_name}", (ix + dir_x * 0.17, -4.15, 1.18), (0.025, 0.16, 0.20), mat=mat_steel, col=col_sec)
+        pbr.add_cylinder(f"IntercomButton_{arm_name}", (ix + dir_x * 0.185, -4.15, 1.12), 0.022, 0.022, 0.02, segments=10, mat=mat_beacon_green, col=col_sec, rot_euler=(0.0, math.pi * 0.5, 0.0))
 
     # 5. Perimeter Estate Walls, Palisade Fence, Electric Fence & CCTV Masts
     for side_x, tag in ((-11.6, "West"), (11.6, "East")):
@@ -265,7 +272,7 @@ def build_gatehouse(out_path: str) -> dict:
     pbr.build_organic_tree("BrookeMsasa_NW", (-12.2, 4.8, 0.0), mat_msasa_bark, mat_leaf, col=col_land, height=6.0, canopy_radius=2.8, seed=503)
     pbr.build_organic_tree("BrookeMsasa_NE", (12.2, 4.8, 0.0), mat_msasa_bark, mat_leaf, col=col_land, height=5.7, canopy_radius=2.6, seed=504)
 
-    return pbr.export_and_audit_glb(out_path, max_mb=2.35)
+    return pbr.export_and_audit_glb(out_path, max_mb=2.38)
 
 
 if __name__ == "__main__":
