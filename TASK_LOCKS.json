@@ -1,6 +1,6 @@
 {
   "schema_version": "v5_full_city_harare_taskboard",
-  "updated_at": "2026-12-18T08:50:00Z",
+  "updated_at": "2026-12-18T08:53:00Z",
   "policy": {
     "active_phase": "V5_FULL_CITY_HARARE_AND_GAMEPLAY",
     "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT_4_3_OPENGL3",
@@ -1680,6 +1680,269 @@
         "HANDOFFS/LOC10_*.md"
       ],
       "notes": "Claimed LOC-10 (Mount Pleasant Megachurch 6,000-seat auditorium, AV booth, vault, satellite uplink, 94 dB choir bass masking under ZoneRoot_MountPleasant) with 5-subagent team."
+    },
+    {
+      "task_id": "LOC-11",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "gemini-batch2-coordinator",
+      "branch": "agent/gemini/LOC-11",
+      "claimed_at": "2026-12-18T08:53:00Z",
+      "subagent_count": 10,
+      "missions_supported": [
+        "M15",
+        "S02_01",
+        "S02_02",
+        "S02_03",
+        "S02_04",
+        "S03_01",
+        "S07_03"
+      ],
+      "locked_paths": [
+        "assets/references/LOC-11/",
+        "assets/blender/south_high_density_loc11/",
+        "assets/models/south_high_density_loc11/",
+        "scenes/world/zones/south_high_density_loc11/",
+        "scripts/world/south_high_density_loc11/",
+        "data/zones/loc11_south_high_density_manifest.json",
+        "tests/test_loc11_south_high_density.gd",
+        "HANDOFFS/LOC11_*.md"
+      ],
+      "notes": "Claimed LOC-11 (Seke Rd, Chitungwiza Unit L, Glen View Area 8, KuGusha Christmas Lights under ZoneRoot_SouthHighDensity). Real-reference CC0 PBR, zero low-poly."
+    },
+    {
+      "task_id": "LOC-12",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "gemini-batch2-coordinator",
+      "branch": "agent/gemini/LOC-12",
+      "claimed_at": "2026-12-18T08:53:00Z",
+      "subagent_count": 10,
+      "missions_supported": [
+        "M09",
+        "M10",
+        "M32",
+        "E04"
+      ],
+      "locked_paths": [
+        "assets/references/LOC-12/",
+        "assets/blender/airport_loc12/",
+        "assets/models/airport_loc12/",
+        "scenes/world/zones/airport_loc12/",
+        "scripts/world/airport_loc12/",
+        "data/zones/loc12_airport_manifest.json",
+        "tests/test_loc12_airport.gd",
+        "HANDOFFS/LOC12_*.md"
+      ],
+      "notes": "Claimed LOC-12 (Airport Rd palm-lined expressway, RGM Intl Airport cargo terminal, forklift customs bay, private charter hangar under ZoneRoot_Airport). Real-reference CC0 PBR."
+    },
+    {
+      "task_id": "LOC-13",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "gemini-batch2-coordinator",
+      "branch": "agent/gemini/LOC-13",
+      "claimed_at": "2026-12-18T08:53:00Z",
+      "subagent_count": 10,
+      "missions_supported": [
+        "M04",
+        "M18",
+        "M19",
+        "M20",
+        "S01_02",
+        "S01_03",
+        "S01_04"
+      ],
+      "locked_paths": [
+        "assets/references/LOC-13/",
+        "assets/blender/outer_granite_loc13/",
+        "assets/models/outer_granite_loc13/",
+        "scenes/world/zones/outer_granite_loc13/",
+        "scripts/world/outer_granite_loc13/",
+        "data/zones/loc13_outer_granite_manifest.json",
+        "tests/test_loc13_outer_granite.gd",
+        "HANDOFFS/LOC13_*.md"
+      ],
+      "notes": "Claimed LOC-13 (Harare Kopje triangulation overlook, Epworth Balancing Rocks, Domboshava granite domes, Mabvuku Quarry, Mazowe Rd Tollgate under ZoneRoot_OuterGranite). Real-reference CC0 PBR."
+    },
+    {
+      "task_id": "LOC-14",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "gemini-batch2-coordinator",
+      "branch": "agent/gemini/LOC-14",
+      "claimed_at": "2026-12-18T08:53:00Z",
+      "subagent_count": 10,
+      "missions_supported": [
+        "M16",
+        "S07_02",
+        "S07_04"
+      ],
+      "locked_paths": [
+        "assets/references/LOC-14/",
+        "assets/blender/chivero_leisure_loc14/",
+        "assets/models/chivero_leisure_loc14/",
+        "scenes/world/zones/chivero_leisure_loc14/",
+        "scripts/world/chivero_leisure_loc14/",
+        "data/zones/loc14_chivero_leisure_manifest.json",
+        "tests/test_loc14_chivero_leisure.gd",
+        "HANDOFFS/LOC14_*.md"
+      ],
+      "notes": "Claimed LOC-14 (Lake Chivero floating bullion lodge & reed shoreline, Borrowdale/Donnybrook Burnouts spinning pit, Old Hararians Sports Club Ama2K Fest). Real-reference CC0 PBR."
+    },
+    {
+      "task_id": "VEH-01",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "gemini-batch2-coordinator",
+      "branch": "agent/gemini/VEH-01",
+      "claimed_at": "2026-12-18T08:53:00Z",
+      "subagent_count": 10,
+      "missions_supported": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09"
+      ],
+      "locked_paths": [
+        "assets/references/VEH-01/",
+        "assets/blender/vehicles/veh01_honda_fit/",
+        "assets/models/vehicles/veh01_honda_fit_pbr.glb",
+        "scenes/vehicles/veh01_honda_fit.tscn",
+        "scripts/vehicles/veh01_honda_fit_controller.gd",
+        "data/vehicles/veh01_honda_fit.json",
+        "tests/test_veh01_honda_fit.gd",
+        "HANDOFFS/VEH01_*.md"
+      ],
+      "notes": "Claimed VEH-01 (Hero Honda Fit GE6 w/ detailed cabin, cracked dash, trunk weapon/disguise stash, Hood-Mounted EMP Coil toggle, enter/exit hooks). High-detail PBR."
+    },
+    {
+      "task_id": "VEH-02",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "gemini-batch2-coordinator",
+      "branch": "agent/gemini/VEH-02",
+      "claimed_at": "2026-12-18T08:53:00Z",
+      "subagent_count": 10,
+      "missions_supported": [
+        "M01",
+        "M03",
+        "M08"
+      ],
+      "locked_paths": [
+        "assets/references/VEH-02/",
+        "assets/blender/vehicles/veh02_kombi/",
+        "assets/models/vehicles/veh02_hiace_kombi_pbr.glb",
+        "scenes/vehicles/veh02_hiace_kombi.tscn",
+        "scripts/vehicles/veh02_kombi_controller.gd",
+        "data/vehicles/veh02_hiace_kombi.json",
+        "tests/test_veh02_hiace_kombi.gd",
+        "HANDOFFS/VEH02_*.md"
+      ],
+      "notes": "Claimed VEH-02 (Toyota HiAce/Quantum Kombi w/ 3 Harare route liveries, animated sliding door for hwindi, crowd-boarding trigger). High-detail PBR."
+    },
+    {
+      "task_id": "VEH-03",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "gemini-batch2-coordinator",
+      "branch": "agent/gemini/VEH-03",
+      "claimed_at": "2026-12-18T08:53:00Z",
+      "subagent_count": 10,
+      "missions_supported": [
+        "M04",
+        "M09",
+        "M12",
+        "M23"
+      ],
+      "locked_paths": [
+        "assets/references/VEH-03/",
+        "assets/blender/vehicles/veh03_hilux/",
+        "assets/models/vehicles/veh03_hilux_gd6_pbr.glb",
+        "scenes/vehicles/veh03_hilux_gd6.tscn",
+        "scripts/vehicles/veh03_hilux_gd6_controller.gd",
+        "data/vehicles/veh03_hilux_gd6.json",
+        "tests/test_veh03_hilux_gd6.gd",
+        "HANDOFFS/VEH03_*.md"
+      ],
+      "notes": "Claimed VEH-03 (Syndicate White Toyota Hilux GD-6 Twin-Cab w/ bull-bar, tinted glass, interactable fuel flap, Tier 1-3 Shadow Heat AI). High-detail PBR."
+    },
+    {
+      "task_id": "VEH-04",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "gemini-batch2-coordinator",
+      "branch": "agent/gemini/VEH-04",
+      "claimed_at": "2026-12-18T08:53:00Z",
+      "subagent_count": 10,
+      "missions_supported": [
+        "S04",
+        "S07_02"
+      ],
+      "locked_paths": [
+        "assets/references/VEH-04/",
+        "assets/blender/vehicles/veh04_burnout_pack/",
+        "assets/models/vehicles/veh04_burnout_pack_pbr.glb",
+        "scenes/vehicles/veh04_burnout_pack.tscn",
+        "scripts/vehicles/veh04_drift_burnout_controller.gd",
+        "data/vehicles/veh04_burnout_pack.json",
+        "tests/test_veh04_burnout_pack.gd",
+        "HANDOFFS/VEH04_*.md"
+      ],
+      "notes": "Claimed VEH-04 (Ex-Jap & Burnout Pack: Toyota Mark X, Toyota Altezza, BMW E30 Gusheshe w/ drift physics & volumetric tire-smoke particles). High-detail PBR."
+    },
+    {
+      "task_id": "VEH-05",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "gemini-batch2-coordinator",
+      "branch": "agent/gemini/VEH-05",
+      "claimed_at": "2026-12-18T08:53:00Z",
+      "subagent_count": 10,
+      "missions_supported": [
+        "M12"
+      ],
+      "locked_paths": [
+        "assets/references/VEH-05/",
+        "assets/blender/vehicles/veh05_diesel_bowser/",
+        "assets/models/vehicles/veh05_diesel_bowser_pbr.glb",
+        "scenes/vehicles/veh05_diesel_bowser.tscn",
+        "scripts/vehicles/veh05_diesel_bowser_controller.gd",
+        "data/vehicles/veh05_diesel_bowser.json",
+        "tests/test_veh05_diesel_bowser.gd",
+        "HANDOFFS/VEH05_*.md"
+      ],
+      "notes": "Claimed VEH-05 (10,000L Diesel Bowser w/ climbable rear ladder & sabotagable top catwalk hatch for M12). High-detail PBR."
+    },
+    {
+      "task_id": "VEH-06",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "gemini-batch2-coordinator",
+      "branch": "agent/gemini/VEH-06",
+      "claimed_at": "2026-12-18T08:53:00Z",
+      "subagent_count": 10,
+      "missions_supported": [
+        "M01",
+        "M14",
+        "M30"
+      ],
+      "locked_paths": [
+        "assets/references/VEH-06/",
+        "assets/blender/vehicles/veh06_vip_motorcade/",
+        "assets/models/vehicles/veh06_vip_motorcade_pbr.glb",
+        "scenes/vehicles/veh06_vip_motorcade.tscn",
+        "scripts/vehicles/veh06_vip_motorcade_controller.gd",
+        "data/vehicles/veh06_vip_motorcade.json",
+        "tests/test_veh06_vip_motorcade.gd",
+        "HANDOFFS/VEH06_*.md"
+      ],
+      "notes": "Claimed VEH-06 (Viper Matte-Black Land Cruiser 300 w/ shortable child-lock relay for M01, Fortuner, Mercedes-Maybach Papa Gold, Govt Motorcade sedans). High-detail PBR."
     }
   ],
   "V15-01": {
