@@ -1,0 +1,12 @@
+NO WAY HOME — HARARE, ZIMBABWE (Unreal Engine 5.4 / 5.5 GPU Project)
+====================================================================
+
+1. Extract this ZIP anywhere on your PC (e.g. C:\Projects\NoWayHomeUE5\).
+2. Make sure Unreal Engine 5.4 or 5.5 + Visual Studio 2022 (C++ Game Dev workload) are installed.
+3. Double-click:  OPEN_AND_PLAY_UE5.bat
+   - On first run, it automatically imports all 241 FBX meshes, 311 PBR textures,
+     6 Harare WAV soundscapes, and 16 C++20-aligned DataTables, builds the World Partition
+     map (/Game/Maps/L_Harare_Persistent.umap), and opens NoWayHome.uproject in Unreal Editor.
+   - If UE5 prompts to rebuild the NoWayHome C++20 module, click YES.
+4. Once open in Unreal Editor, press Alt+P (Play In Editor) to play Harare with
+   DX12 SM6, Lumen GI & Reflections, Nanite, Virtual Shadow Maps, and Chaos Vehicles!
