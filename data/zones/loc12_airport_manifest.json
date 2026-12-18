@@ -1,0 +1,170 @@
+{
+  "zone_id": "LOC-12",
+  "zone_root": "ZoneRoot_Airport",
+  "district": "airport_district",
+  "display_name": "Airport District — Joshua Mqabuko Nkomo Expressway & RGM International Airport (FVHA)",
+  "city": "Harare",
+  "country": "Zimbabwe",
+  "date_authored": "2026-12-18",
+  "missions_supported": [
+    "M09",
+    "M10",
+    "M32",
+    "E04"
+  ],
+  "master_scene": "res://scenes/world/zones/airport_loc12/zone_root_airport.tscn",
+  "precincts": [
+    {
+      "id": "airport_rd_expressway",
+      "display_name": "Airport Road (Joshua Mqabuko Nkomo Expressway)",
+      "scene": "res://scenes/world/zones/airport_loc12/airport_rd_expressway_precinct.tscn",
+      "glb_path": "res://assets/models/airport_loc12/airport_rd_cargo_terminal_pbr.glb",
+      "offset": [0.0, 0.0, 0.0],
+      "highlights": [
+        "Palm-lined dual-carriageway expressway with Roystonea regia central median",
+        "Black-and-white Harare kerbs, dashed lane markings, twin-arm ZESA streetlights",
+        "Zimbabwe highway overhead gantry signage (RGM International Airport / Cargo / City Centre)"
+      ]
+    },
+    {
+      "id": "rgm_cargo_terminal",
+      "display_name": "Robert Gabriel Mugabe International Airport Cargo Terminal & ZIMRA Customs Bay",
+      "scene": "res://scenes/world/zones/airport_loc12/rgm_cargo_terminal_precinct.tscn",
+      "glb_path": "res://assets/models/airport_loc12/airport_rd_cargo_terminal_pbr.glb",
+      "offset": [0.0, 0.0, 0.0],
+      "highlights": [
+        "Corrugated steel freight bays (BAY 01-04) with motorized customs roller shutters",
+        "Raised concrete loading docks, hazard chevrons, ZIMRA clearance signage, gatehouse",
+        "Dedicated clean Forklift Customs Bay pad for VEH-07 Marker3D anchor"
+      ]
+    },
+    {
+      "id": "private_charter_hangar",
+      "display_name": "Private Charter Hangar 04 (FVHA Executive Aviation Apron)",
+      "scene": "res://scenes/world/zones/airport_loc12/private_charter_hangar_precinct.tscn",
+      "glb_path": "res://assets/models/airport_loc12/private_charter_hangar_pbr.glb",
+      "offset": [68.0, 0.0, -32.0],
+      "highlights": [
+        "Wide-span steel-framed charter hangar with multi-leaf sliding steel hangar doors",
+        "4x 12m apron floodlight masts with red aviation obstruction beacons",
+        "Security perimeter fence with razor-wire topping, ACZ airside warning signs, windsock & 250kVA standby diesel generator"
+      ]
+    }
+  ],
+  "mission_anchors": {
+    "MissionAnchor_M09_AirportRdIntercept": {
+      "mission_id": "M09",
+      "mission_title": "Ex-Jap Express",
+      "precinct": "airport_rd_expressway",
+      "local_position": [-6.5, 0.1, 14.0],
+      "world_position": [-6.5, 0.1, 14.0],
+      "role": "ex_jap_express_convoy_intercept"
+    },
+    "MissionAnchor_M10_CustomsClearance": {
+      "mission_id": "M10",
+      "mission_title": "Customs Clearance",
+      "precinct": "rgm_cargo_terminal",
+      "local_position": [10.2, 1.25, 1.5],
+      "world_position": [10.2, 1.25, 1.5],
+      "role": "customs_clearance_bay_02"
+    },
+    "MissionAnchor_M32_CargoManifestDesk": {
+      "mission_id": "M32",
+      "mission_title": "The Boardroom of Dust",
+      "precinct": "rgm_cargo_terminal",
+      "local_position": [2.2, 0.1, 15.8],
+      "world_position": [2.2, 0.1, 15.8],
+      "role": "zimra_gatehouse_manifest_check"
+    },
+    "MissionAnchor_M32_HangarConfrontation": {
+      "mission_id": "M32",
+      "mission_title": "The Boardroom of Dust",
+      "precinct": "private_charter_hangar",
+      "local_position": [0.0, 0.1, -9.5],
+      "world_position": [68.0, 0.1, -41.5],
+      "role": "boardroom_of_dust_hangar_confrontation"
+    },
+    "MissionAnchor_E04_CharterEscapeStand": {
+      "mission_id": "E04",
+      "mission_title": "Charter Escape Ending",
+      "precinct": "private_charter_hangar",
+      "local_position": [0.0, 0.1, 6.5],
+      "world_position": [68.0, 0.1, -25.5],
+      "role": "charter_escape_boarding_stand"
+    }
+  },
+  "vehicle_anchors": {
+    "VEH-07": {
+      "anchor_node": "Anchor_VEH07_CustomsForklift",
+      "vehicle_name": "Airport Cargo Forklift",
+      "precinct": "rgm_cargo_terminal",
+      "local_position": [7.4, 0.05, 6.0],
+      "world_position": [7.4, 0.05, 6.0],
+      "pad_clearance_m": [6.0, 6.8],
+      "note": "Clean Marker3D spawn anchor inside yellow painted Forklift Customs Bay; zero low-poly vehicle geometry."
+    }
+  },
+  "door_controllers": {
+    "customs_bay_shutter_02": {
+      "precinct": "rgm_cargo_terminal",
+      "door_type": "customs_shutter",
+      "requires_power": true,
+      "travel_duration_sec": 3.5,
+      "start_locked": true
+    },
+    "charter_hangar_04_sliding": {
+      "precinct": "private_charter_hangar",
+      "door_type": "sliding_hangar",
+      "requires_power": true,
+      "travel_duration_sec": 6.0,
+      "start_locked": false
+    }
+  },
+  "zesa_airport_feeder": {
+    "feeder_id": "ZESA-HRE-SE-AIRPORT-11KV",
+    "district_id": "airport_district",
+    "schedule_24h": [
+      {"start_hour": 0, "end_hour": 5, "grid_powered": true},
+      {"start_hour": 5, "end_hour": 9, "grid_powered": false, "note": "Morning Stage-2 load-shedding window; airside switches to 250kVA genset"},
+      {"start_hour": 9, "end_hour": 17, "grid_powered": true},
+      {"start_hour": 17, "end_hour": 21, "grid_powered": false, "note": "Evening peak load-shedding window; expressway dark, airside on genset"},
+      {"start_hour": 21, "end_hour": 24, "grid_powered": true}
+    ],
+    "standby_genset": {
+      "anchor_node": "BackupGeneratorAnchor",
+      "precinct": "private_charter_hangar",
+      "world_position": [85.6, 0.05, -43.0],
+      "rating_kva": 250,
+      "ats_blind_spot_sec": 12.0,
+      "sabotage_blackout_sec": 90.0,
+      "essential_circuits": [
+        "CargoApronFlood_South",
+        "CargoApronFlood_North",
+        "DockCanopyLight_Mid",
+        "ApronFloodMast_01",
+        "ApronFloodMast_02",
+        "ApronFloodMast_03",
+        "ApronFloodMast_04",
+        "HangarInteriorBayLight",
+        "customs_bay_shutter_02",
+        "charter_hangar_04_sliding"
+      ]
+    }
+  },
+  "audio_ambience_cues": {
+    "acoustic_zones": {
+      "airport_rd_expressway": {
+        "noise_floor_db": -18.0,
+        "profile": "dual_carriageway_traffic_palm_wind"
+      },
+      "rgm_cargo_terminal": {
+        "noise_floor_db": -22.0,
+        "profile": "freight_dock_diesel_reversing_beeps_customs_radio"
+      },
+      "private_charter_hangar": {
+        "noise_floor_db": -20.0,
+        "profile": "distant_turbine_spool_windsock_flutter_250kva_genset"
+      }
+    }
+  }
+}

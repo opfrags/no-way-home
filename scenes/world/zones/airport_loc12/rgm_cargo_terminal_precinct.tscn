@@ -1,0 +1,113 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/airport_loc12/airport_door_controller.gd" id="1_door_ctrl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cargo_warehouse"]
+size = Vector3(14.5, 8.6, 36.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_loading_dock"]
+size = Vector3(3.0, 1.2, 33.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gatehouse"]
+size = Vector3(3.6, 3.2, 3.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_customs_shutter"]
+size = Vector3(0.4, 3.6, 4.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_precinct_zone"]
+size = Vector3(28.0, 12.0, 48.0)
+
+[node name="RgmCargoTerminalPrecinct" type="Node3D" groups=["loc12_precinct"]]
+
+[node name="Colliders" type="Node3D" parent="."]
+
+[node name="CargoWarehouseBody" type="StaticBody3D" parent="Colliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.25, 4.3, -2.0)
+
+[node name="WarehouseShape" type="CollisionShape3D" parent="Colliders/CargoWarehouseBody"]
+shape = SubResource("BoxShape3D_cargo_warehouse")
+
+[node name="LoadingDockBody" type="StaticBody3D" parent="Colliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0.6, -2.0)
+
+[node name="DockShape" type="CollisionShape3D" parent="Colliders/LoadingDockBody"]
+shape = SubResource("BoxShape3D_loading_dock")
+
+[node name="CustomsGatehouseBody" type="StaticBody3D" parent="Colliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.6, 18.5)
+
+[node name="GatehouseShape" type="CollisionShape3D" parent="Colliders/CustomsGatehouseBody"]
+shape = SubResource("BoxShape3D_gatehouse")
+
+[node name="CustomsBayDoors" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.9, 2.9, 1.5)
+script = ExtResource("1_door_ctrl")
+door_id = "customs_bay_shutter_02"
+door_type = "customs_shutter"
+requires_power = true
+travel_duration_sec = 3.5
+initial_open_ratio = 0.0
+start_locked = true
+blocker_collider_path = NodePath("ShutterBlockerBody/DoorBlockerShape")
+
+[node name="ShutterBlockerBody" type="StaticBody3D" parent="CustomsBayDoors"]
+
+[node name="DoorBlockerShape" type="CollisionShape3D" parent="CustomsBayDoors/ShutterBlockerBody"]
+shape = SubResource("BoxShape3D_customs_shutter")
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="CargoApronFlood_South" type="SpotLight3D" parent="Lighting" groups=["zesa_essential_backup"]]
+transform = Transform3D(0.939693, -0.241845, 0.241845, 0, 0.707107, 0.707107, -0.34202, -0.664463, 0.664463, 4.5, 11.5, 16.0)
+light_color = Color(0.95, 0.97, 1, 1)
+light_energy = 4.2
+spot_range = 34.0
+spot_angle = 52.0
+
+[node name="CargoApronFlood_North" type="SpotLight3D" parent="Lighting" groups=["zesa_essential_backup"]]
+transform = Transform3D(0.939693, 0.241845, -0.241845, 0, 0.707107, 0.707107, 0.34202, -0.664463, 0.664463, 4.5, 11.5, -18.0)
+light_color = Color(0.95, 0.97, 1, 1)
+light_energy = 4.2
+spot_range = 34.0
+spot_angle = 52.0
+
+[node name="DockCanopyLight_Mid" type="OmniLight3D" parent="Lighting" groups=["zesa_essential_backup"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 5.1, -2.0)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 2.4
+omni_range = 18.0
+
+[node name="VehicleAnchors" type="Node3D" parent="."]
+
+[node name="Anchor_VEH07_CustomsForklift" type="Marker3D" parent="VehicleAnchors" groups=["loc12_vehicle_anchor"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 0.05, 6.0)
+metadata/vehicle_id = "VEH-07"
+metadata/vehicle_name = "Airport Cargo Forklift"
+metadata/spawn_pad = "forklift_customs_bay"
+
+[node name="MissionAnchors" type="Node3D" parent="."]
+
+[node name="MissionAnchor_M10_CustomsClearance" type="Marker3D" parent="MissionAnchors" groups=["loc12_mission_anchor"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 1.25, 1.5)
+metadata/mission_id = "M10"
+metadata/objective_role = "customs_clearance_bay_02"
+
+[node name="MissionAnchor_M32_CargoManifestDesk" type="Marker3D" parent="MissionAnchors" groups=["loc12_mission_anchor"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.1, 15.8)
+metadata/mission_id = "M32"
+metadata/objective_role = "zimra_gatehouse_manifest_check"
+
+[node name="Ambience" type="Node3D" parent="."]
+
+[node name="CargoBayAmbience" type="AudioStreamPlayer3D" parent="Ambience"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.0, 3.0, -2.0)
+volume_db = -22.0
+max_distance = 50.0
+
+[node name="PrecinctTrigger" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.0, 6.0, -2.0)
+monitoring = true
+monitorable = false
+
+[node name="PrecinctZoneShape" type="CollisionShape3D" parent="PrecinctTrigger"]
+shape = SubResource("BoxShape3D_precinct_zone")
