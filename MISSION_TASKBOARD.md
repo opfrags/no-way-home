@@ -49,8 +49,8 @@
 | VEH-04 | DONE | gemini-batch2-coordinator (10 sub-agents) | merged->main (da2b4cc) | references/VEHICLES_GUNS_PROPS_PROMPTS.md, mission_media_packs/06, 07 | Ex-Jap & Burnout Pack: Toyota Mark X, Toyota Altezza, BMW E30 Gusheshe w/ drift physics & volumetric tire-smoke particles for Donnybrook Burnouts & S04 races. |
 | VEH-05 | DONE | gemini-batch2-coordinator (10 sub-agents) | merged->main (8320718) | references/VEHICLES_GUNS_PROPS_PROMPTS.md | 10,000L Diesel Bowser w/ climbable rear ladder & sabotagable top catwalk hatch (M12). |
 | VEH-06 | DONE | gemini-batch2-coordinator (10 sub-agents) | merged->main (eec3143) | references/VEHICLES_GUNS_PROPS_PROMPTS.md | Viper Matte-Black Land Cruiser 300 (shortable child-lock relay for M01), Fortuner, Mercedes-Maybach Papa Gold variant, Govt Motorcade sedans. |
-| VEH-07 | CLAIMED | gemini-batch3-coordinator (10 sub-agents) | agent/gemini/VEH-07 | references/VEHICLES_GUNS_PROPS_PROMPTS.md | Mdhara Chibwe's 1978 Peugeot 504, Syndicate Armored Van (M23), Airport Cargo Forklift (M10), Lake Chivero Boat (M16). |
-| VEH-08 | CLAIMED | gemini-batch3-coordinator (10 sub-agents) | agent/gemini/VEH-08 | references/VEHICLES_GUNS_PROPS_PROMPTS.md | Harare Civilian & Utility Traffic Pack: Toyota Wish/Vitz, ZUPCO bus, ZESA utility pickup, City of Harare van. |
+| VEH-07 | DONE | gemini-batch3-coordinator (10 sub-agents) | merged->main | references/VEHICLES_GUNS_PROPS_PROMPTS.md | Mdhara Chibwe's 1978 Peugeot 504, Syndicate Armored Van (M23), Airport Cargo Forklift (M10), Lake Chivero Boat (M16). |
+| VEH-08 | DONE | gemini-batch3-coordinator (10 sub-agents) | merged->main | references/VEHICLES_GUNS_PROPS_PROMPTS.md | Harare Civilian & Utility Traffic Pack: Toyota Wish/Vitz, ZUPCO bus, ZESA utility pickup, City of Harare van. |
 
 ## 4. SCARCE INTERACTABLE GUNS, BENCH-TECH & LOOTABLE BODIES (WPN-01 to WPN-06)
 | Task ID | Status | Owner | Branch Rule | Reference Pointers | Acceptance Criteria |

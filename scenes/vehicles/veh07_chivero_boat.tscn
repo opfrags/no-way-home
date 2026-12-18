@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://veh07_chivero_boat"]
+
+[ext_resource type="Script" path="res://scripts/vehicles/veh07_specialty_controller.gd" id="1_ctrl"]
+[ext_resource type="PackedScene" path="res://assets/models/vehicles/veh07_specialty_pack_pbr.glb" id="2_pack"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_boat"]
+size = Vector3(1.96, 1.2, 5.5)
+
+[node name="Veh07ChiveroBoat" type="Node3D"]
+script = ExtResource("1_ctrl")
+vehicle_id = "veh07_chivero_boat"
+vehicle_kind = 3
+mission_tag = "M16_LAKE_CHIVERO_DROP"
+is_right_hand_drive = true
+max_speed_mps = 22.0
+acceleration_mps2 = 6.0
+brake_decel_mps2 = 5.5
+passenger_capacity = 5
+water_level_y = 0.0
+buoyancy_stiffness = 6.5
+water_drag = 1.45
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="PackMesh" parent="VisualRoot" instance=ExtResource("2_pack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0, 3.3)
+
+[node name="CollisionBody" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.15)
+shape = SubResource("BoxShape3D_boat")
+
+[node name="HelmSeatStarboard" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.85, 0.32)
+
+[node name="WakeEmitterPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 2.88)

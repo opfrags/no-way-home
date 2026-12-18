@@ -1,6 +1,6 @@
 {
   "schema_version": "v5_full_city_harare_taskboard",
-  "updated_at": "2026-12-18T14:39:31Z",
+  "updated_at": "2026-12-18T16:26:55Z",
   "policy": {
     "active_phase": "V5_FULL_CITY_HARARE_AND_GAMEPLAY",
     "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT_4_3_OPENGL3",
@@ -1985,9 +1985,9 @@
     {
       "task_id": "VEH-07",
       "taskboard": "MISSION_TASKBOARD.md",
-      "status": "CLAIMED",
+      "status": "DONE",
       "agent_id": "gemini-batch3-coordinator",
-      "branch": "agent/gemini/VEH-07",
+      "branch": "merged->main",
       "claimed_at": "2026-12-18T13:45:00Z",
       "subagent_count": 10,
       "locked_paths": [
@@ -1999,14 +1999,15 @@
         "tests/test_veh07_specialty_pack.gd",
         "HANDOFFS/VEH07_*.md"
       ],
-      "notes": "Claimed VEH-07 (1978 Peugeot 504, Syndicate Armored Van, Airport Cargo Forklift, Lake Chivero Boat) \u2014 photorealistic v2 rebuild with dedicated automotive subagents."
+      "notes": "Claimed VEH-07 (1978 Peugeot 504, Syndicate Armored Van, Airport Cargo Forklift, Lake Chivero Boat) \u2014 photorealistic v2 rebuild with dedicated automotive subagents.",
+      "completed_at": "2026-12-18T16:26:55Z"
     },
     {
       "task_id": "VEH-08",
       "taskboard": "MISSION_TASKBOARD.md",
-      "status": "CLAIMED",
+      "status": "DONE",
       "agent_id": "gemini-batch3-coordinator",
-      "branch": "agent/gemini/VEH-08",
+      "branch": "merged->main",
       "claimed_at": "2026-12-18T13:45:00Z",
       "subagent_count": 10,
       "locked_paths": [
@@ -2018,7 +2019,8 @@
         "tests/test_veh08_civilian_utility_pack.gd",
         "HANDOFFS/VEH08_*.md"
       ],
-      "notes": "Claimed VEH-08 (ZUPCO Bus, Toyota Wish, Toyota Vitz, ZESA Utility Pickup, City of Harare Service Van, Toyota Allion Sedan) \u2014 photorealistic v2 rebuild with dedicated automotive subagents."
+      "notes": "Claimed VEH-08 (ZUPCO Bus, Toyota Wish, Toyota Vitz, ZESA Utility Pickup, City of Harare Service Van, Toyota Allion Sedan) \u2014 photorealistic v2 rebuild with dedicated automotive subagents.",
+      "completed_at": "2026-12-18T16:26:55Z"
     },
     {
       "task_id": "WPN-01",
