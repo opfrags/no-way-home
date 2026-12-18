@@ -1,44 +1,77 @@
-# LOC-07 — Mid-Ring West PBR District Handoff (`ZoneRoot_MidRingWest`)
+# LOC-07 Handoff — Mid-Ring West PBR District (`ZoneRoot_MidRingWest`)
 
-**Task ID:** `LOC-07`  
-**Branch:** `agent/gemini/LOC-07`  
-**Zone Root:** `ZoneRoot_MidRingWest`  
-**Engine Target:** Godot 4.3 Forward+ (strict-typed GDScript, zero warnings)  
-**World Contract:** `HarareGeo` (`1 unit = 1 m`, `+X east`, `-Z north`, `+Y up`, origin `(-17.8292, 31.0522)`)  
-**Missions Supported:** `M02`, `M17`, `M25`, `S04_01`, `S04_02`, `S04_03`
+- **Task ID**: `LOC-07`
+- **Owner**: Subagent 1 (`sprite-antigravity-coordinator` swarm)
+- **Date**: `2026-12-18`
+- **Engine Contract**: Godot 4.3 Forward+ (`4.3.stable.official.77dcf97d8`), strict static typing, `NodePath` exports + `get_node_or_null()`, HarareGeo (`1 unit = 1 m`, `+X` East, `-Z` North, `+Y` Up, origin `(-17.8292, 31.0522)`).
+- **Setting Lock**: 100% Harare, Zimbabwe — Avondale Shopping Centre, Mai Moyo's walkable red-brick garden flat, Second St Ext ex-Jap dealerships (**zero static toy vehicles** — 6 empty `VEH-04`/`VEH-08` vehicle anchor markers), Westgate terracotta arched colonnade & Fountain Court, and Belvedere corner brick arcade. Zero gun shops; 4-Tier Shadow Heat only; exact `12.0 s` ZESA ATS blind spot & `90.0 s` contaminated diesel sabotage window (`SYS-02` `ZesaGridController`).
+- **Supported Missions**: `M02`, `M17`, `M25`, `S04_01`, `S04_02`, `S04_03`.
 
-## 1. Staged Deliverables Inventory
+---
 
-| Repo Path | Role |
-| :--- | :--- |
-| `scenes/world/zones/mid_ring_west_loc07/zone_root_mid_ring_west.tscn` | Master `ZoneRoot_MidRingWest` scene with 9 `HarareGeo`-aligned `Marker3D` precinct sockets, corridor lighting & anchor trees (`SecondStExtExJapCorridor`, `WestgateCorridor`, `BelvedereCorridor`), `ZesaMidRingWestRoot`, and `AmbienceCrowdRoot`. |
-| `scenes/world/zones/mid_ring_west_loc07/avondale_shopping_centre.tscn` | Avondale Shopping Centre precinct scene (`HeroMount_AvondaleClockPavilion`, forecourt/plinth/7 Arts/cafe terrace/genset collision, Flea Market pergolas, King George parking & kombi bay, 4 `Area3D` interaction sockets, mains + ZESA genset/solar lighting). |
-| `scenes/world/zones/mid_ring_west_loc07/mai_moyo_garden_flat.tscn` | Mai Moyo's Garden Flat interior scene in Avondale West (Layer-1 perimeter/partition/verandah/durawall collision, 6 `Area3D` interaction sockets, mains + 3kVA solar inverter + paraffin candle lighting, verandah & back-garden egress anchors). |
-| `scripts/world/mid_ring_west_loc07/mid_ring_west_zone_controller.gd` | Strict-typed `MidRingWestZoneController` handling threaded precinct & optional GLB streaming (`240m / 650m / 1450m` LOD tiers + `150m` hysteresis), active corridor tracking, JSON manifest/socket resolution, and ZESA blackout propagation. |
-| `scripts/world/mid_ring_west_loc07/mai_moyo_flat_controller.gd` | Strict-typed `MaiMoyoFlatController` managing Tanganda tea briefing, guest bed rest/heat cooldown, heirloom sideboard stash, shortwave radio scanner, dual egress gates, and ZESA mains/solar-inverter/paraffin-candle fallback switching. |
-| `data/zones/loc07_mid_ring_west_manifest.json` | Canonical LOC-07 district manifest detailing `HarareGeo` bounds, LOD/collision constants, all 5 sub-precincts, verified repo GLB mounts, ZESA backup power profiles, ambience cues, and seam neighbors. |
-| `data/zones/loc07_mid_ring_west_mission_sockets.json` | 18 `HarareGeo`-anchored mission sockets across `M02`, `M17`, `M25`, `S04_01`, `S04_02`, and `S04_03` with facing yaw, 4-Tier Shadow Heat ratings, ZESA blackout behaviors, and Bench Vision tags. |
-| `HANDOFFS/LOC07_MID_RING_WEST_HANDOFF.md` | This handoff document. |
+## 1. Delivered Assets & File Inventory
 
-## 2. Precinct & Corridor Coordinates (`HarareGeo.to_world`)
+### Blender 4.3.2 PBR Generators (`assets/blender/mid_ring_west_loc07/`)
+- `assets/blender/mid_ring_west_loc07/loc07_pbr_lib.py` — Shared Blender 4.3 PBR library (cached Harare repo PBR textures `facades/*`, `harare_sidewalk_slabs/`, `kerb_stone/`, `asphalt_harare/`, pure-NumPy 5×7 bitmap signage with `emit_from_albedo`, crystal-clear `shopfront_glass`, pure-NumPy alpha-cutout leaf-card Jacaranda & Bougainvillea foliage, O(1) beveled trim/arches/pitched roofs, Cycles AgX preview renderer).
+- `assets/blender/mid_ring_west_loc07/build_avondale_shopping_arcade_pbr.py`
+- `assets/blender/mid_ring_west_loc07/build_mai_moyo_garden_flat_pbr.py`
+- `assets/blender/mid_ring_west_loc07/build_second_st_dealership_yard_pbr.py`
+- `assets/blender/mid_ring_west_loc07/build_westgate_belvedere_plaza_pbr.py`
 
-- **Avondale Shopping Centre (`Socket_AvondaleShoppingCentre` / `Socket_AvondaleClockPavilion`):** `(-17.80209, 31.03754)` -> `(-1553.6, 0.0, -2997.7)`. Mounts existing verified `avondale_clock_pavilion.glb` alongside 7 Arts, Cafe Nush terrace, Flea Market pergolas, and 60kVA diesel genset service alley.
-- **Mai Moyo's Garden Flat (`Socket_MaiMoyoGardenFlat`):** `(-17.80050, 31.03220)` -> `(-2119.5, 0.0, -3173.5)`. Quiet Avondale West safehouse & narrative hub with front verandah and back durawall escape gate.
-- **Second Street Extension Ex-Jap Dealerships (`Socket_SecondStExt_ExJapSouth` / `North`):** `(-17.79850, 31.04580)` -> `(-678.2, 0.0, -3394.6)` and `(-17.79420, 31.04620)` -> `(-635.8, 0.0, -3870.1)`. Ex-Jap car-sale yards (Honda Fit GE6, Mark X, Altezza, Hilux GD-6) and `S04` street-race hub.
-- **Westgate Corridor (`Socket_WestgateTrafficCircle` / `Socket_WestgateFountainCourt`):** `(-17.78320, 30.98080)` -> `(-7566.5, 0.0, -5086.4)` and `(-17.78150, 30.97650)` -> `(-8022.2, 0.0, -5274.4)`. Mounts existing verified `westgate_traffic_circle_monument.glb` and `westgate_mall_fountain_court.glb`.
-- **Belvedere Corridor (`Socket_BelvedereCorridor` / `Socket_BelvedereLongchengArch`):** `(-17.83080, 31.01850)` -> `(-3571.3, 0.0, 176.9)` and `(-17.82950, 31.00680)` -> `(-4811.2, 0.0, 33.2)`. Mounts existing verified `longcheng_plaza_arch.glb` and Samora Machel West / Bishop Gaul Ave junction.
+### Exported PBR GLB Models (`assets/models/mid_ring_west_loc07/`, every file strictly `<= 2.5 MB`, `0` missing materials)
+| GLB Asset | Size | Triangles | Meshes | Highlights |
+| :--- | ---: | ---: | ---: | :--- |
+| `avondale_shopping_arcade.glb` | **0.964 MB** (`1,011,136 B`) | `11,834` | `39` | Pitched terracotta roofs, brick colonnade piers, 4 clear multi-pane shopfronts with furnished interiors & backlit Harare signs, rooftop flea market stalls w/ Shona sculptures, Clock Pavilion plaza, timber pergola w/ bougainvillea & 2 leaf-card Jacarandas |
+| `mai_moyo_garden_flat.glb` | **0.478 MB** (`501,596 B`) | `5,216` | `33` | Walkable open-doorway (`1.70 m` clear width) red-brick Harare cottage w/ burglar-barred cottage-pane windows, shaded veranda, cozy lounge sofa/rug/coffee table/tea set/TV/framed `AVONDALE 1994` photos, open-plan granite kitchen, wall-mounted `5kVA SOLAR` inverter + LiFePO4 bank & emergency LED battens |
+| `second_st_dealership_yard.glb` | **0.332 MB** (`348,184 B`) | `3,234` | `37` | Cantilevered galvanized steel HDPE shade-cloth canopy bays, 6 empty brushed-concrete display plinths w/ wheel chocks (**0 static toy vehicles**), crystal-clear glass showroom sales office w/ desks, backlit signage & totem pylon, fluttering pennant bunting lines, perimeter fence & yard floodlights |
+| `westgate_belvedere_plaza.glb` | **0.633 MB** (`663,344 B`) | `7,016` | `19` | Mediterranean ochre stucco semicircular arched colonnade & Juliet balconies, octagonal tiered Fountain Court w/ water basin, Belvedere red-brick corner arcade wing, crisp signage & leaf-card courtyard Jacarandas |
 
-## 3. Mission Socket Coverage (`loc07_mid_ring_west_mission_sockets.json`)
+### Cycles AgX Visual Previews (960×540, 24 samples, OpenImageDenoise — Inspected)
+- `/home/sprite/.gemini/antigravity-cli/brain/a006c5c9-31b0-480e-abe7-5279544c35f0/scratch/loc07_previews/01_avondale_arcade.png`
+- `/home/sprite/.gemini/antigravity-cli/brain/a006c5c9-31b0-480e-abe7-5279544c35f0/scratch/loc07_previews/02_mai_moyo_interior.png`
 
-- **`M02` (3 sockets):** `MRW_M02_MAI_MOYO_TEA_BRIEF`, `MRW_M02_AVONDALE_CAFE_TAIL`, `MRW_M02_SECONDST_EXJAP_CLUE`.
-- **`M17` (3 sockets):** `MRW_M17_AVONDALE_FLEA_EXCHANGE`, `MRW_M17_SECONDST_INTERCEPT`, `MRW_M17_WESTGATE_CIRCLE_EXFIL`.
-- **`M25` (3 sockets):** `MRW_M25_BELVEDERE_LONGCHENG_MEET`, `MRW_M25_BELVEDERE_GAUL_ROADBLOCK`, `MRW_M25_MAI_MOYO_BACK_GATE_EXFIL`.
-- **`S04_01` (3 sockets):** `MRW_S04_01_DEALER_LOT_START`, `MRW_S04_01_AVONDALE_APRON_CHECKPOINT`, `MRW_S04_01_SECONDST_NORTH_FINISH`.
-- **`S04_02` (3 sockets):** `MRW_S04_02_AVONDALE_LAUNCH`, `MRW_S04_02_WESTGATE_CIRCLE_APEX`, `MRW_S04_02_WESTGATE_FOUNTAIN_FINISH`.
-- **`S04_03` (3 sockets):** `MRW_S04_03_BELVEDERE_GRID_START`, `MRW_S04_03_LONGCHENG_ARCH_PASS`, `MRW_S04_03_SECONDST_PAYOUT_FINISH`.
+### Godot 4.3 Forward+ Scenes (`scenes/world/zones/mid_ring_west_loc07/`)
+- `zone_root_mid_ring_west.tscn` (`ZoneRoot_MidRingWest`)
+- `avondale_shopping_centre.tscn`
+- `mai_moyo_garden_flat.tscn`
+- `second_st_dealerships.tscn`
+- `westgate_belvedere.tscn`
+- `zesa_mid_ring_west_grid.tscn`
+- `mid_ring_west_ambience_crowd_rig.tscn`
 
-## 4. ZESA Grid, PBR Asset & Preview Gate Notes
+### Strictly Typed GDScript Controllers (`scripts/world/mid_ring_west_loc07/`)
+- `mid_ring_west_zone_controller.gd` (`MidRingWestZoneController`)
+- `mid_ring_west_glb_mount.gd` (`MidRingWestGlbMount`)
+- `mid_ring_west_filler_stripper.gd` (`MidRingWestFillerStripper`)
+- `mid_ring_west_mission_socket_registry.gd` (`MidRingWestMissionSocketRegistry`)
+- `mai_moyo_garden_flat_controller.gd` (`MaiMoyoGardenFlatController`)
+- `zesa_mid_ring_west_bridge.gd` (`ZesaMidRingWestBridge`)
+- `mid_ring_west_ambience_audio_rig.gd` (`MidRingWestAmbienceAudioRig`)
 
-- **ZESA Load-Shedding Ready:** All mains lamps are tagged `harare_streetlights` and toggled off on `set_zesa_blackout(true)`; backup solar/genset/inverter/candle lights are tagged `zesa_backup_power` and remain active or switch via `MaiMoyoFlatController`.
-- **Existing Verified GLB Mounts:** `avondale_clock_pavilion.glb`, `westgate_mall_fountain_court.glb`, `westgate_traffic_circle_monument.glb`, and `longcheng_plaza_arch.glb` are wired via `optional_landmark_glbs` with safe `ResourceLoader.exists()` guards.
-- **Pending Visual Preview Gate:** Dedicated high-res CC0 PBR `.glb` meshes for Mai Moyo's Garden Flat interior (`InteriorGeometryMount`) and Second St Ext dealership canopies must pass Blender Cycles / Godot 4.3 Daytime + ZESA Blackout screenshot review before merging `agent/gemini/LOC-07` to `main`.
+### Data JSONs (`data/zones/`)
+- `data/zones/loc07_mid_ring_west_precincts.json`
+- `data/zones/loc07_mid_ring_west_mission_sockets.json`
+- `data/zones/loc07_mid_ring_west_ambience_locomotion.json`
+
+### Automated Test Suite (`tests/`)
+- `tests/test_loc07_mid_ring_west.gd`
+
+---
+
+## 2. Verification Results (Godot `4.3.stable.official.77dcf97d8`)
+
+Command:
+```bash
+~/.local/bin/godot4 --headless --path . --script res://tests/test_loc07_mid_ring_west.gd
+```
+
+Result:
+- **`LOC-07 Summary: 96 checks, 0 failures`** (`LOC07_MID_RING_WEST_TEST_OK`, exit code `0`)
+- Verified:
+  - All 4 `.glb` models strictly `<= 2.5 MB`, parse cleanly via `GLTFDocument`, and have `0` missing materials.
+  - All 7 scenes load & instantiate cleanly; `ZoneRoot_MidRingWest` wires all controllers & precinct manifest (`zone_id == LOC-07`).
+  - All 6 missions (`M02`, `M17`, `M25`, `S04_01`, `S04_02`, `S04_03`) verified in both `MidRingWestMissionSocketRegistry` and scene `Marker3D` sockets + Bench Vision tags.
+  - `SecondStDealerships` exposes 6 empty `VEH-04`/`VEH-08` anchor markers and `0` static vehicle meshes.
+  - `ZesaMidRingWestBridge` (`zesa_grid_controllers`) integrates with `SYS-02` `ZesaGridController`: `12.0 s` ATS blind spot -> standby genset online, `90.0 s` contaminated diesel sabotage blackout, instant `0.0 s` Mai Moyo hybrid inverter emergency lamp fallback (`mains` -> `inverter` -> `candle`), and `MidRingWestAmbienceAudioRig` `ZESA_BLACKOUT` shift.
+  - `MidRingWestFillerStripper` removes in-bounds placeholders while protecting `ZoneRoot_MidRingWest` and `pbr_landmark`/`loc07_mounted` subtrees.
+  - Real physics `CharacterBody3D` solo + 2-player co-op walk-in and walk-out through Mai Moyo's open garden flat doorway (`occupants: 0 -> 1 -> 2 -> 0`, `is_on_floor = true`) while solid red-brick perimeter walls block clipping (`stopped at z = 3.88`).

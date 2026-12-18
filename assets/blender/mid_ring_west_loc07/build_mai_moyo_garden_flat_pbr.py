@@ -1,875 +1,420 @@
-#!/usr/bin/env python3
 """
-LOC-07: Mai Moyo's Harare Garden Flat Interior (Avondale / Belvedere, Harare)
-Photorealistic Blender 3.4.1 PBR & Photogrammetry Builder
-- Classic lived-in Harare garden flat interior:
-  * Rhodesian teak / herringbone parquet living-room floor + terracotta tiled veranda
-  * Warm cream/ochre plastered walls, timber skirting, crown molding, draped curtains
-  * Open timber-framed French veranda doorway overlooking sunlit Harare garden greenery
-  * Real Poly Haven CC0 photogrammetry furniture & decor: sofa, armchairs, coffee table,
-    wooden dining table & chairs, wooden sideboard cabinet, bookcase, lamps, potted plants,
-    framed art, tea set, ceramic vases, books, clock.
-- Exports GLB + renders 1280x720 Cycles CPU preview (40 samples, no OIDN).
+LOC-07: Mai Moyo's Garden Flat Interior & Red-Brick Harare Cottage
+Exports: assets/models/mid_ring_west_loc07/mai_moyo_garden_flat.glb (<= 2.5 MB)
+Preview: 02_mai_moyo_interior.png (960x540 Cycles AgX, 24 samples denoised)
+
+Architectural & Walkability Spec:
+  - Authentic Avondale red-brick garden cottage (`11.2m x 7.6m` footprint + shaded front
+    veranda/stoep at Y in [-5.8, -3.4], i.e. Godot Z in [+3.4, +5.8]).
+  - WIDE OPEN FRONT DOORWAY at Blender Y = -3.4m, X in [-0.85, +0.85] (1.70m clear width,
+    2.35m height; Godot Z = +3.4m) with timber front door leaf swung open inward at 105 deg
+    so solo AND 2-player co-op CharacterBody3D actors walk straight in & out unimpeded!
+  - Exterior: terracotta face-brick masonry, pitched terracotta corrugated roof with deep
+    eaves over the front veranda, burglar-barred cottage-pane windows, decorative wrought-iron
+    veranda security grille (wide open entrance bay), garden planter boxes with bougainvillea
+    & green foliage leaf-cards, wall-mounted ZESA meter box.
+  - Cozy Walkable Interior:
+      * Glazed ceramic tiled floor + woven Zimbabwean lounge rug.
+      * Living room (West): 3-seater linen sofa, matching armchair, mukwa coffee table with
+        ceramic teapot & cups, wooden TV stand with television & decoder, framed family
+        photos & art prints on cream plastered walls, standing floor lamp.
+      * Open-plan Kitchen (East): hardwood lower & upper cabinets, speckled granite counter,
+        stainless steel sink & faucet, 4-plate electric/gas stove, white fridge, electric
+        kettle, dining table + 2 chairs.
+      * ZESA Power Backup Corner (North-East): Wall-mounted 5kVA Hybrid Inverter box with
+        crisp backlit status display (`5KVA INVERTER / BATTERY 98%`), heavy DC conduit to
+        LiFePO4 floor battery bank, and dedicated wall-mounted Emergency LED Backup Lamp.
 """
 
-import json
 import math
 import os
-import subprocess
+import sys
 import bpy
 import bmesh
-from mathutils import Vector
 
-# ---------------------------------------------------------------------------
-# Paths & Constants
-# ---------------------------------------------------------------------------
-BASE_DIR = "/working_dir/c_d12f22d88898ab91/artifacts/file_generation/ttl=63d"
-CACHE_DIR = os.path.join(BASE_DIR, "intermediate", "loc07_cache")
-OUT_DIR = os.path.join(BASE_DIR, "output", "loc07")
-GLB_PATH = os.path.join(OUT_DIR, "mai_moyo_garden_flat.glb")
-PNG_PATH = os.path.join(OUT_DIR, "preview_loc07_mai_moyo_flat.png")
-
-os.makedirs(CACHE_DIR, exist_ok=True)
-os.makedirs(OUT_DIR, exist_ok=True)
-
-USER_AGENT = (
-    "Mozilla/5.0 (compatible; Google-Agent; "
-    "+https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
-)
-
-USED_CC0_TEXTURES = []
-USED_CC0_MODELS = []
-USED_CC0_HDRIS = []
-
-
-# ---------------------------------------------------------------------------
-# Poly Haven CC0 Downloader (No Sign-In)
-# ---------------------------------------------------------------------------
-def _curl_download(url: str, dst: str) -> str:
-    os.makedirs(os.path.dirname(dst), exist_ok=True)
-    if os.path.exists(dst) and os.path.getsize(dst) > 256:
-        return dst
-    tmp = dst + ".part"
-    cmd = ["curl", "-sSL", "--retry", "3", "--retry-delay", "1", "-A", USER_AGENT, url, "-o", tmp]
-    subprocess.check_call(cmd)
-    os.replace(tmp, dst)
-    return dst
-
-
-def _fetch_asset_files(asset_id: str) -> dict:
-    meta_path = os.path.join(CACHE_DIR, "meta", f"{asset_id}.json")
-    if not os.path.exists(meta_path) or os.path.getsize(meta_path) < 10:
-        _curl_download(f"https://api.polyhaven.com/files/{asset_id}", meta_path)
-    with open(meta_path, "r", encoding="utf-8") as f:
-        return json.load(f)
-
-
-def download_pbr_texture(asset_id: str, res: str = "1k") -> dict:
-    data = _fetch_asset_files(asset_id)
-    tex_dir = os.path.join(CACHE_DIR, "textures", asset_id)
-    os.makedirs(tex_dir, exist_ok=True)
-    maps = {}
-
-    def pick(keys):
-        for k in keys:
-            if k in data and isinstance(data[k], dict):
-                r = res if res in data[k] else next(iter(data[k].keys()))
-                fmts = data[k][r]
-                for fmt in ("jpg", "png", "exr"):
-                    if fmt in fmts and "url" in fmts[fmt]:
-                        url = fmts[fmt]["url"]
-                        ext = os.path.splitext(url)[1] or f".{fmt}"
-                        local = os.path.join(tex_dir, f"{asset_id}_{k}_{r}{ext}")
-                        _curl_download(url, local)
-                        return local
-        return None
-
-    maps["diff"] = pick(["Diffuse", "col", "albedo"])
-    maps["rough"] = pick(["Rough", "roughness"])
-    maps["nor"] = pick(["nor_gl", "Normal"])
-    maps["metal"] = pick(["Metal", "metallic"])
-    maps["ao"] = pick(["AO", "ao"])
-    if asset_id not in USED_CC0_TEXTURES:
-        USED_CC0_TEXTURES.append(asset_id)
-    return maps
-
-
-def download_hdri(asset_id: str, res: str = "2k") -> str:
-    data = _fetch_asset_files(asset_id)
-    hdri_dict = data["hdri"]
-    r = res if res in hdri_dict else next(iter(hdri_dict.keys()))
-    fmt = "hdr" if "hdr" in hdri_dict[r] else next(iter(hdri_dict[r].keys()))
-    url = hdri_dict[r][fmt]["url"]
-    dst = os.path.join(CACHE_DIR, "hdris", f"{asset_id}_{r}.{fmt}")
-    _curl_download(url, dst)
-    if asset_id not in USED_CC0_HDRIS:
-        USED_CC0_HDRIS.append(asset_id)
-    return dst
-
-
-def download_gltf_model(asset_id: str, res: str = "1k") -> str:
-    data = _fetch_asset_files(asset_id)
-    gdict = data["gltf"]
-    r = res if res in gdict else next(iter(gdict.keys()))
-    entry = gdict[r]["gltf"]
-    model_dir = os.path.join(CACHE_DIR, "models", f"{asset_id}_{r}")
-    os.makedirs(model_dir, exist_ok=True)
-    gltf_name = os.path.basename(entry["url"])
-    gltf_path = os.path.join(model_dir, gltf_name)
-    _curl_download(entry["url"], gltf_path)
-    for rel_path, info in entry.get("include", {}).items():
-        inc_dst = os.path.join(model_dir, rel_path)
-        _curl_download(info["url"], inc_dst)
-    if asset_id not in USED_CC0_MODELS:
-        USED_CC0_MODELS.append(asset_id)
-    return gltf_path
-
-
-# ---------------------------------------------------------------------------
-# Material & Geometry Utilities
-# ---------------------------------------------------------------------------
-def make_pbr_material(
-    name: str,
-    asset_id: str,
-    uv_scale=(1.0, 1.0),
-    tint=(1.0, 1.0, 1.0, 1.0),
-    tint_fac: float = 0.0,
-    rough_mult: float = 1.0,
-    metal_override=None,
-    normal_strength: float = 1.0,
-    res: str = "1k",
-):
-    if name in bpy.data.materials:
-        return bpy.data.materials[name]
-    maps = download_pbr_texture(asset_id, res=res)
-    mat = bpy.data.materials.new(name=name)
-    mat.use_nodes = True
-    nt = mat.node_tree
-    nt.nodes.clear()
-
-    out = nt.nodes.new("ShaderNodeOutputMaterial")
-    out.location = (600, 0)
-    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    bsdf.location = (280, 0)
-    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
-
-    tex_coord = nt.nodes.new("ShaderNodeTexCoord")
-    tex_coord.location = (-820, 0)
-    mapping = nt.nodes.new("ShaderNodeMapping")
-    mapping.location = (-620, 0)
-    mapping.inputs["Scale"].default_value = (uv_scale[0], uv_scale[1], 1.0)
-    nt.links.new(tex_coord.outputs["UV"], mapping.inputs["Vector"])
-
-    def load_img(path, colorspace="sRGB"):
-        img = bpy.data.images.load(path, check_existing=True)
-        try:
-            img.colorspace_settings.name = colorspace
-        except Exception:
-            pass
-        return img
-
-    if maps.get("diff"):
-        t_diff = nt.nodes.new("ShaderNodeTexImage")
-        t_diff.location = (-360, 260)
-        t_diff.image = load_img(maps["diff"], "sRGB")
-        nt.links.new(mapping.outputs["Vector"], t_diff.inputs["Vector"])
-        color_out = t_diff.outputs["Color"]
-
-        if maps.get("ao"):
-            t_ao = nt.nodes.new("ShaderNodeTexImage")
-            t_ao.location = (-360, 520)
-            t_ao.image = load_img(maps["ao"], "Non-Color")
-            nt.links.new(mapping.outputs["Vector"], t_ao.inputs["Vector"])
-            mix_ao = nt.nodes.new("ShaderNodeMixRGB")
-            mix_ao.blend_type = "MULTIPLY"
-            mix_ao.inputs["Fac"].default_value = 0.40
-            mix_ao.location = (-80, 340)
-            nt.links.new(color_out, mix_ao.inputs["Color1"])
-            nt.links.new(t_ao.outputs["Color"], mix_ao.inputs["Color2"])
-            color_out = mix_ao.outputs["Color"]
-
-        if tint_fac > 0.0:
-            mix_t = nt.nodes.new("ShaderNodeMixRGB")
-            mix_t.blend_type = "MULTIPLY"
-            mix_t.inputs["Fac"].default_value = tint_fac
-            mix_t.inputs["Color2"].default_value = tint
-            mix_t.location = (80, 260)
-            nt.links.new(color_out, mix_t.inputs["Color1"])
-            color_out = mix_t.outputs["Color"]
-
-        nt.links.new(color_out, bsdf.inputs["Base Color"])
-
-    if maps.get("rough"):
-        t_r = nt.nodes.new("ShaderNodeTexImage")
-        t_r.location = (-360, -20)
-        t_r.image = load_img(maps["rough"], "Non-Color")
-        nt.links.new(mapping.outputs["Vector"], t_r.inputs["Vector"])
-        if abs(rough_mult - 1.0) > 1e-3:
-            m = nt.nodes.new("ShaderNodeMath")
-            m.operation = "MULTIPLY"
-            m.use_clamp = True
-            m.inputs[1].default_value = rough_mult
-            m.location = (-40, -20)
-            nt.links.new(t_r.outputs["Color"], m.inputs[0])
-            nt.links.new(m.outputs["Value"], bsdf.inputs["Roughness"])
-        else:
-            nt.links.new(t_r.outputs["Color"], bsdf.inputs["Roughness"])
-
-    if metal_override is not None:
-        bsdf.inputs["Metallic"].default_value = metal_override
-    elif maps.get("metal"):
-        t_m = nt.nodes.new("ShaderNodeTexImage")
-        t_m.location = (-360, -280)
-        t_m.image = load_img(maps["metal"], "Non-Color")
-        nt.links.new(mapping.outputs["Vector"], t_m.inputs["Vector"])
-        nt.links.new(t_m.outputs["Color"], bsdf.inputs["Metallic"])
-
-    if maps.get("nor"):
-        t_n = nt.nodes.new("ShaderNodeTexImage")
-        t_n.location = (-360, -540)
-        t_n.image = load_img(maps["nor"], "Non-Color")
-        nt.links.new(mapping.outputs["Vector"], t_n.inputs["Vector"])
-        nmap = nt.nodes.new("ShaderNodeNormalMap")
-        nmap.location = (-40, -480)
-        nmap.inputs["Strength"].default_value = normal_strength
-        nt.links.new(t_n.outputs["Color"], nmap.inputs["Color"])
-        nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
-
-    return mat
-
-
-def make_glass_material(name: str):
-    if name in bpy.data.materials:
-        return bpy.data.materials[name]
-    mat = bpy.data.materials.new(name=name)
-    mat.use_nodes = True
-    bsdf = mat.node_tree.nodes.get("Principled BSDF")
-    bsdf.inputs["Base Color"].default_value = (0.94, 0.97, 0.98, 1.0)
-    bsdf.inputs["Roughness"].default_value = 0.04
-    bsdf.inputs["IOR"].default_value = 1.50
-    bsdf.inputs["Transmission"].default_value = 0.0
-    bsdf.inputs["Alpha"].default_value = 0.22
-    return mat
-
-
-def make_brass_material(name: str):
-    if name in bpy.data.materials:
-        return bpy.data.materials[name]
-    mat = bpy.data.materials.new(name=name)
-    mat.use_nodes = True
-    bsdf = mat.node_tree.nodes.get("Principled BSDF")
-    bsdf.inputs["Base Color"].default_value = (0.82, 0.64, 0.28, 1.0)
-    bsdf.inputs["Metallic"].default_value = 0.92
-    bsdf.inputs["Roughness"].default_value = 0.26
-    return mat
-
-
-def apply_box_uv(obj, scale=1.0):
-    mesh = obj.data
-    bm = bmesh.new()
-    bm.from_mesh(mesh)
-    uv_layer = bm.loops.layers.uv.verify()
-    for face in bm.faces:
-        n = face.normal
-        ax, ay, az = abs(n.x), abs(n.y), abs(n.z)
-        for loop in face.loops:
-            co = loop.vert.co
-            if az >= ax and az >= ay:
-                u, v = co.x * scale, co.y * scale
-            elif ax >= ay:
-                u, v = co.y * scale, co.z * scale
-            else:
-                u, v = co.x * scale, co.z * scale
-            loop[uv_layer].uv = (u, v)
-    bm.to_mesh(mesh)
-    bm.free()
-
-
-def create_beveled_box(
-    name: str,
-    size=(1.0, 1.0, 1.0),
-    location=(0.0, 0.0, 0.0),
-    rotation=(0.0, 0.0, 0.0),
-    bevel_width=0.012,
-    bevel_segments=2,
-    mat=None,
-    uv_scale=0.6,
-    collection=None,
-):
-    bm = bmesh.new()
-    bmesh.ops.create_cube(bm, size=1.0)
-    bmesh.ops.scale(bm, vec=Vector(size), verts=bm.verts)
-    if bevel_width > 0.0:
-        bmesh.ops.bevel(
-            bm,
-            geom=list(bm.edges),
-            offset=bevel_width,
-            segments=bevel_segments,
-            affect="EDGES",
-            clamp_overlap=True,
-        )
-    mesh = bpy.data.meshes.new(name)
-    bm.to_mesh(mesh)
-    bm.free()
-
-    obj = bpy.data.objects.new(name, mesh)
-    obj.location = location
-    obj.rotation_euler = rotation
-    if collection is not None:
-        collection.objects.link(obj)
-    else:
-        bpy.context.scene.collection.objects.link(obj)
-    apply_box_uv(obj, scale=uv_scale)
-    if mat is not None:
-        obj.data.materials.append(mat)
-    for p in obj.data.polygons:
-        p.use_smooth = True
-    obj.data.use_auto_smooth = True
-    obj.data.auto_smooth_angle = math.radians(35)
-    return obj
-
-
-_IMPORTED_TEMPLATES = {}
-
-def import_polyhaven_model(
-    asset_id: str,
-    name_prefix: str,
-    location=(0.0, 0.0, 0.0),
-    rotation_z_deg=0.0,
-    scale=1.0,
-    res="1k",
-    target_collection=None,
-    snap_to_z=None,
-):
-    """Import a CC0 Poly Haven glTF photogrammetry model once, then instance mesh data-blocks
-    for subsequent placements to keep RAM and GLB file size lean."""
-    root = bpy.data.objects.new(f"{name_prefix}_Root", None)
-    col = target_collection if target_collection is not None else bpy.context.scene.collection
-    col.objects.link(root)
-
-    key = (asset_id, res)
-    if key in _IMPORTED_TEMPLATES:
-        src_root, src_objs = _IMPORTED_TEMPLATES[key]
-        new_objs = []
-        obj_map = {src_root: root}
-        for o in src_objs:
-            dup = o.copy()
-            # Share mesh data-block (true instancing — zero extra geometry/texture RAM!)
-            dup.data = o.data
-            col.objects.link(dup)
-            obj_map[o] = dup
-            new_objs.append(dup)
-        for o in src_objs:
-            if o.parent in obj_map:
-                obj_map[o].parent = obj_map[o.parent]
-            else:
-                obj_map[o].parent = root
-    else:
-        gltf_path = download_gltf_model(asset_id, res=res)
-        before = set(bpy.data.objects)
-        bpy.ops.import_scene.gltf(filepath=gltf_path)
-        after = set(bpy.data.objects)
-        new_objs = list(after - before)
-        for o in new_objs:
-            if o.parent is None:
-                o.parent = root
-            for c in list(o.users_collection):
-                c.objects.unlink(o)
-            col.objects.link(o)
-        _IMPORTED_TEMPLATES[key] = (root, new_objs)
-
-    root.scale = (scale, scale, scale)
-    root.rotation_euler = (0.0, 0.0, math.radians(rotation_z_deg))
-    root.location = location
-    bpy.context.view_layer.update()
-
-    if snap_to_z is not None:
-        min_z = float("inf")
-        for o in new_objs:
-            if o.type == "MESH":
-                for corner in o.bound_box:
-                    wc = o.matrix_world @ Vector(corner)
-                    if wc.z < min_z:
-                        min_z = wc.z
-        if min_z < float("inf"):
-            root.location.z += snap_to_z - min_z
-            bpy.context.view_layer.update()
-    return root
-
-
-def get_object_top_z(root_obj):
-    max_z = -float("inf")
-    stack = [root_obj]
-    while stack:
-        cur = stack.pop()
-        if cur.type == "MESH":
-            for corner in cur.bound_box:
-                wc = cur.matrix_world @ Vector(corner)
-                if wc.z > max_z:
-                    max_z = wc.z
-        stack.extend(cur.children)
-    return max_z if max_z > -float("inf") else root_obj.location.z
-
-
-def build_draped_curtain(name, x_center, y_pos, z_bottom, height, width, mat, col):
-    """Build sculpted pleated linen curtain panels framing the veranda doorway."""
-    bm = bmesh.new()
-    nx, nz = 24, 18
-    grid = []
-    for iz in range(nz + 1):
-        row = []
-        v = iz / nz
-        z = z_bottom + v * height
-        for ix in range(nx + 1):
-            u = ix / nx
-            x = x_center + (u - 0.5) * width
-            # Deep vertical pleats with subtle bottom drape
-            pleat = 0.055 * math.sin(u * math.pi * 10.0) * (0.7 + 0.3 * (1.0 - v))
-            sway = 0.03 * math.sin(v * math.pi) * (u - 0.5)
-            y = y_pos + pleat + sway
-            row.append(bm.verts.new((x, y, z)))
-        grid.append(row)
-    for iz in range(nz):
-        for ix in range(nx):
-            bm.faces.new((grid[iz][ix], grid[iz][ix + 1], grid[iz + 1][ix + 1], grid[iz + 1][ix]))
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    mesh = bpy.data.meshes.new(name)
-    bm.to_mesh(mesh)
-    bm.free()
-    obj = bpy.data.objects.new(name, mesh)
-    col.objects.link(obj)
-    apply_box_uv(obj, scale=1.2)
-    obj.data.materials.append(mat)
-    sol = obj.modifiers.new("Solidify", "SOLIDIFY")
-    sol.thickness = 0.008
-    for p in obj.data.polygons:
-        p.use_smooth = True
-    return obj
-
-
-def build_french_veranda_door(name, hinge_pos, open_angle_deg, width, height, wood_mat, glass_mat, brass_mat, col):
-    """Build a detailed multi-pane Harare cottage-pane timber veranda door."""
-    root = bpy.data.objects.new(f"{name}_Pivot", None)
-    root.location = hinge_pos
-    root.rotation_euler = (0.0, 0.0, math.radians(open_angle_deg))
-    col.objects.link(root)
-
-    stile_w = 0.085
-    rail_h = 0.09
-    thick = 0.055
-
-    def add_part(pname, size, loc, mat):
-        o = create_beveled_box(pname, size=size, location=loc, bevel_width=0.006, mat=mat, uv_scale=1.2, collection=col)
-        o.parent = root
-        return o
-
-    # Outer stiles & rails
-    add_part(f"{name}_StileL", (stile_w, thick, height), (stile_w * 0.5, 0.0, height * 0.5), wood_mat)
-    add_part(f"{name}_StileR", (stile_w, thick, height), (width - stile_w * 0.5, 0.0, height * 0.5), wood_mat)
-    add_part(f"{name}_RailBot", (width, thick, 0.24), (width * 0.5, 0.0, 0.12), wood_mat)
-    add_part(f"{name}_RailTop", (width, thick, rail_h), (width * 0.5, 0.0, height - rail_h * 0.5), wood_mat)
-
-    # Cottage-pane muntin grid (2x4 glass panes)
-    add_part(f"{name}_MidVert", (0.032, 0.04, height - 0.30), (width * 0.5, 0.0, 0.24 + (height - 0.33) * 0.5), wood_mat)
-    for rz in (0.76, 1.28, 1.80):
-        add_part(f"{name}_MidHorz_{rz:.2f}", (width - 2 * stile_w, 0.04, 0.032), (width * 0.5, 0.0, rz), wood_mat)
-
-    # Glass pane
-    add_part(f"{name}_Glass", (width - 2 * stile_w + 0.02, 0.012, height - 0.34), (width * 0.5, 0.0, 0.24 + (height - 0.33) * 0.5), glass_mat)
-
-    # Brass door handle
-    add_part(f"{name}_Handle", (0.025, 0.11, 0.14), (width - 0.055, 0.0, 1.02), brass_mat)
-    return root
-
-
-
-def build_jacaranda_tree(name, base_pos, scale, bark_mat, col):
-    """Build a photorealistic Harare blooming Jacaranda tree using Poly Haven CC0
-    bark_brown_02 PBR trunk/limbs + instanced Poly Haven CC0 shrub_02 foliage &
-    Jacaranda-violet blossom crowns (keeps GLB lean and Godot-ready)."""
-    root = bpy.data.objects.new(f"{name}_Root", None)
-    root.location = base_pos
-    root.scale = (scale, scale, scale)
-    col.objects.link(root)
-
-    # Organic tapered trunk + 5 spreading primary boughs in bmesh
-    bm = bmesh.new()
-    def add_limb(p0, p1, r0, r1, segs=10):
-        v0, v1 = Vector(p0), Vector(p1)
-        axis = v1 - v0
-        length = axis.length
-        if length < 1e-4:
-            return
-        quat = Vector((0, 0, 1)).rotation_difference(axis.normalized())
-        ret = bmesh.ops.create_cone(
-            bm, cap_ends=True, cap_tris=False, segments=segs, radius1=r0, radius2=r1, depth=length
-        )
-        bmesh.ops.rotate(bm, verts=ret["verts"], cent=(0, 0, 0), matrix=quat.to_matrix())
-        bmesh.ops.translate(bm, verts=ret["verts"], vec=(v0 + v1) * 0.5)
-
-    # Slightly curved gnarled trunk
-    add_limb((0, 0, 0.0), (0.08, -0.05, 1.35), 0.24, 0.18, 12)
-    add_limb((0.08, -0.05, 1.25), (0.14, 0.04, 2.55), 0.18, 0.13, 12)
-    # Spreading umbrella boughs
-    boughs = [
-        ((0.12, 0.02, 2.35), (1.35, 0.75, 3.65), 0.11, 0.055),
-        ((0.12, 0.02, 2.40), (-1.25, 0.85, 3.75), 0.11, 0.055),
-        ((0.12, 0.02, 2.45), (0.95, -1.15, 3.55), 0.10, 0.05),
-        ((0.12, 0.02, 2.38), (-1.10, -0.95, 3.60), 0.10, 0.05),
-        ((0.14, 0.04, 2.50), (0.05, 0.15, 4.10), 0.10, 0.05),
-    ]
-    for p0, p1, r0, r1 in boughs:
-        add_limb(p0, p1, r0, r1, 10)
-
-    tmesh = bpy.data.meshes.new(f"{name}_Trunk")
-    bm.to_mesh(tmesh)
-    bm.free()
-    tobj = bpy.data.objects.new(f"{name}_Trunk", tmesh)
-    tobj.parent = root
-    col.objects.link(tobj)
-    apply_box_uv(tobj, scale=0.8)
-    tobj.data.materials.append(bark_mat)
-    for p in tobj.data.polygons:
-        p.use_smooth = True
-
-    # Import Poly Haven CC0 shrub_02 once and instance into a lush blooming canopy
-    crown_pts = [
-        (0.95, 0.55, 3.55, 1.85, 15, True),
-        (-0.95, 0.45, 3.60, 1.80, 130, True),
-        (0.05, -0.55, 3.85, 1.95, 245, False),
-    ]
-    # Create a violet Jacaranda blossom variant material from the first imported foliage
-    blossom_mat_cache = {}
-    for idx, (cx, cy, cz, sc, rot_z, is_bloom) in enumerate(crown_pts):
-        inst = import_polyhaven_model(
-            "shrub_02", f"{name}_Crown_{idx}", (cx, cy, cz),
-            rotation_z_deg=rot_z, scale=sc, res="1k",
-            target_collection=col, snap_to_z=None
-        )
-        inst.parent = root
-        if is_bloom:
-            for ch in inst.children_recursive:
-                if ch.type == "MESH":
-                    for mi, m in enumerate(ch.data.materials):
-                        if m is None:
-                            continue
-                        bname = f"JacarandaBloom_{m.name}"
-                        if bname not in blossom_mat_cache:
-                            bm_copy = m.copy()
-                            bm_copy.name = bname
-                            if bm_copy.use_nodes:
-                                nt = bm_copy.node_tree
-                                bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
-                                if bsdf and bsdf.inputs["Base Color"].is_linked:
-                                    src = bsdf.inputs["Base Color"].links[0].from_socket
-                                    mix = nt.nodes.new("ShaderNodeMixRGB")
-                                    mix.blend_type = "MIX"
-                                    mix.inputs["Fac"].default_value = 0.68
-                                    mix.inputs["Color2"].default_value = (0.42, 0.28, 0.76, 1.0)
-                                    nt.links.new(src, mix.inputs["Color1"])
-                                    nt.links.new(mix.outputs["Color"], bsdf.inputs["Base Color"])
-                            blossom_mat_cache[bname] = bm_copy
-                        ch.material_slots[mi].link = 'OBJECT'
-                        ch.material_slots[mi].material = blossom_mat_cache[bname]
-    return root
-
-
-# ---------------------------------------------------------------------------
-# Main Scene Assembly
-# ---------------------------------------------------------------------------
-def build_scene():
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    scene = bpy.context.scene
-
-    col_arch = bpy.data.collections.new("Architecture_GardenFlat")
-    col_furn = bpy.data.collections.new("CC0_Furniture_Props")
-    col_garden = bpy.data.collections.new("Veranda_Garden")
-    col_lights = bpy.data.collections.new("Lighting_Camera")
-    for c in (col_arch, col_furn, col_garden, col_lights):
-        scene.collection.children.link(c)
-
-    # ---- PBR Materials (100% Poly Haven CC0) ----
-    mat_parquet = make_pbr_material("PBR_TeakParquet", "herringbone_parquet", uv_scale=(0.85, 0.85), rough_mult=0.72, normal_strength=0.9)
-    mat_terracotta = make_pbr_material("PBR_VerandaTerracotta", "terracotta_floor_tiles", uv_scale=(0.8, 0.8), normal_strength=1.0)
-    mat_wall_cream = make_pbr_material("PBR_WarmCreamPlaster", "beige_wall_002", uv_scale=(0.55, 0.55), tint=(0.98, 0.94, 0.86, 1.0), tint_fac=0.22, normal_strength=0.65)
-    mat_wall_accent = make_pbr_material("PBR_WarmOchrePlaster", "yellow_plaster", uv_scale=(0.55, 0.55), tint=(0.94, 0.84, 0.68, 1.0), tint_fac=0.35, normal_strength=0.65)
-    mat_ceiling = make_pbr_material("PBR_CeilingPlaster", "white_plaster_02", uv_scale=(0.5, 0.5), normal_strength=0.4)
-    mat_mukwa = make_pbr_material("PBR_MukwaTimber", "brown_planks_03", uv_scale=(0.8, 0.8), rough_mult=0.75, normal_strength=0.85)
-    mat_brick = make_pbr_material("PBR_VerandaBrick", "brick_wall_02", uv_scale=(0.65, 0.65), normal_strength=1.1)
-    mat_rug = make_pbr_material("PBR_WovenRug", "fabric_pattern_07", uv_scale=(1.4, 1.4), tint=(0.82, 0.62, 0.44, 1.0), tint_fac=0.35, normal_strength=1.0)
-    mat_curtain = make_pbr_material("PBR_LinenCurtain", "rough_linen", uv_scale=(1.6, 1.6), tint=(0.95, 0.91, 0.82, 1.0), tint_fac=0.25, normal_strength=0.8)
-    mat_glass = make_glass_material("PBR_VerandaGlass")
-    mat_brass = make_brass_material("PBR_BrassHardware")
-
-    # ---- 1. Room Architectural Shell (6.6m wide X [-3.3..3.3], 5.8m deep Y [-2.8..3.0], 2.95m high) ----
-    # Main herringbone parquet floor (Z = 0.0 top)
-    create_beveled_box("Lounge_Parquet_Floor", (6.8, 6.0, 0.14), (0.0, 0.1, -0.07), bevel_width=0.005, mat=mat_parquet, uv_scale=0.75, collection=col_arch)
-
-    # Terracotta tiled veranda floor outside Y = 3.0..5.6 (stepped down 0.03m)
-    create_beveled_box("Veranda_Terracotta_Floor", (7.4, 2.8, 0.14), (0.0, 4.4, -0.10), bevel_width=0.008, mat=mat_terracotta, uv_scale=0.8, collection=col_arch)
-
-    # Beveled mukwa timber threshold between parquet & veranda tiles
-    create_beveled_box("Veranda_Threshold_Strip", (2.6, 0.24, 0.028), (0.2, 3.0, 0.008), bevel_width=0.006, mat=mat_mukwa, collection=col_arch)
-
-    # Ceiling slab (Z = 2.95 bottom) + Veranda overhang soffit
-    create_beveled_box("Flat_Ceiling", (6.8, 6.0, 0.18), (0.0, 0.1, 3.04), bevel_width=0.005, mat=mat_ceiling, uv_scale=0.5, collection=col_arch)
-    create_beveled_box("Veranda_Roof_Overhang", (7.6, 2.9, 0.22), (0.0, 4.45, 2.96), bevel_width=0.015, mat=mat_ceiling, uv_scale=0.5, collection=col_arch)
-
-    # Left wall (X = -3.3) — warm ochre accent wall behind sideboard & dining nook
-    create_beveled_box("Wall_Left_Accent", (0.20, 6.0, 2.95), (-3.35, 0.1, 1.475), bevel_width=0.008, mat=mat_wall_accent, uv_scale=0.5, collection=col_arch)
-    # Right wall (X = +3.3) — warm cream plaster wall behind sofa
-    create_beveled_box("Wall_Right_Lounge", (0.20, 6.0, 2.95), (3.35, 0.1, 1.475), bevel_width=0.008, mat=mat_wall_cream, uv_scale=0.5, collection=col_arch)
-    # Back wall (Y = -2.9) — behind camera to ensure accurate interior light bounces
-    create_beveled_box("Wall_Back_Enclosure", (6.8, 0.20, 2.95), (0.0, -2.95, 1.475), bevel_width=0.008, mat=mat_wall_cream, uv_scale=0.5, collection=col_arch)
-
-    # Front veranda wall (Y = 3.0) with wide 2.30m x 2.35m French doorway opening (X from -0.95 to +1.35)
-    create_beveled_box("Wall_Front_LeftPier", (2.40, 0.24, 2.95), (-2.15, 3.0, 1.475), bevel_width=0.01, mat=mat_wall_cream, uv_scale=0.5, collection=col_arch)
-    create_beveled_box("Wall_Front_RightPier", (2.05, 0.24, 2.95), (2.375, 3.0, 1.475), bevel_width=0.01, mat=mat_wall_cream, uv_scale=0.5, collection=col_arch)
-    create_beveled_box("Wall_Front_Lintel", (2.40, 0.24, 0.62), (0.20, 3.0, 2.64), bevel_width=0.01, mat=mat_wall_cream, uv_scale=0.5, collection=col_arch)
-
-    # Timber door jambs & header casing
-    create_beveled_box("DoorFrame_Left", (0.10, 0.28, 2.36), (-0.95, 3.0, 1.18), bevel_width=0.008, mat=mat_mukwa, collection=col_arch)
-    create_beveled_box("DoorFrame_Right", (0.10, 0.28, 2.36), (1.35, 3.0, 1.18), bevel_width=0.008, mat=mat_mukwa, collection=col_arch)
-    create_beveled_box("DoorFrame_Top", (2.42, 0.28, 0.10), (0.20, 3.0, 2.36), bevel_width=0.008, mat=mat_mukwa, collection=col_arch)
-
-    # Open cottage-pane French veranda doors (welcoming sunlit breeze into the flat)
-    build_french_veranda_door("VerandaDoor_Left", (-0.90, 3.04, 0.01), 62.0, 1.10, 2.30, mat_mukwa, mat_glass, mat_brass, col_arch)
-    build_french_veranda_door("VerandaDoor_Right", (1.30, 3.04, 0.01), 124.0, 1.10, 2.30, mat_mukwa, mat_glass, mat_brass, col_arch)
-
-    # Timber skirting boards & crown moldings
-    create_beveled_box("Skirting_Left", (0.03, 5.8, 0.12), (-3.235, 0.1, 0.06), bevel_width=0.006, mat=mat_mukwa, collection=col_arch)
-    create_beveled_box("Skirting_Right", (0.03, 5.8, 0.12), (3.235, 0.1, 0.06), bevel_width=0.006, mat=mat_mukwa, collection=col_arch)
-    create_beveled_box("Skirting_FrontL", (2.30, 0.03, 0.12), (-2.12, 2.865, 0.06), bevel_width=0.006, mat=mat_mukwa, collection=col_arch)
-    create_beveled_box("Skirting_FrontR", (1.92, 0.03, 0.12), (2.34, 2.865, 0.06), bevel_width=0.006, mat=mat_mukwa, collection=col_arch)
-    create_beveled_box("Crown_Left", (0.06, 5.8, 0.08), (-3.22, 0.1, 2.91), bevel_width=0.012, mat=mat_ceiling, collection=col_arch)
-    create_beveled_box("Crown_Right", (0.06, 5.8, 0.08), (3.22, 0.1, 2.91), bevel_width=0.012, mat=mat_ceiling, collection=col_arch)
-    create_beveled_box("Crown_Front", (6.5, 0.06, 0.08), (0.0, 2.85, 2.91), bevel_width=0.012, mat=mat_ceiling, collection=col_arch)
-
-    # Brass curtain rod + sculpted pleated linen veranda curtains
-    create_beveled_box("Curtain_Rod", (3.20, 0.032, 0.032), (0.20, 2.76, 2.54), bevel_width=0.012, mat=mat_brass, collection=col_arch)
-    build_draped_curtain("Veranda_Curtain_Left", -1.12, 2.74, 0.03, 2.50, 0.72, mat_curtain, col_arch)
-    build_draped_curtain("Veranda_Curtain_Right", 1.52, 2.74, 0.03, 2.50, 0.72, mat_curtain, col_arch)
-
-    # Veranda brick low parapet wall & columns outside (Y = 5.65)
-    create_beveled_box("Veranda_LowBrickWall", (7.4, 0.24, 0.78), (0.0, 5.65, 0.36), bevel_width=0.012, mat=mat_brick, uv_scale=0.6, collection=col_garden)
-    create_beveled_box("Veranda_WallCoping", (7.5, 0.30, 0.06), (0.0, 5.65, 0.78), bevel_width=0.01, mat=mat_terracotta, collection=col_garden)
-    for vx in (-2.6, 0.2, 2.8):
-        create_beveled_box(f"Veranda_Pillar_{vx:.1f}", (0.30, 0.30, 2.15), (vx, 5.65, 1.85), bevel_width=0.012, mat=mat_wall_cream, collection=col_garden)
-
-    # Woven Area Rug anchoring the lounge seating group
-    create_beveled_box("Lounge_Woven_Rug", (3.10, 2.35, 0.018), (0.45, 0.65, 0.009), bevel_width=0.007, mat=mat_rug, uv_scale=0.9, collection=col_arch)
-
-    # ---- 2. Real Poly Haven CC0 Photogrammetry Furniture & Lived-In Props ----
-    # Main Lounge Sofa along right wall (facing -X toward lounge & sideboard)
-    sofa = import_polyhaven_model("Sofa_01", "Lounge_Sofa", (2.25, 0.65, 0.0), rotation_z_deg=-90, scale=1.0, res="1k", target_collection=col_furn, snap_to_z=0.0)
-    # Throw pillows nestled on sofa
-    import_polyhaven_model("throw_pillows_01", "Sofa_Pillows", (2.10, 0.25, 0.45), rotation_z_deg=-70, scale=0.85, res="1k", target_collection=col_furn, snap_to_z=0.44)
-
-    # Two armchairs forming a warm conversation circle
-    import_polyhaven_model("ArmChair_01", "Lounge_Armchair_1", (0.55, -1.05, 0.0), rotation_z_deg=20, scale=1.0, res="1k", target_collection=col_furn, snap_to_z=0.0)
-    import_polyhaven_model("mid_century_lounge_chair", "Lounge_Armchair_2", (-1.05, 1.45, 0.0), rotation_z_deg=135, scale=1.0, res="1k", target_collection=col_furn, snap_to_z=0.0)
-
-    # Coffee Table in center of rug, dressed with tea set, books & wooden bowl
-    ctable = import_polyhaven_model("CoffeeTable_01", "Lounge_CoffeeTable", (0.45, 0.65, 0.0), rotation_z_deg=90, scale=1.0, res="1k", target_collection=col_furn, snap_to_z=0.018)
-    ct_top = get_object_top_z(ctable)
-    import_polyhaven_model("tea_set_01", "CoffeeTable_TeaSet", (0.52, 0.42, ct_top), rotation_z_deg=25, scale=1.0, res="1k", target_collection=col_furn, snap_to_z=ct_top)
-    import_polyhaven_model("book_encyclopedia_set_01", "CoffeeTable_Books", (0.35, 0.92, ct_top), rotation_z_deg=-15, scale=1.0, res="1k", target_collection=col_furn, snap_to_z=ct_top)
-    import_polyhaven_model("tea_set_01", "CoffeeTable_Bowl", (0.60, 0.82, ct_top), rotation_z_deg=0, scale=0.95, res="1k", target_collection=col_furn, snap_to_z=ct_top)
-
-    # Wooden Sideboard Cabinet along left accent wall (X = -2.85, Y = 0.85)
-    sideboard = import_polyhaven_model("modern_wooden_cabinet", "Sideboard_Cabinet", (-2.80, 0.85, 0.0), rotation_z_deg=90, scale=1.05, res="1k", target_collection=col_furn, snap_to_z=0.0)
-    sb_top = get_object_top_z(sideboard)
-    import_polyhaven_model("ceramic_vase_01", "Sideboard_Vase", (-2.78, 1.32, sb_top), rotation_z_deg=10, scale=1.1, res="1k", target_collection=col_furn, snap_to_z=sb_top)
-    import_polyhaven_model("ceramic_vase_01", "Sideboard_PhotoFrame", (-2.82, 0.85, sb_top), rotation_z_deg=82, scale=1.15, res="1k", target_collection=col_furn, snap_to_z=sb_top)
-    import_polyhaven_model("desk_lamp_arm_01", "Sideboard_Lamp", (-2.76, 0.35, sb_top), rotation_z_deg=65, scale=1.05, res="1k", target_collection=col_furn, snap_to_z=sb_top)
-
-    # Bookcase / Shelving unit in left veranda corner (X = -2.75, Y = 2.45)
-    import_polyhaven_model("Shelf_01", "Corner_Bookcase", (-2.55, 2.42, 0.0), rotation_z_deg=0, scale=0.95, res="1k", target_collection=col_furn, snap_to_z=0.0)
-    import_polyhaven_model("book_encyclopedia_set_01", "Shelf_Books", (-2.55, 2.42, 0.80), rotation_z_deg=0, scale=0.95, res="1k", target_collection=col_furn, snap_to_z=0.78)
-
-    # Wooden Dining Table & Chairs in left-rear dining nook (X = -1.75, Y = -1.55)
-    dtable = import_polyhaven_model("dining_table", "Dining_Table", (-1.75, -1.45, 0.0), rotation_z_deg=0, scale=0.90, res="1k", target_collection=col_furn, snap_to_z=0.0)
-    dt_top = get_object_top_z(dtable)
-    import_polyhaven_model("ceramic_vase_01", "Dining_CenterVase", (-1.75, -1.45, dt_top), rotation_z_deg=0, scale=1.0, res="1k", target_collection=col_furn, snap_to_z=dt_top)
-    import_polyhaven_model("dining_chair_02", "Dining_Chair_1", (-1.75, -0.75, 0.0), rotation_z_deg=180, scale=0.95, res="1k", target_collection=col_furn, snap_to_z=0.0)
-    import_polyhaven_model("dining_chair_02", "Dining_Chair_2", (-2.45, -1.45, 0.0), rotation_z_deg=90, scale=0.95, res="1k", target_collection=col_furn, snap_to_z=0.0)
-    import_polyhaven_model("dining_chair_02", "Dining_Chair_3", (-1.05, -1.45, 0.0), rotation_z_deg=-90, scale=0.95, res="1k", target_collection=col_furn, snap_to_z=0.0)
-
-    # Ceiling Pendant Lamp centered over lounge
-    import_polyhaven_model("modern_ceiling_lamp_01", "Lounge_PendantLamp", (0.45, 0.65, 2.15), rotation_z_deg=0, scale=1.15, res="1k", target_collection=col_furn, snap_to_z=2.12)
-
-    # Wall Art & Clock on left accent wall & right sofa wall
-    import_polyhaven_model("hanging_picture_frame_01", "WallArt_Left_1", (-3.22, 0.85, 1.55), rotation_z_deg=90, scale=1.25, res="1k", target_collection=col_furn, snap_to_z=1.45)
-    import_polyhaven_model("hanging_picture_frame_01", "WallArt_Right_1", (3.22, 0.65, 1.55), rotation_z_deg=-90, scale=1.25, res="1k", target_collection=col_furn, snap_to_z=1.45)
-    import_polyhaven_model("wall_clock", "Wall_Clock", (-3.22, -0.65, 1.85), rotation_z_deg=90, scale=1.1, res="1k", target_collection=col_furn, snap_to_z=1.70)
-
-    # Lush Potted Indoor Plants (iconic to Harare garden flats!)
-    import_polyhaven_model("potted_plant_01", "Indoor_Plant_VerandaR", (2.45, 2.30, 0.0), rotation_z_deg=-35, scale=1.15, res="1k", target_collection=col_furn, snap_to_z=0.0)
-    import_polyhaven_model("potted_plant_01", "Indoor_Plant_SofaCorner", (2.55, -1.05, 0.0), rotation_z_deg=40, scale=1.05, res="1k", target_collection=col_furn, snap_to_z=0.0)
-    import_polyhaven_model("potted_plant_04", "Indoor_Plant_Calathea", (-1.55, 2.35, 0.0), rotation_z_deg=20, scale=1.1, res="1k", target_collection=col_furn, snap_to_z=0.0)
-
-    # ---- 3. Sunlit Veranda & Garden Beyond Doorway ----
-    import_polyhaven_model("potted_plant_04", "Veranda_Plant_1", (-0.65, 4.75, -0.03), rotation_z_deg=15, scale=1.25, res="1k", target_collection=col_garden, snap_to_z=-0.03)
-    import_polyhaven_model("potted_plant_01", "Veranda_Plant_2", (1.65, 4.85, -0.03), rotation_z_deg=-60, scale=1.2, res="1k", target_collection=col_garden, snap_to_z=-0.03)
-    import_polyhaven_model("shrub_02", "Veranda_Fern", (0.65, 5.10, -0.03), rotation_z_deg=30, scale=1.1, res="1k", target_collection=col_garden, snap_to_z=-0.03)
-    import_polyhaven_model("painted_wooden_bench", "Veranda_GardenChair", (-1.75, 4.35, -0.03), rotation_z_deg=15, scale=0.88, res="1k", target_collection=col_garden, snap_to_z=-0.03)
-    # Garden Jacaranda tree outside veranda for authentic Harare leafy backdrop
-    mat_bark = make_pbr_material("PBR_JacarandaBark", "bark_brown_02", uv_scale=(1.2, 1.2))
-    build_jacaranda_tree("Garden_Jacaranda", (0.8, 8.6, -0.35), 1.05, mat_bark, col_garden)
-
-    # ---- 4. Lighting: Warm Harare Afternoon Daylight + Cozy Practical Lamps ----
-    hdri_path = download_hdri("pretoria_gardens", res="1k")
-    world = bpy.data.worlds.new("Harare_Garden_Daylight")
-    scene.world = world
-    world.use_nodes = True
-    world.cycles.sampling_method = 'MANUAL'
-    world.cycles.sample_map_resolution = 256
-    wnt = world.node_tree
-    wnt.nodes.clear()
-    w_out = wnt.nodes.new("ShaderNodeOutputWorld")
-    w_bg = wnt.nodes.new("ShaderNodeBackground")
-    w_bg.inputs["Strength"].default_value = 1.65
-    w_env = wnt.nodes.new("ShaderNodeTexEnvironment")
-    w_env.image = bpy.data.images.load(hdri_path, check_existing=True)
-    w_map = wnt.nodes.new("ShaderNodeMapping")
-    w_map.inputs["Rotation"].default_value = (0.0, 0.0, math.radians(15))
-    w_tc = wnt.nodes.new("ShaderNodeTexCoord")
-    wnt.links.new(w_tc.outputs["Generated"], w_map.inputs["Vector"])
-    wnt.links.new(w_map.outputs["Vector"], w_env.inputs["Vector"])
-    wnt.links.new(w_env.outputs["Color"], w_bg.inputs["Color"])
-    wnt.links.new(w_bg.outputs["Background"], w_out.inputs["Surface"])
-
-    # Sun streaming diagonally through the open veranda doors onto the parquet & rug
-    sun_data = bpy.data.lights.new("Veranda_Afternoon_Sun", type="SUN")
-    sun_data.energy = 4.6
-    sun_data.color = (1.0, 0.92, 0.78)
-    sun_data.angle = math.radians(1.5)
-    sun_obj = bpy.data.objects.new("Veranda_Afternoon_Sun", sun_data)
-    sun_obj.rotation_euler = (math.radians(-62), math.radians(16), math.radians(-22))
-    col_lights.objects.link(sun_obj)
-
-    # Soft daylight bounce fill entering from the open veranda doorway
-    portal_data = bpy.data.lights.new("Veranda_Daylight_Fill", type="AREA")
-    portal_data.shape = "RECTANGLE"
-    portal_data.size = 2.2
-    portal_data.size_y = 2.2
-    portal_data.energy = 110.0
-    portal_data.color = (0.94, 0.97, 1.0)
-    portal_obj = bpy.data.objects.new("Veranda_Daylight_Fill", portal_data)
-    portal_obj.location = (0.20, 2.85, 1.35)
-    portal_obj.rotation_euler = (math.radians(-85), 0.0, 0.0)
-    col_lights.objects.link(portal_obj)
-
-    # Warm practical pendant light (2800K)
-    pend_data = bpy.data.lights.new("Pendant_Warm_Bulb", type="POINT")
-    pend_data.energy = 65.0
-    pend_data.color = (1.0, 0.80, 0.56)
-    pend_data.shadow_soft_size = 0.18
-    pend_obj = bpy.data.objects.new("Pendant_Warm_Bulb", pend_data)
-    pend_obj.location = (0.45, 0.65, 2.22)
-    col_lights.objects.link(pend_obj)
-
-    # Warm practical sideboard reading lamp light
-    lamp_data = bpy.data.lights.new("Sideboard_Lamp_Light", type="POINT")
-    lamp_data.energy = 35.0
-    lamp_data.color = (1.0, 0.78, 0.52)
-    lamp_data.shadow_soft_size = 0.12
-    lamp_obj = bpy.data.objects.new("Sideboard_Lamp_Light", lamp_data)
-    lamp_obj.location = (-2.55, 0.35, sb_top + 0.42)
-    col_lights.objects.link(lamp_obj)
-
-    # Subtle dining-area warm fill so the left-rear foreground reads clearly
-    din_data = bpy.data.lights.new("Dining_Warm_Fill", type="AREA")
-    din_data.shape = "DISK"
-    din_data.size = 1.4
-    din_data.energy = 45.0
-    din_data.color = (1.0, 0.90, 0.76)
-    din_obj = bpy.data.objects.new("Dining_Warm_Fill", din_data)
-    din_obj.location = (-1.6, -1.4, 2.75)
-    din_obj.rotation_euler = (0.0, 0.0, 0.0)
-    col_lights.objects.link(din_obj)
-
-    # ---- 5. Interior Architectural Hero Camera ----
-    cam_data = bpy.data.cameras.new("GardenFlat_Hero_Cam")
-    cam_data.lens = 24.0
-    cam_data.clip_end = 150.0
-    cam_obj = bpy.data.objects.new("GardenFlat_Hero_Cam", cam_data)
-    cam_obj.location = (-1.15, -2.55, 1.42)
-    target = Vector((0.35, 1.35, 1.02))
-    direction = target - cam_obj.location
-    cam_obj.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
-    col_lights.objects.link(cam_obj)
-    scene.camera = cam_obj
-
-    # ---- 6. Render Settings (Cycles CPU, No OIDN, 40 Samples, 1280x720) ----
-    scene.render.engine = "CYCLES"
-    scene.cycles.device = "CPU"
-    scene.cycles.samples = 32
-    scene.cycles.time_limit = 160.0
-    scene.cycles.use_denoising = False
-    scene.cycles.use_auto_tile = False
-    scene.render.use_simplify = True
-    scene.cycles.texture_limit_render = '256'
-    scene.render.threads_mode = 'AUTO'
-    scene.cycles.use_adaptive_sampling = True
-    scene.cycles.adaptive_threshold = 0.10
-    scene.cycles.adaptive_min_samples = 4
-    scene.cycles.max_bounces = 2
-    scene.cycles.diffuse_bounces = 1
-    scene.cycles.glossy_bounces = 1
-    scene.cycles.transmission_bounces = 1
-    scene.cycles.transparent_max_bounces = 2
-    scene.cycles.caustics_reflective = False
-    scene.cycles.caustics_refractive = False
-    scene.cycles.sample_clamp_indirect = 3.0
-    scene.cycles.use_fast_gi = True
-    scene.cycles.ao_bounces = 1
-    scene.cycles.ao_bounces_render = 1
-    scene.render.resolution_x = 1280
-    scene.render.resolution_y = 720
-    scene.render.resolution_percentage = 100
-    scene.render.image_settings.file_format = "PNG"
-    scene.render.filepath = PNG_PATH
-
-    scene.view_settings.view_transform = "Filmic"
-    scene.view_settings.look = "Medium High Contrast"
-    scene.view_settings.exposure = 0.15
-
-    # Compute mesh stats before export
-    total_verts = 0
-    total_faces = 0
-    total_meshes = 0
-    for o in bpy.data.objects:
-        if o.type == "MESH" and o.data:
-            total_meshes += 1
-            total_verts += len(o.data.vertices)
-            total_faces += len(o.data.polygons)
-
-    # Render Cycles PNG preview first (cleanest memory footprint)
-    bpy.ops.render.render(write_still=True)
-
-    # Export GLB
-    bpy.ops.export_scene.gltf(
-        filepath=GLB_PATH,
-        export_format="GLB",
-        export_image_format="JPEG",
-        export_materials="EXPORT",
-        export_texcoords=True,
-        export_normals=True,
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import loc07_pbr_lib as lib
+
+
+def build_mai_moyo_garden_flat():
+    col = lib.reset_scene()
+
+    # Materials
+    mat_brick = lib.make_repo_pbr_material(
+        "moyo_red_brick", "facades/brick_terracotta", tint=(0.90, 0.78, 0.72), normal_strength=0.9
+    )
+    mat_veranda_tile = lib.make_repo_pbr_material(
+        "moyo_veranda_slabs",
+        "harare_sidewalk_slabs",
+        albedo_file="plaza_albedo.jpg",
+        normal_file="plaza_normal.jpg",
+        tint=(0.86, 0.74, 0.64),
+        normal_strength=0.45,
+    )
+    mat_roof = lib.make_pbr_solid("moyo_terracotta_roof", (0.34, 0.09, 0.05), roughness=0.70)
+    mat_plaster = lib.make_pbr_solid("moyo_warm_plaster", (0.86, 0.81, 0.72), roughness=0.82)
+    mat_ceiling = lib.make_pbr_solid("moyo_ceiling_white", (0.90, 0.89, 0.86), roughness=0.85)
+    mat_floor_tile = lib.make_repo_pbr_material(
+        "moyo_interior_tile",
+        "harare_sidewalk_slabs",
+        albedo_file="plaza_albedo.jpg",
+        normal_file="plaza_normal.jpg",
+        tint=(0.76, 0.65, 0.54),
+        rough_mult=0.55,
+        normal_strength=0.35,
+    )
+    mat_rug = lib.make_pbr_solid("moyo_woven_rug", (0.42, 0.12, 0.09), roughness=0.92)
+    mat_rug_trim = lib.make_pbr_solid("moyo_rug_gold", (0.72, 0.48, 0.12), roughness=0.88)
+    mat_mukwa = lib.make_pbr_solid("moyo_mukwa_wood", (0.18, 0.09, 0.04), roughness=0.45)
+    mat_pine = lib.make_pbr_solid("moyo_cabinet_wood", (0.34, 0.19, 0.09), roughness=0.48)
+    mat_granite = lib.make_pbr_solid("moyo_granite_counter", (0.12, 0.13, 0.14), roughness=0.22, metallic=0.10)
+    mat_sofa = lib.make_pbr_solid("moyo_sofa_fabric", (0.13, 0.25, 0.19), roughness=0.88)
+    mat_cushion = lib.make_pbr_solid("moyo_cushion_ochre", (0.82, 0.56, 0.18), roughness=0.85)
+    mat_iron = lib.make_pbr_solid("moyo_burglar_iron", (0.10, 0.11, 0.12), roughness=0.40, metallic=0.78)
+    mat_steel = lib.make_pbr_solid("moyo_stainless_steel", (0.76, 0.78, 0.80), roughness=0.22, metallic=0.90)
+    mat_appliance = lib.make_pbr_solid("moyo_white_enamel", (0.90, 0.91, 0.92), roughness=0.25)
+    mat_tv_screen = lib.make_pbr_solid("moyo_tv_screen", (0.04, 0.05, 0.07), roughness=0.10, metallic=0.15)
+    mat_ceramic = lib.make_pbr_solid("moyo_ceramic_tea", (0.94, 0.92, 0.86), roughness=0.18)
+    mat_glass = lib.make_shopfront_glass("shopfront_glass", tint=(0.82, 0.92, 0.95), alpha=0.18)
+    mat_inverter_body = lib.make_pbr_solid("moyo_inverter_chassis", (0.88, 0.90, 0.92), roughness=0.35, metallic=0.30)
+    mat_battery_body = lib.make_pbr_solid("moyo_lifepo4_bank", (0.14, 0.18, 0.24), roughness=0.45, metallic=0.40)
+    mat_cable_red = lib.make_pbr_solid("moyo_dc_red", (0.78, 0.10, 0.08), roughness=0.50)
+    mat_em_lamp = lib.make_pbr_solid(
+        "moyo_emergency_led", (0.96, 0.98, 1.0), roughness=0.18, emission=(0.88, 0.96, 1.0), emission_strength=3.2
+    )
+    mat_warm_shade = lib.make_pbr_solid(
+        "moyo_lamp_shade", (0.98, 0.88, 0.66), roughness=0.55, emission=(1.0, 0.82, 0.50), emission_strength=1.8
+    )
+    mat_boug = lib.make_leaf_card_material(
+        "moyo_bougainvillea", base_rgb=(0.74, 0.10, 0.40), tip_rgb=(0.94, 0.24, 0.56), seed=51
+    )
+    mat_fern = lib.make_leaf_card_material(
+        "moyo_garden_ferns", base_rgb=(0.14, 0.38, 0.16), tip_rgb=(0.30, 0.56, 0.24), seed=57
     )
 
-    glb_size = os.path.getsize(GLB_PATH)
-    png_size = os.path.getsize(PNG_PATH)
-    print("\n=== MAI MOYO GARDEN FLAT BUILD REPORT ===")
-    print(f"GLB_PATH: {GLB_PATH} ({glb_size:,} bytes / {glb_size / (1024*1024):.2f} MB)")
-    print(f"PNG_PATH: {PNG_PATH} ({png_size:,} bytes / {png_size / 1024:.1f} KB)")
-    print(f"MESH_OBJECTS: {total_meshes}")
-    print(f"VERTICES: {total_verts:,}")
-    print(f"FACES: {total_faces:,}")
-    print(f"CC0_TEXTURES: {USED_CC0_TEXTURES}")
-    print(f"CC0_MODELS: {USED_CC0_MODELS}")
-    print(f"CC0_HDRIS: {USED_CC0_HDRIS}")
+    # Crisp signage/labels
+    mat_inverter_lcd = lib.make_sign_material(
+        "moyo_inverter_lcd",
+        ["5KVA SOLAR", "BAT 98% OK"],
+        bg_rgb=(0.04, 0.18, 0.26),
+        fg_rgb=(0.35, 0.98, 0.65),
+        accent_rgb=(0.20, 0.72, 0.92),
+        width=256,
+        height=128,
+        emit_from_albedo=1.35,
+    )
+    mat_photo_1 = lib.make_sign_material(
+        "moyo_family_photo",
+        ["AVONDALE", "1994"],
+        bg_rgb=(0.32, 0.24, 0.18),
+        fg_rgb=(0.95, 0.88, 0.74),
+        accent_rgb=(0.76, 0.58, 0.34),
+        width=256,
+        height=192,
+        emit_from_albedo=0.0,
+    )
+    mat_flat_plaque = lib.make_sign_material(
+        "moyo_cottage_plaque",
+        ["FLAT 2A", "MAI MOYO"],
+        bg_rgb=(0.16, 0.12, 0.08),
+        fg_rgb=(0.96, 0.84, 0.42),
+        accent_rgb=(0.82, 0.66, 0.24),
+        width=256,
+        height=128,
+        emit_from_albedo=0.10,
+    )
+
+    # 1. Floor Slabs (Interior floor top at Z=0.08m; Front veranda stoep at Y in [-5.8, -3.4], Z=0.05m)
+    bm_ver = bmesh.new()
+    lib.add_box(bm_ver, (0.0, -4.65, 0.025), (11.6, 2.55, 0.05))
+    # Front approach step at Y = -6.05
+    lib.add_box(bm_ver, (0.0, -6.08, 0.015), (3.2, 0.42, 0.03))
+    lib.finalize_bmesh(bm_ver, "MaiMoyo_Veranda_Floor", mat_veranda_tile, col, uv_scale=0.4)
+
+    bm_fl = bmesh.new()
+    lib.add_box(bm_fl, (0.0, 0.4, 0.04), (11.2, 7.6, 0.08))
+    lib.finalize_bmesh(bm_fl, "MaiMoyo_Interior_Tile_Floor", mat_floor_tile, col, uv_scale=0.6)
+
+    # 2. Red-Brick Exterior Shell (with wide 1.70m OPEN doorway on South wall Y=-3.4, X in [-0.85, 0.85])
+    # Interior bounds: X in [-5.4, +5.4], Y in [-3.3, +4.0], ceiling at Z = 3.15m
+    bm_brick = bmesh.new()
+    # South front wall (left segment X in [-5.6, -0.85], right segment X in [0.85, 5.6], lintel above door Z in [2.43, 3.25])
+    # Left segment has cottage-pane window cutout at X in [-4.0, -2.0], Z in [1.0, 2.35]
+    lib.add_box(bm_brick, (-4.8, -3.4, 1.64), (1.6, 0.26, 3.22))
+    lib.add_box(bm_brick, (-1.425, -3.4, 1.64), (1.15, 0.26, 3.22))
+    lib.add_box(bm_brick, (-3.0, -3.4, 0.52), (2.0, 0.26, 0.98))
+    lib.add_box(bm_brick, (-3.0, -3.4, 2.80), (2.0, 0.26, 0.90))
+    # Above open front doorway (X in [-0.85, 0.85], Z in [2.43, 3.25])
+    lib.add_box(bm_brick, (0.0, -3.4, 2.84), (1.72, 0.26, 0.82))
+    # Right segment has kitchen front window cutout at X in [2.0, 4.0], Z in [1.05, 2.35]
+    lib.add_box(bm_brick, (1.425, -3.4, 1.64), (1.15, 0.26, 3.22))
+    lib.add_box(bm_brick, (4.8, -3.4, 1.64), (1.6, 0.26, 3.22))
+    lib.add_box(bm_brick, (3.0, -3.4, 0.54), (2.0, 0.26, 1.02))
+    lib.add_box(bm_brick, (3.0, -3.4, 2.80), (2.0, 0.26, 0.90))
+
+    # North rear wall (Y = +4.1, with rear garden window at X in [-1.2, 1.2], Z in [1.1, 2.35])
+    lib.add_box(bm_brick, (-3.4, 4.1, 1.64), (4.4, 0.26, 3.22))
+    lib.add_box(bm_brick, (3.4, 4.1, 1.64), (4.4, 0.26, 3.22))
+    lib.add_box(bm_brick, (0.0, 4.1, 0.56), (2.4, 0.26, 1.08))
+    lib.add_box(bm_brick, (0.0, 4.1, 2.80), (2.4, 0.26, 0.90))
+
+    # West wall (X = -5.5, with side lounge window Y in [-0.6, 1.2], Z in [1.05, 2.35])
+    lib.add_box(bm_brick, (-5.5, -2.0, 1.64), (0.26, 2.8, 3.22))
+    lib.add_box(bm_brick, (-5.5, 2.65, 1.64), (0.26, 2.9, 3.22))
+    lib.add_box(bm_brick, (-5.5, 0.3, 0.54), (0.26, 1.8, 1.02))
+    lib.add_box(bm_brick, (-5.5, 0.3, 2.80), (0.26, 1.8, 0.90))
+
+    # East wall (X = +5.5, solid face-brick)
+    lib.add_box(bm_brick, (5.5, 0.35, 1.64), (0.26, 7.6, 3.22))
+
+    # Front veranda brick corner piers & dwarf planter walls (leaving center entrance X in [-1.8, +1.8] WIDE OPEN!)
+    for px in (-5.45, -1.95, 1.95, 5.45):
+        lib.add_box(bm_brick, (px, -5.65, 1.56), (0.38, 0.38, 3.08))
+    # Low dwarf walls on left/right veranda bays
+    lib.add_box(bm_brick, (-3.70, -5.65, 0.42), (3.15, 0.24, 0.78))
+    lib.add_box(bm_brick, (3.70, -5.65, 0.42), (3.15, 0.24, 0.78))
+    # Front garden brick flowerbeds outside veranda
+    lib.add_box(bm_brick, (-3.70, -6.18, 0.24), (3.4, 0.72, 0.44))
+    lib.add_box(bm_brick, (3.70, -6.18, 0.24), (3.4, 0.72, 0.44))
+    lib.finalize_bmesh(bm_brick, "MaiMoyo_RedBrick_Walls", mat_brick, col, uv_scale=0.5, bevel_width=0.012)
+
+    # 3. Interior Warm Cream Plastered Lining + Partial Kitchen Divider Wing Wall + Ceiling
+    bm_pl = bmesh.new()
+    # Thin interior plaster skins (seamless around rear window)
+    lib.add_box(bm_pl, (-3.3, 3.94, 1.62), (4.22, 0.05, 3.08))
+    lib.add_box(bm_pl, (3.3, 3.94, 1.62), (4.22, 0.05, 3.08))
+    lib.add_box(bm_pl, (0.0, 3.94, 0.56), (2.44, 0.05, 1.02))
+    lib.add_box(bm_pl, (0.0, 3.94, 2.78), (2.44, 0.05, 0.80))
+    lib.add_box(bm_pl, (5.34, 0.35, 1.62), (0.05, 7.2, 3.08))
+    lib.add_box(bm_pl, (-5.34, -2.0, 1.62), (0.05, 2.6, 3.08))
+    lib.add_box(bm_pl, (-5.34, 2.65, 1.62), (0.05, 2.7, 3.08))
+    # Low breakfast-bar peninsula stub separating lounge & kitchen at X = 1.65, Y in [1.2, 3.9] (keeps Y in [-3.2, 1.1] wide open!)
+    lib.add_box(bm_pl, (1.65, 2.65, 0.58), (0.20, 2.6, 1.04))
+    lib.finalize_bmesh(bm_pl, "MaiMoyo_Interior_Plaster", mat_plaster, col, uv_scale=0.4)
+
+    bm_ceil = bmesh.new()
+    lib.add_box(bm_ceil, (0.0, 0.35, 3.18), (11.1, 7.4, 0.08))
+    # Veranda eaves soffit
+    lib.add_box(bm_ceil, (0.0, -4.65, 3.08), (11.5, 2.4, 0.08))
+    lib.finalize_bmesh(bm_ceil, "MaiMoyo_Ceiling_Soffit", mat_ceiling, col)
+
+    # 4. Pitched Terracotta Roof (covers both cottage & veranda seamlessly)
+    bm_roof = bmesh.new()
+    lib.add_pitched_roof_hip(bm_roof, 0.0, -0.75, 3.16, 11.4, 10.2, 2.25, overhang=0.55)
+    lib.finalize_bmesh(bm_roof, "MaiMoyo_Pitched_Roof", mat_roof, col, uv_scale=0.55)
+
+    # 5. Burglar Bars, Cottage-Pane Windows, Veranda Security Grille, Open Timber Door
+    bm_iron = bmesh.new()
+    bm_glass = bmesh.new()
+    # Front South windows (X=-3.0 and X=+3.0) + North rear window (X=0.0, Y=4.1)
+    for wx, wy, ww in ((-3.0, -3.4, 2.0), (3.0, -3.4, 2.0), (0.0, 4.1, 2.4)):
+        # Frame + cottage mullions + burglar bars
+        for dx in (-ww * 0.5, -ww * 0.17, ww * 0.17, ww * 0.5):
+            lib.add_box(bm_iron, (wx + dx, wy, 1.68), (0.045, 0.08, 1.34))
+        for dz in (1.03, 1.48, 1.92, 2.34):
+            lib.add_box(bm_iron, (wx, wy, dz), (ww, 0.08, 0.04))
+        # Exterior burglar bar horizontals (3 security bars)
+        for bz in (1.26, 1.68, 2.10):
+            lib.add_cylinder(bm_iron, (wx, wy - 0.11 if wy < 0 else wy + 0.11, bz), 0.012, ww - 0.06, segments=6, rot_euler=(0.0, math.pi * 0.5, 0.0))
+        lib.add_box(bm_glass, (wx, wy, 1.68), (ww - 0.06, 0.02, 1.28))
+
+    # West lounge window (X=-5.5, Y=0.3)
+    for dy in (-0.9, -0.3, 0.3, 0.9):
+        lib.add_box(bm_iron, (-5.5, 0.3 + dy, 1.68), (0.08, 0.045, 1.34))
+    for dz in (1.03, 1.68, 2.34):
+        lib.add_box(bm_iron, (-5.5, 0.3, dz), (0.08, 1.8, 0.04))
+    lib.add_box(bm_glass, (-5.5, 0.3, 1.68), (0.02, 1.74, 1.28))
+
+    # Veranda wrought-iron security grille panels on left & right bays ONLY (center X in [-1.85, +1.85] completely open!)
+    for side in (-1.0, 1.0):
+        cx = side * 3.70
+        for b_i in range(9):
+            bx = cx - 1.4 + b_i * 0.35
+            lib.add_cylinder(bm_iron, (bx, -5.65, 1.92), 0.014, 2.18, segments=6)
+        for hz in (0.85, 1.92, 2.98):
+            lib.add_box(bm_iron, (cx, -5.65, hz), (3.12, 0.035, 0.035))
+    # Exterior ZESA meter box on front veranda wall (X=1.35, Y=-3.56)
+    lib.add_box(bm_iron, (1.35, -3.56, 1.65), (0.34, 0.16, 0.44))
+    lib.finalize_bmesh(bm_iron, "MaiMoyo_BurglarBars_Grille", mat_iron, col)
+    lib.finalize_bmesh(bm_glass, "MaiMoyo_Window_Glass", mat_glass, col)
+
+    # Open Timber Front Door Frame + Swung-Open Door Leaf (hinged at X=-0.85, Y=-3.4, swung inward 105 deg!)
+    bm_wood = bmesh.new()
+    lib.add_box(bm_wood, (-0.85, -3.4, 1.26), (0.09, 0.28, 2.38))
+    lib.add_box(bm_wood, (0.85, -3.4, 1.26), (0.09, 0.28, 2.38))
+    lib.add_box(bm_wood, (0.0, -3.4, 2.42), (1.78, 0.28, 0.09))
+    # Door leaf swung open against left interior wall (totally clear of walk-in path X in [-0.7, +0.7]!)
+    lib.add_box(bm_wood, (-1.05, -2.55, 1.24), (0.06, 1.05, 2.28), rot_euler=(0.0, 0.0, -0.22))
+
+    # Living Room Mukwa Furniture (West side: X in [-4.9, -0.8], Y in [-1.5, 3.2])
+    # Coffee table at (-2.7, 0.6)
+    lib.add_box(bm_wood, (-2.7, 0.6, 0.52), (1.28, 0.72, 0.06))
+    for lx in (-0.54, 0.54):
+        for ly in (-0.28, 0.28):
+            lib.add_box(bm_wood, (-2.7 + lx, 0.6 + ly, 0.28), (0.07, 0.07, 0.44))
+    # TV console cabinet along North-West wall at (-2.7, 3.55)
+    lib.add_box(bm_wood, (-2.7, 3.55, 0.44), (1.85, 0.52, 0.72))
+    # Dining table + 2 chairs in South-East dining nook at (3.6, -1.6)
+    lib.add_box(bm_wood, (3.6, -1.5, 0.80), (1.35, 0.90, 0.06))
+    for lx in (-0.56, 0.56):
+        for ly in (-0.34, 0.34):
+            lib.add_box(bm_wood, (3.6 + lx, -1.5 + ly, 0.42), (0.07, 0.07, 0.72))
+    for cy_off, sgn in ((-0.72, -1.0), (0.72, 1.0)):
+        lib.add_box(bm_wood, (3.6, -1.5 + cy_off, 0.50), (0.46, 0.44, 0.06))
+        lib.add_box(bm_wood, (3.6, -1.5 + cy_off + sgn * 0.20, 0.78), (0.46, 0.06, 0.52))
+        lib.add_box(bm_wood, (3.6, -1.5 + cy_off, 0.28), (0.40, 0.38, 0.40))
+    # Veranda wooden porch chair (left side X=-3.6, Y=-4.5)
+    lib.add_box(bm_wood, (-3.6, -4.5, 0.48), (0.64, 0.60, 0.08))
+    lib.add_box(bm_wood, (-3.6, -4.22, 0.82), (0.64, 0.08, 0.64))
+    lib.add_box(bm_wood, (-3.6, -4.5, 0.26), (0.56, 0.52, 0.40))
+    # Standing lamp pole in NW corner (-4.6, 3.2)
+    lib.add_cylinder(bm_wood, (-4.6, 3.2, 0.88), 0.03, 1.60, segments=8)
+    lib.add_cylinder(bm_wood, (-4.6, 3.2, 0.11), 0.22, 0.06, segments=12)
+    lib.finalize_bmesh(bm_wood, "MaiMoyo_Mukwa_Furniture", mat_mukwa, col, uv_scale=0.6, bevel_width=0.008)
+
+    # 6. Cozy Sofa, Armchair, Cushions & Woven Rug
+    bm_sofa = bmesh.new()
+    # 3-seater sofa along West wall at (-4.55, 0.6) facing East
+    lib.add_box(bm_sofa, (-4.55, 0.6, 0.36), (0.92, 2.25, 0.46))
+    lib.add_box(bm_sofa, (-4.92, 0.6, 0.78), (0.24, 2.25, 0.62))
+    lib.add_box(bm_sofa, (-4.55, -0.46, 0.58), (0.92, 0.20, 0.42))
+    lib.add_box(bm_sofa, (-4.55, 1.66, 0.58), (0.92, 0.20, 0.42))
+    # Armchair angled at (-2.7, -1.45) facing North
+    lib.add_box(bm_sofa, (-2.7, -1.45, 0.36), (0.95, 0.88, 0.46))
+    lib.add_box(bm_sofa, (-2.7, -1.80, 0.78), (0.95, 0.22, 0.60))
+    lib.finalize_bmesh(bm_sofa, "MaiMoyo_Lounge_Sofa", mat_sofa, col, bevel_width=0.03)
+
+    bm_cush = bmesh.new()
+    for cy in (-0.05, 0.60, 1.25):
+        lib.add_box(bm_cush, (-4.62, cy, 0.74), (0.22, 0.44, 0.38), rot_euler=(0.0, 0.18, 0.0))
+    lib.add_box(bm_cush, (-2.7, -1.52, 0.74), (0.44, 0.22, 0.36), rot_euler=(-0.18, 0.0, 0.0))
+    lib.finalize_bmesh(bm_cush, "MaiMoyo_Sofa_Cushions", mat_cushion, col, bevel_width=0.03)
+
+    bm_rug = bmesh.new()
+    lib.add_box(bm_rug, (-2.8, 0.6, 0.095), (2.9, 2.3, 0.025))
+    lib.finalize_bmesh(bm_rug, "MaiMoyo_Lounge_Rug", mat_rug, col)
+    bm_rt = bmesh.new()
+    lib.add_box(bm_rt, (-2.8, 0.6, 0.092), (3.12, 2.52, 0.020))
+    lib.finalize_bmesh(bm_rt, "MaiMoyo_Lounge_Rug_Border", mat_rug_trim, col)
+
+    # 7. Television, Decoder, Teapot & Lampshade
+    bm_tv = bmesh.new()
+    lib.add_box(bm_tv, (-2.7, 3.55, 1.24), (1.12, 0.08, 0.66))
+    lib.add_box(bm_tv, (-2.7, 3.55, 0.85), (0.38, 0.22, 0.08))
+    lib.add_box(bm_tv, (-2.1, 3.42, 0.84), (0.32, 0.20, 0.06))  # DSTV decoder
+    lib.finalize_bmesh(bm_tv, "MaiMoyo_TV_Decoder", mat_tv_screen, col)
+
+    bm_tea = bmesh.new()
+    lib.add_cylinder(bm_tea, (-2.7, 0.6, 0.66), 0.11, 0.20, segments=10)  # Teapot
+    lib.add_cylinder(bm_tea, (-2.38, 0.45, 0.60), 0.05, 0.10, segments=8)  # Mug 1
+    lib.add_cylinder(bm_tea, (-2.95, 0.72, 0.60), 0.05, 0.10, segments=8)  # Mug 2
+    lib.finalize_bmesh(bm_tea, "MaiMoyo_Tea_Service", mat_ceramic, col, smooth=True)
+
+    bm_shade = bmesh.new()
+    lib.add_cone(bm_shade, (-4.6, 3.2, 1.72), 0.26, 0.16, 0.34, segments=14, cap_ends=False)
+    # Central ceiling pendant bowl
+    lib.add_cone(bm_shade, (-1.8, 0.6, 2.86), 0.28, 0.12, 0.22, segments=14)
+    lib.finalize_bmesh(bm_shade, "MaiMoyo_Lampshades", mat_warm_shade, col, smooth=True)
+
+    # 8. Open-Plan Kitchen (East side: X in [2.1, 5.2], Y in [0.6, 3.85])
+    bm_cab = bmesh.new()
+    # L-shaped base cabinets along East wall (X=4.95, Y in [0.7, 3.8]) & North kitchen wall (X in [2.2, 4.5], Y=3.55)
+    lib.add_box(bm_cab, (4.92, 2.25, 0.48), (0.68, 3.1, 0.84))
+    lib.add_box(bm_cab, (3.25, 3.56, 0.48), (2.2, 0.68, 0.84))
+    # Upper wall cupboards along East wall
+    lib.add_box(bm_cab, (5.05, 2.15, 2.18), (0.42, 2.6, 0.76))
+    lib.finalize_bmesh(bm_cab, "MaiMoyo_Kitchen_Cabinets", mat_pine, col, bevel_width=0.008)
+
+    bm_gran = bmesh.new()
+    lib.add_box(bm_gran, (4.90, 2.25, 0.93), (0.74, 3.18, 0.07))
+    lib.add_box(bm_gran, (3.25, 3.54, 0.93), (2.28, 0.74, 0.07))
+    # Breakfast bar top
+    lib.add_box(bm_gran, (1.65, 2.65, 1.13), (0.48, 2.68, 0.07))
+    lib.finalize_bmesh(bm_gran, "MaiMoyo_Granite_Counters", mat_granite, col, bevel_width=0.008)
+
+    bm_app = bmesh.new()
+    # White refrigerator at (4.85, 0.20)
+    lib.add_box(bm_app, (4.88, 0.20, 0.98), (0.72, 0.76, 1.80))
+    # 4-plate freestanding stove at (2.15, 3.55)
+    lib.add_box(bm_app, (2.20, 3.55, 0.52), (0.68, 0.68, 0.90))
+    lib.finalize_bmesh(bm_app, "MaiMoyo_Kitchen_Appliances", mat_appliance, col, bevel_width=0.015)
+
+    bm_ss = bmesh.new()
+    # Stainless sink basin & faucet at (4.90, 2.40) + electric kettle at (4.82, 1.25)
+    lib.add_box(bm_ss, (4.90, 2.40, 0.98), (0.52, 0.78, 0.04))
+    lib.add_cylinder(bm_ss, (5.12, 2.40, 1.15), 0.02, 0.30, segments=8)
+    lib.add_cylinder(bm_ss, (4.82, 1.25, 1.10), 0.10, 0.24, segments=10)
+    # Stove hotplates
+    for px in (-0.15, 0.15):
+        for py in (-0.15, 0.15):
+            lib.add_cylinder(bm_ss, (2.20 + px, 3.55 + py, 0.985), 0.09, 0.025, segments=10)
+    lib.finalize_bmesh(bm_ss, "MaiMoyo_Sink_Kettle_Steel", mat_steel, col, smooth=True)
+
+    # 9. ZESA Hybrid Solar/Battery Inverter Box + LiFePO4 Bank + Emergency LED Lamp
+    # Mounted cleanly on North kitchen wall at (2.85, 3.84) — hero-visible from doorway & lounge!
+    bm_inv = bmesh.new()
+    lib.add_box(bm_inv, (2.85, 3.84, 1.82), (0.56, 0.20, 0.64))
+    lib.finalize_bmesh(bm_inv, "MaiMoyo_Inverter_Box", mat_inverter_body, col, bevel_width=0.012)
+
+    # Backlit inverter LCD panel facing South (-Y) toward doorway & lounge
+    lib.add_sign_panel(col, "MaiMoyo_Inverter_LCD", (2.85, 3.73, 1.88), 0.40, 0.22, mat_inverter_lcd, yaw_rad=0.0, thickness=0.015)
+
+    bm_bat = bmesh.new()
+    lib.add_box(bm_bat, (2.85, 3.65, 1.18), (0.62, 0.34, 0.44))
+    lib.finalize_bmesh(bm_bat, "MaiMoyo_LiFePO4_Battery", mat_battery_body, col, bevel_width=0.01)
+
+    bm_cab_r = bmesh.new()
+    lib.add_cylinder(bm_cab_r, (2.72, 3.82, 1.48), 0.016, 0.34, segments=6)
+    lib.add_cylinder(bm_cab_r, (2.98, 3.82, 1.48), 0.016, 0.34, segments=6)
+    lib.finalize_bmesh(bm_cab_r, "MaiMoyo_Inverter_Cables", mat_cable_red, col)
+
+    bm_em = bmesh.new()
+    # Wall-mounted Emergency LED backup batten above inverter + above rear window
+    lib.add_box(bm_em, (2.85, 3.88, 2.58), (0.76, 0.10, 0.09))
+    lib.add_box(bm_em, (0.0, 3.88, 2.62), (0.85, 0.10, 0.08))
+    lib.finalize_bmesh(bm_em, "MaiMoyo_Emergency_LED_Lamps", mat_em_lamp, col)
+
+    # 10. Framed Family Photos on Interior Wall + Exterior Flat 2A Brass Plaque
+    lib.add_sign_panel(col, "MaiMoyo_FamilyPhoto_1", (-5.28, 2.35, 1.72), 0.56, 0.44, mat_photo_1, yaw_rad=math.pi * 0.5, thickness=0.03, frame_mat=mat_mukwa)
+    lib.add_sign_panel(col, "MaiMoyo_FamilyPhoto_2", (-1.85, 3.88, 1.78), 0.52, 0.40, mat_photo_1, yaw_rad=0.0, thickness=0.03, frame_mat=mat_mukwa)
+    lib.add_sign_panel(col, "MaiMoyo_DoorPlaque", (1.25, -3.55, 2.15), 0.46, 0.24, mat_flat_plaque, yaw_rad=0.0, thickness=0.025, frame_mat=mat_mukwa)
+
+    # 11. Front Garden Planter Foliage (Bougainvillea & Ferns — leaf-cards)
+    bm_bg = bmesh.new()
+    bm_fn = bmesh.new()
+    for sx in (-4.4, -3.0, 3.0, 4.4):
+        lib.add_leaf_card_cluster(bm_bg, (sx, -6.15, 0.95), radius=0.65, card_count=9, card_size=0.58, seed=71 + int(abs(sx) * 10))
+        lib.add_leaf_card_cluster(bm_fn, (sx, -6.15, 0.65), radius=0.58, card_count=8, card_size=0.52, seed=91 + int(abs(sx) * 10))
+    for bm_c, nm, mt in ((bm_bg, "MaiMoyo_Garden_Bougainvillea", mat_boug), (bm_fn, "MaiMoyo_Garden_Ferns", mat_fern)):
+        m = bpy.data.meshes.new(nm)
+        bm_c.to_mesh(m)
+        bm_c.free()
+        o = bpy.data.objects.new(nm, m)
+        o.data.materials.append(mt)
+        lib.link_obj(o, col)
+
+    # Export compact PBR GLB (strictly <= 2.5 MB)
+    out_glb = os.path.join(lib.OUT_MODEL_DIR, "mai_moyo_garden_flat.glb")
+    lib.export_glb(out_glb)
+
+    # Render 960x540 Cycles AgX Interior Preview (wide framing of lounge sofa, TV, kitchen, & 5kVA solar inverter!)
+    out_png = os.path.join(lib.PREVIEW_DIR, "02_mai_moyo_interior.png")
+    lib.render_cycles_agx_preview(
+        out_png,
+        cam_loc=(1.15, -3.10, 1.56),
+        cam_target=(-0.85, 1.55, 1.12),
+        lens=17.5,
+        samples=24,
+        sun_elev_deg=26.0,
+        sun_azim_deg=155.0,
+        interior_lights=[
+            {"loc": (-2.0, 0.6, 2.72), "energy": 300.0, "color": (1.0, 0.85, 0.62), "radius": 0.45},
+            {"loc": (3.1, 1.5, 2.72), "energy": 250.0, "color": (0.98, 0.92, 0.82), "radius": 0.45},
+            {"loc": (2.85, 3.2, 2.45), "energy": 140.0, "color": (0.82, 0.96, 1.0), "radius": 0.30},
+            {"loc": (-4.5, 3.1, 1.65), "energy": 150.0, "color": (1.0, 0.80, 0.48), "radius": 0.25},
+        ],
+    )
 
 
 if __name__ == "__main__":
-    build_scene()
+    build_mai_moyo_garden_flat()

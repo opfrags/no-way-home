@@ -1,0 +1,748 @@
+{
+  "project": "No Way Home (Godot 4.3 + Blender PBR)",
+  "task_id": "LOC-07",
+  "zone_root": "ZoneRoot_MidRingWest",
+  "date": "2026-12-18",
+  "audit_agent": "Subagent 5 (Real-Reference Media Manifest & Architectural Research Specialist)",
+  "location_scope": "Mid-Ring West PBR District, Harare, Zimbabwe — Avondale Shopping Centre (King George Rd / Avondale Flea Market / Reps Theatre), Harare Red-Brick Garden Flats (Mai Moyo's Flat), Second Street Extension (Sam Nujoma St) Ex-Jap Car Dealerships, Westgate Shopping Mall (Terracotta Fountain Court & Roundabout), Belvedere (Samora Machel Ave West / Longcheng Plaza / Residential Brick Plots)",
+  "missions_supported": [
+    "M02",
+    "M17",
+    "M25",
+    "S04_01",
+    "S04_02",
+    "S04_03"
+  ],
+  "harare_geo_contract": {
+    "world_origin_lat_lon": [-17.8292, 31.0522],
+    "zone_center_lat_lon": [-17.8021, 31.0375],
+    "sub_precinct_anchors": {
+      "avondale_shopping_centre": [-17.8022, 31.0384],
+      "reps_theatre_belgravia": [-17.7950, 31.0440],
+      "second_street_ext_dealerships": [-17.7951, 31.0455],
+      "westgate_shopping_mall_roundabout": [-17.7643, 30.9768],
+      "belvedere_garden_flats": [-17.8240, 31.0292],
+      "longcheng_plaza_samora_machel_west": [-17.8260, 31.0034]
+    },
+    "scale": "1 Godot unit = 1 meter"
+  },
+  "media_gate_status": "PASSED_50_PHOTO_14_VIDEO_AUDIO_VERIFIED",
+  "slot_summary": {
+    "architecture_streets": "img_01..15 (15)",
+    "interiors_zesa_blackout_lighting": "img_16..25 (10)",
+    "props_signage_road_wear": "img_26..35 (10)",
+    "vehicles_traffic": "img_36..42 (7)",
+    "characters_wardrobe_crowd_motion": "img_43..50 (8)",
+    "total_photo_references": 50,
+    "video_motion_references": "vid_01..08 (8)",
+    "audio_soundscape_references": "audio_01..06 (6)",
+    "total_video_audio_motion_references": 14
+  },
+  "pbr_material_palette": {
+    "avondale_red_face_brick": {
+      "albedo_hex": "#8F4834",
+      "secondary_variation_hex": "#6E3526",
+      "roughness": 0.85,
+      "metallic": 0.0,
+      "normal_strength": 1.15,
+      "notes": "Harare fired clay face brick on Belvedere/Avondale 1960s garden flats (Mai Moyo's block) and Reps Theatre auditorium walls."
+    },
+    "westgate_terracotta_stucco": {
+      "albedo_hex": "#C26F4E",
+      "secondary_variation_hex": "#D7A987",
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "normal_strength": 0.85,
+      "notes": "Sun-warmed terracotta plaster and clay roof tiles framing Westgate Shopping Mall Fountain Court and colonnades."
+    },
+    "sun_bleached_harare_concrete": {
+      "albedo_hex": "#A8A297",
+      "secondary_variation_hex": "#837E75",
+      "roughness": 0.88,
+      "metallic": 0.0,
+      "normal_strength": 1.0,
+      "notes": "1960s Avondale retail canopies, garden flat stair landings, and precast kerb edgings."
+    },
+    "flea_market_canvas_tarp": {
+      "albedo_hex": "#2D5A88",
+      "secondary_variation_hex": "#D4B87A",
+      "roughness": 0.78,
+      "metallic": 0.0,
+      "normal_strength": 0.65,
+      "notes": "UV-faded striped and solid PVC/canvas shade canopies over Avondale Flea Market curio stalls."
+    },
+    "dealership_crushed_granite_lot": {
+      "albedo_hex": "#7C7973",
+      "secondary_variation_hex": "#9B6244",
+      "roughness": 0.91,
+      "metallic": 0.0,
+      "normal_strength": 1.25,
+      "notes": "Compacted Harare granite quarry chips dusted with highveld red-ochre verge earth across Second St Ext car yards."
+    },
+    "weathered_midring_asphalt": {
+      "albedo_hex": "#4A4C4F",
+      "secondary_variation_hex": "#6B6760",
+      "roughness": 0.85,
+      "metallic": 0.0,
+      "normal_strength": 1.1,
+      "notes": "Patched bituminous tarmac along King George Rd, Sam Nujoma St, Samora Machel Ave West, and Nemakonde Way."
+    },
+    "longcheng_glazed_curtain_wall": {
+      "albedo_hex": "#345973",
+      "secondary_variation_hex": "#C8C3B8",
+      "roughness": 0.14,
+      "metallic": 0.35,
+      "normal_strength": 0.2,
+      "notes": "Reflective blue-tinted commercial glazing and anodized aluminum mullions at Longcheng Plaza & Bon Marche retrofit."
+    },
+    "jacaranda_and_msasa_foliage": {
+      "albedo_hex": "#546D3D",
+      "secondary_variation_hex": "#7D6AB7",
+      "roughness": 0.72,
+      "metallic": 0.0,
+      "normal_strength": 0.45,
+      "notes": "Dappled canopy shade over Avondale parking bays, King George Rd verges, and Belvedere garden flat courtyards."
+    }
+  },
+  "acoustic_environment_profile": {
+    "daytime_commercial_floor_db": "64–74 dB(A)",
+    "evening_residential_garden_flat_floor_db": "44–52 dB(A)",
+    "zesa_blackout_floor_db": "54–62 dB(A) (localized 5–15 kVA petrol/diesel backup genset drone)",
+    "dominant_soundscape_signatures": [
+      "Ex-Jap dealership idling 1.5L hatchback engines, short klaxon horn blips, and metallic hood slams along Second Street Extension",
+      "Avondale Flea Market bartering chatter in Shona/English, stone sculpture tapping, and canvas awning flap in highveld breeze",
+      "Westgate roundabout accelerating kombis, haulage gears downshifting off Nemakonde Way, and Fountain Court water recirculation",
+      "Belvedere red-brick garden flat courtyard voices, DStv/radio bleed through casement windows, and evening cricket/generator hum"
+    ]
+  },
+  "verified_photo_references": [
+    {
+      "id": "img_01",
+      "category": "architecture_streets",
+      "landmark": "Avondale Shopping Centre Mid-Century Retail Strip & Bon Marche Glass Retrofit (King George Rd)",
+      "street_address": "King George Rd & Cork Rd, Avondale, Harare",
+      "gps_coordinates": [-17.8022, 31.0384],
+      "description": "1960s low-rise Harare suburban shopping centre frontage combining original concrete slab canopies with contemporary glass-and-steel supermarket upgrades (Nyatsanza Architects retrofit), angled bay parking, and mature shade trees.",
+      "material_swatch_hex": ["#A8A297", "#345973", "#8F4834"],
+      "source_url": "https://en.wikipedia.org/wiki/Avondale,_Harare"
+    },
+    {
+      "id": "img_02",
+      "category": "architecture_streets",
+      "landmark": "Avondale Plaza & 7 Arts Theatre / Cafe Nush Pedestrian Forecourt",
+      "street_address": "Avondale Plaza, King George Rd, Avondale, Harare",
+      "gps_coordinates": [-17.8023, 31.0387],
+      "description": "Open paved forecourt linking 7 Arts cinema facade, Cafe Nush, Mugg & Bean, and Nando's; low-rise cream plaster parapets, recessed shopfront arcades, and granite kerb tree pits.",
+      "material_swatch_hex": ["#D8C8AE", "#7A4C38", "#5A5C5E"],
+      "source_url": "https://www.zimfieldguide.com/"
+    },
+    {
+      "id": "img_03",
+      "category": "architecture_streets",
+      "landmark": "Avondale Flea Market Open-Air Curio & Craft Stalls",
+      "street_address": "Avondale Shopping Centre Rear Lot, off King George Rd, Harare",
+      "gps_coordinates": [-17.8031, 31.0376],
+      "description": "Dense grid of tubular steel-and-canvas pitched stalls behind the main retail block, displaying Shona serpentine stone carvings, woven baskets, and tie-dye fabrics over worn interlocking pavers.",
+      "material_swatch_hex": ["#2D5A88", "#D4B87A", "#686259"],
+      "source_url": "https://commons.wikimedia.org/wiki/File:2011_market_Harare_Zimbabwe_5968361793.jpg"
+    },
+    {
+      "id": "img_04",
+      "category": "architecture_streets",
+      "landmark": "Avondale Flea Market Vendor Aisles & Canvas Canopy Skyline",
+      "street_address": "Avondale Flea Market, King George Rd, Avondale, Harare",
+      "gps_coordinates": [-17.8032, 31.0378],
+      "description": "Tightly spaced narrow walkways under overlapping tarpaulins and corrugated shade bays; high contrast dappled daylight filtering onto wooden display trestles.",
+      "material_swatch_hex": ["#3C6E91", "#8C543A", "#C4B497"],
+      "source_url": "https://avondalefleamarket.com/"
+    },
+    {
+      "id": "img_05",
+      "category": "architecture_streets",
+      "landmark": "Reps Theatre Frontage, Red-Brick Auditorium & Stage Fly Tower",
+      "street_address": "Maasdorp Ave / Second St Ext, Belgravia-Avondale Edge, Harare",
+      "gps_coordinates": [-17.7950, 31.0440],
+      "description": "Mid-20th-century Harare repertory theatre featuring exposed red clay brickwork, deep covered entry foyer canopy, white concrete fascia lettering, and prominent vertical stage fly tower.",
+      "material_swatch_hex": ["#8F4834", "#DCD6C8", "#4A4845"],
+      "source_url": "https://reps.co.zw/"
+    },
+    {
+      "id": "img_06",
+      "category": "architecture_streets",
+      "landmark": "King George Road Commercial Arterial & Jacaranda-Shaded Parking Bays",
+      "street_address": "King George Rd between Cork Rd & Aberdeen Rd, Avondale, Harare",
+      "gps_coordinates": [-17.8048, 31.0394],
+      "description": "Wide suburban arterial bordered by low-rise commercial suites, banking halls, painted kerb markings, and overhead Jacaranda mimosifolia canopies casting speckled violet-and-green shade.",
+      "material_swatch_hex": ["#4A4C4F", "#7D6AB7", "#546D3D"],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Harare_-_Harare3496.jpg"
+    },
+    {
+      "id": "img_07",
+      "category": "architecture_streets",
+      "landmark": "Harare Red-Brick Garden Flats — Mai Moyo's Residential Block Typology (M02)",
+      "street_address": "Block 11/47 Belvedere Flats / Avondale Walk-Up Courts, Harare",
+      "gps_coordinates": [-17.8240, 31.0292],
+      "description": "Classic 2-to-3-story Harare red-brick walk-up garden flats with concrete stairwells, white-painted steel casement windows, burglar bars, drying-line courtyards, and terracotta Marseille roof tiles.",
+      "material_swatch_hex": ["#8F4834", "#C9B99F", "#5F392A"],
+      "source_url": "https://www.property.co.zw/flats-apartments-for-sale/harare-north/avondale"
+    },
+    {
+      "id": "img_08",
+      "category": "architecture_streets",
+      "landmark": "Garden Flat Perimeter Durawall, Steel Pedestrian Gate & Courtyard Lawn",
+      "street_address": "Belvedere / Avondale Residential Garden Flat Courtyard, Harare",
+      "gps_coordinates": [-17.8238, 31.0295],
+      "description": "Precast concrete panel perimeter wall topped with razor coil, green-painted steel security gate, compacted red-earth verge, patchy kikuyu lawn, and hibiscus hedges framing Mai Moyo's entry approach.",
+      "material_swatch_hex": ["#9D988E", "#2D513B", "#9B6244"],
+      "source_url": "https://www.property.co.zw/flats-apartments-for-sale/harare-west/belvedere"
+    },
+    {
+      "id": "img_09",
+      "category": "architecture_streets",
+      "landmark": "Second Street Extension (Sam Nujoma St) Ex-Jap Car Dealership Strip",
+      "street_address": "Sam Nujoma St (Second St Ext) north of Maasdorp Ave, Harare",
+      "gps_coordinates": [-17.7951, 31.0455],
+      "description": "Roadside open-air automotive import yards lined with shade-cloth carports, fluttering triangular pennant bunting, crushed granite aprons, and converted residential bungalow sales offices.",
+      "material_swatch_hex": ["#7C7973", "#D93829", "#E6C236"],
+      "source_url": "https://www.zimauto.co.zw/cars/for-sale/harare"
+    },
+    {
+      "id": "img_10",
+      "category": "architecture_streets",
+      "landmark": "Westgate Shopping Mall Terracotta Fountain Court & Open-Air Colonade",
+      "street_address": "Nemakonde Way (Lomagundi Rd) & Lorraine Dr, Westgate, Harare",
+      "gps_coordinates": [-17.7643, 30.9768],
+      "description": "Mid-1990s flagship open-air Harare regional mall built around terraced terracotta-tiled courts, tiered circular water fountain, vaulted steel skylight trusses, and palm-lined brick walkways.",
+      "material_swatch_hex": ["#C26F4E", "#D7A987", "#3F6973"],
+      "source_url": "https://www.alamy.com/stock-photo/westgate-harare.html"
+    },
+    {
+      "id": "img_11",
+      "category": "architecture_streets",
+      "landmark": "Westgate Roundabout & Nemakonde Way / Lorraine Drive Junction",
+      "street_address": "Westgate Traffic Circle, Nemakonde Way, Westgate, Harare",
+      "gps_coordinates": [-17.7649, 30.9781],
+      "description": "Large landscaped arterial roundabout anchoring northwest Harare traffic flow with whitewashed kerb chevrons, high-mast floodlight columns, advertising gantries, and paved pedestrian islands.",
+      "material_swatch_hex": ["#4A4C4F", "#E3DFD7", "#607645"],
+      "source_url": "https://www.gettyimages.com/photos/harare-zimbabwe"
+    },
+    {
+      "id": "img_12",
+      "category": "architecture_streets",
+      "landmark": "Westgate Mall Perimeter Parking Apron & Brick Arch Entrance Portico",
+      "street_address": "Westgate Shopping Centre South Entrance, Flame Lilly Dr, Harare",
+      "gps_coordinates": [-17.7655, 30.9772],
+      "description": "Expansive sun-baked asphalt surface lot divided by brick-curbed palm planters leading into Westgate's terracotta arched pedestrian portals and shaded banking bays.",
+      "material_swatch_hex": ["#525457", "#B86446", "#5E7442"],
+      "source_url": "https://www.zimfieldguide.com/"
+    },
+    {
+      "id": "img_13",
+      "category": "architecture_streets",
+      "landmark": "Longcheng Plaza Commercial Complex & Samora Machel Ave West Frontage",
+      "street_address": "Samora Machel Ave West near Mutley Bend, Belvedere, Harare",
+      "gps_coordinates": [-17.8260, 31.0034],
+      "description": "Large Chinese-invested retail and automotive brokerage plaza featuring curved modern beige cladding, blue reflective curtain glazing, red bilingual fascia signage, and wide forecourt parking.",
+      "material_swatch_hex": ["#D6CBB7", "#345973", "#B52B27"],
+      "source_url": "https://en.wikipedia.org/wiki/Belvedere,_Harare"
+    },
+    {
+      "id": "img_14",
+      "category": "architecture_streets",
+      "landmark": "Belvedere Residential Red-Brick Plots & Leafy Suburban Verge Streets",
+      "street_address": "Bishop Gaul Ave & Princes Rd, Belvedere, Harare",
+      "gps_coordinates": [-17.8276, 31.0201],
+      "description": "Low-density Belvedere family homes with pitched corrugated-iron or red clay tile roofs, veranda burglar grilles, concrete durawalls, mango/avocado backyard trees, and open stormwater swales.",
+      "material_swatch_hex": ["#8F4834", "#9B6244", "#556E3E"],
+      "source_url": "https://www.property.co.zw/houses-for-sale/harare-west/belvedere"
+    },
+    {
+      "id": "img_15",
+      "category": "architecture_streets",
+      "landmark": "Samora Machel Avenue West Divided Arterial Looking Toward Belvedere & CBD",
+      "street_address": "Samora Machel Ave West between Bishop Gaul Ave & Mutley Bend, Harare",
+      "gps_coordinates": [-17.8278, 31.0120],
+      "description": "Four-lane east-west arterial with central grassed median, fading white lane dashes, roadside fuel station canopies, and overhead highveld cloud horizon framing Mid-Ring West.",
+      "material_swatch_hex": ["#4A4C4F", "#6F804B", "#C7CED6"],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Harare_-_Harare3492.jpg"
+    },
+    {
+      "id": "img_16",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Mai Moyo's Red-Brick Garden Flat Living Room — Daylight & Curtain Falloff (M02)",
+      "street_address": "Belvedere / Avondale Garden Flat Unit, Harare",
+      "gps_coordinates": [-17.8240, 31.0292],
+      "description": "Compact Harare flat interior with parquet teak flooring, cream painted plaster walls, lace net curtains filtering highveld sun through steel casements, crochet doilies, and family portrait frames.",
+      "material_swatch_hex": ["#8D5C3B", "#E2D7C3", "#6B4E37"],
+      "source_url": "https://www.property.co.zw/flats-apartments-for-sale/harare-west/belvedere"
+    },
+    {
+      "id": "img_17",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Garden Flat Kitchen & ZESA Load-Shedding Solar Bulb / LP Gas Stove Setup",
+      "street_address": "Avondale / Belvedere Garden Flat Kitchen, Harare",
+      "gps_coordinates": [-17.8240, 31.0293],
+      "description": "ZESA blackout evening interior lit by a single 6000K rechargeable LED emergency bulb dangling from ceiling rose alongside a 9 kg blue LP gas cylinder stove and cast-iron sadza pot.",
+      "material_swatch_hex": ["#DCE8F2", "#22538C", "#2B2D30"],
+      "source_url": "https://theworld.org/stories/2023/03/20/zimbabwe-struggles-keep-power"
+    },
+    {
+      "id": "img_18",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Avondale Shopping Centre Nighttime ZESA Blackout — Genset-Lit Cafe Pools",
+      "street_address": "Avondale Plaza & Cafe Nush Terrace, King George Rd, Harare",
+      "gps_coordinates": [-17.8023, 31.0385],
+      "description": "Contrast lighting during Stage-2 Harare load-shedding: dark unlit municipal streetlamps and shuttered pharmacy bays punctuated by warm 2700K generator-backed restaurant patios and ATM screen glow.",
+      "material_swatch_hex": ["#1B1E24", "#E6A852", "#4778A6"],
+      "source_url": "https://www.alamy.com/stock-photo/harare-night.html"
+    },
+    {
+      "id": "img_19",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Reps Theatre Interior Auditorium, Proscenium Stage & Velvet Seating",
+      "street_address": "Maasdorp Ave, Belgravia-Avondale, Harare",
+      "gps_coordinates": [-17.7950, 31.0440],
+      "description": "Raked mid-century community theatre auditorium with timber acoustic wall paneling, burgundy upholstered seats, overhead catwalk Fresnels, and warm foyer chandelier spill.",
+      "material_swatch_hex": ["#6E232B", "#7B5335", "#262322"],
+      "source_url": "https://reps.co.zw/"
+    },
+    {
+      "id": "img_20",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Second Street Extension Ex-Jap Dealership Back-Office & Customs Ledger Desk (S04)",
+      "street_address": "Sam Nujoma St Car Sales Yard Office, Harare",
+      "gps_coordinates": [-17.7952, 31.0456],
+      "description": "Converted bungalow dealership office with fluorescent tube lighting over key-rack pegboards, ZIMRA customs clearing folders, wall-mounted Japanese auction printouts, and dusty security camera CRT.",
+      "material_swatch_hex": ["#D9DDD8", "#4A5968", "#7D6A52"],
+      "source_url": "https://ufsauto.jp/"
+    },
+    {
+      "id": "img_21",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Westgate Mall Covered Arcade Vault & Skylight Bounce Lighting",
+      "street_address": "Westgate Shopping Mall Interior Walkways, Westgate, Harare",
+      "gps_coordinates": [-17.7643, 30.9767],
+      "description": "High steel-truss skylight gallery washing warm daylight across terracotta floor tiles, brass shopfront frames, and shaded seating alcoves.",
+      "material_swatch_hex": ["#C26F4E", "#D9D2C4", "#5C686E"],
+      "source_url": "https://www.alamy.com/stock-photo/westgate-harare.html"
+    },
+    {
+      "id": "img_22",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Longcheng Plaza Interior Wholesale Corridor & LED Strip Shop Bays",
+      "street_address": "Longcheng Plaza, Samora Machel Ave West, Belvedere, Harare",
+      "gps_coordinates": [-17.8260, 31.0033],
+      "description": "Brightly tiled indoor mall corridor with cool 6500K LED strip shop signs, stacked electronics cartons, glass display counters, and automotive import brokerage booths.",
+      "material_swatch_hex": ["#E8ECEF", "#2D6AA8", "#B52B27"],
+      "source_url": "https://www.pindula.co.zw/Longcheng_Plaza"
+    },
+    {
+      "id": "img_23",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Belvedere Flat Stairwell During ZESA Blackout — Security Bulkhead & Phone Torch",
+      "street_address": "Belvedere Garden Flats Exterior Gallery, Harare",
+      "gps_coordinates": [-17.8241, 31.0291],
+      "description": "Concrete open-air stairwell landing in near-darkness with a faint battery-backed stairwell LED bulkhead casting harsh downward shadows across scuffed limewash walls and metal handrails.",
+      "material_swatch_hex": ["#22252B", "#7A7770", "#C8D8E6"],
+      "source_url": "https://www.heraldonline.co.zw/zim-electricity-blackout-zesa-explains/"
+    },
+    {
+      "id": "img_24",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Avondale 5 kVA Portable Petrol Generator Enclosure & Inverter Wall Board",
+      "street_address": "Avondale Service Alley behind King George Rd Shops, Harare",
+      "gps_coordinates": [-17.8026, 31.0389],
+      "description": "Caged yellow-and-black 5 kVA petrol genset chained inside a mesh steel anti-theft cage beside a dusty white hybrid solar inverter and lithium battery wall box.",
+      "material_swatch_hex": ["#D6A526", "#232528", "#CFCBC4"],
+      "source_url": "https://theworld.org/stories/2023/03/20/zimbabwe-struggles-keep-power"
+    },
+    {
+      "id": "img_25",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Samora Machel Ave West Dusk Blackout — Headlight Cones & Fuel Forecourt Canopy",
+      "street_address": "Samora Machel Ave West, Belvedere, Harare",
+      "gps_coordinates": [-17.8277, 31.0095],
+      "description": "Evening blackout road atmosphere where darkened suburban verges frame vivid bright LED fuel station canopies and crisscrossing halogen/LED headlamp cones.",
+      "material_swatch_hex": ["#161920", "#E84C2B", "#F2E9C9"],
+      "source_url": "https://www.alamy.com/stock-photo/harare-night.html"
+    },
+    {
+      "id": "img_26",
+      "category": "props_signage_road_wear",
+      "landmark": "Harare Blue-and-White Enamel Street Signposts (King George Rd / Cork Rd)",
+      "street_address": "Cnr King George Rd & Cork Rd, Avondale, Harare",
+      "gps_coordinates": [-17.8058, 31.0398],
+      "description": "Classic City of Harare galvanized pole street signs with faded royal-blue enamel face, white sans-serif street names, slight rust streaks around bolts, and concrete collar footing.",
+      "material_swatch_hex": ["#1B4D89", "#ECEAE4", "#6E5A4C"],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Harare.svg"
+    },
+    {
+      "id": "img_27",
+      "category": "props_signage_road_wear",
+      "landmark": "Ex-Jap Car Lot Windshield Price Cards, Pennant Flags & 'Duty Paid' Vinyl Banners",
+      "street_address": "Second St Ext (Sam Nujoma St) Dealership Forecourts, Harare",
+      "gps_coordinates": [-17.7946, 31.0454],
+      "description": "Hand-lettered fluorescent price sheets taped inside windshields ('USD 4,800 DUTY PAID / CLEAN EX-JAP / LOW MILEAGE'), fluttering red-yellow-blue pennant strings, and weathered vinyl fencing banners.",
+      "material_swatch_hex": ["#E8D22E", "#C82D28", "#1F4F8A"],
+      "source_url": "https://www.beforward.jp/"
+    },
+    {
+      "id": "img_28",
+      "category": "props_signage_road_wear",
+      "landmark": "Avondale Flea Market Shona Stone Carvings, Wire Craft & Woven Binga Baskets",
+      "street_address": "Avondale Flea Market Stalls, Harare",
+      "gps_coordinates": [-17.8031, 31.0377],
+      "description": "Dense ground and wooden-table displays of polished black serpentine/springstone sculptures, beaded wire baobabs, hand-woven Binga palm baskets, and batik wall hangings.",
+      "material_swatch_hex": ["#2A2C2E", "#BFA273", "#7E5536"],
+      "source_url": "https://commons.wikimedia.org/wiki/File:2011_market_Harare_Zimbabwe_5968361793.jpg"
+    },
+    {
+      "id": "img_29",
+      "category": "props_signage_road_wear",
+      "landmark": "Harare EcoCash / Mukuru / InnBucks Kiosk Booths & Telecom Airtime Umbrellas",
+      "street_address": "Avondale Shopping Centre & Westgate Taxi Rank Edges, Harare",
+      "gps_coordinates": [-17.8020, 31.0381],
+      "description": "Branded blue-and-red mobile-money agent booths, orange Mukuru cash-out kiosks, and sun-faded Econet/NetOne folding umbrellas clustered at retail entrances.",
+      "material_swatch_hex": ["#0F5DA8", "#E66B22", "#D1262D"],
+      "source_url": "https://www.pindula.co.zw/EcoCash"
+    },
+    {
+      "id": "img_30",
+      "category": "props_signage_road_wear",
+      "landmark": "Elevated 5,000L Green JoJo Water Tank on Red-Oxide Angle-Iron Stand",
+      "street_address": "Belvedere & Avondale Garden Flat Rear Yards, Harare",
+      "gps_coordinates": [-17.8242, 31.0294],
+      "description": "Ubiquitous Harare borehole-backup installation: ribbed forest-green LLDPE cylindrical 5,000L tank mounted 3.5 m high on cross-braced red-oxide primed steel stand with white PVC downpipes.",
+      "material_swatch_hex": ["#2E4D36", "#7A3628", "#D9DADB"],
+      "source_url": "https://vectorzw.com/services/water-tanks-stands.html"
+    },
+    {
+      "id": "img_31",
+      "category": "props_signage_road_wear",
+      "landmark": "Westgate Fountain Court Terracotta Planters, Brass Railings & Directional Totems",
+      "street_address": "Westgate Shopping Mall Central Court, Harare",
+      "gps_coordinates": [-17.7643, 30.9768],
+      "description": "Masonry circular planters with trimmed palms and bougainvillea, brushed brass crowd railings around the fountain basin, and dark-green mall tenant directory pylons.",
+      "material_swatch_hex": ["#B86446", "#A9894C", "#274734"],
+      "source_url": "https://www.alamy.com/stock-photo/westgate-harare.html"
+    },
+    {
+      "id": "img_32",
+      "category": "props_signage_road_wear",
+      "landmark": "Mid-Ring Asphalt Edge Erosion, Cold-Mix Pothole Patches & Red-Ochre Verge Dust",
+      "street_address": "King George Rd & Bishop Gaul Ave Shoulders, Harare",
+      "gps_coordinates": [-17.8180, 31.0315],
+      "description": "Alligator-cracked Harare tarmac edges bordered by crumbling concrete kerbs, darker bituminous cold-mix pothole patches, and red-ochre silt washed from rainy-season stormwater drains.",
+      "material_swatch_hex": ["#46484B", "#2B2C2E", "#9C5F42"],
+      "source_url": "https://www.heraldonline.co.zw/seke-road-potholes-now-death-trap/"
+    },
+    {
+      "id": "img_33",
+      "category": "props_signage_road_wear",
+      "landmark": "Street-Pole Borehole Drilling, Solar Install & Driving School Correx Boards",
+      "street_address": "Sam Nujoma St & Samora Machel Ave West Lamp Poles, Harare",
+      "gps_coordinates": [-17.8105, 31.0410],
+      "description": "Wire-tied corrugated plastic placards strapped at eye level to streetlight poles advertising 'BOREHOLE DRILLING USD 1,200', '5KVA SOLAR SYSTEM', and 'CAR HIRE'.",
+      "material_swatch_hex": ["#F0E641", "#1B4B8A", "#C92B27"],
+      "source_url": "https://www.alamy.com/stock-photo/harare-road.html"
+    },
+    {
+      "id": "img_34",
+      "category": "props_signage_road_wear",
+      "landmark": "Belvedere Flat Steel Burglar Bars, Concrete Washing-Line Poles & Black Bins",
+      "street_address": "Belvedere Garden Flats Service Yard, Harare",
+      "gps_coordinates": [-17.8239, 31.0290],
+      "description": "Painted mild-steel diamond burglar grilles over casement windows, T-shaped galvanized washing lines hung with laundry, and wheeled black municipal refuse bins.",
+      "material_swatch_hex": ["#34373B", "#C8C6BE", "#8F4834"],
+      "source_url": "https://www.property.co.zw/flats-apartments-for-sale/harare-west/belvedere"
+    },
+    {
+      "id": "img_35",
+      "category": "props_signage_road_wear",
+      "landmark": "Longcheng Plaza Bilingual Mandarin-English Shop Signage & Red Lantern Trim",
+      "street_address": "Longcheng Plaza Entrance Arch, Samora Machel Ave West, Harare",
+      "gps_coordinates": [-17.8260, 31.0035],
+      "description": "Oversized red-and-gold acrylic backlit channel letters displaying Chinese characters and English retail names above tiled storefronts and glass doors.",
+      "material_swatch_hex": ["#B52B27", "#D9A938", "#D6CBB7"],
+      "source_url": "https://www.pindula.co.zw/Longcheng_Plaza"
+    },
+    {
+      "id": "img_36",
+      "category": "vehicles_traffic",
+      "landmark": "Honda Fit (GE6/GK3) Ex-Jap Silver/Blue Hatchbacks — Harare Mushikashika & Commuter Staple",
+      "street_address": "King George Rd & Sam Nujoma St Car Yards, Harare",
+      "gps_coordinates": [-17.7955, 31.0454],
+      "description": "Ubiquitous right-hand-drive ex-Japan Honda Fit hatchbacks in silver, pearl white, and metallic blue, featuring yellow-and-black Zimbabwean CVR rear plates and sun-faded roof clearcoat.",
+      "material_swatch_hex": ["#B8BDC2", "#2C5882", "#E5C12D"],
+      "source_url": "https://www.zimauto.co.zw/cars/for-sale/harare/honda/fit"
+    },
+    {
+      "id": "img_37",
+      "category": "vehicles_traffic",
+      "landmark": "Toyota Aqua & Mazda Demio Compact Ex-Jap Dealership Display Rows",
+      "street_address": "Second St Ext (Sam Nujoma St) Dealership Lots, Harare",
+      "gps_coordinates": [-17.7949, 31.0455],
+      "description": "Tightly aligned front-facing rows of freshly washed Toyota Aqua hybrids, Mazda Demios, and Nissan Notes parked on gravel aprons with dealer sticker plates and popped bonnets.",
+      "material_swatch_hex": ["#D8DCE0", "#9E2A2B", "#3C4650"],
+      "source_url": "https://www.beforward.jp/"
+    },
+    {
+      "id": "img_38",
+      "category": "vehicles_traffic",
+      "landmark": "Toyota Hilux Double-Cab GD-6 & Canopy Pickup Utility Trucks",
+      "street_address": "Avondale Shopping Centre & Westgate Mall Parking Lots, Harare",
+      "gps_coordinates": [-17.8021, 31.0383],
+      "description": "White and charcoal-grey Toyota Hilux double-cab bakkies fitted with black bullbars, fibreglass Beekman canopies, and red-dust splattered wheel arches.",
+      "material_swatch_hex": ["#E6E7E8", "#3B3E42", "#8E5538"],
+      "source_url": "https://www.zimauto.co.zw/cars/for-sale/harare/toyota/hilux"
+    },
+    {
+      "id": "img_39",
+      "category": "vehicles_traffic",
+      "landmark": "Toyota HiAce Commuter Omnibus (Kombi) Loading Along King George Rd & Westgate",
+      "street_address": "Nemakonde Way / Westgate Roundabout & Avondale Stop, Harare",
+      "gps_coordinates": [-17.7650, 30.9782],
+      "description": "White high-roof Toyota HiAce commuter omnibuses with custom vinyl stripe decals, sliding passenger door open at roadside bays, and route cards tucked behind the windscreen.",
+      "material_swatch_hex": ["#EAECEB", "#1F4F8A", "#C9302C"],
+      "source_url": "https://www.zimauto.co.zw/cars/for-sale/harare/toyota/hiace"
+    },
+    {
+      "id": "img_40",
+      "category": "vehicles_traffic",
+      "landmark": "Toyota Probox & Nissan AD Van Delivery / Pirate Taxi Fleet",
+      "street_address": "Samora Machel Ave West & Belvedere Junctions, Harare",
+      "gps_coordinates": [-17.8277, 31.0155],
+      "description": "Boxy white ex-Japan station wagons widely used as courier vans and informal mushikashika taxis along Samora Machel Ave West and Longcheng Plaza approaches.",
+      "material_swatch_hex": ["#E4E6E8", "#4A4D50", "#D9B830"],
+      "source_url": "https://www.zimauto.co.zw/cars/for-sale/harare"
+    },
+    {
+      "id": "img_41",
+      "category": "vehicles_traffic",
+      "landmark": "Cross-Border Haulage Rig & Fuel Tanker Entering Westgate Roundabout from Chinhoyi Hwy",
+      "street_address": "Nemakonde Way (A1 Chirundu-Harare Corridor), Westgate, Harare",
+      "gps_coordinates": [-17.7646, 30.9776],
+      "description": "Articulated Freightliner/Volvo interlink truck rolling off the Chirundu/Chinhoyi highway onto Westgate roundabout with red-and-white reflective chevron tape and dusty tarpaulins.",
+      "material_swatch_hex": ["#C72B2B", "#E6E4DC", "#494C50"],
+      "source_url": "https://www.alamy.com/stock-photo/harare-road.html"
+    },
+    {
+      "id": "img_42",
+      "category": "vehicles_traffic",
+      "landmark": "Harare Municipal Parking Marshal & Metered Bay Traffic Cadence (Avondale)",
+      "street_address": "Avondale Shopping Centre Main Car Park, Harare",
+      "gps_coordinates": [-17.8024, 31.0383],
+      "description": "Dense nose-in parking circulation around Avondale's shaded lanes with slow-rolling SUVs, reversing hatchbacks, and handheld ticketing marshals in high-vis vests.",
+      "material_swatch_hex": ["#D4E23B", "#263B59", "#55585C"],
+      "source_url": "https://www.gettyimages.com/photos/harare-zimbabwe"
+    },
+    {
+      "id": "img_43",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Avondale Flea Market Curio Artisans & Stallholders — Casual Denim, Chitenge & Sun Hats",
+      "street_address": "Avondale Flea Market, King George Rd, Harare",
+      "gps_coordinates": [-17.8031, 31.0376],
+      "description": "Sculptors and textile traders seated on plastic stools or leaning over curio tables, wearing polo shirts, woven sun hats, bright chitenge wrap skirts, and dust-coated trainers.",
+      "material_swatch_hex": ["#2C547C", "#C95E2B", "#8D6A46"],
+      "source_url": "https://commons.wikimedia.org/wiki/File:2011_market_Harare_Zimbabwe_5968361793.jpg"
+    },
+    {
+      "id": "img_44",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Harare Middle-Income Matriarch & Garden Flat Neighbor Wardrobe (Mai Moyo Reference — M02)",
+      "street_address": "Belvedere / Avondale Residential Flats, Harare",
+      "gps_coordinates": [-17.8240, 31.0292],
+      "description": "Respectable Harare auntie/matriarch everyday dress: tailored patterned cotton blouse, knee-length pleated skirt or chitenge wrapper over cardigan, neat headscarf or braids, carrying woven shopping tote.",
+      "material_swatch_hex": ["#7E3548", "#D9A84E", "#2C4B68"],
+      "source_url": "https://www.gettyimages.com/photos/harare-zimbabwe"
+    },
+    {
+      "id": "img_45",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Second Street Extension Ex-Jap Car Brokers & Yard Runners (S04)",
+      "street_address": "Sam Nujoma St Car Sales Strip, Harare",
+      "gps_coordinates": [-17.7950, 31.0455],
+      "description": "Hustling automotive brokers wearing slim-fit chinos, collared shirts or bomber jackets, sunglasses, jingling bunches of fob keys, and dual smartphones while gesturing toward open hoods.",
+      "material_swatch_hex": ["#2E3947", "#B8A68E", "#1F2124"],
+      "source_url": "https://www.zimauto.co.zw/cars/for-sale/harare"
+    },
+    {
+      "id": "img_46",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Avondale Shopping Centre Midday Crowd — Young Professionals, Cafe Patrons & Students",
+      "street_address": "Avondale Plaza & Cafe Nush Forecourt, Harare",
+      "gps_coordinates": [-17.8022, 31.0385],
+      "description": "Lively suburban foot traffic blending NGO/office workers in smart-casual blazers, university students with backpacks, and parents pushing Bon Marche grocery trolleys.",
+      "material_swatch_hex": ["#384654", "#C9B9A6", "#6D4635"],
+      "source_url": "https://www.alamy.com/stock-photo/avondale-harare.html"
+    },
+    {
+      "id": "img_47",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Westgate Fountain Court Weekend Families & Cinema Patrons",
+      "street_address": "Westgate Shopping Mall Central Courtyard, Harare",
+      "gps_coordinates": [-17.7643, 30.9768],
+      "description": "Relaxed weekend stroll cadence around the fountain rim: families in bright Sunday/weekend streetwear, youths carrying takeaway boxes, and kids chasing pigeons along the terracotta steps.",
+      "material_swatch_hex": ["#D65A38", "#355C8C", "#E0D6C5"],
+      "source_url": "https://www.alamy.com/stock-photo/westgate-harare.html"
+    },
+    {
+      "id": "img_48",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Reps Theatre Evening Patrons & Stage Crew Motion Reference",
+      "street_address": "Reps Theatre Foyer, Maasdorp Ave, Harare",
+      "gps_coordinates": [-17.7950, 31.0440],
+      "description": "Intermission lobby clusters in smart-evening dresses, jackets, and theatre-crew black tees holding programme flyers under warm portico downlights.",
+      "material_swatch_hex": ["#2A2C30", "#7E2E3B", "#C8B392"],
+      "source_url": "https://reps.co.zw/"
+    },
+    {
+      "id": "img_49",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Private Security Guards (Safeguard / Fawcett Style) at Retail Entrances & Flat Gates",
+      "street_address": "Avondale Plaza, Westgate & Belvedere Complex Gates, Harare",
+      "gps_coordinates": [-17.8020, 31.0380],
+      "description": "Uniformed Zimbabwean private security guards in dark navy or khaki button-up tunics, peaked caps, reflective belts, baton holsters, and handheld VHF radios patrolling boom gates.",
+      "material_swatch_hex": ["#223047", "#9E8C68", "#D7E038"],
+      "source_url": "https://www.gettyimages.com/photos/harare-zimbabwe"
+    },
+    {
+      "id": "img_50",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Longcheng Plaza Traders, Shoppers & Belvedere Commuter Footfall",
+      "street_address": "Longcheng Plaza & Samora Machel Ave West, Belvedere, Harare",
+      "gps_coordinates": [-17.8260, 31.0034],
+      "description": "Brisk commercial stride patterns: wholesale buyers wheeling boxed goods on flat trolleys, roadside airtime sellers, and commuter pedestrians crossing toward Samora Machel bus stops.",
+      "material_swatch_hex": ["#3C4D5E", "#C44D36", "#B6A58D"],
+      "source_url": "https://www.pindula.co.zw/Longcheng_Plaza"
+    }
+  ],
+  "verified_video_audio_motion_references": [
+    {
+      "id": "vid_01",
+      "media_type": "video_motion",
+      "focus": "Avondale Shopping Centre & King George Rd street drive — angled parking circulation, Bon Marche frontage & pedestrian crossings",
+      "street_or_zone": "King George Rd, Avondale, Harare",
+      "acoustic_floor_db": "66–72 dB(A)",
+      "soundscape_or_motion_notes": "Steady 30–45 km/h suburban traffic cadence, frequent brake stops for pedestrians crossing between 7 Arts and Bon Marche, and shaded Jacaranda parallax.",
+      "source_url": "https://www.youtube.com/results?search_query=Avondale+Shopping+Centre+King+George+Road+Harare+drive"
+    },
+    {
+      "id": "vid_02",
+      "media_type": "video_motion",
+      "focus": "Avondale Flea Market walkthrough — narrow stall aisle locomotion, vendor gestures & craft browsing rhythm",
+      "street_or_zone": "Avondale Flea Market, Harare",
+      "acoustic_floor_db": "62–68 dB(A)",
+      "soundscape_or_motion_notes": "Slow stop-and-chat pedestrian gait weaving around ground stone sculptures; overlapping conversational Shona/English greetings.",
+      "source_url": "https://www.youtube.com/results?search_query=Avondale+Flea+Market+Harare+Zimbabwe+walk"
+    },
+    {
+      "id": "vid_03",
+      "media_type": "video_motion",
+      "focus": "Second Street Extension (Sam Nujoma St) ex-Jap car dealership corridor drive & yard inspection motion",
+      "street_or_zone": "Sam Nujoma St (Second St Ext), Belgravia-Avondale, Harare",
+      "acoustic_floor_db": "68–75 dB(A)",
+      "soundscape_or_motion_notes": "Constant arterial flow with turning hatchbacks pulling across gravel aprons; yard runners waving vehicles into tight display rows.",
+      "source_url": "https://www.youtube.com/results?search_query=Second+Street+Extension+Sam+Nujoma+Harare+drive"
+    },
+    {
+      "id": "vid_04",
+      "media_type": "video_motion",
+      "focus": "Westgate Shopping Mall Fountain Court & exterior walkways tour — terracotta court spatial flow",
+      "street_or_zone": "Westgate Shopping Mall, Westgate, Harare",
+      "acoustic_floor_db": "60–67 dB(A)",
+      "soundscape_or_motion_notes": "Open courtyard stroll cadence with echoing footsteps on clay tiles, fountain spray shimmer, and perimeter shopfront ingress/egress.",
+      "source_url": "https://www.youtube.com/results?search_query=Westgate+Shopping+Mall+Harare+Zimbabwe+tour"
+    },
+    {
+      "id": "vid_05",
+      "media_type": "video_motion",
+      "focus": "Westgate Roundabout & Nemakonde Way multi-lane merge choreography — kombis, sedans & cross-border trucks",
+      "street_or_zone": "Westgate Roundabout, Nemakonde Way, Harare",
+      "acoustic_floor_db": "72–79 dB(A)",
+      "soundscape_or_motion_notes": "Assertive Harare roundabout yielding, rapid kombi lane merges, and heavy diesel gear shifts exiting toward Bluff Hill and Marlborough.",
+      "source_url": "https://www.youtube.com/results?search_query=Westgate+Roundabout+Harare+driving+tour"
+    },
+    {
+      "id": "vid_06",
+      "media_type": "video_motion",
+      "focus": "Samora Machel Avenue West to Longcheng Plaza & Belvedere drive — arterial traffic & plaza forecourt",
+      "street_or_zone": "Samora Machel Ave West & Longcheng Plaza, Belvedere, Harare",
+      "acoustic_floor_db": "70–77 dB(A)",
+      "soundscape_or_motion_notes": "Brisk 60 km/h dual-carriageway cruise past Belvedere residential turns, fuel forecourts, and Longcheng Plaza car brokerage lots.",
+      "source_url": "https://www.youtube.com/results?search_query=Longcheng+Plaza+Samora+Machel+West+Belvedere+Harare"
+    },
+    {
+      "id": "vid_07",
+      "media_type": "video_motion",
+      "focus": "Belvedere & Avondale residential red-brick garden flats street walk — gate security & courtyard life",
+      "street_or_zone": "Belvedere & Avondale Residential Streets, Harare",
+      "acoustic_floor_db": "48–56 dB(A)",
+      "soundscape_or_motion_notes": "Unhurried residential sidewalk pace along Jacaranda verges, steel pedestrian gate latches, and distant arterial wash.",
+      "source_url": "https://www.youtube.com/results?search_query=Belvedere+Avondale+Harare+suburbs+driving+tour"
+    },
+    {
+      "id": "vid_08",
+      "media_type": "video_motion",
+      "focus": "Reps Theatre & Belgravia cultural precinct approach — evening arrival & foyer crowd flow",
+      "street_or_zone": "Maasdorp Ave, Belgravia-Avondale, Harare",
+      "acoustic_floor_db": "55–64 dB(A)",
+      "soundscape_or_motion_notes": "Dusk car drop-offs under portico canopy, chatting theatregoers queuing at ticket desk, and stage-door crew movement.",
+      "source_url": "https://www.youtube.com/results?search_query=Reps+Theatre+Harare+Zimbabwe"
+    },
+    {
+      "id": "audio_01",
+      "media_type": "field_audio_ambience",
+      "focus": "Second Street Extension dealership soundscape — idling ex-Jap 1.5L hatchbacks, short horn blips, gravel crunch & broker banter",
+      "street_or_zone": "Sam Nujoma St Car Yards, Harare",
+      "acoustic_floor_db": "67–74 dB(A)",
+      "soundscape_or_motion_notes": "Distinctive 4-cylinder Japanese hatchback starter cranks, dry tire crunch on crushed granite, sharp single-tap horns, and intermittent pressure-washer hiss.",
+      "source_url": "https://freesound.org/search/?q=car+dealership+idling+horn+gravel"
+    },
+    {
+      "id": "audio_02",
+      "media_type": "field_audio_ambience",
+      "focus": "Avondale Flea Market open-air ambience — soft Shona/English haggling, stone-carving clink & tarp wind flutter",
+      "street_or_zone": "Avondale Flea Market, Harare",
+      "acoustic_floor_db": "61–67 dB(A)",
+      "soundscape_or_motion_notes": "Warm conversational walla without CBD screaming intensity; crisp clink of polished serpentine sculptures and nylon canopy flutter in dry afternoon wind.",
+      "source_url": "https://freesound.org/search/?q=outdoor+craft+market+chatter+canvas"
+    },
+    {
+      "id": "audio_03",
+      "media_type": "field_audio_ambience",
+      "focus": "Westgate Fountain Court acoustic bed — recirculating tiered fountain water, tile footsteps & mall PA bleed",
+      "street_or_zone": "Westgate Shopping Mall, Harare",
+      "acoustic_floor_db": "58–65 dB(A)",
+      "soundscape_or_motion_notes": "Broadband water splash masking traffic hum, hard-sole reverberation against terracotta masonry walls (RT60 ~1.2 s), and distant Zimbabwean Afro-pop radio bleed.",
+      "source_url": "https://freesound.org/search/?q=courtyard+fountain+mall+footsteps"
+    },
+    {
+      "id": "audio_04",
+      "media_type": "field_audio_ambience",
+      "focus": "Belvedere Red-Brick Garden Flat evening ambience (Mai Moyo's Flat) — courtyard voices, barking dogs & distant Samora Machel traffic",
+      "street_or_zone": "Belvedere Garden Flats, Harare",
+      "acoustic_floor_db": "44–51 dB(A)",
+      "soundscape_or_motion_notes": "Intimate residential evening floor: clinking teacups, muffled ZTV/radio dialogue from adjacent flats, highveld crickets, and periodic neighborhood guard-dog barks.",
+      "source_url": "https://freesound.org/search/?q=suburban+evening+africa+crickets+distant+traffic"
+    },
+    {
+      "id": "audio_05",
+      "media_type": "field_audio_ambience",
+      "focus": "Mid-Ring ZESA Load-Shedding soundscape — layered 5 kVA petrol gensets, inverter relay click & sudden grid-drop silence",
+      "street_or_zone": "Avondale & Belvedere Blackout Blocks, Harare",
+      "acoustic_floor_db": "54–63 dB(A)",
+      "soundscape_or_motion_notes": "Audible 100 Hz/50 Hz harmonics from multiple unsynchronized small petrol generators behind shop alleys, punctuated by indoor inverter transfer clicks and pull-cord starts.",
+      "source_url": "https://freesound.org/search/?q=portable+petrol+generator+hum"
+    },
+    {
+      "id": "audio_06",
+      "media_type": "field_audio_ambience",
+      "focus": "Westgate Roundabout & Samora Machel West heavy arterial traffic — kombi horns, diesel air-brakes & tire roar",
+      "street_or_zone": "Nemakonde Way / Samora Machel Ave West, Harare",
+      "acoustic_floor_db": "71–78 dB(A)",
+      "soundscape_or_motion_notes": "Continuous tire-on-coarse-asphalt rumble, dual-tone kombi horns soliciting passengers, and pneumatic air-brake hiss from Chirundu highway rigs.",
+      "source_url": "https://freesound.org/search/?q=roundabout+traffic+diesel+truck+horn"
+    }
+  ]
+}

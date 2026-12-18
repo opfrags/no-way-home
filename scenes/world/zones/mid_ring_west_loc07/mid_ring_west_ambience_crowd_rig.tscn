@@ -1,0 +1,51 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/mid_ring_west_loc07/mid_ring_west_ambience_audio_rig.gd" id="1_rig"]
+
+[node name="MidRingWestAmbienceCrowdRig" type="Node3D" groups=["zesa_listener"]]
+script = ExtResource("1_rig")
+avondale_market_player_path = NodePath("AudioZones/AvondaleMarketJacarandaAudio")
+mai_moyo_garden_player_path = NodePath("AudioZones/MaiMoyoGardenBirdsAudio")
+second_st_traffic_player_path = NodePath("AudioZones/SecondStDealershipAudio")
+westgate_fountain_player_path = NodePath("AudioZones/WestgateFountainCourtAudio")
+zesa_blackout_hum_player_path = NodePath("AudioZones/ZesaDieselInverterAudio")
+patrol_root_path = NodePath("PatrolRoutes")
+
+[node name="AudioZones" type="Node3D" parent="."]
+
+[node name="AvondaleMarketJacarandaAudio" type="AudioStreamPlayer3D" parent="AudioZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1620, 2.5, -2840)
+max_distance = 75.0
+
+[node name="MaiMoyoGardenBirdsAudio" type="AudioStreamPlayer3D" parent="AudioZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1480, 2.0, -2690)
+max_distance = 45.0
+
+[node name="SecondStDealershipAudio" type="AudioStreamPlayer3D" parent="AudioZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -920, 2.5, -2420)
+max_distance = 85.0
+
+[node name="WestgateFountainCourtAudio" type="AudioStreamPlayer3D" parent="AudioZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4260, 2.5, -3480)
+max_distance = 70.0
+
+[node name="ZesaDieselInverterAudio" type="AudioStreamPlayer3D" parent="AudioZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1550, 2.0, -2765)
+max_distance = 120.0
+
+[node name="PatrolRoutes" type="Node3D" parent="."]
+
+[node name="Patrol_AvondaleArcade_01" type="Marker3D" parent="PatrolRoutes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1632, 0.25, -2841.5)
+
+[node name="Patrol_AvondaleArcade_02" type="Marker3D" parent="PatrolRoutes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1608, 0.25, -2833)
+
+[node name="Patrol_MaiMoyoLane_01" type="Marker3D" parent="PatrolRoutes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1480, 0, -2682)
+
+[node name="Patrol_SecondStLot_01" type="Marker3D" parent="PatrolRoutes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -924, 0.1, -2411)
+
+[node name="Patrol_WestgateCourt_01" type="Marker3D" parent="PatrolRoutes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4260, 0.16, -3474)
