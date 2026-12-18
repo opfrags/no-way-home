@@ -123,13 +123,13 @@ Every zone and gameplay PR **must** satisfy all six rules below before merge rev
 
 > **ZERO GLIDING, ZERO ROBOTIC STIFFNESS:** All character models and animations must have natural weight transfer, stride-locked foot contact, fitted clothing (no floating/deformed meshes), and authentic Harare, Zimbabwe representation.
 
-- [ ] `CHAR-01` **READY TO CLAIM** *(PRIORITY 2)* — **Protagonist Full Locomotion & Action Animation Pack** (`assets/characters/animations/protagonist/`, `scripts/v5/v5_player_controller.gd`)
+- [/] `CHAR-01` **CLAIMED** by `gemini-v17-char-anim-coordinator` (`agent/gemini/CHAR-01`) *(PRIORITY 2)* — **Protagonist Full Locomotion & Action Animation Pack** (`assets/characters/animations/protagonist/`, `scripts/v5/v5_player_controller.gd`)
   - *Scope:* Natural idle variations, walk, jog, sprint, turn-in-place, jump/land, crouch, phone check, shop interact, enter/exit car.
-- [ ] `CHAR-02` **READY TO CLAIM** *(PRIORITY 2)* — **Hero Story NPC Cast & Expressive Dialogue/Cutscene Animations** (`assets/characters/heroes/`, `assets/characters/animations/heroes/`)
+- [/] `CHAR-02` **CLAIMED** by `gemini-v17-char-anim-coordinator` (`agent/gemini/CHAR-02`) *(PRIORITY 2)* — **Hero Story NPC Cast & Expressive Dialogue/Cutscene Animations** (`assets/characters/heroes/`, `assets/characters/animations/heroes/`)
   - *Scope:* Aria, Tariro, Gary, Econet/mall shopkeepers, and street vendors with natural head turns, hand gestures, talking loops, and authentic Zimbabwean attire.
-- [ ] `CHAR-03` **READY TO CLAIM** *(PRIORITY 2)* — **25+ Authentic Zimbabwean Harare Citizen Archetypes & Baked Animation Library** (`assets/characters/npcs/`, `assets/characters/animations/npcs/`)
+- [/] `CHAR-03` **CLAIMED** by `gemini-v17-char-anim-coordinator` (`agent/gemini/CHAR-03`) *(PRIORITY 2)* — **25+ Authentic Zimbabwean Harare Citizen Archetypes & Baked Animation Library** (`assets/characters/npcs/`, `assets/characters/animations/npcs/`)
   - *Scope:* Diverse Harare commuters, office workers, vendors, kombi hwindi, students, and elders with varied natural walk cycles, bag/phone carry poses, and seated/leaning/chatting idles.
-- [ ] `CHAR-04` **READY TO CLAIM** *(PRIORITY 2)* — **Interactive Crowd, Foot-IK Grounding & Kombi-Boarding Behavior System** (`scripts/v5/v5_npc_behaviors/`)
+- [/] `CHAR-04` **CLAIMED** by `gemini-v17-char-anim-coordinator` (`agent/gemini/CHAR-04`) *(PRIORITY 2)* — **Interactive Crowd, Foot-IK Grounding & Kombi-Boarding Behavior System** (`scripts/v5/v5_npc_behaviors/`)
   - *Scope:* Terrain/stair foot-IK grounding, pedestrian obstacle avoidance, crosswalk waiting, shop browsing, and kombi boarding/alighting.
 
 ---
