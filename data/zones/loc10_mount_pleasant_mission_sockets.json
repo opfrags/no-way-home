@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0.0",
+  "zone_id": "LOC-10",
+  "zone_root": "ZoneRoot_MountPleasant",
+  "district": "Mount Pleasant Megachurch Complex",
+  "city": "Harare, Zimbabwe",
+  "harare_geo": {
+    "unit_meters": 1.0,
+    "axes": "+X_east_-Z_north_+Y_up",
+    "center_world_pos": [-466.0, 0.0, -4489.0],
+    "bounds_min": [-1250.0, -30.0, -5400.0],
+    "bounds_max": [350.0, 170.0, -3800.0]
+  },
+  "heat_system": "4-Tier Shadow Heat",
+  "acoustic_masking_peak_db": 94.0,
+  "missions": {
+    "M08": [
+      {
+        "socket_id": "MTP_M08_PORTICO_INFILTRATION",
+        "landmark": "Megachurch Grand Colonnade Portico",
+        "role": "mission_start",
+        "world_pos": [-466.0, 0.0, -4465.0],
+        "local_pos": [0.0, 0.0, 24.0],
+        "facing_yaw_deg": 0.0,
+        "shadow_heat_tier": 1,
+        "bench_vision_tags": ["bench_crowd_blend", "bench_foyer_entry", "bench_cctv_cone"]
+      },
+      {
+        "socket_id": "MTP_M08_AV_BOOTH_SIGNAL_TAP",
+        "landmark": "Elevated AV & Broadcast Control Booth",
+        "role": "signal_tap",
+        "world_pos": [-470.4, 3.6, -4475.1],
+        "local_pos": [-4.4, 3.6, 13.9],
+        "facing_yaw_deg": 90.0,
+        "shadow_heat_tier": 2,
+        "bench_vision_tags": ["bench_rf_signal", "bench_signal_tap", "bench_choir_mask_94db"]
+      },
+      {
+        "socket_id": "MTP_M08_VAULT_BULLION_WASH",
+        "landmark": "Backstage Tithe & Bullion Counting Vault",
+        "role": "vault_objective",
+        "world_pos": [-463.7, 0.0, -4510.8],
+        "local_pos": [2.3, 0.0, -21.8],
+        "facing_yaw_deg": 180.0,
+        "shadow_heat_tier": 3,
+        "bench_vision_tags": ["bench_vault_lock", "bench_zesa_ats_12s", "bench_choir_mask_94db"]
+      }
+    ],
+    "M28": [
+      {
+        "socket_id": "MTP_M28_SATELLITE_UPLINK_HIJACK",
+        "landmark": "Service-Yard Ku/C-Band Satellite Uplink",
+        "role": "broadcast_hijack",
+        "world_pos": [-434.2, 0.0, -4506.0],
+        "local_pos": [31.8, 0.0, -17.0],
+        "facing_yaw_deg": 270.0,
+        "shadow_heat_tier": 3,
+        "bench_vision_tags": ["bench_rf_signal", "bench_satellite_uplink", "bench_public_burn"]
+      },
+      {
+        "socket_id": "MTP_M28_AUDITORIUM_STAGE_FEED",
+        "landmark": "6,000-Seat Auditorium Main Stage & LED Wall",
+        "role": "live_broadcast_cue",
+        "world_pos": [-466.0, 1.35, -4493.0],
+        "local_pos": [0.0, 1.35, -4.0],
+        "facing_yaw_deg": 180.0,
+        "shadow_heat_tier": 3,
+        "bench_vision_tags": ["bench_public_burn", "bench_led_wall", "bench_choir_mask_94db"]
+      }
+    ],
+    "S03_01": [
+      {
+        "socket_id": "MTP_S03_01_FOYER_WHISTLEBLOWER",
+        "landmark": "Auditorium Central Grand Aisle & Foyer",
+        "role": "intel_contact",
+        "world_pos": [-466.0, 0.0, -4476.0],
+        "local_pos": [0.0, 0.0, 13.0],
+        "facing_yaw_deg": 0.0,
+        "shadow_heat_tier": 1,
+        "bench_vision_tags": ["bench_intel_contact", "bench_civilian_blend", "bench_choir_mask_94db"]
+      },
+      {
+        "socket_id": "MTP_S03_01_AV_MIXER_BUG",
+        "landmark": "AV Control Booth Mixing Console",
+        "role": "audio_tap",
+        "world_pos": [-466.8, 3.6, -4476.0],
+        "local_pos": [-0.8, 3.6, 13.0],
+        "facing_yaw_deg": 0.0,
+        "shadow_heat_tier": 1,
+        "bench_vision_tags": ["bench_signal_tap", "bench_rf_signal"]
+      }
+    ],
+    "S03_02": [
+      {
+        "socket_id": "MTP_S03_02_VAULT_TITHE_LEDGER",
+        "landmark": "Backstage Tithe Counting Room",
+        "role": "ledger_photo",
+        "world_pos": [-468.3, 0.0, -4510.8],
+        "local_pos": [-2.3, 0.0, -21.8],
+        "facing_yaw_deg": 180.0,
+        "shadow_heat_tier": 2,
+        "bench_vision_tags": ["bench_vault_lock", "bench_zesa_ats_12s", "bench_ledger_intel"]
+      },
+      {
+        "socket_id": "MTP_S03_02_GENSET_DIESEL_PORT",
+        "landmark": "350 kVA Standby Diesel Generator Pad",
+        "role": "diesel_sabotage",
+        "world_pos": [-429.5, 0.0, -4501.2],
+        "local_pos": [36.5, 0.0, -12.2],
+        "facing_yaw_deg": 90.0,
+        "shadow_heat_tier": 2,
+        "bench_vision_tags": ["bench_zesa_genset", "bench_diesel_sabotage_90s"]
+      }
+    ],
+    "S03_03": [
+      {
+        "socket_id": "MTP_S03_03_RF_ENCODER_OVERRIDE",
+        "landmark": "Satellite Uplink RF Encoder Shelter",
+        "role": "uplink_override",
+        "world_pos": [-434.2, 0.0, -4507.2],
+        "local_pos": [31.8, 0.0, -18.2],
+        "facing_yaw_deg": 0.0,
+        "shadow_heat_tier": 3,
+        "bench_vision_tags": ["bench_satellite_uplink", "bench_rf_signal", "bench_signal_tap"]
+      },
+      {
+        "socket_id": "MTP_S03_03_OVERFLOW_EXFIL",
+        "landmark": "Mount Pleasant Overflow Parking Apron",
+        "role": "escape_exit",
+        "world_pos": [-466.0, 0.0, -4436.0],
+        "local_pos": [0.0, 0.0, 53.0],
+        "facing_yaw_deg": 180.0,
+        "shadow_heat_tier": 2,
+        "bench_vision_tags": ["bench_exfil_apron", "bench_heat_cooldown"]
+      }
+    ]
+  }
+}

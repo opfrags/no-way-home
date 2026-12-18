@@ -1,0 +1,106 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/mount_pleasant_loc10/mount_pleasant_glb_mount.gd" id="1_glb_mount"]
+[ext_resource type="Script" path="res://scripts/world/mount_pleasant_loc10/satellite_uplink_controller.gd" id="2_ctrl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pad_floor"]
+size = Vector3(16.0, 0.3, 12.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dish_pedestal"]
+size = Vector3(3.2, 3.2, 3.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rf_shelter"]
+size = Vector3(3.8, 2.7, 2.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_genset"]
+size = Vector3(4.2, 2.2, 2.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sock_small"]
+size = Vector3(2.2, 2.2, 2.2)
+
+[node name="MegachurchSatelliteUplink" type="Node3D" groups=["loc10_mounted", "pbr_landmark"]]
+script = ExtResource("2_ctrl")
+uplink_tap_socket_path = NodePath("InteractionSockets/SatelliteUplinkTapSocket")
+rf_encoder_socket_path = NodePath("InteractionSockets/RfEncoderRackSocket")
+diesel_sabotage_socket_path = NodePath("InteractionSockets/DieselGensetSabotageSocket")
+uplink_beacon_light_path = NodePath("Lighting/UplinkStatusBeacon")
+
+[node name="SatelliteUplinkGLB" type="Node3D" parent="." groups=["loc10_mounted", "pbr_landmark"]]
+script = ExtResource("1_glb_mount")
+glb_path = "res://assets/models/mount_pleasant_loc10/megachurch_satellite_uplink.glb"
+auto_mount_on_ready = true
+
+[node name="WorldCollision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="ServicePadFloorCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+shape = SubResource("BoxShape3D_pad_floor")
+
+[node name="DishPedestalCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 1.6, -0.8)
+shape = SubResource("BoxShape3D_dish_pedestal")
+
+[node name="RfShelterCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.35, -1.5)
+shape = SubResource("BoxShape3D_rf_shelter")
+
+[node name="GensetCanopyCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.1, 2.8)
+shape = SubResource("BoxShape3D_genset")
+
+[node name="InteractionSockets" type="Node3D" parent="."]
+
+[node name="SatelliteUplinkTapSocket" type="Area3D" parent="InteractionSockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.1, 0.0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionSockets/SatelliteUplinkTapSocket"]
+shape = SubResource("BoxShape3D_sock_small")
+
+[node name="RfEncoderRackSocket" type="Area3D" parent="InteractionSockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.1, 0.2)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionSockets/RfEncoderRackSocket"]
+shape = SubResource("BoxShape3D_sock_small")
+
+[node name="DieselGensetSabotageSocket" type="Area3D" parent="InteractionSockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 1.0, 4.0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionSockets/DieselGensetSabotageSocket"]
+shape = SubResource("BoxShape3D_sock_small")
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="UplinkStatusBeacon" type="OmniLight3D" parent="Lighting" groups=["mount_pleasant_zesa_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 2.6, -0.2)
+light_color = Color(1, 0.65, 0.18, 1)
+light_energy = 1.4
+omni_range = 10.0
+
+[node name="ServiceYardFloodLight" type="OmniLight3D" parent="Lighting" groups=["mount_pleasant_zesa_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 2.0)
+light_color = Color(0.95, 0.96, 1, 1)
+light_energy = 1.8
+omni_range = 18.0
+
+[node name="MissionSockets" type="Node3D" parent="."]
+
+[node name="Socket_M28_SatelliteUplinkHijack" type="Marker3D" parent="MissionSockets" groups=["loc10_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -1.0)
+metadata/mission_id = "M28"
+metadata/socket_id = "MTP_M28_SATELLITE_UPLINK_HIJACK"
+
+[node name="Socket_S03_03_RfEncoderOverride" type="Marker3D" parent="MissionSockets" groups=["loc10_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, -0.2)
+metadata/mission_id = "S03_03"
+metadata/socket_id = "MTP_S03_03_RF_ENCODER_OVERRIDE"

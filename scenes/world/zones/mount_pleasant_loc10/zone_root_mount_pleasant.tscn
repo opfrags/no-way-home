@@ -1,0 +1,41 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/mount_pleasant_loc10/mount_pleasant_zone_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/world/mount_pleasant_loc10/mount_pleasant_filler_stripper.gd" id="2_strip"]
+[ext_resource type="Script" path="res://scripts/world/mount_pleasant_loc10/mount_pleasant_mission_socket_registry.gd" id="3_reg"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/mount_pleasant_loc10/megachurch_exterior.tscn" id="4_ext"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/mount_pleasant_loc10/megachurch_auditorium.tscn" id="5_aud"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/mount_pleasant_loc10/megachurch_av_vault.tscn" id="6_avv"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/mount_pleasant_loc10/megachurch_satellite_uplink.tscn" id="7_sat"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/mount_pleasant_loc10/zesa_mount_pleasant_grid.tscn" id="8_zesa"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/mount_pleasant_loc10/mount_pleasant_ambience_crowd_rig.tscn" id="9_amb"]
+
+[node name="ZoneRoot_MountPleasant" type="Node3D" groups=["loc10_zone_root", "zesa_listener", "zesa_power_consumer"]]
+script = ExtResource("1_ctrl")
+precinct_sockets_path = NodePath("PrecinctSockets")
+zesa_bridge_path = NodePath("ZesaMountPleasantGrid")
+ambience_rig_path = NodePath("MountPleasantAmbienceCrowdRig")
+filler_stripper_path = NodePath("FillerStripper")
+mission_registry_path = NodePath("MissionSocketRegistry")
+
+[node name="FillerStripper" type="Node" parent="."]
+script = ExtResource("2_strip")
+zone_root_path = NodePath("..")
+
+[node name="MissionSocketRegistry" type="Node" parent="."]
+script = ExtResource("3_reg")
+
+[node name="PrecinctSockets" type="Node3D" parent="."]
+
+[node name="MegachurchExterior" parent="PrecinctSockets" instance=ExtResource("4_ext")]
+
+[node name="MegachurchAuditorium" parent="PrecinctSockets" instance=ExtResource("5_aud")]
+
+[node name="MegachurchAvVault" parent="PrecinctSockets" instance=ExtResource("6_avv")]
+
+[node name="MegachurchSatelliteUplink" parent="PrecinctSockets" instance=ExtResource("7_sat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.0, 0, -16.0)
+
+[node name="ZesaMountPleasantGrid" parent="." instance=ExtResource("8_zesa")]
+
+[node name="MountPleasantAmbienceCrowdRig" parent="." instance=ExtResource("9_amb")]

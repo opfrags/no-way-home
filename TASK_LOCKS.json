@@ -1663,7 +1663,7 @@
     {
       "task_id": "LOC-10",
       "taskboard": "MISSION_TASKBOARD.md",
-      "status": "CLAIMED",
+      "status": "DONE",
       "agent_id": "sprite-antigravity-coordinator",
       "branch": "agent/sprite-antigravity/LOC-10",
       "claimed_at": "2026-12-18T08:50:00Z",
@@ -1685,7 +1685,9 @@
         "tests/test_loc10_mount_pleasant.gd",
         "HANDOFFS/LOC10_*.md"
       ],
-      "notes": "Claimed LOC-10 (Mount Pleasant Megachurch 6,000-seat auditorium, AV booth, vault, satellite uplink, 94 dB choir bass masking under ZoneRoot_MountPleasant) with 5-subagent team."
+      "notes": "Claimed LOC-10 (Mount Pleasant Megachurch 6,000-seat auditorium, AV booth, vault, satellite uplink, 94 dB choir bass masking under ZoneRoot_MountPleasant) with 5-subagent team.",
+      "merged_at": "2026-12-18T09:18:00Z",
+      "verified_godot": "103/103 checks PASS (LOC10_MOUNT_PLEASANT_TEST_OK); 4 PBR GLBs <= 1.88 MB (37,236 tris, 0 missing mats); 94.0 dB choir bass masking + 12s/90s ZESA sabotage + solo/2P co-op Auditorium/AV Booth/Vault walkthrough PASS"
     },
     {
       "task_id": "LOC-11",

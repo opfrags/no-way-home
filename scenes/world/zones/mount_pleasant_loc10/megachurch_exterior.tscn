@@ -1,0 +1,105 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/mount_pleasant_loc10/mount_pleasant_glb_mount.gd" id="1_glb_mount"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plaza_floor"]
+size = Vector3(88.0, 0.4, 72.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_side_wall"]
+size = Vector3(1.4, 15.2, 34.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_front_wing"]
+size = Vector3(19.5, 13.8, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rear_wing"]
+size = Vector3(18.5, 15.2, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_roof_slab"]
+size = Vector3(54.0, 1.0, 40.0)
+
+[node name="MegachurchExterior" type="Node3D" groups=["loc10_mounted", "pbr_landmark"]]
+
+[node name="ExteriorShellGLB" type="Node3D" parent="." groups=["loc10_mounted", "pbr_landmark"]]
+script = ExtResource("1_glb_mount")
+glb_path = "res://assets/models/mount_pleasant_loc10/megachurch_exterior_shell.glb"
+auto_mount_on_ready = true
+
+[node name="WorldCollision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="ForecourtAndApronFloorCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 35.0)
+shape = SubResource("BoxShape3D_plaza_floor")
+
+[node name="WestSanctuaryWallCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.5, 7.6, -2.0)
+shape = SubResource("BoxShape3D_side_wall")
+
+[node name="EastSanctuaryWallCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, 7.6, -2.0)
+shape = SubResource("BoxShape3D_side_wall")
+
+[node name="FrontFacadeWestWingCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.4, 6.9, 17.0)
+shape = SubResource("BoxShape3D_front_wing")
+
+[node name="FrontFacadeEastWingCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 6.9, 17.0)
+shape = SubResource("BoxShape3D_front_wing")
+
+[node name="RearApseWestWallCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 7.6, -19.0)
+shape = SubResource("BoxShape3D_rear_wing")
+
+[node name="RearApseEastWallCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 7.6, -19.0)
+shape = SubResource("BoxShape3D_rear_wing")
+
+[node name="SanctuaryRoofCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 17.5, -1.2)
+shape = SubResource("BoxShape3D_roof_slab")
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="PorticoCanopyLight_W" type="OmniLight3D" parent="Lighting" groups=["mount_pleasant_zesa_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 9.6, 22.0)
+light_color = Color(1, 0.9, 0.72, 1)
+light_energy = 2.4
+omni_range = 18.0
+
+[node name="PorticoCanopyLight_C" type="OmniLight3D" parent="Lighting" groups=["mount_pleasant_zesa_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.6, 23.0)
+light_color = Color(1, 0.92, 0.76, 1)
+light_energy = 2.8
+omni_range = 20.0
+
+[node name="PorticoCanopyLight_E" type="OmniLight3D" parent="Lighting" groups=["mount_pleasant_zesa_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 9.6, 22.0)
+light_color = Color(1, 0.9, 0.72, 1)
+light_energy = 2.4
+omni_range = 18.0
+
+[node name="ForecourtBollardGlow_W" type="OmniLight3D" parent="Lighting" groups=["mount_pleasant_zesa_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 1.4, 34.0)
+light_color = Color(1, 0.84, 0.56, 1)
+light_energy = 1.3
+omni_range = 14.0
+
+[node name="ForecourtBollardGlow_E" type="OmniLight3D" parent="Lighting" groups=["mount_pleasant_zesa_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 1.4, 34.0)
+light_color = Color(1, 0.84, 0.56, 1)
+light_energy = 1.3
+omni_range = 14.0
+
+[node name="MissionSockets" type="Node3D" parent="."]
+
+[node name="Socket_M08_PorticoInfiltration" type="Marker3D" parent="MissionSockets" groups=["loc10_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24.0)
+metadata/mission_id = "M08"
+metadata/socket_id = "MTP_M08_PORTICO_INFILTRATION"
+
+[node name="Socket_S03_03_OverflowExfil" type="Marker3D" parent="MissionSockets" groups=["loc10_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 53.0)
+metadata/mission_id = "S03_03"
+metadata/socket_id = "MTP_S03_03_OVERFLOW_EXFIL"

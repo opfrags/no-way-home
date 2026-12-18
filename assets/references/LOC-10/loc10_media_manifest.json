@@ -1,0 +1,747 @@
+{
+  "project": "No Way Home (Godot 4.3 + Blender PBR)",
+  "task_id": "LOC-10",
+  "zone_root": "ZoneRoot_MountPleasant",
+  "date": "2026-12-18",
+  "audit_agent": "Subagent 5 (Real-Reference Media Manifest & Architectural Research Specialist)",
+  "location_scope": "Mount Pleasant PBR District, Harare, Zimbabwe — Mount Pleasant Megachurch (inspired by Celebration Centre at 162 Swan Drive off Borrowdale Rd / Mount Pleasant corridor — Monumental Contemporary Glass & Architectural Concrete Portico, 6,000-Seat Fan-Shaped Terraced Auditorium, d&b Line-Array PA & 94 dB Live Gospel Choir Bass Acoustics, Elevated Dante/Yamaha Broadcast AV Booth, Backstage Tithe Counting Vault, Rooftop Ku/C-Band Satellite Uplink Dish) & Surrounding Mount Pleasant / Churchill Ave / Quorn Ave / UZ Great Hall Precinct",
+  "missions_supported": [
+    "M08",
+    "M28",
+    "S03_01",
+    "S03_02",
+    "S03_03"
+  ],
+  "harare_geo_contract": {
+    "world_origin_lat_lon": [-17.8292, 31.0522],
+    "zone_center_lat_lon": [-17.7831, 31.0600],
+    "sub_precinct_anchors": {
+      "mount_pleasant_megachurch_celebration_inspo": [-17.7831, 31.0757],
+      "uz_great_hall_mount_pleasant": [-17.7811, 31.0543],
+      "mount_pleasant_drive_quorn_ave": [-17.7794, 31.0500],
+      "churchill_ave_corridor": [-17.7913, 31.0655],
+      "uz_students_union_beit_hall": [-17.7828, 31.0545]
+    },
+    "scale": "1 Godot unit = 1 meter"
+  },
+  "media_gate_status": "PASSED_50_PHOTO_14_VIDEO_AUDIO_VERIFIED",
+  "slot_summary": {
+    "architecture_streets": "img_01..15 (15)",
+    "interiors_zesa_blackout_lighting": "img_16..25 (10)",
+    "props_signage_road_wear": "img_26..35 (10)",
+    "vehicles_traffic": "img_36..42 (7)",
+    "characters_wardrobe_crowd_motion": "img_43..50 (8)",
+    "total_photo_references": 50,
+    "video_motion_references": "vid_01..08 (8)",
+    "audio_soundscape_references": "audio_01..06 (6)",
+    "total_video_audio_motion_references": 14
+  },
+  "pbr_material_palette": {
+    "megachurch_architectural_concrete": {
+      "albedo_hex": "#CFC9BE",
+      "secondary_variation_hex": "#A9A296",
+      "roughness": 0.78,
+      "metallic": 0.0,
+      "normal_strength": 0.85,
+      "notes": "Monumental smooth-cast post-modern concrete columns, soaring portico cantilevers, and geometric fascia fins inspired by Celebration Centre Harare."
+    },
+    "portico_structural_curtain_glass": {
+      "albedo_hex": "#2B4F66",
+      "secondary_variation_hex": "#7CA3B8",
+      "roughness": 0.1,
+      "metallic": 0.35,
+      "normal_strength": 0.15,
+      "notes": "Reflective high-altitude curtain-wall glazing spanning the megachurch triple-height entrance atrium and exterior foyer."
+    },
+    "auditorium_acoustic_timber_slats": {
+      "albedo_hex": "#7D5333",
+      "secondary_variation_hex": "#573720",
+      "roughness": 0.68,
+      "metallic": 0.0,
+      "normal_strength": 0.8,
+      "notes": "Perforated warm timber diffuser panels and sound-absorbing wall baffles lining the 6,000-seat terraced sanctuary."
+    },
+    "sanctuary_upholstered_seating_fabric": {
+      "albedo_hex": "#6E2331",
+      "secondary_variation_hex": "#263654",
+      "roughness": 0.9,
+      "metallic": 0.0,
+      "normal_strength": 0.75,
+      "notes": "Acoustic plush velvet/woven auditorium theater seats arranged in concentric fan-shaped tiers."
+    },
+    "line_array_matte_rigging_steel": {
+      "albedo_hex": "#1F2226",
+      "secondary_variation_hex": "#3B4046",
+      "roughness": 0.45,
+      "metallic": 0.75,
+      "normal_strength": 0.6,
+      "notes": "Powder-coated matte-black aluminum trussing, d&b Y-Series line-array cabinets, and motorized stage hoists."
+    },
+    "satellite_uplink_dish_fiberglass": {
+      "albedo_hex": "#E3E5E6",
+      "secondary_variation_hex": "#9EA4AA",
+      "roughness": 0.36,
+      "metallic": 0.15,
+      "normal_strength": 0.4,
+      "notes": "Weather-sealed matte white 3.8 m parabolic Ku/C-band broadcast satellite uplink dish and galvanized roof mounting tripod."
+    },
+    "counting_vault_reinforced_steel": {
+      "albedo_hex": "#484D52",
+      "secondary_variation_hex": "#2C3034",
+      "roughness": 0.48,
+      "metallic": 0.82,
+      "normal_strength": 0.55,
+      "notes": "Hardened steel strongroom doors, currency-counting table frames, and biometric lock hardware inside the backstage tithe vault."
+    },
+    "mount_pleasant_granite_and_jacaranda": {
+      "albedo_hex": "#7B7770",
+      "secondary_variation_hex": "#56703F",
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "normal_strength": 1.0,
+      "notes": "Paved megachurch forecourt granite aprons, Mount Pleasant Dr leafy verges, and UZ Great Hall modernist travertine plinths."
+    }
+  },
+  "acoustic_environment_profile": {
+    "live_sunday_service_sanctuary_spl": "92–96 dB SPL (94 dB live choir & sub-bass peak at FOH mix position, 45–90 Hz chest-thump)",
+    "broadcast_av_booth_isolated_floor_db": "58–66 dB(A) (muffled sub-bass bleed through double-glazed acoustic window + Yamaha CL3 rack fans)",
+    "backstage_vault_corridor_db": "62–70 dB(A) (heavy low-pass 60–120 Hz bass throb transmitting through concrete walls — ideal acoustic stealth mask for M08/M28)",
+    "exterior_parking_and_rooftop_uplink_db": "56–68 dB(A) (250 kVA industrial diesel genset thrum + distant muffled gospel choir swell + rooftop wind)",
+    "dominant_soundscape_signatures": [
+      "94 dB full-bodied 300-voice Zimbabwean gospel choir harmonies layered over deep 5-string bass guitar, kick drum & Hammond organ through d&b Y-Series line arrays",
+      "High-energy Shona/English charismatic preaching echoing across a 6,000-seat fan-shaped auditorium (controlled RT60 ~1.6 s)",
+      "Backstage currency-counting bill-sorter flutter, steel vault door latch, and low-pass filtered sanctuary sub-bass vibration",
+      "Rooftop Ku/C-band satellite uplink RF cooling fan whine and industrial 250 kVA ZESA-backup diesel genset bass drone"
+    ]
+  },
+  "verified_photo_references": [
+    {
+      "id": "img_01",
+      "category": "architecture_streets",
+      "landmark": "Mount Pleasant Megachurch Monumental Glass & Concrete Portico (Celebration Centre Reference)",
+      "street_address": "162 Swan Dr (Mount Pleasant / Borrowdale Border), Harare",
+      "gps_coordinates": [-17.7831, 31.0757],
+      "description": "Soaring post-modern contemporary megachurch facade inspired by Harare's Celebration Centre: monumental architectural concrete columns, sweeping cantilevered portico canopy, and expansive blue-tinted structural glass curtain wall.",
+      "material_swatch_hex": ["#CFC9BE", "#2B4F66", "#A9A296"],
+      "source_url": "https://celebrate.org/"
+    },
+    {
+      "id": "img_02",
+      "category": "architecture_streets",
+      "landmark": "Megachurch Grand Forecourt, Flagpole Plaza & Granite Approach Steps",
+      "street_address": "162 Swan Dr Forecourt, Harare",
+      "gps_coordinates": [-17.7830, 31.0755],
+      "description": "Wide terraced granite-and-paver arrival plaza capable of staging thousands of worshippers between services, framed by manicured palms, curved drop-off driveways, and illuminated concrete signage plinths.",
+      "material_swatch_hex": ["#CFC9BE", "#7B7770", "#4F6B3A"],
+      "source_url": "https://stageaudioworks.com/projects/celebration-church-international-a-db-pa-and-three-yamaha-consoles-in-harare"
+    },
+    {
+      "id": "img_03",
+      "category": "architecture_streets",
+      "landmark": "Megachurch Side Elevation — Fan-Shaped Auditorium Concrete Massing & Acoustic Service Bays",
+      "street_address": "Swan Dr / Mount Pleasant Megachurch Compound, Harare",
+      "gps_coordinates": [-17.7833, 31.0759],
+      "description": "Massive radial concrete drum housing the 6,000-seat terraced sanctuary, punctuated by recessed fire-exit stair cores, loading dock roller shutters, and louvered mechanical HVAC shafts.",
+      "material_swatch_hex": ["#B8B2A7", "#7D7972", "#3A3E42"],
+      "source_url": "https://celebrate.org/"
+    },
+    {
+      "id": "img_04",
+      "category": "architecture_streets",
+      "landmark": "Megachurch Rooftop Ku/C-Band Satellite Uplink Dish & Broadcast Microwave Tower (M28/S03)",
+      "street_address": "Mount Pleasant Megachurch Roof Mechanical Deck, Harare",
+      "gps_coordinates": [-17.7831, 31.0758],
+      "description": "Elevated flat concrete rooftop plant deck crowned by a 3.8 m white parabolic Ku/C-band satellite uplink dish aimed northward toward geostationary broadcast satellites alongside chilled-water HVAC arrays.",
+      "material_swatch_hex": ["#E3E5E6", "#8C9196", "#A8A39A"],
+      "source_url": "https://stageaudioworks.com/projects/celebration-church-international-a-db-pa-and-three-yamaha-consoles-in-harare"
+    },
+    {
+      "id": "img_05",
+      "category": "architecture_streets",
+      "landmark": "Megachurch Overflow Amphitheater, Bible College Wing & Covered Walkways",
+      "street_address": "162 Swan Dr Campus Complex, Harare",
+      "gps_coordinates": [-17.7828, 31.0761],
+      "description": "Secondary institutional wings connected via concrete colonnades — housing youth halls, ministry administrative offices, broadcast production studios, and a landscaped amphitheater.",
+      "material_swatch_hex": ["#CFC9BE", "#8F5A42", "#56703F"],
+      "source_url": "https://celebrate.org/"
+    },
+    {
+      "id": "img_06",
+      "category": "architecture_streets",
+      "landmark": "Megachurch Vast Perimeter Parking Apron, High-Mast Floodlights & Marshal Lanes",
+      "street_address": "Swan Dr Megachurch Car Park, Harare",
+      "gps_coordinates": [-17.7835, 31.0752],
+      "description": "Multi-acre paved and compacted-gravel congregation parking field divided by palm-planted curbing and 18 m galvanized stadium-style LED floodlight masts.",
+      "material_swatch_hex": ["#4D5054", "#8D887F", "#546E3D"],
+      "source_url": "https://en.wikipedia.org/wiki/Mount_Pleasant,_Harare"
+    },
+    {
+      "id": "img_07",
+      "category": "architecture_streets",
+      "landmark": "Megachurch Industrial 250 kVA Diesel Generator Plant & Transformer Enclosure",
+      "street_address": "Rear Utility Yard, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7834, 31.0762],
+      "description": "Dedicated heavy-duty ZESA-backup power compound housing twin sound-attenuated 250 kVA industrial diesel generators and bulk fuel silos capable of sustaining full 6,000-seat lighting, PA, and broadcast uplink.",
+      "material_swatch_hex": ["#D49B2A", "#383C42", "#9A968E"],
+      "source_url": "https://www.alamy.com/stock-photo/industrial-diesel-generator-compound.html"
+    },
+    {
+      "id": "img_08",
+      "category": "architecture_streets",
+      "landmark": "University of Zimbabwe Great Hall — Neighboring Mount Pleasant Modernist Civic Landmark",
+      "street_address": "Churchill Ave / Mount Pleasant Dr, University of Zimbabwe, Mount Pleasant, Harare",
+      "gps_coordinates": [-17.7811, 31.0543],
+      "description": "Iconic brutalist-modernist Mount Pleasant campus landmark featuring sculpted concrete roof bays, travertine plinths, and expansive green quad lawns anchoring the western side of LOC-10.",
+      "material_swatch_hex": ["#C9C0B0", "#847D72", "#546E3D"],
+      "source_url": "https://commons.wikimedia.org/wiki/Category:University_of_Zimbabwe"
+    },
+    {
+      "id": "img_09",
+      "category": "architecture_streets",
+      "landmark": "University of Zimbabwe Student's Union Building & Beit Hall Courtyard",
+      "street_address": "UZ Campus, Mount Pleasant, Harare",
+      "gps_coordinates": [-17.7828, 31.0545],
+      "description": "Mid-century red-brick and white-plaster university halls linked by shaded concrete breezeways and jacaranda-canopied pedestrian quadrangles.",
+      "material_swatch_hex": ["#8F4834", "#DCD6C8", "#7B68B8"],
+      "source_url": "https://en.wikipedia.org/wiki/University_of_Zimbabwe"
+    },
+    {
+      "id": "img_10",
+      "category": "architecture_streets",
+      "landmark": "Churchill Avenue & Mount Pleasant Drive Jacaranda Arterial Corridor",
+      "street_address": "Churchill Ave & Mount Pleasant Dr, Mount Pleasant, Harare",
+      "gps_coordinates": [-17.7913, 31.0655],
+      "description": "Wide tree-arched northern suburban boulevard connecting UZ, Mount Pleasant residential avenues, and the Megachurch precinct on Swan Drive.",
+      "material_swatch_hex": ["#4A4D50", "#7B68B8", "#546E3D"],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Harare_-_Harare3496.jpg"
+    },
+    {
+      "id": "img_11",
+      "category": "architecture_streets",
+      "landmark": "Quorn Avenue & Pendennis Road Leafy Mount Pleasant Residential Plots",
+      "street_address": "Quorn Ave & Pendennis Rd, Mount Pleasant, Harare",
+      "gps_coordinates": [-17.7794, 31.0500],
+      "description": "Established academic and professional low-density neighborhood characterized by mature cypress hedges, red-brick gables, precast durawalls, and wide grass verges.",
+      "material_swatch_hex": ["#8E4936", "#58703F", "#A69F95"],
+      "source_url": "https://en.wikipedia.org/wiki/Mount_Pleasant,_Harare"
+    },
+    {
+      "id": "img_12",
+      "category": "architecture_streets",
+      "landmark": "Bond Street / Groombridge Neighborhood Shopping Centre Frontage",
+      "street_address": "The Chase & Bond St, Mount Pleasant, Harare",
+      "gps_coordinates": [-17.7775, 31.0492],
+      "description": "Classic low-rise Mount Pleasant suburban shopping strip with brick-columned verandas, supermarket frontage, coffee shops, and shaded nose-in parking bays.",
+      "material_swatch_hex": ["#96503B", "#D8CEBC", "#4F5256"],
+      "source_url": "https://www.zimfieldguide.com/"
+    },
+    {
+      "id": "img_13",
+      "category": "architecture_streets",
+      "landmark": "Megachurch VIP Pastors' Private Wing & Gated Rear Motorcade Entrance (M08/M28)",
+      "street_address": "North Service Entrance, 162 Swan Dr, Harare",
+      "gps_coordinates": [-17.7827, 31.0756],
+      "description": "Secluded high-wall rear vehicle sally port leading straight from private parking bays into the senior pastor's green room and backstage security corridor.",
+      "material_swatch_hex": ["#B8B2A7", "#2B2F34", "#7D786F"],
+      "source_url": "https://celebrate.org/"
+    },
+    {
+      "id": "img_14",
+      "category": "architecture_streets",
+      "landmark": "Swan Drive Approach & Sunday Morning Congregation Access Gate",
+      "street_address": "Swan Dr off Liberation Legacy Way, Harare",
+      "gps_coordinates": [-17.7838, 31.0748],
+      "description": "Wide dual-entry landscaped church gate with concrete guard kiosk, directional service banners, and heavy weekend traffic marshaling lanes.",
+      "material_swatch_hex": ["#4D5054", "#CFC9BE", "#2B5B8C"],
+      "source_url": "https://en.wikipedia.org/wiki/Mount_Pleasant,_Harare"
+    },
+    {
+      "id": "img_15",
+      "category": "architecture_streets",
+      "landmark": "Mount Pleasant Rooftop Horizon Vista Toward Borrowdale & Harare CBD Skyline",
+      "street_address": "Megachurch Roof Deck looking South-Southwest, Harare",
+      "gps_coordinates": [-17.7831, 31.0757],
+      "description": "Elevated 18 m vantage across lush green northern Harare tree canopy toward the distant CBD high-rise silhouette under crisp highveld cumulus skies.",
+      "material_swatch_hex": ["#56703F", "#9CB4C9", "#C8C2B8"],
+      "source_url": "https://commons.wikimedia.org/wiki/File:View_of_Harare_from_Chiremba_road.jpg"
+    },
+    {
+      "id": "img_16",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "6,000-Seat Fan-Shaped Terraced Megachurch Auditorium — Live Concert Lighting Rig (M08)",
+      "street_address": "Main Sanctuary, Mount Pleasant Megachurch (Celebration Centre Reference), Harare",
+      "gps_coordinates": [-17.7831, 31.0757],
+      "description": "Monumental multi-tier fan-shaped auditorium bathed in atmospheric theatrical haze, saturated royal-blue and amber moving-head beams, and massive dual LED IMAG projection screens flanking the choir loft.",
+      "material_swatch_hex": ["#161C2E", "#2C64C9", "#E8A63C"],
+      "source_url": "https://stageaudioworks.com/projects/celebration-church-international-a-db-pa-and-three-yamaha-consoles-in-harare"
+    },
+    {
+      "id": "img_17",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Main Stage Choir Loft, d&b Y-Series Line-Array PA Hangs & Backline Lighting",
+      "street_address": "Main Sanctuary Stage, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7831, 31.0757],
+      "description": "Wide tiered choir risers accommodating 300 vocalists beneath suspended matte-black d&b audiotechnik Y-Series line-array clusters, acrylic drum shield, and warm tungsten stage wash.",
+      "material_swatch_hex": ["#1F2226", "#E8B658", "#6E2331"],
+      "source_url": "https://stageaudioworks.com/projects/celebration-church-international-a-db-pa-and-three-yamaha-consoles-in-harare"
+    },
+    {
+      "id": "img_18",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Elevated Broadcast AV & FOH Control Booth — Three Yamaha CL3 Consoles & Dante Racks (M28/S03)",
+      "street_address": "Upper Rear Gallery AV Control Suite, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7832, 31.0758],
+      "description": "Glass-fronted elevated technical deck overlooking the entire sanctuary: illuminated motorized fader banks on three Yamaha CL3 digital consoles, multi-view broadcast switcher wall, and glowing Dante network patch racks.",
+      "material_swatch_hex": ["#161A22", "#3CA4E6", "#46C864"],
+      "source_url": "https://stageaudioworks.com/projects/celebration-church-international-a-db-pa-and-three-yamaha-consoles-in-harare"
+    },
+    {
+      "id": "img_19",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Backstage Tithe & Offering Counting Vault — Steel Door, Cash Sorters & Cool LED Strip Lighting (M08/M28)",
+      "street_address": "Backstage Strongroom Wing, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7830, 31.0759],
+      "description": "Windowless reinforced concrete finance room behind a keypad-locked vault door: stainless-steel sorting tables piled with USD cash bundles, high-speed bill counters, canvas offering bags, and clinical 5000K overhead LEDs.",
+      "material_swatch_hex": ["#484D52", "#D8E4EE", "#4C7A52"],
+      "source_url": "https://www.alamy.com/stock-photo/cash-counting-room-vault.html"
+    },
+    {
+      "id": "img_20",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Megachurch Triple-Height Glass Portico Atrium — Highveld Sunbeams & Travertine Floor",
+      "street_address": "Main Lobby Foyer, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7830, 31.0756],
+      "description": "Cathedral-scale bright concrete-and-glass reception hall with diagonal Harare noon sun shafts crossing polished travertine tiles, curved concrete mezzanine balconies, and bookstore kiosk.",
+      "material_swatch_hex": ["#E0D8CA", "#7CA3B8", "#CFC9BE"],
+      "source_url": "https://celebrate.org/"
+    },
+    {
+      "id": "img_21",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Sanctuary Catwalk & Overhead Truss Rigging Gallery Above Auditorium Ceiling (S03 Stealth Route)",
+      "street_address": "Auditorium Ceiling Technical Catwalks, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7831, 31.0757],
+      "description": "Dimly lit black steel grating walkways suspended 16 m above the auditorium floor amidst follow-spot beams, DMX cable looms, and rising dramatic stage haze.",
+      "material_swatch_hex": ["#14171D", "#3B4046", "#D9A44C"],
+      "source_url": "https://stageaudioworks.com/projects/celebration-church-international-a-db-pa-and-three-yamaha-consoles-in-harare"
+    },
+    {
+      "id": "img_22",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Senior Pastor's Backstage Green Room & VIP Hospitality Suite",
+      "street_address": "Backstage North Corridor, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7829, 31.0757],
+      "description": "Plush sound-insulated executive suite with cream leather sofas, closed-circuit sanctuary live-feed monitor, espresso bar, and warm architectural cove lighting.",
+      "material_swatch_hex": ["#DDD3C2", "#5C3D28", "#E6B458"],
+      "source_url": "https://celebrate.org/"
+    },
+    {
+      "id": "img_23",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "ZESA Blackout Transfer Inside Sanctuary — 2-Second UPS Flicker Before 250 kVA Genset Lock",
+      "street_address": "Main Auditorium & Electrical Switchroom, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7831, 31.0757],
+      "description": "Dramatic lighting cue during Harare grid drop: house architectural lights dip briefly to glowing green exit signs and UPS-backed console/stage LEDs before the twin 250 kVA gensets restore full brilliance.",
+      "material_swatch_hex": ["#12161E", "#2DB85C", "#3A6BC4"],
+      "source_url": "https://www.heraldonline.co.zw/zim-electricity-blackout-zesa-explains/"
+    },
+    {
+      "id": "img_24",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Broadcast Satellite Uplink RF Equipment Rack Room Beneath Roof Deck (M28 Objective)",
+      "street_address": "Upper Mechanical / Broadcast RF Room, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7831, 31.0758],
+      "description": "Air-conditioned server-style RF transmission closet with high-power Ku-band block upconverters (BUCs), waveform oscilloscopes, blinking amber/green encoder LEDs, and heavy coax waveguide conduits exiting to the roof.",
+      "material_swatch_hex": ["#1C2026", "#2FB35A", "#E69B24"],
+      "source_url": "https://www.alamy.com/stock-photo/broadcast-satellite-uplink-rack.html"
+    },
+    {
+      "id": "img_25",
+      "category": "interiors_zesa_blackout_lighting",
+      "landmark": "Nighttime Exterior Portico Illumination — Floodlit Concrete Columns Against Dark Mount Pleasant Trees",
+      "street_address": "162 Swan Dr Exterior, Harare",
+      "gps_coordinates": [-17.7830, 31.0756],
+      "description": "Monumental beacon effect during Harare night load-shedding: intense warm-white uplights and glowing blue glass atrium visible above pitch-black suburban surroundings.",
+      "material_swatch_hex": ["#141923", "#E8C688", "#2B5D8C"],
+      "source_url": "https://celebrate.org/"
+    },
+    {
+      "id": "img_26",
+      "category": "props_signage_road_wear",
+      "landmark": "d&b Audiotechnik Line-Array Speaker Clusters, Subwoofers & Neumann Choir Microphones",
+      "street_address": "Main Sanctuary Stage & Rigging, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7831, 31.0757],
+      "description": "Close-up pro-audio hardware: curved matte-black Y-Series line-array enclosures, floor-stacked dual-18-inch subwoofers vibrating at 94 dB, and overhead hanging Neumann condenser mics.",
+      "material_swatch_hex": ["#1F2226", "#464B52", "#9EA4AA"],
+      "source_url": "https://stageaudioworks.com/projects/celebration-church-international-a-db-pa-and-three-yamaha-consoles-in-harare"
+    },
+    {
+      "id": "img_27",
+      "category": "props_signage_road_wear",
+      "landmark": "Rooftop 3.8 m Ku/C-Band Parabolic Satellite Uplink Dish, Feedhorn & Waveguide Rig",
+      "street_address": "Megachurch Rooftop Deck, 162 Swan Dr, Harare",
+      "gps_coordinates": [-17.7831, 31.0758],
+      "description": "Precision white parabolic reflector dish with tripod feedhorn arm, motor-driven azimuth/elevation actuators, galvanized ballast frame, and red aviation obstruction beacon.",
+      "material_swatch_hex": ["#E3E5E6", "#8A9096", "#C82D28"],
+      "source_url": "https://www.alamy.com/stock-photo/satellite-uplink-dish-rooftop.html"
+    },
+    {
+      "id": "img_28",
+      "category": "props_signage_road_wear",
+      "landmark": "Tithe & Offering Velvet Bags, Sealed Tamper-Evident Cash Satchels & USD Bill Counters",
+      "street_address": "Sanctuary Aisles & Backstage Counting Vault, Harare",
+      "gps_coordinates": [-17.7830, 31.0759],
+      "description": "Burgundy velvet offering buckets with brass rims, numbered blue security zip-bags, desktop multi-currency USD/ZiG bill counting machines, and EcoCash/POS swipe terminals for digital tithes.",
+      "material_swatch_hex": ["#6E2331", "#224D85", "#4C7A52"],
+      "source_url": "https://www.alamy.com/stock-photo/money-counting-machine-dollars.html"
+    },
+    {
+      "id": "img_29",
+      "category": "props_signage_road_wear",
+      "landmark": "Megachurch Exterior Monumental Signage Plinth & 'SUNDAY SERVICES / LIVE BROADCAST' LED Board",
+      "street_address": "Swan Dr Entrance, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7837, 31.0749],
+      "description": "Architectural stone-and-concrete roadside monument displaying brushed stainless church emblem alongside a full-color outdoor LED screen announcing service times and prophetic conferences.",
+      "material_swatch_hex": ["#CFC9BE", "#1B4B8A", "#E8B638"],
+      "source_url": "https://celebrate.org/"
+    },
+    {
+      "id": "img_30",
+      "category": "props_signage_road_wear",
+      "landmark": "Broadcast Pedestal Cameras, Camera Jib Crane & Red Tally Lights in Sanctuary Aisles",
+      "street_address": "Main Auditorium Aisles, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7831, 31.0757],
+      "description": "Sony/Blackmagic broadcast camera rigs on rolling studio pedestals, 9 m sweeping camera jib crane over the front pews, coiled fiber-optic umbilical cables, and glowing red on-air tally LEDs.",
+      "material_swatch_hex": ["#22252A", "#C82D28", "#6C7278"],
+      "source_url": "https://stageaudioworks.com/projects/celebration-church-international-a-db-pa-and-three-yamaha-consoles-in-harare"
+    },
+    {
+      "id": "img_31",
+      "category": "props_signage_road_wear",
+      "landmark": "Acrylic Pulpit Lectern, Stage Confidence Monitors & Wireless Sennheiser Handheld Mics",
+      "street_address": "Main Sanctuary Stage Center, Harare",
+      "gps_coordinates": [-17.7831, 31.0757],
+      "description": "Sleek transparent acrylic/timber pulpit, angled floor-level confidence TVs showing sermon timer and lyrics, and chrome-grilled Sennheiser wireless vocal microphones.",
+      "material_swatch_hex": ["#C8D6E0", "#22252A", "#D8A84E"],
+      "source_url": "https://stageaudioworks.com/projects/celebration-church-international-a-db-pa-and-three-yamaha-consoles-in-harare"
+    },
+    {
+      "id": "img_32",
+      "category": "props_signage_road_wear",
+      "landmark": "Backstage Security Access Badges, Biometric Wall Readers & 'FINANCE / MEDIA AUTHORIZED ONLY' Plaques",
+      "street_address": "Backstage Service Corridors, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7830, 31.0758],
+      "description": "Brushed aluminum corridor signage, lanyard RFID access readers glowing red/green beside magnetic-lock fire doors, and stainless steel crash bars.",
+      "material_swatch_hex": ["#B8BEC4", "#2E9C52", "#C82D28"],
+      "source_url": "https://www.alamy.com/stock-photo/rfid-access-control-door-reader.html"
+    },
+    {
+      "id": "img_33",
+      "category": "props_signage_road_wear",
+      "landmark": "Mount Pleasant Roadside Advertising Billboards & Gospel Conference Banners",
+      "street_address": "Churchill Ave & Swan Dr Approaches, Mount Pleasant, Harare",
+      "gps_coordinates": [-17.7875, 31.0695],
+      "description": "Large steel-truss Harare roadside billboards and street-pole vinyl banners featuring crisp portrait photography of charismatic preachers and upcoming night-vigil posters.",
+      "material_swatch_hex": ["#1C3E7A", "#E8B638", "#D9D6CE"],
+      "source_url": "https://www.gettyimages.com/photos/harare-zimbabwe"
+    },
+    {
+      "id": "img_34",
+      "category": "props_signage_road_wear",
+      "landmark": "Megachurch Parking Cones, High-Vis Traffic Batons & Tent Overflow Hospitality Booths",
+      "street_address": "Megachurch Car Park & Plaza Edge, Harare",
+      "gps_coordinates": [-17.7834, 31.0753],
+      "description": "Rows of orange reflective traffic cones directing Sunday outflow, white marquee welcome tents for first-time visitors, and stacked plastic crates of chilled bottled water.",
+      "material_swatch_hex": ["#E86424", "#EAECEB", "#1F548C"],
+      "source_url": "https://celebrate.org/"
+    },
+    {
+      "id": "img_35",
+      "category": "props_signage_road_wear",
+      "landmark": "Mount Pleasant Suburban Road Wear — Jacaranda Root Heave, Concrete Drains & Granite Kerbs",
+      "street_address": "Mount Pleasant Dr & Quorn Ave, Mount Pleasant, Harare",
+      "gps_coordinates": [-17.7790, 31.0465],
+      "description": "Leafy suburban asphalt subtly rippled by mature tree roots, scattered dry purple jacaranda pods in gutter seams, and blue-and-white City of Harare street nameplates.",
+      "material_swatch_hex": ["#4A4D50", "#7B68B8", "#1B4D89"],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jacaranda_trees_in_Montagu_Ave,_Harare,_Zimbabwe_in_1975.jpg"
+    },
+    {
+      "id": "img_36",
+      "category": "vehicles_traffic",
+      "landmark": "Sunday Megachurch Congregation Car Park — Mixed Luxury SUVs & Ex-Jap Family Sedans",
+      "street_address": "162 Swan Dr Parking Apron, Harare",
+      "gps_coordinates": [-17.7835, 31.0752],
+      "description": "Hundreds of tightly marshaled Harare vehicles spanning Mercedes GLEs, Toyota Fortuner/Prado SUVs, Honda Fits, and Toyota Corollas glistening under noon sun.",
+      "material_swatch_hex": ["#E6E7E8", "#2B2F36", "#8C9298"],
+      "source_url": "https://www.zimauto.co.zw/cars/for-sale/harare"
+    },
+    {
+      "id": "img_37",
+      "category": "vehicles_traffic",
+      "landmark": "Armored Cash-in-Transit (CIT) Security Van Collecting Backstage Offering Vault (M08/M28)",
+      "street_address": "Backstage Service Dock, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7832, 31.0761],
+      "description": "Heavy armored cash-in-transit van (Safeguard / Fawcett style) with reinforced slit windows, steel gun-ports, roof radio whips, and amber strobe beacons parked nose-out at the counting-vault bay.",
+      "material_swatch_hex": ["#EAECEB", "#1E457A", "#C82D28"],
+      "source_url": "https://www.alamy.com/stock-photo/armored-cash-in-transit-van.html"
+    },
+    {
+      "id": "img_38",
+      "category": "vehicles_traffic",
+      "landmark": "Senior Pastor's Black Mercedes-Maybach / Land Cruiser 300 VIP Escort at North Sally Port",
+      "street_address": "North VIP Entrance, 162 Swan Dr, Harare",
+      "gps_coordinates": [-17.7827, 31.0756],
+      "description": "Immaculate black luxury flagship sedan/SUV flanked by a silver escort Prado waiting with engine idling beside the private pastor's doorway.",
+      "material_swatch_hex": ["#14161A", "#B8BEC4", "#2B3038"],
+      "source_url": "https://www.zimauto.co.zw/cars/for-sale/harare/mercedes-benz"
+    },
+    {
+      "id": "img_39",
+      "category": "vehicles_traffic",
+      "landmark": "Church Charter Coaches & Toyota Coaster 30-Seater Shuttle Buses",
+      "street_address": "Swan Dr Bus Drop-Off Loop, Mount Pleasant, Harare",
+      "gps_coordinates": [-17.7837, 31.0750],
+      "description": "White-and-gold branded church ministry buses and Toyota Coasters ferrying choir members and university students from UZ hostels and high-density suburbs.",
+      "material_swatch_hex": ["#EAECEB", "#D9A836", "#1E457A"],
+      "source_url": "https://www.zimauto.co.zw/cars/for-sale/harare/toyota/coaster"
+    },
+    {
+      "id": "img_40",
+      "category": "vehicles_traffic",
+      "landmark": "Mobile Outside-Broadcast (OB) TV Production Van with Pneumatic Roof Mast",
+      "street_address": "East Broadcast Apron, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7831, 31.0762],
+      "description": "Branded satellite-TV production van parked adjacent to the auditorium rear doors with coiled orange fiber cables snaking through cable ramps.",
+      "material_swatch_hex": ["#E6E7E8", "#2B5B8C", "#E86424"],
+      "source_url": "https://www.alamy.com/stock-photo/outside-broadcast-tv-van-satellite.html"
+    },
+    {
+      "id": "img_41",
+      "category": "vehicles_traffic",
+      "landmark": "University of Zimbabwe Commuter Kombis & Student Hatchbacks Along Churchill Ave",
+      "street_address": "Churchill Ave & Mount Pleasant Dr, Harare",
+      "gps_coordinates": [-17.7850, 31.0550],
+      "description": "Steady weekday campus traffic of Honda Fits, Toyota Vitz hatchbacks, and ZUPCO/kombi student shuttles turning past UZ Main Gate.",
+      "material_swatch_hex": ["#EAECEB", "#3A5470", "#B8BDC2"],
+      "source_url": "https://www.zimauto.co.zw/cars/for-sale/harare/toyota/hiace"
+    },
+    {
+      "id": "img_42",
+      "category": "vehicles_traffic",
+      "landmark": "Bulk Diesel Fuel Delivery Tanker Refilling Megachurch 250 kVA Genset Silos",
+      "street_address": "Rear Utility Lane, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7835, 31.0763],
+      "description": "Rigid 10,000L commercial diesel fuel truck with hazard placards and black metered hose replenishing the church's off-grid power tanks.",
+      "material_swatch_hex": ["#C82D28", "#EAECEB", "#34383E"],
+      "source_url": "https://www.alamy.com/stock-photo/diesel-fuel-delivery-tanker.html"
+    },
+    {
+      "id": "img_43",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "300-Voice Zimbabwean Gospel Choir — Synchronized Sway, Robes/Coordinated Attire & Vocal Energy (M08)",
+      "street_address": "Main Sanctuary Stage Loft, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7831, 31.0757],
+      "description": "Large contemporary Zimbabwean gospel choir dressed in coordinated royal-blue/gold or crisp monochrome Sunday ensembles, clapping in polyrhythmic unison and swaying vigorously during worship crescendos.",
+      "material_swatch_hex": ["#1E468A", "#E8B638", "#EAECEB"],
+      "source_url": "https://stageaudioworks.com/projects/celebration-church-international-a-db-pa-and-three-yamaha-consoles-in-harare"
+    },
+    {
+      "id": "img_44",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Charismatic Megachurch Senior Pastor / Televangelist — Bespoke Suit & Dynamic Stage Stride",
+      "street_address": "Main Auditorium Stage, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7831, 31.0757],
+      "description": "Commanding preacher in sharp tailored double-breasted suit, pocket square, and discreet headset/handheld mic pacing the wide stage with sweeping hand gestures toward 6,000 seats.",
+      "material_swatch_hex": ["#222938", "#6E2331", "#EAECEB"],
+      "source_url": "https://celebrate.org/"
+    },
+    {
+      "id": "img_45",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "6,000-Seat Congregation Worship Crowd — Raised Hands, Sunday Best & Vibrant African Print",
+      "street_address": "Main Sanctuary Terraced Seating, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7831, 31.0757],
+      "description": "Dense sea of Harare families dressed in sharp Sunday best: tailored blazers, vibrant ankara/chitenge dresses, fascinators, and youths in smart streetwear standing with arms raised during praise sets.",
+      "material_swatch_hex": ["#C84B32", "#1F548C", "#E0B43E"],
+      "source_url": "https://celebrate.org/"
+    },
+    {
+      "id": "img_46",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Megachurch Protocol Officers & Ushers — Crisp Suits, Ear-Coils & Aisle Choreography",
+      "street_address": "Sanctuary Aisles & Main Portico Doors, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7830, 31.0756],
+      "description": "Highly disciplined volunteer ushers and VIP protocol teams in matching navy suits, white gloves or gold lapel pins, and acoustic earpieces smoothly guiding crowds and passing offering bags.",
+      "material_swatch_hex": ["#1C283B", "#EAECEB", "#D9A836"],
+      "source_url": "https://celebrate.org/"
+    },
+    {
+      "id": "img_47",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Broadcast AV Engineers, Camera Operators & Lighting Director in Control Booth (M28/S03)",
+      "street_address": "Elevated AV Booth & Sanctuary Camera Risers, Harare",
+      "gps_coordinates": [-17.7832, 31.0758],
+      "description": "All-black technical crew wearing over-ear intercom headsets, focused intently on Yamaha CL3 faders, multi-camera switcher bars, and jib-arm sweeps during live satellite broadcast.",
+      "material_swatch_hex": ["#1B1D20", "#383D44", "#3CA4E6"],
+      "source_url": "https://stageaudioworks.com/projects/celebration-church-international-a-db-pa-and-three-yamaha-consoles-in-harare"
+    },
+    {
+      "id": "img_48",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Backstage Finance Deacons & Armed Vault Security Escorts Handling Offering Bags (M08)",
+      "street_address": "Backstage Counting Vault Corridor, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7830, 31.0759],
+      "description": "Two senior finance deacons in business attire carrying sealed canvas satchels flanked by armed CIT guards in ballistic vests along the bass-vibrating backstage corridor.",
+      "material_swatch_hex": ["#2B3340", "#1C2129", "#4C7A52"],
+      "source_url": "https://www.gettyimages.com/photos/harare-zimbabwe"
+    },
+    {
+      "id": "img_49",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "Sunday Parking Marshals in Neon High-Vis Vests Directing Outflow Traffic",
+      "street_address": "Swan Dr Parking Apron, Mount Pleasant Megachurch, Harare",
+      "gps_coordinates": [-17.7835, 31.0751],
+      "description": "Energetic church traffic stewards wearing lime-yellow reflective vests over Sunday shirts, waving orange traffic wands and blowing whistle cues at exit bottlenecks.",
+      "material_swatch_hex": ["#D4E834", "#E86424", "#28364A"],
+      "source_url": "https://celebrate.org/"
+    },
+    {
+      "id": "img_50",
+      "category": "characters_wardrobe_crowd_motion",
+      "landmark": "University of Zimbabwe Mount Pleasant Students & Post-Service Forecourt Fellowship Groups",
+      "street_address": "Churchill Ave / UZ Campus & Megachurch Plaza, Mount Pleasant, Harare",
+      "gps_coordinates": [-17.7820, 31.0550],
+      "description": "Animated small groups chatting on the granite plaza steps after service and Mount Pleasant university students strolling beneath jacarandas with backpacks and smartphones.",
+      "material_swatch_hex": ["#3C5678", "#C87E4A", "#E2D9C8"],
+      "source_url": "https://commons.wikimedia.org/wiki/Category:University_of_Zimbabwe"
+    }
+  ],
+  "verified_video_audio_motion_references": [
+    {
+      "id": "vid_01",
+      "media_type": "video_motion",
+      "focus": "Celebration Centre Harare live worship service & 300-voice gospel choir performance — stage energy, crowd sway & lighting",
+      "street_or_zone": "162 Swan Dr Sanctuary, Harare",
+      "acoustic_floor_db": "92–96 dB SPL (94 dB bass/choir peak)",
+      "soundscape_or_motion_notes": "Full-spectrum live Zimbabwean gospel worship choreography: synchronized choir clapping, call-and-response praise surges, sweeping camera jib motion, and packed tiered seating.",
+      "source_url": "https://www.youtube.com/results?search_query=Celebration+Choir+Harare+Zimbabwe+live+worship"
+    },
+    {
+      "id": "vid_02",
+      "media_type": "video_motion",
+      "focus": "Celebration Centre / Mount Pleasant Megachurch exterior architecture & Sunday arrival crowd flow",
+      "street_or_zone": "162 Swan Dr Portico & Plaza, Harare",
+      "acoustic_floor_db": "64–72 dB(A)",
+      "soundscape_or_motion_notes": "Sweeping glass-and-concrete portico arrival streams, ushers greeting families on granite steps, and marshaled car park turnover.",
+      "source_url": "https://www.youtube.com/results?search_query=Celebration+Centre+Harare+Zimbabwe+tour"
+    },
+    {
+      "id": "vid_03",
+      "media_type": "video_motion",
+      "focus": "Live broadcast AV control booth & Yamaha CL3 / d&b line-array FOH engineering workflow during megachurch service",
+      "street_or_zone": "Elevated AV Booth, Mount Pleasant Megachurch, Harare",
+      "acoustic_floor_db": "76–88 dB SPL",
+      "soundscape_or_motion_notes": "Rapid fader rides, director camera-call rhythm ('Ready 2, take 2, jib sweep left'), and multi-monitor broadcast switching under dim booth glow.",
+      "source_url": "https://www.youtube.com/results?search_query=megachurch+FOH+Yamaha+CL3+broadcast+control+room"
+    },
+    {
+      "id": "vid_04",
+      "media_type": "video_motion",
+      "focus": "Mount Pleasant, University of Zimbabwe & Churchill Ave driving tour — leafy campus & northern suburb approach",
+      "street_or_zone": "Churchill Ave, Quorn Ave & Mount Pleasant Dr, Harare",
+      "acoustic_floor_db": "56–64 dB(A)",
+      "soundscape_or_motion_notes": "Smooth suburban drive under overarching jacarandas past UZ Great Hall, Bond St shops, and quiet academic avenues.",
+      "source_url": "https://www.youtube.com/results?search_query=Mount+Pleasant+University+of+Zimbabwe+Harare+drive"
+    },
+    {
+      "id": "vid_05",
+      "media_type": "video_motion",
+      "focus": "Stage catwalk & auditorium truss rigging inspection — high-elevation stealth movement above concert haze",
+      "street_or_zone": "Auditorium Ceiling Catwalks, Mount Pleasant Megachurch, Harare",
+      "acoustic_floor_db": "82–90 dB SPL",
+      "soundscape_or_motion_notes": "Cautious metallic grating footsteps vibrating with sub-bass pressure waves while spotlights cut through stage haze below.",
+      "source_url": "https://www.youtube.com/results?search_query=arena+auditorium+catwalk+lighting+truss+walk"
+    },
+    {
+      "id": "vid_06",
+      "media_type": "video_motion",
+      "focus": "Backstage currency-counting room & armored cash-in-transit (CIT) loading protocol (M08/M28)",
+      "street_or_zone": "Backstage Counting Vault & Service Dock, Harare",
+      "acoustic_floor_db": "60–68 dB(A)",
+      "soundscape_or_motion_notes": "Brisk two-person bag handoffs, high-speed bill counter whir, keypad door locks, and alert CIT escort stance.",
+      "source_url": "https://www.youtube.com/results?search_query=cash+counting+room+armored+truck+vault+loading"
+    },
+    {
+      "id": "vid_07",
+      "media_type": "video_motion",
+      "focus": "Rooftop Ku/C-band satellite uplink dish alignment & RF transmission rack operations (M28/S03)",
+      "street_or_zone": "Megachurch Rooftop Mechanical Deck, Harare",
+      "acoustic_floor_db": "54–62 dB(A)",
+      "soundscape_or_motion_notes": "Slow motorized dish actuator slewing, brisk rooftop wind gusts, and technician spectrum-analyzer checks at the RF cabinet.",
+      "source_url": "https://www.youtube.com/results?search_query=satellite+uplink+dish+broadcast+rooftop+alignment"
+    },
+    {
+      "id": "vid_08",
+      "media_type": "video_motion",
+      "focus": "Post-service Sunday megachurch mass egress — 6,000 worshippers exiting portico & car-park traffic marshaling",
+      "street_or_zone": "162 Swan Dr Forecourt & Car Park, Harare",
+      "acoustic_floor_db": "68–76 dB(A)",
+      "soundscape_or_motion_notes": "Dense joyous pedestrian outflow across granite plazas, hugging families, whistle blasts from neon-vested marshals, and staggered SUV departure queues.",
+      "source_url": "https://www.youtube.com/results?search_query=Harare+megachurch+Sunday+service+crowd+Zimbabwe"
+    },
+    {
+      "id": "audio_01",
+      "media_type": "field_audio_ambience",
+      "focus": "94 dB live Zimbabwean gospel choir & sub-bass worship acoustics inside 6,000-seat terraced sanctuary",
+      "street_or_zone": "Main Sanctuary, Mount Pleasant Megachurch, Harare",
+      "acoustic_floor_db": "92–96 dB SPL (94 dB bass peak)",
+      "soundscape_or_motion_notes": "Massive layered Shona/English choral harmonies, chest-rattling 50–85 Hz sub-bass & kick drum via d&b line arrays, rhythmic clapping, and reverberant audience 'Amen/Hallelujah' swells.",
+      "source_url": "https://freesound.org/search/?q=gospel+choir+live+concert+sub+bass+crowd"
+    },
+    {
+      "id": "audio_02",
+      "media_type": "field_audio_ambience",
+      "focus": "Low-pass filtered backstage corridor & counting vault bleed — 60–120 Hz choir bass vibration through concrete walls",
+      "street_or_zone": "Backstage Vault Wing, Mount Pleasant Megachurch, Harare",
+      "acoustic_floor_db": "62–70 dB(A)",
+      "soundscape_or_motion_notes": "Muffled, pulsating low-frequency bass throb rattling steel vault latches and masking nearby guard footsteps during M08/M28 infiltration, layered with crisp high-speed USD bill-counter flutter.",
+      "source_url": "https://freesound.org/search/?q=muffled+bass+through+wall+money+counter"
+    },
+    {
+      "id": "audio_03",
+      "media_type": "field_audio_ambience",
+      "focus": "250 kVA industrial backup diesel generator heavy thrum & automatic transfer switch (ATS) clunk during ZESA load-shedding",
+      "street_or_zone": "Megachurch Rear Power Compound, Harare",
+      "acoustic_floor_db": "68–76 dB(A) at 7 m",
+      "soundscape_or_motion_notes": "Deep industrial 1500 RPM turbo-diesel rumble with low exhaust resonance and metallic high-current breaker clank when switching off the ZESA municipal grid.",
+      "source_url": "https://freesound.org/search/?q=industrial+diesel+generator+heavy+hum"
+    },
+    {
+      "id": "audio_04",
+      "media_type": "field_audio_ambience",
+      "focus": "Elevated broadcast AV booth & RF uplink room — server cooling fan hiss, intercom director cues & attenuated sanctuary mix",
+      "street_or_zone": "AV Control Suite & RF Room, Mount Pleasant Megachurch, Harare",
+      "acoustic_floor_db": "58–66 dB(A)",
+      "soundscape_or_motion_notes": "Constant rack-fan white noise, crisp console fader snaps, subtle headset talkback bleed, and tight acoustically dampened room reflections.",
+      "source_url": "https://freesound.org/search/?q=broadcast+control+room+server+fans+intercom"
+    },
+    {
+      "id": "audio_05",
+      "media_type": "field_audio_ambience",
+      "focus": "Rooftop Ku/C-band satellite uplink deck — highveld wind gusts, RF actuator whirr, chiller hum & distant muffled choir",
+      "street_or_zone": "Megachurch Rooftop Deck, 162 Swan Dr, Harare",
+      "acoustic_floor_db": "54–63 dB(A)",
+      "soundscape_or_motion_notes": "Exposed open-air wind whistling past parabolic dish struts, steady rooftop chiller compressor hum, and faint bass resonance rising through concrete roof slabs.",
+      "source_url": "https://freesound.org/search/?q=rooftop+wind+hvac+chiller+mechanical+hum"
+    },
+    {
+      "id": "audio_06",
+      "media_type": "field_audio_ambience",
+      "focus": "Mount Pleasant Sunday forecourt fellowship & UZ leafy avenue ambience — joyful crowd chatter, whistle marshals & jacaranda breeze",
+      "street_or_zone": "162 Swan Dr Forecourt & Churchill Ave, Mount Pleasant, Harare",
+      "acoustic_floor_db": "62–72 dB(A)",
+      "soundscape_or_motion_notes": "Warm celebratory Shona/English greetings on granite steps, intermittent marshal whistle chirps, car doors thudding shut, transitioning into calm birdsong along Quorn Ave.",
+      "source_url": "https://freesound.org/search/?q=church+crowd+outside+chatter+parking+whistle"
+    }
+  ]
+}

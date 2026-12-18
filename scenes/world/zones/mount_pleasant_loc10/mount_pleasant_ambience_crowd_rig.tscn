@@ -1,0 +1,65 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/mount_pleasant_loc10/mount_pleasant_ambience_audio_rig.gd" id="1_rig"]
+
+[node name="MountPleasantAmbienceCrowdRig" type="Node3D" groups=["loc10_mounted", "loc10_ambience_rig", "zesa_listener"]]
+script = ExtResource("1_rig")
+jacaranda_forecourt_player_path = NodePath("SpatialAudioZones/JacarandaForecourtPlayer")
+auditorium_choir_player_path = NodePath("SpatialAudioZones/AuditoriumChoirBassPlayer")
+av_booth_racks_player_path = NodePath("SpatialAudioZones/AvBoothRacksPlayer")
+vault_hvac_player_path = NodePath("SpatialAudioZones/VaultHvacPlayer")
+service_yard_genset_player_path = NodePath("SpatialAudioZones/ServiceYardGensetPlayer")
+patrol_root_path = NodePath("CrowdPatrolWaypoints")
+
+[node name="SpatialAudioZones" type="Node3D" parent="."]
+
+[node name="JacarandaForecourtPlayer" type="AudioStreamPlayer3D" parent="SpatialAudioZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 34.0)
+unit_size = 22.0
+max_distance = 95.0
+
+[node name="AuditoriumChoirBassPlayer" type="AudioStreamPlayer3D" parent="SpatialAudioZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -5.0)
+unit_size = 26.0
+max_distance = 120.0
+
+[node name="AvBoothRacksPlayer" type="AudioStreamPlayer3D" parent="SpatialAudioZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 4.8, 14.5)
+unit_size = 6.5
+max_distance = 28.0
+
+[node name="VaultHvacPlayer" type="AudioStreamPlayer3D" parent="SpatialAudioZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -21.5)
+unit_size = 6.0
+max_distance = 25.0
+
+[node name="ServiceYardGensetPlayer" type="AudioStreamPlayer3D" parent="SpatialAudioZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.0, 2.0, -14.0)
+unit_size = 16.0
+max_distance = 85.0
+
+[node name="CrowdPatrolWaypoints" type="Node3D" parent="."]
+
+[node name="Congregant_ParkingWalk" type="Marker3D" parent="CrowdPatrolWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 48.0)
+
+[node name="Congregant_PorticoSteps" type="Marker3D" parent="CrowdPatrolWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24.5)
+
+[node name="Congregant_GrandAisle" type="Marker3D" parent="CrowdPatrolWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.0)
+
+[node name="Usher_FoyerWest" type="Marker3D" parent="CrowdPatrolWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 16.5)
+
+[node name="Usher_FoyerEast" type="Marker3D" parent="CrowdPatrolWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 16.5)
+
+[node name="Security_VaultVestibule" type="Marker3D" parent="CrowdPatrolWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16.5)
+
+[node name="Security_ServiceYardGate" type="Marker3D" parent="CrowdPatrolWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.0, 0, -16.0)
+
+[node name="Security_UplinkPerimeter" type="Marker3D" parent="CrowdPatrolWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.0, 0, -10.5)

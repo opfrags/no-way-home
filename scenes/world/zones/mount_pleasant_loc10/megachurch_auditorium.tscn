@@ -1,0 +1,105 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/mount_pleasant_loc10/mount_pleasant_glb_mount.gd" id="1_glb_mount"]
+[ext_resource type="Script" path="res://scripts/world/mount_pleasant_loc10/choir_bass_acoustic_mask_controller.gd" id="2_choir"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aud_floor"]
+size = Vector3(50.0, 0.4, 38.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stage_deck"]
+size = Vector3(23.0, 1.35, 9.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stage_ramp"]
+size = Vector3(2.8, 0.25, 3.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_seating_block"]
+size = Vector3(16.0, 1.2, 16.0)
+
+[node name="MegachurchAuditorium" type="Node3D" groups=["loc10_mounted", "pbr_landmark"]]
+
+[node name="AuditoriumStageGLB" type="Node3D" parent="." groups=["loc10_mounted", "pbr_landmark"]]
+script = ExtResource("1_glb_mount")
+glb_path = "res://assets/models/mount_pleasant_loc10/megachurch_auditorium_stage.glb"
+auto_mount_on_ready = true
+
+[node name="ChoirBassAcousticMaskController" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -8.5)
+script = ExtResource("2_choir")
+stage_origin_path = NodePath(".")
+stage_light_paths = Array[NodePath]([NodePath("../Lighting/StageWashSpot_Center"), NodePath("../Lighting/StageWashSpot_West"), NodePath("../Lighting/StageWashSpot_East"), NodePath("../Lighting/LedWallFillLight")])
+
+[node name="WorldCollision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="MainAuditoriumFloorCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0.0)
+shape = SubResource("BoxShape3D_aud_floor")
+
+[node name="WorshipStageDeckCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, -9.5)
+shape = SubResource("BoxShape3D_stage_deck")
+
+[node name="StageRampWestCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 0.906308, -0.422618, 0, 0.422618, 0.906308, -9.8, 0.65, -3.4)
+shape = SubResource("BoxShape3D_stage_ramp")
+
+[node name="StageRampEastCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 0.906308, -0.422618, 0, 0.422618, 0.906308, 9.8, 0.65, -3.4)
+shape = SubResource("BoxShape3D_stage_ramp")
+
+[node name="SeatingBowlWestCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.2, 0.6, 5.2)
+shape = SubResource("BoxShape3D_seating_block")
+
+[node name="SeatingBowlEastCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 0.6, 5.2)
+shape = SubResource("BoxShape3D_seating_block")
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="StageWashSpot_Center" type="SpotLight3D" parent="Lighting" groups=["mount_pleasant_zesa_lights"]]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 11.4, 2.5)
+light_color = Color(1, 0.9, 0.72, 1)
+light_energy = 3.2
+spot_range = 28.0
+spot_angle = 52.0
+
+[node name="StageWashSpot_West" type="SpotLight3D" parent="Lighting" groups=["mount_pleasant_zesa_lights"]]
+transform = Transform3D(0.927184, -0.26496, 0.26496, 0, 0.707107, 0.707107, -0.374607, -0.655618, 0.655618, -9.0, 11.4, 1.5)
+light_color = Color(0.56, 0.74, 1, 1)
+light_energy = 2.6
+spot_range = 26.0
+spot_angle = 48.0
+
+[node name="StageWashSpot_East" type="SpotLight3D" parent="Lighting" groups=["mount_pleasant_zesa_lights"]]
+transform = Transform3D(0.927184, 0.26496, -0.26496, 0, 0.707107, 0.707107, 0.374607, -0.655618, 0.655618, 9.0, 11.4, 1.5)
+light_color = Color(0.94, 0.62, 1, 1)
+light_energy = 2.6
+spot_range = 26.0
+spot_angle = 48.0
+
+[node name="LedWallFillLight" type="OmniLight3D" parent="Lighting" groups=["mount_pleasant_zesa_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.8, -13.5)
+light_color = Color(0.92, 0.76, 1, 1)
+light_energy = 2.8
+omni_range = 24.0
+
+[node name="AisleEmergencyExitLamp" type="OmniLight3D" parent="Lighting" groups=["zesa_backup_power"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, 16.0)
+visible = false
+light_color = Color(1, 0.24, 0.16, 1)
+light_energy = 1.4
+omni_range = 12.0
+
+[node name="MissionSockets" type="Node3D" parent="."]
+
+[node name="Socket_S03_01_FoyerWhistleblower" type="Marker3D" parent="MissionSockets" groups=["loc10_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.0)
+metadata/mission_id = "S03_01"
+metadata/socket_id = "MTP_S03_01_FOYER_WHISTLEBLOWER"
+
+[node name="Socket_M28_AuditoriumStageFeed" type="Marker3D" parent="MissionSockets" groups=["loc10_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -4.0)
+metadata/mission_id = "M28"
+metadata/socket_id = "MTP_M28_AUDITORIUM_STAGE_FEED"
