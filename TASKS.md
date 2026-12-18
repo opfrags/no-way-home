@@ -100,7 +100,7 @@ Every zone and gameplay PR **must** satisfy all six rules below before merge rev
 
 > **START HERE FIRST:** Every building and walkable interior below must be built in Blender with real PBR textures from real internet / Street View photos of Harare, Zimbabwe, verified side-by-side in Godot 4.3 OpenGL3 against real references, and include open 4-wall doorway colliders.
 
-- [ ] `BLDG-01` **READY TO CLAIM** *(PRIORITY 1)* — **Eastgate Centre Biomimetic Facade & Walkable Glass Atrium Interior Lookalike** (`assets/landmarks/eastgate_centre/`, `scenes/zones/central_harare/eastgate_fourth_st/`)
+- [x] `BLDG-01` **MERGED** *(PRIORITY 1, `sprite-antigravity`, `agent/sprite-antigravity/BLDG-01`, `2026-12-18T08:45:00Z`)* — **Eastgate Centre Biomimetic Facade & Walkable Glass Atrium Interior Lookalike** (`assets/landmarks/eastgate_centre/`, `scenes/zones/central_harare/eastgate_fourth_st/`)
   - *Real References:* Terracotta concrete ventilation chimneys, deep-set stone/brick bays, central glass-roofed pedestrian atrium, steel bridges/walkways, ground-floor retail shops.
 - [ ] `BLDG-02` **READY TO CLAIM** *(PRIORITY 1)* — **Reserve Bank of Zimbabwe (RBZ) Tower & Samora Machel Public Plaza Lookalike** (`assets/landmarks/rbz_tower/`, `scenes/zones/central_harare/cbd_core/`)
   - *Real References:* Stepped tapered granite & reflective-glass tower on Samora Machel Ave, public plaza forecourt, flagpoles, and street colonnade.
