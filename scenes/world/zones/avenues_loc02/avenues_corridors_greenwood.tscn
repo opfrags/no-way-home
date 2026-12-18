@@ -1,0 +1,255 @@
+[gd_scene load_steps=9 format=3 uid="uid://loc02_avenues_corridors_greenwood"]
+
+[sub_resource type="GDScript" id="GDScript_loc02"]
+script/source = "extends Node3D
+
+@export var corridors_root: NodePath = NodePath(\"StreetCorridors\")
+@export var jacaranda_root: NodePath = NodePath(\"JacarandaCanopies\")
+@export var streetlamps_root: NodePath = NodePath(\"Streetlamps\")
+@export var greenwood_root: NodePath = NodePath(\"GreenwoodPark\")
+@export var medical_strip_root: NodePath = NodePath(\"BainesMedicalStrip\")
+@export var curb_cutouts_root: NodePath = NodePath(\"VehicleCurbCutouts\")
+
+func _ready() -> void:
+	set_meta(\"zone_id\", \"LOC-02\")
+	set_meta(\"harare_z_bounds\", Vector2(-180.0, -1350.0))
+
+func get_corridor_anchors() -> Array[Marker3D]:
+	var anchors: Array[Marker3D] = []
+	var root_node: Node = get_node_or_null(corridors_root)
+	if root_node == null:
+		return anchors
+	for child: Node in root_node.get_children():
+		if child is Marker3D:
+			anchors.append(child as Marker3D)
+	return anchors
+"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fence_ew"]
+size = Vector3(220, 2.2, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fence_ns"]
+size = Vector3(0.3, 2.2, 260)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bench"]
+size = Vector3(2.0, 0.9, 0.65)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_lamp"]
+height = 6.5
+radius = 0.14
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_curb"]
+size = Vector3(6.0, 0.18, 2.4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_jacaranda"]
+albedo_color = Color(0.49, 0.36, 0.78, 0.85)
+roughness = 0.85
+
+[sub_resource type="SphereMesh" id="Mesh_canopy"]
+material = SubResource("Mat_jacaranda")
+radius = 4.5
+height = 5.0
+
+[node name="ZoneRoot_Avenues" type="Node3D"]
+script = SubResource("GDScript_loc02")
+
+[node name="StreetCorridors" type="Node3D" parent="."]
+
+[node name="Corridor_HerbertChitepo" type="Marker3D" parent="StreetCorridors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -420)
+
+[node name="Corridor_FifeAve" type="Marker3D" parent="StreetCorridors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -580)
+
+[node name="Corridor_BainesAve" type="Marker3D" parent="StreetCorridors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -760)
+
+[node name="Corridor_JosiahTongogara" type="Marker3D" parent="StreetCorridors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1040)
+
+[node name="Corridor_MazoweSt" type="Marker3D" parent="StreetCorridors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140, 0, -730)
+
+[node name="Corridor_BlakistonSt" type="Marker3D" parent="StreetCorridors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 0, -730)
+
+[node name="JacarandaCanopies" type="Node3D" parent="."]
+
+[node name="Jacaranda_HC_01" type="MeshInstance3D" parent="JacarandaCanopies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -110, 5.5, -412)
+mesh = SubResource("Mesh_canopy")
+
+[node name="Jacaranda_Fife_01" type="MeshInstance3D" parent="JacarandaCanopies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 5.5, -572)
+mesh = SubResource("Mesh_canopy")
+
+[node name="Jacaranda_Baines_01" type="MeshInstance3D" parent="JacarandaCanopies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 5.5, -752)
+mesh = SubResource("Mesh_canopy")
+
+[node name="Jacaranda_JT_01" type="MeshInstance3D" parent="JacarandaCanopies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 5.5, -1032)
+mesh = SubResource("Mesh_canopy")
+
+[node name="Jacaranda_Mazowe_01" type="MeshInstance3D" parent="JacarandaCanopies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -148, 5.5, -650)
+mesh = SubResource("Mesh_canopy")
+
+[node name="Jacaranda_Blakiston_01" type="MeshInstance3D" parent="JacarandaCanopies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 5.5, -820)
+mesh = SubResource("Mesh_canopy")
+
+[node name="Streetlamps" type="Node3D" parent="."]
+
+[node name="Lamp_HC_01" type="StaticBody3D" parent="Streetlamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 0, -413)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Col" type="CollisionShape3D" parent="Streetlamps/Lamp_HC_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, 0)
+shape = SubResource("CylinderShape3D_lamp")
+
+[node name="Light" type="OmniLight3D" parent="Streetlamps/Lamp_HC_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.2, 0)
+light_color = Color(1, 0.86, 0.62, 1)
+omni_range = 18.0
+
+[node name="Lamp_Baines_01" type="StaticBody3D" parent="Streetlamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -753)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Col" type="CollisionShape3D" parent="Streetlamps/Lamp_Baines_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, 0)
+shape = SubResource("CylinderShape3D_lamp")
+
+[node name="Light" type="OmniLight3D" parent="Streetlamps/Lamp_Baines_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.2, 0)
+light_color = Color(0.95, 0.96, 1, 1)
+omni_range = 20.0
+
+[node name="Lamp_JT_01" type="StaticBody3D" parent="Streetlamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -1033)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Col" type="CollisionShape3D" parent="Streetlamps/Lamp_JT_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, 0)
+shape = SubResource("CylinderShape3D_lamp")
+
+[node name="Light" type="OmniLight3D" parent="Streetlamps/Lamp_JT_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.2, 0)
+light_color = Color(1, 0.86, 0.62, 1)
+omni_range = 18.0
+
+[node name="GreenwoodPark" type="Node3D" parent="."]
+
+[node name="Fence_South" type="StaticBody3D" parent="GreenwoodPark"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 1.1, -430)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Col" type="CollisionShape3D" parent="GreenwoodPark/Fence_South"]
+shape = SubResource("BoxShape3D_fence_ew")
+
+[node name="Fence_North" type="StaticBody3D" parent="GreenwoodPark"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 1.1, -710)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Col" type="CollisionShape3D" parent="GreenwoodPark/Fence_North"]
+shape = SubResource("BoxShape3D_fence_ew")
+
+[node name="Fence_West" type="StaticBody3D" parent="GreenwoodPark"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140, 1.1, -570)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Col" type="CollisionShape3D" parent="GreenwoodPark/Fence_West"]
+shape = SubResource("BoxShape3D_fence_ns")
+
+[node name="Fence_East" type="StaticBody3D" parent="GreenwoodPark"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 360, 1.1, -570)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Col" type="CollisionShape3D" parent="GreenwoodPark/Fence_East"]
+shape = SubResource("BoxShape3D_fence_ns")
+
+[node name="Bench_SW" type="StaticBody3D" parent="GreenwoodPark"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185, 0.45, -475)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Col" type="CollisionShape3D" parent="GreenwoodPark/Bench_SW"]
+shape = SubResource("BoxShape3D_bench")
+
+[node name="Bench_NE" type="StaticBody3D" parent="GreenwoodPark"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 310, 0.45, -650)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Col" type="CollisionShape3D" parent="GreenwoodPark/Bench_NE"]
+shape = SubResource("BoxShape3D_bench")
+
+[node name="BainesMedicalStrip" type="Node3D" parent="."]
+
+[node name="Marker_AvenuesClinic" type="Marker3D" parent="BainesMedicalStrip"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -110, 0, -772)
+
+[node name="Marker_BainesIntercare" type="Marker3D" parent="BainesMedicalStrip"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -748)
+
+[node name="Marker_MedicalChambersEast" type="Marker3D" parent="BainesMedicalStrip"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85, 0, -772)
+
+[node name="VehicleCurbCutouts" type="Node3D" parent="."]
+
+[node name="Curb_HerbertChitepo" type="StaticBody3D" parent="VehicleCurbCutouts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180, 0.09, -427)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Col" type="CollisionShape3D" parent="VehicleCurbCutouts/Curb_HerbertChitepo"]
+shape = SubResource("BoxShape3D_curb")
+
+[node name="Curb_FifeAve" type="StaticBody3D" parent="VehicleCurbCutouts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0.09, -586)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Col" type="CollisionShape3D" parent="VehicleCurbCutouts/Curb_FifeAve"]
+shape = SubResource("BoxShape3D_curb")
+
+[node name="Curb_BainesAve" type="StaticBody3D" parent="VehicleCurbCutouts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95, 0.09, -767)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Col" type="CollisionShape3D" parent="VehicleCurbCutouts/Curb_BainesAve"]
+shape = SubResource("BoxShape3D_curb")
+
+[node name="Curb_JosiahTongogara" type="StaticBody3D" parent="VehicleCurbCutouts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0.09, -1047)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Col" type="CollisionShape3D" parent="VehicleCurbCutouts/Curb_JosiahTongogara"]
+shape = SubResource("BoxShape3D_curb")
+
+[node name="Curb_MazoweSt" type="StaticBody3D" parent="VehicleCurbCutouts"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -133, 0.09, -750)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Col" type="CollisionShape3D" parent="VehicleCurbCutouts/Curb_MazoweSt"]
+shape = SubResource("BoxShape3D_curb")
+
+[node name="Curb_BlakistonSt" type="StaticBody3D" parent="VehicleCurbCutouts"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 113, 0.09, -595)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Col" type="CollisionShape3D" parent="VehicleCurbCutouts/Curb_BlakistonSt"]
+shape = SubResource("BoxShape3D_curb")
