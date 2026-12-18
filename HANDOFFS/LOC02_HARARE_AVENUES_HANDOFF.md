@@ -53,3 +53,16 @@ blender --background --python assets/blender/avenues_loc02/build_kings_cutz_pbr.
 ## 3. Downstream Integration Notes
 - **`SYS-02` (`ZesaGridController`)**: `ZesaAvenuesBridge` auto-registers `avenues_residential` and `avenues_baines_medical` (`avenues_baines_genset`) on `_ready()` if not already present, and subscribes to `district_power_changed`, `switchover_started`, `generator_online`, `generator_failed`, and `blind_spot_changed`.
 - **Mission Scripts (`M01`, `M02`, `M11`, `M14`, `M22`, `M27`)**: Query `AvenuesMissionSocketRegistry.get_sockets_for_mission(mission_id)` and `get_sockets_by_bench_tag(tag)` for exact world positions and facing yaw.
+## High-Detail Poly Haven CC0 Photogrammetry & PBR Upgrade (Verified 2026-12-18)
+All four Blender generation scripts under `assets/blender/avenues_loc02/` were upgraded from placeholder primitives to photorealistic Cycles-verified CC0 PBR assets using real Harare Avenues architectural references and no-sign-in Poly Haven CC0 photogrammetry models and 1K–2K PBR texture maps:
+
+1. **`build_avenues_walkup_pbr.py`** (`avenues_walkup_block.glb`, 18 MB, 74,226 verts / 68,212 faces):
+   - Poly Haven CC0 textures: `beige_wall_001`, `brick_wall_001`, `chipped_concrete`, `metal_plate_02`, `corrugated_iron`.
+2. **`build_fire_escape_watertank_pbr.py`** (`avenues_fire_escape_tank.glb`, 15 MB, 24,691 verts / 20,814 faces):
+   - Poly Haven CC0 textures: `metal_plate_02`, `metal_grate_rusty`, `chipped_concrete`, `metal_plate`, `corrugated_iron`.
+3. **`build_flat_3b_safehouse_pbr.py`** (`flat_3b_safehouse.glb`, 41 MB, 306,758 verts / 404,510 faces):
+   - 17 Poly Haven CC0 photogrammetry models: `GothicBed_01`, `ClassicNightstand_01`, `alarm_clock_01`, `GothicCabinet_01`, `Sofa_01`, `ArmChair_01`, `CoffeeTable_01`, `Shelf_01`, `book_encyclopedia_set_01`, `Lantern_01`, `clipboard`, `classic_laptop`, `potted_plant_01`, `potted_plant_04`, `wooden_crate_01`, `ammo_box` (x2), `vintage_electric_kettle`.
+   - Poly Haven CC0 textures: `herringbone_parquet`, `beige_wall_002`, `brown_floor_tiles`, `oak_wood_planks`, `metal_plate_02`.
+4. **`build_kings_cutz_pbr.py`** (`kings_cutz_barbershop.glb`, 27 MB, 111,779 verts / 138,993 faces):
+   - Poly Haven CC0 photogrammetry models: `BarberShopChair_01` (x3), `boombox`, `Sofa_01`, `WoodenTable_02`, `anthurium_botany_01`, `Shelf_01`, `all_purpose_cleaner` (x3), `bleach_bottle` (x2), `alarm_clock_01`.
+   - Poly Haven CC0 textures: `checkered_pavement_tiles`, `beige_wall_001`, `brick_wall_001`, `dark_wooden_planks`, `metal_plate_02`, `granite_tile`.
