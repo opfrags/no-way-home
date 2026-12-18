@@ -1,0 +1,88 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/outer_granite_loc13/outer_granite_optional_glb_mount.gd" id="1_glb_mount"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_granite_ground"]
+size = Vector3(64, 0.5, 58)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_epworth_tor_stack"]
+size = Vector3(11.0, 8.6, 9.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_domboshava_dome"]
+size = Vector3(28.0, 11.5, 18.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_shelter_alcove"]
+size = Vector3(12.0, 4.5, 10.0)
+
+[node name="EpworthDomboshavaGranitePrecinct" type="Node3D" groups=["pbr_landmark", "loc13_mounted"]]
+metadata/precinct_id = &"epworth_domboshava_granite"
+metadata/display_name = "Epworth Balancing Rocks & Domboshava Granite Domes"
+
+[node name="EpworthDomboshavaModel" type="Node3D" parent="." groups=["pbr_landmark", "loc13_mounted"]]
+script = ExtResource("1_glb_mount")
+glb_path = "res://assets/models/outer_granite_loc13/epworth_kopje_domboshava_pbr.glb"
+auto_mount_on_ready = true
+metadata/glb_path = "res://assets/models/outer_granite_loc13/epworth_kopje_domboshava_pbr.glb"
+
+[node name="GraniteFloorCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GraniteFloorCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("BoxShape3D_granite_ground")
+
+[node name="EpworthBalancingTorCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EpworthBalancingTorCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 4.3, 1.8)
+shape = SubResource("BoxShape3D_epworth_tor_stack")
+
+[node name="DomboshavaDomeCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DomboshavaDomeCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 5.5, -16.5)
+shape = SubResource("BoxShape3D_domboshava_dome")
+
+[node name="SanRockShelterArea" type="Area3D" parent="." groups=["loc13_granite_shelter"]]
+collision_layer = 0
+collision_mask = 1
+monitorable = true
+monitoring = true
+metadata/mission_ids = PackedStringArray("M18", "S01_03", "S01_04")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SanRockShelterArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 2.2, -10.8)
+shape = SubResource("BoxShape3D_shelter_alcove")
+
+[node name="ZesaTrailheadLights" type="Node3D" parent="." groups=["harare_streetlights"]]
+
+[node name="EpworthGateLamp" type="OmniLight3D" parent="ZesaTrailheadLights" groups=["outer_granite_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 4.5, 9.2)
+light_color = Color(1, 0.85, 0.56, 1)
+light_energy = 1.9
+omni_range = 18.0
+
+[node name="MissionSockets" type="Node3D" parent="."]
+
+[node name="Socket_M18_EpworthBalancingMeet" type="Marker3D" parent="MissionSockets" groups=["loc13_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0.2, 5.4)
+gizmo_extents = 1.5
+metadata/mission_id = "M18"
+metadata/precinct_id = &"epworth_domboshava_granite"
+
+[node name="Socket_S01_03_EpworthBushCache" type="Marker3D" parent="MissionSockets" groups=["loc13_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, 0.2, -1.6)
+gizmo_extents = 1.5
+metadata/mission_id = "S01_03"
+metadata/precinct_id = &"epworth_domboshava_granite"
+
+[node name="Socket_S01_04_DomboshavaDomeFinale" type="Marker3D" parent="MissionSockets" groups=["loc13_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.4, -9.8)
+gizmo_extents = 1.5
+metadata/mission_id = "S01_04"
+metadata/precinct_id = &"epworth_domboshava_granite"
