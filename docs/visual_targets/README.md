@@ -1,5 +1,8 @@
 # No Way Home — Locked Visual Direction Benchmarks (`docs/visual_targets/`)
 
+> **Rolling Asset & Reference Upload Notice (Owner Directive):**
+> More visual benchmark photos, character turnaround sheets (`docs/visual_targets/character_sheets/`), and remaining animation reference videos (`ANIM-04`–`ANIM-20`) are actively being uploaded to this repo. **For any asset or reference not yet uploaded, we will add it shortly—do NOT wait or block; proceed immediately with modeling, rigging, and polishing using the visual benchmarks, character sheets, and references already present in the repository.**
+
 ## MANDATORY VISUAL DIRECTION BENCHMARK (LOCKED TARGET LOOK — ALL AGENTS MUST MATCH)
 **Master Polish Board:** [`FINAL_PRODUCT_TASKBOARD.md`](FINAL_PRODUCT_TASKBOARD.md) · **Visual Target Plates:** [`docs/visual_targets/`](docs/visual_targets/README.md)
 

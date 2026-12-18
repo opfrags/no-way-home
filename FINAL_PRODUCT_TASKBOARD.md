@@ -5,6 +5,9 @@
 **Setting Lock:** **100% Harare, Zimbabwe** (Zero Gweru · Zero Gun Shops · 4-Tier Shadow Heat Only · ZESA 12s/90s Blackouts)
 **Owner Directive:** Take every existing game file, district, interior, vehicle, character rig, animation, shader, and UI screen currently in `opfrags/no-way-home` and iteratively upgrade them until the live playable game matches the exact photorealistic quality of `docs/visual_targets/` and the 20-video animation reference suite (`data/animations/master_20_video_animation_queue.json`).
 
+> **Rolling Asset & Reference Upload Notice (Owner Directive):**
+> More visual benchmark photos, character turnaround sheets (`docs/visual_targets/character_sheets/`), and remaining animation reference videos (`ANIM-04`–`ANIM-20`) are actively being uploaded to this repo. **For any asset or reference not yet uploaded, we will add it shortly—do NOT wait or block; proceed immediately with modeling, rigging, and polishing using the visual benchmarks, character sheets, and references already present in the repository.**
+
 ## MANDATORY VISUAL DIRECTION BENCHMARK (LOCKED TARGET LOOK — ALL AGENTS MUST MATCH)
 **Master Polish Board:** [`FINAL_PRODUCT_TASKBOARD.md`](FINAL_PRODUCT_TASKBOARD.md) · **Visual Target Plates:** [`docs/visual_targets/`](docs/visual_targets/README.md)
 
