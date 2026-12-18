@@ -1,16 +1,19 @@
-"""LOC-08 Builder 4: Design Quarters Contemporary Retail Pavilion & Arched Pedestrian Footbridge.
-Exports: assets/models/highlands_loc08/design_quarters_footbridge.glb (<= 2.5 MB)
+"""LOC-08 Builder 4 (v2 Photorealistic): Design Quarters Retail Pavilion & Arched Pedestrian Footbridge.
+Exports: assets/models/highlands_loc08/design_quarters_footbridge.glb (strictly <= 2.4 MB)
 Layout (Blender Z-up):
-  - Design Quarters Pavilion: centered at X=0.0, Y=+9.0 (18m x 9m x 7.5m, glass/steel/timber brise-soleil)
-  - Arched Steel-and-Timber Pedestrian Footbridge spanning X in [-9.0, +9.0] at Y=-4.5 (clear walkable width 3.4m)
-  - Sunken landscaped garden stream beneath bridge span (X in [-5.2, +5.2], Z=-0.75)
-  - PA Relay Box mounted on North midspan arch pier at (0.0, -2.65, 2.05) for S07_01 / NITE-01 Tendai PA Relay Tap!
+  - Design Quarters Pavilion: centered at X=0.0, Y=+9.2 (19.2m x 10.0m x 7.7m, crystal-clear glass,
+    brushed structural steel, dressed ashlar travertine piers, warm mukwa timber brise-soleil & 3D brass signage)
+  - Arched Steel-and-Hardwood Pedestrian Footbridge spanning X in [-9.0, +9.0] at Y=-4.5 (clear walkable width 3.4m)
+  - Sunken landscaped garden stream beneath bridge span (X in [-5.2, +5.2], Z=-0.75) w/ boulders & reeds
+  - Industrial PA Relay Cabinet mounted on North midspan arch at (0.0, -2.65, 2.05) for S07_01 / NITE-01!
 """
 import argparse
 import math
 import os
 import sys
 import bpy
+import bmesh
+from mathutils import Matrix
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import highlands_pbr_common as C
@@ -28,118 +31,184 @@ def build_design_quarters_and_footbridge() -> None:
     root = bpy.data.objects.new("DesignQuartersFootbridgeRoot", None)
     bpy.context.collection.objects.link(root)
 
+    # -------------------------------------------------------------------------
+    # Full Photorealistic Harare PBR Materials from highlands_pbr_common.py
+    # -------------------------------------------------------------------------
     mat_concrete = C.make_repo_pbr_mat(
-        "DQ_ModernConcrete", "facades/modern_concrete", uv_scale=(1.6, 1.6, 1.0),
-        tint=(0.76, 0.77, 0.78, 1.0), tint_fac=0.35, roughness_mult=1.0, normal_strength=0.65, tex_size=384,
+        "DQ_ModernConcrete", "facades/modern_concrete", uv_scale=(1.5, 1.5, 1.0),
+        grade_rgb=(1.18, 1.16, 1.12), lift_rgb=(0.08, 0.08, 0.07), gamma=0.90, contrast=1.18,
+        weather_streaks=0.22, roughness_mult=1.02, normal_strength=0.78, tex_size=512, nrm_size=256,
     )
-    mat_sandstone = C.make_repo_pbr_mat(
-        "DQ_SandstoneClad", "facades/sandstone", uv_scale=(1.4, 1.4, 1.0),
-        roughness_mult=1.0, normal_strength=0.80, tex_size=384,
+    mat_travertine = C.make_repo_pbr_mat(
+        "DQ_TravertineAshlar", "facades/sandstone", uv_scale=(1.1, 1.1, 1.0),
+        grade_rgb=(1.06, 0.99, 0.88), gamma=0.94, contrast=1.26, ashlar_courses=8,
+        roughness_mult=1.02, normal_strength=1.12, tex_size=512, nrm_size=256,
     )
     mat_plaza = C.make_repo_pbr_mat(
         "DQ_PlazaSlabs", "harare_sidewalk_slabs", uv_scale=(2.4, 2.4, 1.0),
         albedo_file="plaza_albedo.jpg", normal_file="plaza_normal.jpg", rough_file="plaza_roughness.jpg",
-        roughness_mult=0.95, normal_strength=0.72, tex_size=384,
+        grade_rgb=(1.00, 0.97, 0.92), contrast=1.14, roughness_mult=0.96, normal_strength=0.90,
+        tex_size=512, nrm_size=256,
     )
     mat_kerb = C.make_repo_pbr_mat(
-        "DQ_KerbStone", "kerb_stone", uv_scale=(1.6, 1.6, 1.0),
-        roughness_mult=1.0, normal_strength=0.65, tex_size=384, use_rough_map=False,
+        "DQ_KerbStone", "kerb_stone", uv_scale=(1.5, 1.5, 1.0),
+        grade_rgb=(0.96, 0.93, 0.88), contrast=1.12, roughness_mult=1.04, normal_strength=0.80,
+        tex_size=384, nrm_size=256, use_rough_map=False,
     )
-    mat_timber = C.make_timber_plank_mat("DQ_CedarLouvers", base_rgb=(0.44, 0.25, 0.12), roughness=0.40, seed=81)
-    mat_deck = C.make_timber_plank_mat("BridgeHardwoodDeck", base_rgb=(0.30, 0.17, 0.09), roughness=0.48, seed=91)
-    mat_steel = C.make_solid_pbr_mat("DQ_StructuralSteel", (0.10, 0.11, 0.13, 1.0), roughness=0.34, metallic=0.86)
-    mat_cable = C.make_solid_pbr_mat("BridgeTensionCable", (0.76, 0.80, 0.84, 1.0), roughness=0.22, metallic=0.95)
-    mat_glass = C.make_clear_glass_mat("DQ_CurtainGlass", tint=(0.84, 0.94, 0.98, 1.0), alpha=0.22, roughness=0.04)
-    mat_water = C.make_solid_pbr_mat("GardenStreamWater", (0.07, 0.22, 0.26, 1.0), roughness=0.06, metallic=0.12, coat_weight=0.9)
-    mat_showroom_glow = C.make_solid_pbr_mat(
-        "DQ_ShowroomWarm", (0.96, 0.90, 0.78, 1.0), roughness=0.55,
-        emission=(1.0, 0.88, 0.66, 1.0), emission_strength=1.35,
+    mat_lawn = C.make_repo_pbr_mat(
+        "DQ_StreamVergeLawn", "grass_highveld", uv_scale=(2.2, 2.2, 1.0),
+        grade_rgb=(0.82, 1.38, 0.64), gamma=0.88, contrast=1.22, roughness_mult=1.14,
+        normal_strength=0.92, tex_size=384, nrm_size=256, use_rough_map=False,
+    )
+
+    mat_timber = C.make_timber_plank_mat(
+        "DQ_MukwaCedarLouvers", base_rgb=(0.36, 0.20, 0.10), roughness=0.52, seed=81, planks=8, tex_size=512,
+    )
+    mat_deck = C.make_timber_plank_mat(
+        "BridgeHardwoodDeck", base_rgb=(0.24, 0.14, 0.08), roughness=0.58, seed=91, planks=8, tex_size=512,
+    )
+    mat_steel = C.make_weathered_metal_mat(
+        "DQ_BrushedStructuralSteel", base_rgb=(0.11, 0.12, 0.14), metallic=0.86, roughness=0.34, grime=0.16, seed=111,
+    )
+    mat_relay_box = C.make_weathered_metal_mat(
+        "PARelayCabinetSteel", base_rgb=(0.20, 0.22, 0.25), metallic=0.82, roughness=0.38, grime=0.22, seed=112,
+    )
+    mat_cable = C.make_solid_pbr_mat("BridgeStainlessCable", (0.78, 0.82, 0.86, 1.0), roughness=0.20, metallic=0.96)
+    mat_brass = C.make_solid_pbr_mat("DQ_BrushedBrassSign", (0.82, 0.62, 0.24, 1.0), roughness=0.26, metallic=0.92)
+    mat_glass = C.make_clear_glass_mat("DQ_CurtainGlass", tint=(0.86, 0.95, 0.98, 1.0), alpha=0.10, roughness=0.03, ior=1.12)
+    mat_water = C.make_solid_pbr_mat("GardenStreamWater", (0.08, 0.26, 0.30, 1.0), roughness=0.05, metallic=0.10, coat_weight=0.92)
+
+    # Lit gallery showroom interior & architectural warm lighting
+    mat_int_wall = C.make_solid_pbr_mat("DQ_ShowroomPlaster", (0.86, 0.82, 0.75, 1.0), roughness=0.78)
+    mat_int_art = C.make_solid_pbr_mat("DQ_GalleryAccent", (0.58, 0.24, 0.12, 1.0), roughness=0.62)
+    mat_sign_glow = C.make_solid_pbr_mat(
+        "DQ_SignBacklitCream", (1.0, 0.94, 0.82, 1.0), roughness=0.22,
+        emission=(1.0, 0.88, 0.62, 1.0), emission_strength=4.5,
+    )
+    mat_pendant_glow = C.make_solid_pbr_mat(
+        "DQ_GalleryPendantLED", (1.0, 0.90, 0.72, 1.0), roughness=0.16,
+        emission=(1.0, 0.84, 0.56, 1.0), emission_strength=10.0,
     )
     mat_strip_glow = C.make_solid_pbr_mat(
         "BridgeDeckLightStrip", (1.0, 0.86, 0.56, 1.0), roughness=0.18,
-        emission=(1.0, 0.80, 0.42, 1.0), emission_strength=5.5,
+        emission=(1.0, 0.80, 0.42, 1.0), emission_strength=6.5,
     )
     mat_relay_led = C.make_solid_pbr_mat(
-        "PARelayAmberLED", (1.0, 0.62, 0.08, 1.0), roughness=0.2,
-        emission=(1.0, 0.58, 0.06, 1.0), emission_strength=6.0,
+        "PARelayAmberLED", (1.0, 0.62, 0.08, 1.0), roughness=0.18,
+        emission=(1.0, 0.58, 0.06, 1.0), emission_strength=7.5,
     )
-    mat_dq_sign = C.make_signage_mat(
-        "DesignQuartersSign",
-        ["DESIGN QUARTERS", "HIGHLANDS PARK - HARARE"],
-        bg_rgb=(0.07, 0.08, 0.10),
-        fg_rgb=(0.98, 0.95, 0.88),
-        border_rgb=(0.68, 0.44, 0.18),
-        emission_strength=1.4,
-        w=512, h=160,
+    mat_relay_txt = C.make_solid_pbr_mat("PARelayLabelYellow", (0.95, 0.76, 0.14, 1.0), roughness=0.36, metallic=0.15)
+
+    # Furrowed Bark PBR + Lush Harare Msasa, Jacaranda & Stream-Bank Agapanthus Foliage!
+    mat_bark = C.make_bark_pbr_mat("DQ_MsasaBarkPBR", base_rgb=(0.19, 0.14, 0.10), seed=84)
+    mat_msasa = C.make_leaf_card_mat("DQ_MsasaLeafSprig", leaf_rgb=(0.10, 0.26, 0.09), highlight_rgb=(0.24, 0.40, 0.12), seed=88)
+    mat_jacaranda = C.make_leaf_card_mat(
+        "DQ_JacarandaSprig", leaf_rgb=(0.11, 0.24, 0.10), highlight_rgb=(0.20, 0.34, 0.14),
+        blossom_rgb=(0.45, 0.31, 0.78), seed=94,
     )
-    mat_relay_plate = C.make_signage_mat(
-        "PARelayBoxPlate",
-        ["HIGHLANDS PA RELAY", "UHF LINK - UNIT 07"],
-        bg_rgb=(0.14, 0.16, 0.18),
-        fg_rgb=(0.96, 0.82, 0.24),
-        border_rgb=(0.86, 0.55, 0.10),
-        w=256, h=160,
+    mat_reeds = C.make_shrub_card_mat(
+        "StreamBankAgapanthus", leaf_rgb=(0.09, 0.28, 0.09), flower_rgb=(0.32, 0.38, 0.82), seed=98,
     )
-    mat_bark = C.make_solid_pbr_mat("DQ_TreeBark", (0.20, 0.15, 0.11, 1.0), roughness=0.88)
-    mat_msasa = C.make_leaf_card_mat("DQ_MsasaLeaf", leaf_rgb=(0.15, 0.32, 0.12), seed=88)
 
     # -------------------------------------------------------------------------
     # 1. Highlands Park Promenade Plaza & Ornamental Sunken Garden Stream
     # -------------------------------------------------------------------------
-    # North plaza apron in front of Design Quarters (Y in [-1.8, +14.5])
-    C.add_box("DQ_NorthPlaza", (0.0, 6.2, -0.05), (26.0, 16.0, 0.12), mat_plaza, uv_scale=0.32, parent=root)
-    # West & East bridgehead plaza pads (outside sunken stream X in [-5.2, +5.2])
-    C.add_box("BridgeheadPad_W", (-10.2, -4.5, -0.05), (8.2, 8.5, 0.12), mat_plaza, uv_scale=0.32, parent=root)
-    C.add_box("BridgeheadPad_E", (10.2, -4.5, -0.05), (8.2, 8.5, 0.12), mat_plaza, uv_scale=0.32, parent=root)
+    C.add_box("DQ_NorthPlaza", (0.0, 6.2, -0.05), (26.0, 16.0, 0.12), mat_plaza, uv_scale=0.34, parent=root)
+    C.add_box("BridgeheadPad_W", (-10.2, -4.5, -0.05), (8.2, 8.5, 0.12), mat_plaza, uv_scale=0.34, parent=root)
+    C.add_box("BridgeheadPad_E", (10.2, -4.5, -0.05), (8.2, 8.5, 0.12), mat_plaza, uv_scale=0.34, parent=root)
+    # Green landscaped verges flanking stream banks
+    C.add_box("StreamVerge_W", (-6.2, -5.2, 0.04), (1.3, 7.8, 0.08), mat_lawn, uv_scale=0.28, parent=root)
+    C.add_box("StreamVerge_E", (6.2, -5.2, 0.04), (1.3, 7.8, 0.08), mat_lawn, uv_scale=0.28, parent=root)
+
     # Sunken landscaped garden stream channel beneath footbridge (X in [-5.4, 5.4], Y in [-9.2, -1.6])
-    C.add_box("StreamBed", (0.0, -5.2, -0.82), (11.2, 7.6, 0.16), mat_kerb, parent=root)
+    C.add_box("StreamBed", (0.0, -5.2, -0.82), (11.2, 7.6, 0.16), mat_kerb, uv_scale=0.4, parent=root)
     C.add_box("StreamWaterSurface", (0.0, -5.2, -0.58), (10.6, 7.2, 0.08), mat_water, parent=root)
-    C.add_box("StreamBankWall_W", (-5.55, -5.2, -0.34), (0.55, 7.6, 0.88), mat_sandstone, bevel=0.02, parent=root)
-    C.add_box("StreamBankWall_E", (5.55, -5.2, -0.34), (0.55, 7.6, 0.88), mat_sandstone, bevel=0.02, parent=root)
-    # Ornamental stepping boulders in stream
-    for bi, (bx, by) in enumerate([(-2.8, -6.2), (-0.6, -4.6), (1.9, -5.9), (3.4, -3.9)]):
-        C.add_box(f"StreamBoulder_{bi}", (bx, by, -0.48), (0.85, 0.65, 0.34), mat_sandstone, rot=(0, 0, bi * 0.6), bevel=0.09, parent=root)
+    C.add_box("StreamBankWall_W", (-5.55, -5.2, -0.34), (0.55, 7.6, 0.88), mat_travertine, bevel=0.02, uv_scale=0.45, parent=root)
+    C.add_box("StreamBankWall_E", (5.55, -5.2, -0.34), (0.55, 7.6, 0.88), mat_travertine, bevel=0.02, uv_scale=0.45, parent=root)
+    C.add_box("StreamBankCap_W", (-5.55, -5.2, 0.12), (0.64, 7.7, 0.08), mat_kerb, bevel=0.015, parent=root)
+    C.add_box("StreamBankCap_E", (5.55, -5.2, 0.12), (0.64, 7.7, 0.08), mat_kerb, bevel=0.015, parent=root)
+    for bi, (bx, by_s) in enumerate([(-2.8, -6.2), (-0.6, -4.6), (1.9, -5.9), (3.4, -3.9)]):
+        C.add_box(f"StreamBoulder_{bi}", (bx, by_s, -0.48), (0.85, 0.65, 0.34), mat_travertine, rot=(0, 0, bi * 0.6), bevel=0.09, parent=root)
+    # Ornamental stream-bank agapanthus & reeds
+    reed_pts = [
+        (-6.1, -8.2, 0.08), (-6.1, -6.8, 0.08), (-6.1, -2.4, 0.08),
+        (6.1, -8.2, 0.08), (6.1, -6.8, 0.08), (6.1, -2.4, 0.08),
+    ]
+    C.add_shrub_cluster("StreamBankReeds", reed_pts, mat_reeds, radius=0.58, height=0.82, seed=115, parent=root)
 
     # -------------------------------------------------------------------------
-    # 2. Design Quarters Contemporary Glass / Steel / Timber Retail Pavilion
-    # Centered at X=0.0, Y=+9.2 (south facade at Y=+4.7)
+    # 2. Design Quarters Contemporary Glass / Brushed Steel / Travertine / Timber Pavilion
+    #    Centered at X=0.0, Y=+9.2 (south facade at Y=+4.7)
     # -------------------------------------------------------------------------
     px, py = 0.0, 9.2
-    C.add_box("DQ_Podium", (px, py, 0.14), (19.2, 10.0, 0.28), mat_concrete, bevel=0.02, parent=root)
-    # Core concrete side piers & rear showroom core
-    C.add_box("DQ_BackWall", (px, py + 4.35, 3.90), (18.4, 0.45, 7.40), mat_concrete, parent=root)
-    C.add_box("DQ_WestPier", (px - 8.95, py, 3.90), (1.15, 9.2, 7.40), mat_sandstone, bevel=0.03, parent=root)
-    C.add_box("DQ_EastPier", (px + 8.95, py, 3.90), (1.15, 9.2, 7.40), mat_sandstone, bevel=0.03, parent=root)
-    # Intermediate steel floor slab & overhanging steel roof slab
+    C.add_box("DQ_Podium", (px, py, 0.14), (19.2, 10.0, 0.28), mat_travertine, bevel=0.025, uv_scale=0.45, parent=root)
+    C.add_box("DQ_BackWall", (px, py + 4.35, 3.90), (18.4, 0.45, 7.40), mat_concrete, uv_scale=0.35, parent=root)
+    C.add_box("DQ_WestPier", (px - 8.95, py, 3.90), (1.15, 9.2, 7.40), mat_travertine, bevel=0.03, uv_scale=0.42, parent=root)
+    C.add_box("DQ_EastPier", (px + 8.95, py, 3.90), (1.15, 9.2, 7.40), mat_travertine, bevel=0.03, uv_scale=0.42, parent=root)
+    # Architectural dark horizontal shadow reveals on both dressed-travertine end piers
+    for rz in (2.2, 4.0, 5.8):
+        C.add_box(f"DQ_WestReveal_{rz:.0f}", (px - 8.95, py - 4.62, rz), (1.18, 0.04, 0.05), mat_steel, parent=root)
+        C.add_box(f"DQ_EastReveal_{rz:.0f}", (px + 8.95, py - 4.62, rz), (1.18, 0.04, 0.05), mat_steel, parent=root)
+
+    # Intermediate steel floor slab & overhanging brushed-steel roof canopy w/ warm timber eaves soffit
     C.add_box("DQ_Level2Slab", (px, py - 0.15, 3.85), (18.4, 9.6, 0.34), mat_steel, bevel=0.02, parent=root)
     C.add_box("DQ_RoofSlab", (px, py - 0.35, 7.55), (19.8, 10.6, 0.36), mat_steel, bevel=0.03, parent=root)
-    # Cantilevered Entrance Canopy + Illuminated "DESIGN QUARTERS" Fascia
-    C.add_box("DQ_EntryCanopy", (px, py - 5.65, 3.72), (14.6, 2.35, 0.22), mat_steel, bevel=0.02, parent=root)
-    C.add_box("DQ_CanopyTimberSoffit", (px, py - 5.65, 3.58), (14.2, 2.15, 0.06), mat_timber, parent=root)
-    C.add_box("DQ_HeroSign", (px, py - 6.86, 3.96), (6.6, 0.10, 1.05), mat_dq_sign, fit_uv=True, parent=root)
+    C.add_box("DQ_RoofTimberSoffit", (px, py - 5.0, 7.36), (19.4, 1.2, 0.05), mat_timber, uv_scale=0.45, parent=root)
 
-    # Double-height crystal-clear curtain-wall glazing + warm interior showroom backdrop & display plinths
-    C.add_box("DQ_ShowroomBackdropGF", (px, py + 1.8, 1.95), (15.8, 0.24, 3.30), mat_showroom_glow, parent=root)
-    C.add_box("DQ_ShowroomBackdropL2", (px, py + 1.8, 5.65), (15.8, 0.24, 3.20), mat_showroom_glow, parent=root)
-    # Interior gallery display plinths visible through clear glass
+    # Cantilevered Entrance Canopy + True 3D Extruded Brushed-Brass & Backlit "DESIGN QUARTERS" Signage!
+    C.add_box("DQ_EntryCanopy", (px, py - 5.65, 3.72), (14.8, 2.35, 0.24), mat_steel, bevel=0.02, parent=root)
+    C.add_box("DQ_CanopyTimberSoffit", (px, py - 5.65, 3.58), (14.4, 2.15, 0.05), mat_timber, uv_scale=0.45, parent=root)
+    C.add_box("DQ_SignBackplate", (px, py - 6.84, 4.18), (7.6, 0.12, 1.08), mat_steel, bevel=0.015, parent=root)
+    C.add_box("DQ_SignBrassTrimT", (px, py - 6.90, 4.70), (7.5, 0.04, 0.045), mat_brass, parent=root)
+    C.add_box("DQ_SignBrassTrimB", (px, py - 6.90, 3.66), (7.5, 0.04, 0.045), mat_brass, parent=root)
+    C.add_3d_text(
+        "DQ_SignTitle_3D", "DESIGN QUARTERS", (px, py - 6.93, 4.32), mat_sign_glow,
+        size=0.44, extrude=0.028, font_path=C.FONT_SERIF_BOLD, space_char=1.08, resolution=3, bevel=0.003, parent=root,
+    )
+    C.add_3d_text(
+        "DQ_SignSub_3D", "HIGHLANDS PARK · HARARE", (px, py - 6.92, 3.88), mat_brass,
+        size=0.18, extrude=0.016, font_path=C.FONT_SANS_BOLD, space_char=1.10, resolution=2, bevel=0.002, parent=root,
+    )
+
+    # Double-height lit interior gallery showroom behind crystal-clear curtain-wall glass (Alpha=0.10!)
+    C.add_box("DQ_ShowroomFloorGF", (px, py - 0.5, 0.30), (16.2, 7.6, 0.06), mat_timber, uv_scale=0.42, parent=root)
+    C.add_box("DQ_ShowroomBackGF", (px, py + 2.1, 1.98), (16.2, 0.18, 3.32), mat_int_wall, parent=root)
+    C.add_box("DQ_ShowroomBackL2", (px, py + 2.1, 5.65), (16.2, 0.18, 3.22), mat_int_wall, parent=root)
     for gi, gx in enumerate([-5.2, -1.8, 1.8, 5.2]):
-        C.add_box(f"DQ_DisplayPlinth_{gi}", (gx, py - 2.2, 0.68), (1.2, 0.85, 0.82), mat_concrete, bevel=0.02, parent=root)
-    # Clear curtain wall glass panels (GF & L2)
-    C.add_box("DQ_CurtainGlass_GF", (px, py - 4.45, 1.98), (16.4, 0.06, 3.42), mat_glass, parent=root)
-    C.add_box("DQ_CurtainGlass_L2", (px, py - 4.45, 5.68), (16.4, 0.06, 3.35), mat_glass, parent=root)
-    # Anodized structural steel mullions & columns
+        # Gallery display plinth + designer sculptural piece + hanging pendant light
+        C.add_box(f"DQ_DisplayPlinth_{gi}", (gx, py - 2.2, 0.72), (1.25, 0.85, 0.84), mat_concrete, bevel=0.02, parent=root)
+        C.add_cylinder(f"DQ_GallerySculpt_{gi}", (gx, py - 2.2, 1.42), 0.18, 0.56, mat_brass if gi % 2 == 0 else mat_int_art, radius2=0.12, segments=10, parent=root)
+        C.add_cylinder(f"DQ_GalleryPendantGF_{gi}", (gx, py - 2.2, 3.12), 0.18, 0.22, mat_pendant_glow, radius2=0.10, segments=10, parent=root)
+        C.add_cylinder(f"DQ_GalleryPendantL2_{gi}", (gx, py - 2.0, 6.72), 0.20, 0.24, mat_pendant_glow, radius2=0.12, segments=10, parent=root)
+    # Framed gallery wall art visible on back showroom wall
+    for ax in (-4.4, 0.0, 4.4):
+        C.add_box(f"DQ_WallArtFrame_{ax:.0f}", (ax, py + 1.96, 2.15), (2.2, 0.06, 1.35), mat_steel, parent=root)
+        C.add_box(f"DQ_WallArtCanvas_{ax:.0f}", (ax, py + 1.93, 2.15), (2.02, 0.04, 1.18), mat_int_art, parent=root)
+
+    # Crystal-clear curtain-wall glass (Alpha=0.10) + structural steel mullions & batched timber brise-soleil louvers
+    C.add_box("DQ_CurtainGlass_GF", (px, py - 4.45, 1.98), (16.4, 0.05, 3.42), mat_glass, parent=root)
+    C.add_box("DQ_CurtainGlass_L2", (px, py - 4.45, 5.68), (16.4, 0.05, 3.35), mat_glass, parent=root)
     for mi in range(9):
-        mx = (px - 8.2) + mi * 2.05
-        C.add_box(f"DQ_SteelMullion_{mi}", (mx, py - 4.48, 3.85), (0.12, 0.22, 7.25), mat_steel, parent=root)
-    # Warm vertical cedar-timber brise-soleil louvers across upper left & right bays
-    for bx_start in [-8.0, 2.2]:
+        mx_m = (px - 8.2) + mi * 2.05
+        C.add_box(f"DQ_SteelMullion_{mi}", (mx_m, py - 4.48, 3.85), (0.12, 0.22, 7.25), mat_steel, parent=root)
+    bm_louv = bmesh.new()
+    for bx_start in (-8.0, 2.2):
         for li in range(18):
             lx = bx_start + li * 0.32
-            C.add_box(f"DQ_TimberLouver_{bx_start:.0f}_{li}", (lx, py - 4.88, 5.68), (0.07, 0.24, 3.25), mat_timber, parent=root)
+            m_l = Matrix.Translation((lx, py - 4.88, 5.68)) @ Matrix.Diagonal((0.07, 0.24, 3.25, 1.0))
+            bmesh.ops.create_cube(bm_louv, size=1.0, matrix=m_l)
+    C._apply_box_uvs(bm_louv, 0.45)
+    m_louv = bpy.data.meshes.new("DQ_TimberBriseSoleil")
+    bm_louv.to_mesh(m_louv)
+    bm_louv.free()
+    o_louv = bpy.data.objects.new("DQ_TimberBriseSoleil", m_louv)
+    bpy.context.collection.objects.link(o_louv)
+    o_louv.data.materials.append(mat_timber)
+    o_louv.parent = root
 
     # -------------------------------------------------------------------------
-    # 3. Arched Steel-and-Timber Pedestrian Footbridge (X in [-9.0, +9.0], Y=-4.5)
-    # Clear walkable deck width = 3.4m (Y in [-6.2, -2.8]), gentle arch crest at Z=+0.92m
+    # 3. Arched Steel-and-Hardwood Pedestrian Footbridge (X in [-9.0, +9.0], Y=-4.5)
+    #    Clear walkable deck width = 3.4m (Y in [-6.2, -2.8]), arch crest at Z=+0.88m
     # -------------------------------------------------------------------------
     by = -4.5
     half_span = 9.0
@@ -150,11 +219,10 @@ def build_design_quarters_and_footbridge() -> None:
         u = min(abs(x) / half_span, 1.0)
         return crest_h * (1.0 - u * u)
 
-    # Stone bridgehead abutments
     for sx, side in [(-9.1, "West"), (9.1, "East")]:
-        C.add_box(f"BridgeAbutment_{side}", (sx, by, -0.15), (1.4, deck_w + 0.9, 1.15), mat_sandstone, bevel=0.03, parent=root)
+        C.add_box(f"BridgeAbutment_{side}", (sx, by, -0.15), (1.45, deck_w + 0.95, 1.15), mat_travertine, bevel=0.03, uv_scale=0.45, parent=root)
+        C.add_box(f"BridgeAbutmentCap_{side}", (sx, by, 0.46), (1.52, deck_w + 1.02, 0.08), mat_kerb, bevel=0.015, parent=root)
 
-    # Walkable arched hardwood deck planks & twin steel stringer beams (18 smooth segments)
     n_seg = 18
     seg_len = (2.0 * half_span) / n_seg
     for i in range(n_seg):
@@ -165,15 +233,13 @@ def build_design_quarters_and_footbridge() -> None:
         zm = (z0 + z1) * 0.5
         pitch = -math.atan2(z1 - z0, seg_len)
         sl = math.hypot(seg_len, z1 - z0) + 0.04
-        # Hardwood deck segment
-        C.add_box(f"BridgeDeck_{i}", (xm, by, zm - 0.06), (sl, deck_w, 0.12), mat_deck, rot=(0.0, pitch, 0.0), parent=root)
-        # Steel underside edge girders + subtle deck LED strip
-        for sy_off in [-deck_w * 0.48, deck_w * 0.48]:
+        C.add_box(f"BridgeDeck_{i}", (xm, by, zm - 0.06), (sl, deck_w, 0.12), mat_deck, rot=(0.0, pitch, 0.0), uv_scale=0.45, parent=root)
+        for sy_off in (-deck_w * 0.48, deck_w * 0.48):
             C.add_box(f"BridgeGirder_{i}_{sy_off:.1f}", (xm, by + sy_off, zm - 0.22), (sl, 0.18, 0.26), mat_steel, rot=(0.0, pitch, 0.0), parent=root)
             if i % 2 == 0:
                 C.add_box(f"BridgeLED_{i}_{sy_off:.1f}", (xm, by + sy_off * 0.92, zm + 0.04), (sl * 0.72, 0.04, 0.04), mat_strip_glow, rot=(0.0, pitch, 0.0), parent=root)
 
-    # Sculptural Twin Overhead Parabolic Steel Arches (North & South edges of deck)
+    # Sculptural Twin Overhead Parabolic Steel Arches + Stainless Hangers + Timber Handrails & Glass Balustrades
     arch_segs = 16
     for side_idx, sy in enumerate([by - deck_w * 0.52, by + deck_w * 0.52]):
         side_lbl = "S" if side_idx == 0 else "N"
@@ -181,19 +247,16 @@ def build_design_quarters_and_footbridge() -> None:
         for i in range(arch_segs + 1):
             t = -1.0 + 2.0 * (i / arch_segs)
             ax = t * (half_span - 0.3)
-            az = 0.08 + 3.45 * (1.0 - t * t)  # graceful 3.53m arch crest above ground
+            az = 0.08 + 3.45 * (1.0 - t * t)
             pt = (ax, sy, az)
             if prev_pt is not None:
                 C.add_tube_between(f"BridgeArch_{side_lbl}_{i}", prev_pt, pt, 0.13, mat_steel, segments=8, parent=root)
             prev_pt = pt
-            # Vertical stainless tension-cable hangers from arch down to deck + railing posts
             if 1 <= i <= arch_segs - 1:
                 dz = deck_z(ax)
                 C.add_tube_between(f"BridgeHanger_{side_lbl}_{i}", (ax, sy, dz), pt, 0.016, mat_cable, segments=6, parent=root)
-                # Railing stanchion post (1.12m above deck)
                 C.add_box(f"RailPost_{side_lbl}_{i}", (ax, sy, dz + 0.56), (0.055, 0.055, 1.12), mat_steel, parent=root)
 
-        # Continuous warm timber top handrail & 3 horizontal stainless safety cables along bridge deck
         for i in range(n_seg):
             x0 = -half_span + i * seg_len
             x1 = x0 + seg_len
@@ -202,28 +265,31 @@ def build_design_quarters_and_footbridge() -> None:
             for ci, cz in enumerate([0.32, 0.60, 0.88]):
                 C.add_tube_between(f"RailCable_{side_lbl}_{i}_{ci}", (x0, sy, z0 + cz), (x1, sy, z1 + cz), 0.009, mat_cable, segments=4, parent=root)
 
-    # Overhead lateral steel wind-bracing crossbars tying the North & South arches near crown
-    for bx_bar in [-3.2, 0.0, 3.2]:
+    for bx_bar in (-3.2, 0.0, 3.2):
         t = bx_bar / (half_span - 0.3)
         bz = 0.08 + 3.45 * (1.0 - t * t)
         C.add_tube_between(f"ArchCrossBrace_{bx_bar:.1f}", (bx_bar, by - deck_w * 0.52, bz), (bx_bar, by + deck_w * 0.52, bz), 0.085, mat_steel, segments=8, parent=root)
 
     # -------------------------------------------------------------------------
-    # 4. Mounted PA Relay Junction Box on North Midspan Arch (S07_01 / NITE-01 Tap Target!)
-    # Positioned right at walkway height on North edge midspan (X=0.0, Y=by+1.82, Z=1.78)
+    # 4. Industrial PA Relay Junction Cabinet on North Midspan Arch (S07_01 / NITE-01 Tap Target!)
+    #    Positioned at walkway height on North edge midspan (X=0.0, Y=-2.70, Z=2.00)
     # -------------------------------------------------------------------------
     rx, ry, rz = 0.0, by + deck_w * 0.52 + 0.04, crest_h + 1.12
-    C.add_box("PA_Relay_Cabinet", (rx, ry, rz), (0.52, 0.28, 0.68), mat_steel, bevel=0.02, parent=root)
-    C.add_box("PA_Relay_Faceplate", (rx, ry - 0.15, rz + 0.04), (0.42, 0.02, 0.34), mat_relay_plate, fit_uv=True, parent=root)
-    C.add_box("PA_Relay_StatusLED", (rx + 0.16, ry - 0.16, rz + 0.24), (0.06, 0.03, 0.06), mat_relay_led, parent=root)
+    C.add_box("PA_Relay_Cabinet", (rx, ry, rz), (0.56, 0.30, 0.72), mat_relay_box, bevel=0.02, parent=root)
+    C.add_box("PA_Relay_DoorBezel", (rx, ry - 0.155, rz), (0.48, 0.025, 0.62), mat_steel, bevel=0.008, parent=root)
+    C.add_box("PA_Relay_Latch", (rx - 0.19, ry - 0.175, rz), (0.04, 0.03, 0.12), mat_cable, parent=root)
+    C.add_box("PA_Relay_StatusLED", (rx + 0.17, ry - 0.172, rz + 0.22), (0.065, 0.03, 0.065), mat_relay_led, parent=root)
+    # Crisp 3D extruded PA Relay signage
+    C.add_3d_text("PA_Relay_Txt1", "PA RELAY", (rx, ry - 0.175, rz + 0.06), mat_relay_txt, size=0.072, extrude=0.004, font_path=C.FONT_SANS_BOLD, resolution=2, bevel=0.0, parent=root)
+    C.add_3d_text("PA_Relay_Txt2", "UHF CH-07", (rx, ry - 0.175, rz - 0.06), mat_cable, size=0.056, extrude=0.004, font_path=C.FONT_SANS_BOLD, resolution=2, bevel=0.0, parent=root)
     # Dual UHF whip antennas + armored cable conduit down to deck girder
-    C.add_cylinder("PA_Relay_AntL", (rx - 0.14, ry, rz + 0.68), 0.012, 0.72, mat_cable, segments=6, parent=root)
-    C.add_cylinder("PA_Relay_AntR", (rx + 0.14, ry, rz + 0.68), 0.012, 0.72, mat_cable, segments=6, parent=root)
-    C.add_cylinder("PA_Relay_Conduit", (rx, ry + 0.06, rz - 0.72), 0.026, 0.86, mat_steel, segments=6, parent=root)
+    C.add_cylinder("PA_Relay_AntL", (rx - 0.15, ry, rz + 0.72), 0.012, 0.76, mat_cable, segments=6, parent=root)
+    C.add_cylinder("PA_Relay_AntR", (rx + 0.15, ry, rz + 0.72), 0.012, 0.76, mat_cable, segments=6, parent=root)
+    C.add_cylinder("PA_Relay_Conduit", (rx, ry + 0.06, rz - 0.74), 0.026, 0.88, mat_steel, segments=6, parent=root)
 
-    # Leaf-Card Ornamental Msasa Trees flanking the bridgeheads
-    C.add_leaf_card_tree("DQ_BridgeTree_W", (-11.6, -1.2, 0.0), mat_bark, mat_msasa, height=5.8, canopy_radius=2.6, seed=701, parent=root)
-    C.add_leaf_card_tree("DQ_BridgeTree_E", (11.6, -1.2, 0.0), mat_bark, mat_msasa, height=6.1, canopy_radius=2.7, seed=702, parent=root)
+    # Furrowed-Bark Leaf-Card Harare Msasa & Jacaranda Trees flanking the bridgeheads
+    C.add_leaf_card_tree("DQ_BridgeTree_W", (-11.6, -1.2, 0.0), mat_bark, mat_msasa, height=6.4, canopy_radius=2.8, seed=701, parent=root)
+    C.add_leaf_card_tree("DQ_BridgeTree_E", (11.6, -1.2, 0.0), mat_bark, mat_jacaranda, height=6.8, canopy_radius=2.9, seed=702, parent=root)
 
 
 def main() -> None:

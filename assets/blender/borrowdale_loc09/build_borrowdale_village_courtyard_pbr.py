@@ -1,16 +1,19 @@
 """
-LOC-09 (ZoneRoot_Borrowdale) — Borrowdale Village (Sam Levy's Village) Courtyard PBR Builder
-Exports: assets/models/borrowdale_loc09/borrowdale_village_courtyard.glb (<= 2.5 MB)
+LOC-09 (ZoneRoot_Borrowdale) — Borrowdale Village (Sam Levy's Village) Courtyard PBR Builder (v3 Real-Ref)
+Exports: assets/models/borrowdale_loc09/borrowdale_village_courtyard.glb (<= 2.35 MB)
 
-Features:
-- Iconic Sam Levy's Village red-brick & cream-plaster Cape-Dutch gabled retail arcade
-- Central clock-gable centerpiece with illuminated clock face & SAM LEVY'S VILLAGE fascia
-- Terracotta barrel-tile pitched roofs with ridge coping & dormers
-- Multi-pane crystal-clear retail shopfronts with printed signs (VILLAGE VINTNERS,
-  BORROWDALE BOOKS, THE CELLAR PATIO) & brick colonnade piers
-- Cobbled courtyard paving (repo Harare plaza/kerb PBR), 2-tier octagonal stone fountain,
-  raised planter beds, wrought-iron streetlamps, teak benches, and leaf-card palms & msasa trees
-- ZERO static toy cars, ZERO sphere/cone trees
+Real Harare Reference Upgrades (matched to SBM Architects real photos of Sam Levy's Village):
+- Iconic repeating Harare red face-brick gables with bold black-and-white Mock-Tudor timber-framed
+  glass/cream square grid lattices & crisp white fascia trim (loc09_sbm_0.jpg)
+- Weathered earthy brown/taupe ribbed concrete pantile roofs (ZERO bright neon orange!)
+- Central red-brick Clock Tower Pavilion with smooth 48-seg Cape-Dutch crown molding,
+  architectural 3D Roman-numeral clock face & crisp 3D extruded SAM LEVY'S VILLAGE signage
+- Authentic low octagonal heavily rusticated golden-sandstone ashlar courtyard fountain basin
+  with dark reflective water & radial starburst/dandelion jet spray (loc09_sbm_2.jpg)
+- Full reddish-brown interlocking herringbone clay brick courtyard paving (ZERO flat grey slabs!)
+- 4 Victorian fluted black cast-iron streetlamps with glowing hexagonal lantern glass (loc09_sbm_2.jpg)
+- Raised red-brick planter beds bursting with crimson hibiscus/bougainvillea shrubs, terracotta
+  potted shrubs along smooth cream colonnade columns & tall slender silvery-ringed Queen Palms
 """
 
 import math
@@ -29,147 +32,172 @@ def build_courtyard(out_path: str) -> dict:
     col_props = pbr.ensure_collection("CourtyardProps")
     col_foliage = pbr.ensure_collection("CourtyardFoliage")
 
-    # Materials (repo Harare PBR + procedural terracotta/stucco/signage/leaf-cards)
-    mat_cobble = pbr.make_pbr_mat_from_repo(
-        "Mat_VillageCobble", "harare_sidewalk_slabs", prefix="plaza_", max_dim=512,
-        tint_rgb=(0.96, 0.90, 0.82), brightness=0.92, normal_strength=0.85,
+    # Core Real-Reference Architectural & Natural PBR Materials
+    mat_herringbone = pbr.make_herringbone_paver_mat("Mat_SamLevyHerringbone", size=384)
+    mat_sandstone_walk = pbr.make_carved_sandstone_mat(
+        "Mat_VillageSandstoneTrim", size=256, warm_tint=(0.94, 0.84, 0.68), ashlar=True,
     )
+    mat_fountain_ashlar = pbr.make_rusticated_ashlar_mat("Mat_FountainRusticatedAshlar", size=384)
     mat_kerb = pbr.make_pbr_mat_from_repo(
-        "Mat_VillageKerb", "kerb_stone", max_dim=384, normal_strength=0.75,
+        "Mat_VillageKerb", "kerb_stone", max_dim=256, normal_strength=0.85,
     )
     mat_brick = pbr.make_pbr_mat_from_repo(
-        "Mat_SamLevyBrick", "facades/brick_terracotta", max_dim=512,
-        tint_rgb=(0.95, 0.72, 0.62), brightness=0.94, normal_strength=0.85,
+        "Mat_SamLevyBrick", "facades/brick_terracotta", max_dim=384,
+        tint_rgb=(0.90, 0.60, 0.48), brightness=0.88, normal_strength=1.0,
     )
-    mat_sandstone = pbr.make_pbr_mat_from_repo(
-        "Mat_VillageSandstone", "facades/sandstone", max_dim=384, normal_strength=0.70,
-    )
-    mat_cream = pbr.make_stucco_mat("Mat_CapeDutchCream", base_rgb=(0.92, 0.87, 0.76), rough=0.76)
-    mat_tile = pbr.make_terracotta_tile_mat("Mat_VillageRoofTile", size=384)
-    mat_timber = pbr.make_wood_mat("Mat_TeakTimber", base_rgb=(0.32, 0.19, 0.10), rough=0.45, planks=6)
-    mat_iron = pbr.make_metal_mat("Mat_WroughtIron", base_rgb=(0.10, 0.11, 0.12), metallic=0.82, rough=0.38)
-    mat_brass = pbr.make_metal_mat("Mat_HeritageBrass", base_rgb=(0.76, 0.60, 0.25), metallic=0.90, rough=0.26)
-    mat_glass = pbr.make_glass_mat("Mat_ShopfrontGlass", tint=(0.16, 0.24, 0.28), alpha=0.22, rough=0.05)
-    mat_lantern = pbr.make_emissive_mat("Mat_WarmLantern", color=(1.0, 0.84, 0.54), strength=3.6)
-    mat_water = pbr.make_water_mat("Mat_CourtyardWater")
-    mat_soil = pbr.make_stucco_mat("Mat_PlanterSoil", base_rgb=(0.24, 0.17, 0.12), rough=0.92, size=128)
-    mat_bark = pbr.make_wood_mat("Mat_TreeBark", base_rgb=(0.28, 0.22, 0.17), rough=0.86, planks=12, size=128)
-    mat_leaf = pbr.make_leaf_card_mat("Mat_VillageLeafCards", base_green=(0.16, 0.35, 0.14), tip_tint=(0.32, 0.49, 0.18))
-    mat_palm = pbr.make_palm_frond_mat("Mat_VillagePalmFrond")
-    mat_clock = pbr.make_clock_face_mat("Mat_SamLevyClockFace")
+    mat_cream = pbr.make_stucco_mat("Mat_VillageCreamPlaster", base_rgb=(0.91, 0.87, 0.78), rough=0.76, size=256)
+    mat_white_fascia = pbr.make_stucco_mat("Mat_VillageWhiteFascia", base_rgb=(0.95, 0.94, 0.90), rough=0.68, size=128)
+    # Authentic weathered earthy taupe-brown concrete tile roof (loc09_sbm_0.jpg — NOT bright orange!)
+    mat_tile = pbr.make_terracotta_tile_mat("Mat_SamLevyWeatheredTile", size=384, palette="weathered_brown")
+    mat_tudor_black = pbr.make_metal_mat("Mat_TudorBlackTimber", base_rgb=(0.06, 0.06, 0.07), metallic=0.12, rough=0.52)
+    mat_timber = pbr.make_wood_mat("Mat_TeakTimber", base_rgb=(0.34, 0.20, 0.10), rough=0.44, planks=6, size=256)
+    mat_iron = pbr.make_metal_mat("Mat_VictorianCastIron", base_rgb=(0.06, 0.07, 0.08), metallic=0.86, rough=0.34)
+    mat_copper = pbr.make_metal_mat("Mat_WeatheredGutter", base_rgb=(0.24, 0.20, 0.17), metallic=0.72, rough=0.42)
+    mat_brass = pbr.make_metal_mat("Mat_HeritageBrass", base_rgb=(0.82, 0.64, 0.26), metallic=0.92, rough=0.24)
+    mat_gold = pbr.make_gold_leaf_mat("Mat_SamLevyGoldLeaf")
+    mat_board_charcoal = pbr.make_heritage_board_mat("Mat_SignCharcoal", base_rgb=(0.07, 0.08, 0.09))
+    mat_board_green = pbr.make_heritage_board_mat("Mat_HeritageDarkGreen", base_rgb=(0.04, 0.12, 0.07))
+    mat_board_burgundy = pbr.make_heritage_board_mat("Mat_HeritageBurgundy", base_rgb=(0.18, 0.04, 0.05))
+    mat_glass = pbr.make_glass_mat("Mat_ShopfrontGlass", tint=(0.82, 0.90, 0.94), alpha=0.08, rough=0.03, ior=1.12)
+    mat_gable_glass = pbr.make_glass_mat("Mat_TudorGableGlass", tint=(0.74, 0.82, 0.86), alpha=0.20, rough=0.06, ior=1.22)
+    mat_lantern = pbr.make_emissive_mat("Mat_WarmLantern", color=(1.0, 0.86, 0.56), strength=5.8)
+    mat_shop_glow = pbr.make_emissive_mat("Mat_ShopInteriorWarm", color=(1.0, 0.80, 0.46), strength=2.8)
+    # Dark reflective basin water like loc09_sbm_2.jpg & loc09_samlevys_web_0.jpg
+    mat_water = pbr.make_water_mat("Mat_CourtyardWater", tint=(0.04, 0.14, 0.18), alpha=0.68)
+    mat_spout = pbr.make_water_spout_mat("Mat_FountainSpray")
+    mat_basin_floor = pbr.make_stone_granite_mat("Mat_BasinDarkSlate", base_rgb=(0.04, 0.07, 0.09), vein_rgb=(0.10, 0.18, 0.22), rough=0.28, size=128)
+    mat_soil = pbr.make_stucco_mat("Mat_PlanterSoil", base_rgb=(0.20, 0.14, 0.09), rough=0.94, size=128)
+    mat_terracotta_pot = pbr.make_stucco_mat("Mat_TerracottaPot", base_rgb=(0.56, 0.27, 0.16), rough=0.72, size=128)
+    mat_palm_bark = pbr.make_palm_bark_mat("Mat_QueenPalmBark", size=256)
+    mat_msasa_bark = pbr.make_msasa_bark_mat("Mat_VillageMsasaBark", size=256)
+    mat_crownshaft = pbr.make_stucco_mat("Mat_VillageCrownshaft", base_rgb=(0.16, 0.36, 0.13), rough=0.45, size=64)
+    mat_leaf = pbr.make_leaf_card_mat("Mat_VillageLeafCards", base_green=(0.13, 0.30, 0.10), tip_tint=(0.34, 0.45, 0.14), size=192)
+    mat_bright_shrub = pbr.make_leaf_card_mat("Mat_PottedBrightShrub", base_green=(0.16, 0.38, 0.10), tip_tint=(0.44, 0.56, 0.14), size=128)
+    mat_hibiscus = pbr.make_hibiscus_leaf_mat("Mat_HibiscusCrimson", blossom_rgb=(0.86, 0.10, 0.16), size=160)
+    mat_bougainvillea = pbr.make_hibiscus_leaf_mat("Mat_BougainvilleaMagenta", blossom_rgb=(0.76, 0.10, 0.44), size=160)
+    mat_palm = pbr.make_palm_frond_mat("Mat_VillagePalmFrond", size=256)
+    mat_clock_dial = pbr.make_clock_dial_backing_mat("Mat_SamLevyClockDial", size=192)
 
-    # Crisp printed Sam Levy's Village signs
-    mat_sign_main = pbr.make_sign_mat(
-        "Mat_Sign_SamLevys", "SAM LEVY'S VILLAGE", "BORROWDALE COURTYARD",
-        bg_rgb=(0.11, 0.16, 0.13), border_rgb=(0.85, 0.70, 0.32), text_rgb=(0.97, 0.91, 0.72),
-    )
-    mat_sign_vintners = pbr.make_sign_mat(
-        "Mat_Sign_Vintners", "VILLAGE VINTNERS", "EST. 1990 HARARE",
-        bg_rgb=(0.24, 0.08, 0.09), border_rgb=(0.84, 0.70, 0.36), text_rgb=(0.96, 0.90, 0.76),
-    )
-    mat_sign_books = pbr.make_sign_mat(
-        "Mat_Sign_Books", "BORROWDALE BOOKS", "& ESPRESSO ARCADE",
-        bg_rgb=(0.09, 0.13, 0.21), border_rgb=(0.82, 0.68, 0.35), text_rgb=(0.95, 0.92, 0.82),
-    )
-    mat_sign_gallery = pbr.make_sign_mat(
-        "Mat_Sign_Gallery", "HIGHVELD GALLERY", "FINE ART & COFFEE",
-        bg_rgb=(0.15, 0.13, 0.11), border_rgb=(0.82, 0.66, 0.32), text_rgb=(0.96, 0.91, 0.78),
-    )
+    # 1. Full Reddish-Brown Herringbone Clay Brick Courtyard Plaza (30m x 22m — ZERO flat grey slabs!)
+    pbr.add_box("Courtyard_HerringbonePlaza", (0.0, 0.0, -0.10), (30.0, 22.0, 0.20), mat=mat_herringbone, col=col_ground, uv_scale=0.38)
+    # Recessed sandstone drainage border band & octagonal brick-and-stone apron around fountain
+    pbr.add_box("Courtyard_PromenadeBandN", (0.0, 3.4, 0.008), (26.4, 0.42, 0.018), mat=mat_sandstone_walk, col=col_ground, uv_scale=0.55)
+    pbr.add_box("Courtyard_PromenadeBandS", (0.0, -7.8, 0.008), (26.4, 0.42, 0.018), mat=mat_sandstone_walk, col=col_ground, uv_scale=0.55)
+    pbr.add_cylinder("Courtyard_FountainApronStone", (0.0, -2.2, 0.012), 4.15, 4.15, 0.020, segments=8, mat=mat_sandstone_walk, col=col_ground, smooth=False, uv_scale=0.55)
+    pbr.add_cylinder("Courtyard_FountainApronBrick", (0.0, -2.2, 0.020), 3.72, 3.72, 0.018, segments=8, mat=mat_herringbone, col=col_ground, smooth=False, uv_scale=0.45)
+    # Perimeter dressed kerb edges
+    pbr.add_box("Courtyard_KerbNorth", (0.0, 10.85, 0.08), (30.0, 0.36, 0.16), mat=mat_kerb, col=col_ground, bevel=0.025)
+    pbr.add_box("Courtyard_KerbWest", (-14.85, 0.0, 0.08), (0.36, 22.0, 0.16), mat=mat_kerb, col=col_ground, bevel=0.025)
+    pbr.add_box("Courtyard_KerbEast", (14.85, 0.0, 0.08), (0.36, 22.0, 0.16), mat=mat_kerb, col=col_ground, bevel=0.025)
+    pbr.add_box("Courtyard_KerbSouth", (0.0, -10.88, 0.05), (30.0, 0.28, 0.10), mat=mat_kerb, col=col_ground, bevel=0.02)
 
-    # 1. Cobbled Pedestrian Courtyard Plinth & Kerb Border (30m x 22m)
-    pbr.add_box("Courtyard_PavingSlab", (0.0, 0.0, -0.10), (30.0, 22.0, 0.20), mat=mat_cobble, col=col_ground, uv_scale=0.35)
-    # Decorative herringbone central promenade inlay
-    pbr.add_box("Courtyard_PromenadeWalk", (0.0, -1.0, 0.012), (24.0, 12.0, 0.024), mat=mat_sandstone, col=col_ground, uv_scale=0.45)
-    # Perimeter stone kerb edges (south open for pedestrian arrival)
-    pbr.add_box("Courtyard_KerbNorth", (0.0, 10.85, 0.08), (30.0, 0.35, 0.16), mat=mat_kerb, col=col_ground, bevel=0.02)
-    pbr.add_box("Courtyard_KerbWest", (-14.85, 0.0, 0.08), (0.35, 22.0, 0.16), mat=mat_kerb, col=col_ground, bevel=0.02)
-    pbr.add_box("Courtyard_KerbEast", (14.85, 0.0, 0.08), (0.35, 22.0, 0.16), mat=mat_kerb, col=col_ground, bevel=0.02)
+    # 2. North Main Sam Levy's Village Brick Arcade (X: -13..+13, Y: +6.0..+10.5)
+    # Full Harare red face-brick lower & upper facade with crisp white fascia trim (matching loc09_sbm_0.jpg)
+    pbr.add_box("NorthArcade_GroundBrick", (0.0, 8.2, 2.0), (26.0, 4.6, 4.0), mat=mat_brick, col=col_arcade, uv_scale=0.52)
+    pbr.add_box("NorthArcade_BeltFascia", (0.0, 8.12, 4.06), (26.5, 4.96, 0.28), mat=mat_white_fascia, col=col_arcade, bevel=0.025)
+    pbr.add_box("NorthArcade_UpperBrick", (0.0, 8.3, 5.45), (25.6, 4.3, 2.6), mat=mat_brick, col=col_arcade, uv_scale=0.52)
+    pbr.add_box("NorthArcade_EavesFascia", (0.0, 8.2, 6.76), (26.5, 4.92, 0.26), mat=mat_white_fascia, col=col_arcade, bevel=0.03)
+    pbr.add_prism_roof(
+        "NorthArcade_Roof", (0.0, 8.3, 6.88), 26.2, 4.8, 2.42,
+        mat=mat_tile, col=col_arcade, ridge_along="X", overhang=0.46,
+        uv_scale=0.56, gutter_mat=mat_copper, ridge_mat=mat_tile,
+    )
+    for dx in (-12.9, 12.9):
+        pbr.add_cylinder(f"NorthArcade_Downspout_{dx:.1f}", (dx, 5.88, 3.4), 0.045, 0.045, 6.7, segments=8, mat=mat_copper, col=col_arcade)
 
-    # 2. North Main Cape-Dutch Retail Arcade (spans X: -13..+13, Y: +6.0..+10.5)
-    # Ground-floor red brick arcade + upper cream stucco level + terracotta pitched roof
-    pbr.add_box("NorthArcade_GroundBrick", (0.0, 8.2, 2.0), (26.0, 4.6, 4.0), mat=mat_brick, col=col_arcade, uv_scale=0.45)
-    pbr.add_box("NorthArcade_BeltCourse", (0.0, 8.15, 4.08), (26.4, 4.9, 0.22), mat=mat_cream, col=col_arcade, bevel=0.03)
-    pbr.add_box("NorthArcade_UpperWall", (0.0, 8.3, 5.4), (25.6, 4.3, 2.5), mat=mat_cream, col=col_arcade, uv_scale=0.45)
-    pbr.add_box("NorthArcade_Cornice", (0.0, 8.2, 6.72), (26.3, 4.8, 0.24), mat=mat_cream, col=col_arcade, bevel=0.04)
-    pbr.add_prism_roof("NorthArcade_Roof", (0.0, 8.3, 6.82), 26.2, 4.8, 2.35, mat=mat_tile, col=col_arcade, ridge_along="X", overhang=0.45)
-    # Decorative terracotta ridge bar
-    pbr.add_box("NorthArcade_RidgeCap", (0.0, 8.3, 9.15), (26.6, 0.24, 0.22), mat=mat_tile, col=col_arcade, bevel=0.04)
+    # Iconic Repeating Sam Levy's Mock-Tudor Black-and-White Grid-Lattice Brick Gables (4 flanking bays!)
+    # Directly inspired by the rhythmic row of pitched grid-lattice gables in loc09_sbm_0.jpg!
+    for gx, tag in ((-10.4, "WestOuter"), (-5.7, "WestInner"), (5.7, "EastInner"), (10.4, "EastOuter")):
+        pbr.add_sam_levys_tudor_gable(
+            f"NorthArcade_TudorGable_{tag}", (gx, 6.02, 4.22),
+            width=4.35, height=4.75, depth=0.48,
+            brick_mat=mat_brick, cream_mat=mat_cream, timber_mat=mat_tudor_black,
+            roof_mat=mat_tile, fascia_mat=mat_white_fascia, glass_mat=mat_gable_glass,
+            col=col_arcade, rot_z=0.0, cols=6, rows=5, roof_return_depth=2.8,
+        )
 
-    # Central Clock-Tower Gable Pavilion (signature Sam Levy's focal centerpiece)
-    pbr.add_box("ClockPavilion_Body", (0.0, 7.6, 4.6), (6.4, 5.2, 9.2), mat=mat_brick, col=col_arcade, uv_scale=0.45)
-    pbr.add_box("ClockPavilion_Plinth", (0.0, 7.55, 0.45), (6.7, 5.4, 0.90), mat=mat_sandstone, col=col_arcade, bevel=0.03)
-    pbr.add_box("ClockPavilion_CreamBand", (0.0, 7.55, 4.15), (6.7, 5.4, 0.26), mat=mat_cream, col=col_arcade, bevel=0.03)
-    pbr.add_box("ClockPavilion_UpperPanel", (0.0, 5.02, 7.0), (5.2, 0.14, 3.6), mat=mat_cream, col=col_arcade, bevel=0.03)
+    # Central Sam Levy's Clock-Tower Pavilion (brick tower + 48-seg Cape-Dutch crown + Roman clock)
+    pbr.add_box("ClockPavilion_Body", (0.0, 7.6, 4.6), (6.0, 5.2, 9.2), mat=mat_brick, col=col_arcade, uv_scale=0.52)
+    pbr.add_box("ClockPavilion_Plinth", (0.0, 7.55, 0.45), (6.36, 5.44, 0.90), mat=mat_sandstone_walk, col=col_arcade, bevel=0.03)
+    for qx in (-3.02, 3.02):
+        for qz in (1.35, 2.35, 3.35, 5.35, 6.35, 7.35, 8.35):
+            pbr.add_box(f"ClockQuoin_{qx:.1f}_{qz:.1f}", (qx, 5.04, qz), (0.34, 0.16, 0.42), mat=mat_sandstone_walk, col=col_arcade, bevel=0.02)
+    pbr.add_box("ClockPavilion_WhiteBand", (0.0, 7.55, 4.12), (6.40, 5.48, 0.28), mat=mat_white_fascia, col=col_arcade, bevel=0.03)
+    pbr.add_box("ClockPavilion_UpperPanel", (0.0, 5.02, 7.05), (4.9, 0.14, 3.65), mat=mat_cream, col=col_arcade, bevel=0.03)
+    pbr.add_box("ClockPavilion_UpperCornice", (0.0, 5.02, 8.95), (6.4, 0.34, 0.24), mat=mat_white_fascia, col=col_arcade, bevel=0.035)
+    # Smooth 48-segment Cape-Dutch Centerpiece Gable crown
     pbr.add_cape_dutch_gable(
-        "ClockPavilion_CapeGable", (0.0, 5.15, 9.0), width=6.5, height=3.1, thickness=0.44,
-        mat=mat_cream, trim_mat=mat_sandstone, col=col_arcade,
+        "ClockPavilion_CapeGable", (0.0, 5.15, 9.04), width=6.2, height=3.15, thickness=0.44,
+        mat=mat_cream, trim_mat=mat_white_fascia, col=col_arcade, add_medallion=True,
     )
-    # Illuminated Clock Face & Brass Bezel on the centerpiece gable
-    pbr.add_cylinder(
-        "ClockPavilion_Bezel", (0.0, 4.92, 8.2), 1.05, 1.05, 0.18, segments=24,
-        mat=mat_brass, col=col_arcade, rot_euler=(math.pi * 0.5, 0.0, 0.0),
+    # Architectural 3D Roman-Numeral Sam Levy's Clock Face
+    pbr.build_architectural_clock(
+        "SamLevys_Clock", (0.0, 4.94, 7.55), radius=1.02,
+        brass_mat=mat_brass, iron_mat=mat_iron, dial_mat=mat_clock_dial,
+        col=col_arcade, rot_z=0.0,
     )
-    pbr.add_cylinder(
-        "ClockPavilion_Face", (0.0, 4.86, 8.2), 0.92, 0.92, 0.06, segments=24,
-        mat=mat_clock, col=col_arcade, rot_euler=(math.pi * 0.5, 0.0, 0.0),
-    )
-    # Apply planar UV on cylinder cap plane (local Z axis before X rotation)
-    pbr.apply_planar_uv(bpy.data.objects["ClockPavilion_Face"].data, axis="Z")
-    # Main SAM LEVY'S VILLAGE fascia sign
-    pbr.add_box("Sign_SamLevys_Backing", (0.0, 4.95, 4.72), (5.5, 0.14, 1.15), mat=mat_iron, col=col_arcade, bevel=0.02)
-    pbr.add_box(
-        "Sign_SamLevys_Face", (0.0, 4.86, 4.72), (5.25, 0.04, 0.98),
-        mat=mat_sign_main, col=col_arcade, planar_uv_axis="Y",
+    # Crisp 3D Extruded SAM LEVY'S VILLAGE Signboard
+    pbr.add_3d_signboard(
+        "Sign_SamLevys", (0.0, 4.90, 4.78), width=5.4, height=1.14,
+        line1="SAM LEVY'S VILLAGE", line2="BORROWDALE COURTYARD",
+        board_mat=mat_board_charcoal, frame_mat=mat_brass, letter_mat=mat_gold,
+        col=col_arcade, rot_z=0.0, depth=0.14,
+        add_lamps=True, lamp_mat=mat_lantern, iron_mat=mat_iron,
     )
 
-    # Flanking Cape-Dutch Gables along the North Arcade
-    for gx in (-9.2, 9.2):
-        side_tag = "West" if gx < 0 else "East"
-        pbr.add_cape_dutch_gable(
-            f"NorthArcade_Gable_{side_tag}", (gx, 6.08, 6.65), width=5.2, height=2.65,
-            thickness=0.38, mat=mat_cream, trim_mat=mat_sandstone, col=col_arcade,
-        )
-        # Upper multi-pane arched-style windows
-        pbr.add_mullioned_window(
-            f"NorthArcade_UpperWin_{side_tag}", (gx, 6.12, 5.45), 2.1, 1.55,
-            mat_cream, mat_glass, col=col_arcade, cols=3, rows=2,
-        )
-
-    # Ground-floor shopfront bays & recessed display windows with printed fascia signs
+    # Ground-floor shopfront bays with crystal-clear glass + warm recessed interior shelving + 3D signage
     shop_bays = [
-        (-9.4, mat_sign_vintners, "Vintners"),
-        (0.0, None, "CentralArch"),
-        (9.4, mat_sign_books, "Books"),
+        (-9.8, mat_board_charcoal, "VIGANO BOUTIQUE", "HARARE • VILLAGE ARCADE", "Vigano"),
+        (0.0, None, "", "", "CentralArch"),
+        (9.8, mat_board_burgundy, "VILLAGE VINTNERS", "FINE WINES • ESPRESSO", "Vintners"),
     ]
-    for sx, smat, tag in shop_bays:
+    for sx, bmat, l1, l2, tag in shop_bays:
         pbr.add_mullioned_window(
             f"Shopfront_{tag}", (sx, 5.88, 1.85), 4.4, 2.7,
             mat_iron, mat_glass, col=col_arcade, cols=4, rows=2, depth=0.18,
         )
-        # Warm interior shop glow backdrop behind glazing
-        pbr.add_box(f"ShopGlow_{tag}", (sx, 6.15, 2.85), (3.8, 0.08, 0.25), mat=mat_lantern, col=col_arcade)
-        if smat is not None:
-            pbr.add_box(f"SignFrame_{tag}", (sx, 5.82, 3.65), (4.1, 0.12, 0.82), mat=mat_iron, col=col_arcade, bevel=0.02)
-            pbr.add_box(f"SignFace_{tag}", (sx, 5.74, 3.65), (3.9, 0.04, 0.68), mat=smat, col=col_arcade, planar_uv_axis="Y")
+        pbr.add_box(f"ShopBack_{tag}", (sx, 6.26, 1.85), (4.15, 0.08, 2.45), mat=mat_cream, col=col_arcade)
+        pbr.add_box(f"ShopGlowTop_{tag}", (sx, 6.12, 2.95), (3.9, 0.10, 0.16), mat=mat_shop_glow, col=col_arcade)
+        for sh_z in (1.15, 1.75, 2.35):
+            pbr.add_box(f"ShopShelf_{tag}_{sh_z:.2f}", (sx, 6.14, sh_z), (3.8, 0.22, 0.045), mat=mat_timber, col=col_arcade)
+        if bmat is not None:
+            pbr.add_3d_signboard(
+                f"Sign_{tag}", (sx, 5.74, 3.65), width=4.15, height=0.80,
+                line1=l1, line2=l2,
+                board_mat=bmat, frame_mat=mat_brass, letter_mat=mat_gold,
+                col=col_arcade, rot_z=0.0, depth=0.10,
+            )
 
-    # Covered Brick Colonnade Arcade + Timber Pergola Beams along North Frontage
-    for px in (-12.4, -6.2, -3.3, 3.3, 6.2, 12.4):
-        pbr.add_box(f"ColonnadePier_{px:.1f}", (px, 3.65, 1.90), (0.58, 0.58, 3.80), mat=mat_brick, col=col_arcade, bevel=0.02)
-        pbr.add_box(f"ColonnadeBase_{px:.1f}", (px, 3.65, 0.22), (0.72, 0.72, 0.44), mat=mat_sandstone, col=col_arcade, bevel=0.02)
-        pbr.add_box(f"ColonnadeCap_{px:.1f}", (px, 3.65, 3.72), (0.72, 0.72, 0.20), mat=mat_cream, col=col_arcade, bevel=0.02)
-    pbr.add_box("Colonnade_BeamMain", (0.0, 3.65, 3.92), (25.6, 0.34, 0.28), mat=mat_timber, col=col_arcade, bevel=0.02)
-    # Cross timber pergola rafters
+    # Covered Colonnade Arcade (smooth cream round columns + brick end piers + white fascia beam + timber pergola!)
+    for px in (-12.4, -7.8, -3.3, 3.3, 7.8, 12.4):
+        if abs(px) > 10.0:
+            pbr.add_box(f"ColonnadePier_{px:.1f}", (px, 3.65, 1.90), (0.58, 0.58, 3.80), mat=mat_brick, col=col_arcade, bevel=0.02)
+        else:
+            # Smooth cream cylindrical colonnade columns like left foreground of loc09_sbm_0.jpg!
+            pbr.add_cylinder(f"ColonnadeCol_{px:.1f}", (px, 3.65, 1.90), 0.28, 0.26, 3.64, segments=18, mat=mat_cream, col=col_arcade, smooth=True)
+        pbr.add_box(f"ColonnadeBase_{px:.1f}", (px, 3.65, 0.20), (0.72, 0.72, 0.40), mat=mat_sandstone_walk, col=col_arcade, bevel=0.025)
+        pbr.add_box(f"ColonnadeCap_{px:.1f}", (px, 3.65, 3.74), (0.72, 0.72, 0.22), mat=mat_white_fascia, col=col_arcade, bevel=0.025)
+    pbr.add_box("Colonnade_FasciaBeam", (0.0, 3.65, 3.92), (25.6, 0.36, 0.30), mat=mat_white_fascia, col=col_arcade, bevel=0.02)
     for rx in range(-12, 13, 2):
-        pbr.add_box(f"PergolaRafter_{rx}", (float(rx), 4.78, 4.02), (0.14, 2.5, 0.18), mat=mat_timber, col=col_arcade)
+        pbr.add_box(f"PergolaRafter_{rx}", (float(rx), 4.78, 4.02), (0.14, 2.5, 0.18), mat=mat_timber, col=col_arcade, bevel=0.015)
 
-    # 3. West Return Retail Wing (framing the courtyard on X = -12.5, Y: -6..+5)
-    pbr.add_box("WestWing_Brick", (-12.5, -0.5, 2.0), (4.4, 11.4, 4.0), mat=mat_brick, col=col_arcade, uv_scale=0.45)
-    pbr.add_box("WestWing_Upper", (-12.5, -0.5, 5.05), (4.2, 11.2, 2.1), mat=mat_cream, col=col_arcade, uv_scale=0.45)
-    pbr.add_prism_roof("WestWing_Roof", (-12.5, -0.5, 6.12), 4.4, 11.4, 1.95, mat=mat_tile, col=col_arcade, ridge_along="Y", overhang=0.4)
-    pbr.add_cape_dutch_gable(
-        "WestWing_Gable", (-10.35, -0.5, 5.95), width=4.8, height=2.3, thickness=0.36,
-        mat=mat_cream, trim_mat=mat_sandstone, col=col_arcade, rot_z=-math.pi * 0.5,
+    # 3. West Return Retail Wing (X = -12.5, Y: -6..+5) with 2 Iconic Sam Levy's Mock-Tudor Grid Gables!
+    pbr.add_box("WestWing_Brick", (-12.5, -0.5, 2.0), (4.4, 11.4, 4.0), mat=mat_brick, col=col_arcade, uv_scale=0.52)
+    pbr.add_box("WestWing_BeltFascia", (-12.5, -0.5, 4.06), (4.72, 11.65, 0.26), mat=mat_white_fascia, col=col_arcade, bevel=0.025)
+    pbr.add_box("WestWing_UpperBrick", (-12.5, -0.5, 5.15), (4.2, 11.2, 2.1), mat=mat_brick, col=col_arcade, uv_scale=0.52)
+    pbr.add_prism_roof(
+        "WestWing_Roof", (-12.5, -0.5, 6.22), 4.4, 11.4, 2.05,
+        mat=mat_tile, col=col_arcade, ridge_along="Y", overhang=0.42,
+        uv_scale=0.56, gutter_mat=mat_copper, ridge_mat=mat_tile,
     )
+    for wy, wtag in ((2.1, "North"), (-3.1, "South")):
+        pbr.add_sam_levys_tudor_gable(
+            f"WestWing_TudorGable_{wtag}", (-10.35, wy, 4.20),
+            width=4.4, height=4.4, depth=0.44,
+            brick_mat=mat_brick, cream_mat=mat_cream, timber_mat=mat_tudor_black,
+            roof_mat=mat_tile, fascia_mat=mat_white_fascia, glass_mat=mat_gable_glass,
+            col=col_arcade, rot_z=-math.pi * 0.5, cols=6, rows=5, roof_return_depth=2.5,
+        )
     pbr.add_mullioned_window(
         "WestWing_Shopfront1", (-10.26, 2.0, 1.85), 3.6, 2.5,
         mat_iron, mat_glass, col=col_arcade, rot_z=-math.pi * 0.5, cols=3, rows=2,
@@ -178,46 +206,104 @@ def build_courtyard(out_path: str) -> dict:
         "WestWing_Shopfront2", (-10.26, -3.0, 1.85), 3.6, 2.5,
         mat_iron, mat_glass, col=col_arcade, rot_z=-math.pi * 0.5, cols=3, rows=2,
     )
-    pbr.add_box("WestWing_SignFrame", (-10.20, -0.5, 3.62), (0.12, 3.8, 0.78), mat=mat_iron, col=col_arcade, bevel=0.02)
-    pbr.add_box("WestWing_SignFace", (-10.12, -0.5, 3.62), (0.04, 3.6, 0.64), mat=mat_sign_gallery, col=col_arcade, planar_uv_axis="X")
+    pbr.add_3d_signboard(
+        "Sign_HighveldGallery", (-10.14, -0.5, 3.62), width=3.8, height=0.78,
+        line1="HIGHVELD GALLERY", line2="FINE ART • COFFEE",
+        board_mat=mat_board_charcoal, frame_mat=mat_brass, letter_mat=mat_gold,
+        col=col_arcade, rot_z=-math.pi * 0.5, depth=0.10,
+    )
+    # Terracotta potted bright-green shrubs along West colonnade walkway (matching loc09_sbm_0.jpg foreground!)
+    for idx, py in enumerate((3.5, 0.8, -1.8, -4.6)):
+        pbr.build_terracotta_potted_shrub(
+            f"WestColonnadePot_{idx}", (-9.55, py, 0.02),
+            mat_terracotta_pot, mat_soil, mat_bright_shrub, col=col_foliage, scale=0.95, seed=760 + idx,
+        )
 
-    # 4. East Low Courtyard Balustrade & Gateway Arch (leaves East open toward Wine Bar!)
+    # 4. East Low Brick Courtyard Wall & Gateway Piers (leaves East open toward Wine Bar!)
     pbr.add_box("EastLowWall_North", (13.4, 2.2, 0.55), (0.45, 5.0, 1.1), mat=mat_brick, col=col_arcade, bevel=0.02)
-    pbr.add_box("EastLowWall_NorthCap", (13.4, 2.2, 1.15), (0.58, 5.15, 0.12), mat=mat_sandstone, col=col_arcade, bevel=0.02)
+    pbr.add_box("EastLowWall_NorthCap", (13.4, 2.2, 1.15), (0.60, 5.18, 0.14), mat=mat_sandstone_walk, col=col_arcade, bevel=0.025)
     pbr.add_box("EastLowWall_South", (13.4, -6.2, 0.55), (0.45, 4.6, 1.1), mat=mat_brick, col=col_arcade, bevel=0.02)
-    pbr.add_box("EastLowWall_SouthCap", (13.4, -6.2, 1.15), (0.58, 4.75, 0.12), mat=mat_sandstone, col=col_arcade, bevel=0.02)
+    pbr.add_box("EastLowWall_SouthCap", (13.4, -6.2, 1.15), (0.60, 4.78, 0.14), mat=mat_sandstone_walk, col=col_arcade, bevel=0.025)
     for gy in (-0.4, -3.8):
         pbr.add_box(f"EastGatewayPier_{gy:.1f}", (13.4, gy, 1.25), (0.76, 0.76, 2.5), mat=mat_brick, col=col_arcade, bevel=0.02)
-        pbr.add_box(f"EastGatewayFinial_{gy:.1f}", (13.4, gy, 2.62), (0.88, 0.88, 0.24), mat=mat_sandstone, col=col_arcade, bevel=0.03)
-        pbr.add_cylinder(f"EastGatewayLantern_{gy:.1f}", (13.4, gy, 2.98), 0.18, 0.24, 0.44, segments=8, mat=mat_lantern, col=col_props)
-        pbr.add_cylinder(f"EastGatewayCap_{gy:.1f}", (13.4, gy, 3.28), 0.28, 0.04, 0.20, segments=8, mat=mat_iron, col=col_props)
+        pbr.add_box(f"EastGatewayFinial_{gy:.1f}", (13.4, gy, 2.62), (0.90, 0.90, 0.24), mat=mat_sandstone_walk, col=col_arcade, bevel=0.03)
+        pbr.add_cylinder(f"EastGatewayLantern_{gy:.1f}", (13.4, gy, 2.98), 0.16, 0.22, 0.44, segments=6, mat=mat_lantern, col=col_props, smooth=False)
+        pbr.add_cylinder(f"EastGatewayCap_{gy:.1f}", (13.4, gy, 3.28), 0.26, 0.04, 0.20, segments=6, mat=mat_iron, col=col_props, smooth=False)
 
-    # 5. Centerpiece 2-Tier Octagonal Stone Courtyard Fountain (at 0, -2.2)
+    # 5. Authentic REAL Sam Levy's Village Rusticated Golden-Sandstone Ashlar Fountain Basin
+    #    with Dark Reflective Water & Radial Starburst/Dandelion Jet Spray (matching loc09_sbm_2.jpg!)
     fc = (0.0, -2.2)
-    pbr.add_cylinder("Fountain_BaseStep", (fc[0], fc[1], 0.12), 3.15, 3.05, 0.24, segments=8, mat=mat_kerb, col=col_props, smooth=False)
-    pbr.add_cylinder("Fountain_BasinWall", (fc[0], fc[1], 0.48), 2.55, 2.62, 0.68, segments=8, mat=mat_sandstone, col=col_props, smooth=False)
-    pbr.add_cylinder("Fountain_BasinRim", (fc[0], fc[1], 0.86), 2.74, 2.74, 0.12, segments=8, mat=mat_cream, col=col_props, smooth=False)
-    pbr.add_cylinder("Fountain_WaterDisc", (fc[0], fc[1], 0.74), 2.32, 2.32, 0.06, segments=16, mat=mat_water, col=col_props)
-    pbr.add_cylinder("Fountain_Pedestal", (fc[0], fc[1], 1.25), 0.52, 0.36, 1.35, segments=12, mat=mat_sandstone, col=col_props)
-    pbr.add_cylinder("Fountain_MidBowl", (fc[0], fc[1], 1.92), 0.42, 1.18, 0.34, segments=12, mat=mat_cream, col=col_props)
-    pbr.add_cylinder("Fountain_UpperSpire", (fc[0], fc[1], 2.42), 0.24, 0.14, 0.72, segments=12, mat=mat_sandstone, col=col_props)
-    pbr.add_cylinder("Fountain_TopBowl", (fc[0], fc[1], 2.78), 0.20, 0.56, 0.22, segments=12, mat=mat_cream, col=col_props)
-    pbr.add_cylinder("Fountain_BrassNozzle", (fc[0], fc[1], 3.02), 0.08, 0.03, 0.32, segments=10, mat=mat_brass, col=col_props)
+    # Stepped low sandstone apron plinth
+    pbr.add_cylinder("Fountain_BaseApron", (fc[0], fc[1], 0.06), 3.32, 3.24, 0.12, segments=8, mat=mat_sandstone_walk, col=col_props, smooth=False, uv_scale=0.55)
+    # Low hollow octagonal basin built from heavily rusticated golden-sandstone ashlar masonry blocks
+    r_in, r_out = 2.45, 2.94
+    for i in range(8):
+        a0 = (math.tau * i) / 8.0 + math.pi / 8.0
+        a_mid = a0 + math.pi / 8.0
+        seg_w = 2.0 * r_out * math.sin(math.pi / 8.0) + 0.06
+        r_mid = (r_in + r_out) * 0.5 * math.cos(math.pi / 8.0)
+        wx = fc[0] + math.cos(a_mid) * r_mid
+        wy = fc[1] + math.sin(a_mid) * r_mid
+        # Heavily rusticated golden-sandstone ashlar block courses
+        pbr.add_box(
+            f"Fountain_AshlarWall_{i}", (wx, wy, 0.46), (seg_w, r_out - r_in, 0.72),
+            mat=mat_fountain_ashlar, col=col_props, bevel=0.025, rot_euler=(0, 0, a_mid + math.pi * 0.5), uv_scale=0.58,
+        )
+        # Wide smooth dressed sandstone coping bench rim capping the ashlar wall
+        pbr.add_box(
+            f"Fountain_CopingRim_{i}", (wx, wy, 0.88), (seg_w + 0.08, (r_out - r_in) + 0.16, 0.13),
+            mat=mat_sandstone_walk, col=col_props, bevel=0.025, rot_euler=(0, 0, a_mid + math.pi * 0.5), uv_scale=0.60,
+        )
+    # Dark reflective basin pool floor + rippling reflective water surface
+    pbr.add_cylinder("Fountain_BasinFloor", (fc[0], fc[1], 0.24), 2.52, 2.52, 0.08, segments=8, mat=mat_basin_floor, col=col_props, smooth=False)
+    pbr.add_cylinder("Fountain_WaterSurface", (fc[0], fc[1], 0.72), 2.48, 2.48, 0.04, segments=24, mat=mat_water, col=col_props, smooth=True, uv_scale=0.45)
 
-    # 6. Ornate Wrought-Iron Courtyard Streetlamps (4 around promenade)
-    lamp_coords = [(-6.6, 1.4), (6.6, 1.4), (-6.6, -6.2), (6.6, -6.2)]
+    # Signature Sam Levy's Radial Starburst / Dandelion Fountain Jet Spray (loc09_sbm_2.jpg!)
+    pbr.add_cylinder("Fountain_CenterRiser", (fc[0], fc[1], 1.15), 0.16, 0.09, 1.35, segments=12, mat=mat_brass, col=col_props)
+    pbr.add_cylinder("Fountain_NozzleHub", (fc[0], fc[1], 1.88), 0.14, 0.14, 0.22, segments=14, mat=mat_brass, col=col_props)
+    # 16 radiating translucent water spray needles forming the iconic spherical dandelion spray burst!
+    spray_dirs = [
+        (0.0, 0.0, 1.0),
+        (0.75, 0.0, 0.66), (-0.75, 0.0, 0.66), (0.0, 0.75, 0.66), (0.0, -0.75, 0.66),
+        (0.54, 0.54, 0.65), (-0.54, 0.54, 0.65), (0.54, -0.54, 0.65), (-0.54, -0.54, 0.65),
+        (0.95, 0.0, 0.25), (-0.95, 0.0, 0.25), (0.0, 0.95, 0.25), (0.0, -0.95, 0.25),
+        (0.68, 0.68, 0.24), (-0.68, 0.68, 0.24), (0.68, -0.68, 0.24), (-0.68, -0.68, 0.24),
+    ]
+    for s_idx, (dx, dy, dz) in enumerate(spray_dirs):
+        j_len = 0.92
+        jx = fc[0] + dx * j_len * 0.52
+        jy = fc[1] + dy * j_len * 0.52
+        jz = 1.88 + dz * j_len * 0.52
+        # Orient cylinder Z-axis along (dx, dy, dz)
+        pitch = math.acos(max(-1.0, min(1.0, dz)))
+        yaw = math.atan2(dy, dx)
+        pbr.add_cylinder(
+            f"Fountain_StarburstJet_{s_idx}", (jx, jy, jz), 0.014, 0.052, j_len, segments=6,
+            mat=mat_spout, col=col_props, rot_euler=(0.0, pitch, yaw), smooth=True,
+        )
+    # Subtle translucent mist core & 4 low perimeter arching water jets like loc09_sbm_2.jpg
+    pbr.add_torus_ring("Fountain_SplashRingOuter", (fc[0], fc[1], 0.75), 1.65, 0.05, major_segs=24, minor_segs=6, mat=mat_spout, col=col_props)
+    pbr.add_torus_ring("Fountain_SplashRingInner", (fc[0], fc[1], 0.76), 0.85, 0.06, major_segs=20, minor_segs=6, mat=mat_spout, col=col_props)
+    for i in range(4):
+        ang = (math.tau * i) / 4.0 + math.pi * 0.25
+        px_j = fc[0] + math.cos(ang) * 1.95
+        py_j = fc[1] + math.sin(ang) * 1.95
+        pbr.add_cylinder(
+            f"Fountain_RimJet_{i}", (px_j, py_j, 0.98), 0.020, 0.042, 0.72, segments=6,
+            mat=mat_spout, col=col_props, rot_euler=(-math.sin(ang) * 0.55, math.cos(ang) * 0.55, 0.0), smooth=True,
+        )
+
+    # 6. Authentic Victorian Fluted Black Cast-Iron Streetlamps (4 flanking fountain like loc09_sbm_2.jpg!)
+    lamp_coords = [(-5.4, 0.6), (5.4, 0.6), (-5.4, -5.2), (5.4, -5.2)]
     for idx, (lx, ly) in enumerate(lamp_coords):
-        pbr.add_cylinder(f"Lamp_Plinth_{idx}", (lx, ly, 0.35), 0.22, 0.15, 0.70, segments=10, mat=mat_iron, col=col_props)
-        pbr.add_cylinder(f"Lamp_Pole_{idx}", (lx, ly, 2.15), 0.09, 0.055, 3.10, segments=10, mat=mat_iron, col=col_props)
-        pbr.add_box(f"Lamp_Crossbar_{idx}", (lx, ly, 3.55), (0.85, 0.07, 0.07), mat=mat_iron, col=col_props)
-        for side_x in (-0.34, 0.34):
-            pbr.add_cylinder(f"Lamp_Globe_{idx}_{side_x:.1f}", (lx + side_x, ly, 3.84), 0.14, 0.19, 0.38, segments=8, mat=mat_lantern, col=col_props)
-            pbr.add_cylinder(f"Lamp_Roof_{idx}_{side_x:.1f}", (lx + side_x, ly, 4.10), 0.23, 0.03, 0.18, segments=8, mat=mat_iron, col=col_props)
+        pbr.build_victorian_streetlamp(
+            f"VictorianLamp_{idx}", (lx, ly, 0.0), mat_iron, mat_lantern, col=col_props, height=4.25,
+        )
 
-    # 7. Heritage Teak & Wrought-Iron Courtyard Benches (4 facing the fountain)
+    # 7. Heritage Teak & Cast-Iron Courtyard Benches (4 facing the fountain)
     benches = [
-        (-5.2, -2.2, math.pi * 0.5),
-        (5.2, -2.2, -math.pi * 0.5),
+        (-5.6, -2.2, math.pi * 0.5),
+        (5.6, -2.2, -math.pi * 0.5),
         (-3.2, -6.8, 0.0),
         (3.2, -6.8, 0.0),
     ]
@@ -232,19 +318,39 @@ def build_courtyard(out_path: str) -> dict:
             ly = by + sa * side
             pbr.add_box(f"Bench_Leg_{idx}_{side:.1f}", (lx, ly, 0.30), (0.08, 0.54, 0.60), mat=mat_iron, col=col_props, rot_euler=(0, 0, rot))
 
-    # 8. Raised Brick Planter Beds + Leaf-Card Msasa Trees & Royal Palms (ZERO sphere/cone trees!)
-    planter_palms = [(-9.0, 2.2, 6.2, 301), (9.0, 2.2, 6.5, 302), (-8.8, -7.8, 5.8, 303), (8.8, -7.8, 6.1, 304)]
-    for idx, (px, py, ph, seed) in enumerate(planter_palms):
-        pbr.add_cylinder(f"Planter_Wall_{idx}", (px, py, 0.30), 1.35, 1.38, 0.60, segments=8, mat=mat_brick, col=col_props, smooth=False)
-        pbr.add_cylinder(f"Planter_Rim_{idx}", (px, py, 0.63), 1.46, 1.46, 0.10, segments=8, mat=mat_sandstone, col=col_props, smooth=False)
-        pbr.add_cylinder(f"Planter_Soil_{idx}", (px, py, 0.54), 1.24, 1.24, 0.08, segments=8, mat=mat_soil, col=col_props)
-        pbr.build_royal_palm(f"CourtyardPalm_{idx}", (px, py, 0.56), mat_bark, mat_palm, col=col_foliage, height=ph, seed=seed)
+    # Terracotta Potted Shrubs flanking the central arcade columns (matching loc09_sbm_0.jpg!)
+    for idx, px in enumerate((-3.8, -2.7, 2.7, 3.8)):
+        pbr.build_terracotta_potted_shrub(
+            f"ArcadePotShrub_{idx}", (px, 3.05, 0.02),
+            mat_terracotta_pot, mat_soil, mat_bright_shrub, col=col_foliage, scale=0.92, seed=710 + idx,
+        )
 
-    # Flanking Msasa shade trees with branching trunks & intersecting alpha leaf cards
-    pbr.build_organic_tree("CourtyardMsasa_West", (-12.5, -8.4, 0.0), mat_bark, mat_leaf, col=col_foliage, height=5.5, canopy_radius=2.5, seed=401)
-    pbr.build_organic_tree("CourtyardMsasa_East", (12.2, -9.2, 0.0), mat_bark, mat_leaf, col=col_foliage, height=5.2, canopy_radius=2.4, seed=402)
+    # 8. Raised Red-Brick Planter Beds with Hibiscus/Bougainvillea Shrubs & Tall Slender Ringed Queen Palms!
+    planter_palms = [
+        (-8.2, 2.0, 7.6, 301, mat_hibiscus),
+        (8.2, 2.0, 8.0, 302, mat_bougainvillea),
+        (-8.2, -7.6, 7.2, 303, mat_bougainvillea),
+        (8.2, -7.6, 7.5, 304, mat_hibiscus),
+    ]
+    for idx, (px, py, ph, seed, f_mat) in enumerate(planter_palms):
+        # Rectangular/elongated raised red face-brick planter bed like loc09_sbm_0.jpg
+        pbr.add_box(f"PlanterBed_Brick_{idx}", (px, py, 0.32), (2.75, 2.05, 0.64), mat=mat_brick, col=col_props, bevel=0.02, uv_scale=0.65)
+        pbr.add_box(f"PlanterBed_Coping_{idx}", (px, py, 0.67), (2.92, 2.22, 0.09), mat=mat_sandstone_walk, col=col_props, bevel=0.02)
+        pbr.add_box(f"PlanterBed_Soil_{idx}", (px, py, 0.58), (2.48, 1.78, 0.08), mat=mat_soil, col=col_props)
+        # Tall slender silvery-ringed Queen Palm rising from the planter bed
+        pbr.build_royal_palm(
+            f"CourtyardQueenPalm_{idx}", (px, py, 0.58), mat_palm_bark, mat_palm,
+            col=col_foliage, height=ph, seed=seed, crownshaft_mat=mat_crownshaft,
+        )
+        # Lush hibiscus / bougainvillea flowering shrubs spilling over the brick planter edges!
+        pbr.build_ornamental_shrub(f"PlanterFlowerA_{idx}", (px - 0.72, py - 0.25, 0.58), f_mat, col=col_foliage, radius=0.68, height=0.82, seed=seed + 40)
+        pbr.build_ornamental_shrub(f"PlanterFlowerB_{idx}", (px + 0.72, py + 0.22, 0.58), f_mat, col=col_foliage, radius=0.64, height=0.76, seed=seed + 80)
 
-    return pbr.export_and_audit_glb(out_path, max_mb=2.5)
+    # Flanking Highveld Msasa shade trees with furrowed bark & natural umbrella canopies
+    pbr.build_organic_tree("CourtyardMsasa_West", (-12.5, -8.4, 0.0), mat_msasa_bark, mat_leaf, col=col_foliage, height=5.8, canopy_radius=2.6, seed=401)
+    pbr.build_organic_tree("CourtyardMsasa_East", (12.2, -9.2, 0.0), mat_msasa_bark, mat_leaf, col=col_foliage, height=5.5, canopy_radius=2.5, seed=402)
+
+    return pbr.export_and_audit_glb(out_path, max_mb=2.35)
 
 
 if __name__ == "__main__":

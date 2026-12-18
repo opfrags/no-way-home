@@ -1,7 +1,7 @@
 """
-LOC-09 (ZoneRoot_Borrowdale) — Cycles AgX 960x540 Denoised Preview Renderer
+LOC-09 (ZoneRoot_Borrowdale) — Cycles AgX 1280x720 Denoised Photorealism Preview Renderer (v2 Real-Ref)
 Renders:
-  1. 01_borrowdale_village_winebar.png  (Sam Levy's Courtyard + Upscale Wine Bar)
+  1. 01_borrowdale_village_winebar.png  (Sam Levy's Courtyard + Walkable Wine Bar)
   2. 02_borrowdale_brooke_fortress.png  (Borrowdale Brooke Gatehouse + Board Fortress Mansion)
 """
 
@@ -9,19 +9,25 @@ import math
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bmesh
 import bpy
 from mathutils import Vector
+import common_borrowdale_pbr as pbr
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 MODELS_DIR = os.path.join(REPO_ROOT, "assets", "models", "borrowdale_loc09")
-DEFAULT_OUT_DIR = "/home/sprite/.gemini/antigravity-cli/brain/a006c5c9-31b0-480e-abe7-5279544c35f0/scratch/loc09_previews"
+DEFAULT_OUT_DIR = "/home/sprite/.gemini/antigravity-cli/brain/9af26cd0-32b4-47de-877f-a17744a102e2/scratch/loc09_v2_previews"
 
 
-def _setup_cycles_agx(samples: int = 24, width: int = 960, height: int = 540,
-                      sun_elev_deg: float = 28.0, sun_rot_deg: float = 42.0):
+def _setup_cycles_agx(samples: int = 48, width: int = 1280, height: int = 720,
+                      sun_elev_deg: float = 34.0, sun_rot_deg: float = 138.0,
+                      exposure: float = -2.05):
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
+    scene.render.threads_mode = "FIXED"
+    scene.render.threads = 2
     scene.cycles.samples = samples
     scene.cycles.use_denoising = True
     try:
@@ -44,8 +50,9 @@ def _setup_cycles_agx(samples: int = 24, width: int = 960, height: int = 540,
         scene.view_settings.look = "AgX - Medium High Contrast"
     except Exception:
         scene.view_settings.look = "None"
-    scene.view_settings.exposure = -2.15
-    # Nishita physical Harare highveld sky
+    scene.view_settings.exposure = exposure
+
+    # Nishita physical Harare highveld sky (deep crisp cobalt sky like loc09_sbm_0.jpg & loc09_brooke_sbm_0.jpg!)
     world = bpy.data.worlds.new("HarareSky")
     scene.world = world
     world.use_nodes = True
@@ -60,8 +67,9 @@ def _setup_cycles_agx(samples: int = 24, width: int = 960, height: int = 540,
     sky.sun_rotation = math.radians(sun_rot_deg)
     sky.altitude = 1490.0  # Harare highveld elevation (~1490 m)
     sky.air_density = 1.0
-    sky.dust_density = 1.15
-    bg.inputs["Strength"].default_value = 0.32
+    sky.dust_density = 0.85
+    sky.ozone_density = 1.35
+    bg.inputs["Strength"].default_value = 0.34
     nt.links.new(sky.outputs["Color"], bg.inputs["Color"])
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
 
@@ -81,7 +89,7 @@ def _import_glb_at(glb_path: str, offset=(0.0, 0.0, 0.0), rot_z_deg: float = 0.0
     return root
 
 
-def _add_point_light(name: str, pos, energy: float, color=(1.0, 0.86, 0.62), radius: float = 0.4):
+def _add_point_light(name: str, pos, energy: float, color=(1.0, 0.84, 0.56), radius: float = 0.5):
     ld = bpy.data.lights.new(name, type="POINT")
     ld.energy = energy
     ld.color = color
@@ -92,10 +100,10 @@ def _add_point_light(name: str, pos, energy: float, color=(1.0, 0.86, 0.62), rad
     return lo
 
 
-def _place_camera(pos, target, lens: float = 30.0):
+def _place_camera(pos, target, lens: float = 28.0):
     cam_data = bpy.data.cameras.new("PreviewCam")
     cam_data.lens = lens
-    cam_data.clip_end = 500.0
+    cam_data.clip_end = 600.0
     cam_obj = bpy.data.objects.new("PreviewCam", cam_data)
     bpy.context.scene.collection.objects.link(cam_obj)
     cam_obj.location = Vector(pos)
@@ -105,33 +113,65 @@ def _place_camera(pos, target, lens: float = 30.0):
     return cam_obj
 
 
-def _add_surround_ground(size: float = 160.0, color=(0.24, 0.25, 0.22)):
-    bpy.ops.mesh.primitive_plane_add(size=size, location=(0.0, 0.0, -0.22))
-    ground = bpy.context.active_object
-    mat = bpy.data.materials.new("Mat_PreviewGround")
-    mat.use_nodes = True
-    bsdf = mat.node_tree.nodes.get("Principled BSDF")
-    bsdf.inputs["Base Color"].default_value = (*color, 1.0)
-    bsdf.inputs["Roughness"].default_value = 0.92
-    ground.data.materials.append(mat)
+def _add_village_surround_ground():
+    """Textured reddish herringbone brick plaza apron + Harare approach asphalt (ZERO flat beige void!)."""
+    mat_paver = pbr.make_herringbone_paver_mat("Mat_Prev_VillagePaver", size=384)
+    mat_asphalt = pbr.make_pbr_mat_from_repo("Mat_Prev_HarareRoad", "asphalt_harare", max_dim=384, brightness=0.80)
+    mat_grass = pbr.make_fairway_grass_mat("Mat_Prev_DistGrass", size=384)
+    pbr.add_box("Surround_VillageApron", (2.0, -4.0, -0.24), (82.0, 48.0, 0.10), mat=mat_paver, uv_scale=0.36)
+    pbr.add_box("Surround_ApproachRoad", (2.0, -24.0, -0.22), (160.0, 18.0, 0.08), mat=mat_asphalt, uv_scale=0.22)
+    pbr.add_box("Surround_HorizonLawn", (0.0, 28.0, -0.28), (260.0, 140.0, 0.10), mat=mat_grass, uv_scale=0.08)
+
+
+def _add_golf_estate_terrain():
+    """Lush manicured Borrowdale Brooke golf-estate undulating grass terrain (ZERO flat olive void!)."""
+    mat_grass = pbr.make_fairway_grass_mat("Mat_Prev_BrookeGolfTurf", size=384)
+    mat_asphalt = pbr.make_pbr_mat_from_repo("Mat_Prev_BrookeRoad", "asphalt_harare", max_dim=384, brightness=0.80)
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.verify()
+    nx, ny = 36, 36
+    span = 220.0
+    verts = []
+    for iy in range(ny + 1):
+        row = []
+        y = -span * 0.45 + (span * iy) / float(ny)
+        for ix in range(nx + 1):
+            x = -span * 0.5 + (span * ix) / float(nx)
+            # Keep flat beneath the gatehouse & fortress footprint, add gentle golf-course fairway undulations beyond
+            d_clear = max(0.0, math.hypot(x * 0.7, (y - 2.0)) - 26.0)
+            mound = math.sin(x * 0.065) * math.cos(y * 0.055) * 1.45 + math.sin((x + y) * 0.035) * 0.85
+            z = -0.24 + min(1.0, d_clear / 22.0) * mound
+            row.append(bm.verts.new((x, y, z)))
+        verts.append(row)
+    for iy in range(ny):
+        for ix in range(nx):
+            f = bm.faces.new([verts[iy][ix], verts[iy][ix + 1], verts[iy + 1][ix + 1], verts[iy + 1][ix]])
+            f.smooth = True
+            for lp in f.loops:
+                co = lp.vert.co
+                lp[uv_layer].uv = (co.x * 0.14, co.y * 0.14)
+    pbr.add_mesh_object("Surround_BrookeGolfFairway", bm, mat=mat_grass, preserve_smooth=True)
+    # Estate connecting boulevard asphalt leading through gatehouse toward mansion
+    pbr.add_box("Surround_EstateBoulevard", (-12.5, -22.0, -0.21), (15.4, 24.0, 0.10), mat=mat_asphalt, uv_scale=0.30, rot_euler=(0, 0, math.radians(-6.0)))
+    pbr.add_box("Surround_EstateDriveLink", (1.5, -1.5, -0.215), (26.0, 9.2, 0.10), mat=mat_asphalt, uv_scale=0.30, rot_euler=(0, 0, math.radians(24.0)))
 
 
 def render_village_and_winebar(out_png: str):
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    _setup_cycles_agx(samples=24, sun_elev_deg=24.0, sun_rot_deg=135.0)
-    _add_surround_ground(color=(0.30, 0.27, 0.23))
+    _setup_cycles_agx(samples=48, width=1280, height=720, sun_elev_deg=32.0, sun_rot_deg=134.0, exposure=-2.05)
+    _add_village_surround_ground()
 
     courtyard_glb = os.path.join(MODELS_DIR, "borrowdale_village_courtyard.glb")
     winebar_glb = os.path.join(MODELS_DIR, "borrowdale_wine_bar_interior.glb")
     _import_glb_at(courtyard_glb, offset=(-8.5, 0.0, 0.0), rot_z_deg=0.0)
-    _import_glb_at(winebar_glb, offset=(13.0, 1.5, 0.0), rot_z_deg=0.0)
+    _import_glb_at(winebar_glb, offset=(14.0, 1.2, 0.0), rot_z_deg=0.0)
 
-    # Warm architectural interior glow inside the open Wine Bar doorway
-    _add_point_light("WineBar_BarGlow", (11.8, 3.2, 2.7), energy=1400.0, color=(1.0, 0.78, 0.45), radius=0.8)
-    _add_point_light("WineBar_DoorGlow", (13.0, -2.5, 2.5), energy=900.0, color=(1.0, 0.82, 0.52), radius=0.6)
-    _add_point_light("Courtyard_FountainFill", (-8.5, -2.2, 3.5), energy=600.0, color=(1.0, 0.90, 0.72), radius=1.2)
+    # Warm inviting interior glow inside the walkable Wine Bar & Victorian courtyard lanterns
+    _add_point_light("WineBar_BarGlow", (13.0, 3.0, 2.7), energy=2200.0, color=(1.0, 0.78, 0.44), radius=0.9)
+    _add_point_light("WineBar_DoorGlow", (14.0, -2.5, 2.5), energy=1400.0, color=(1.0, 0.82, 0.50), radius=0.7)
+    _add_point_light("Courtyard_FountainFill", (-8.5, -2.2, 3.6), energy=750.0, color=(1.0, 0.92, 0.76), radius=1.2)
 
-    _place_camera(pos=(5.0, -24.5, 8.8), target=(2.2, 2.2, 2.6), lens=26.0)
+    _place_camera(pos=(4.6, -24.8, 7.6), target=(2.4, 2.4, 3.0), lens=26.5)
     bpy.context.scene.render.filepath = out_png
     bpy.ops.render.render(write_still=True)
     print(f"[PREVIEW] Rendered {out_png}")
@@ -139,20 +179,21 @@ def render_village_and_winebar(out_png: str):
 
 def render_brooke_and_fortress(out_png: str):
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    _setup_cycles_agx(samples=24, sun_elev_deg=30.0, sun_rot_deg=148.0)
-    _add_surround_ground(color=(0.18, 0.27, 0.14))
+    _setup_cycles_agx(samples=48, width=1280, height=720, sun_elev_deg=36.0, sun_rot_deg=142.0, exposure=-2.05)
+    _add_golf_estate_terrain()
 
     gate_glb = os.path.join(MODELS_DIR, "borrowdale_brooke_gatehouse.glb")
     fortress_glb = os.path.join(MODELS_DIR, "board_fortress_mansion.glb")
     _import_glb_at(gate_glb, offset=(-12.5, -5.0, 0.0), rot_z_deg=-6.0)
-    _import_glb_at(fortress_glb, offset=(13.0, 8.5, 0.0), rot_z_deg=10.0)
+    _import_glb_at(fortress_glb, offset=(13.0, 8.2, 0.0), rot_z_deg=10.0)
 
-    # Subtle architectural uplights & interior Boardroom screen fill
-    _add_point_light("Fortress_FoyerLight", (12.0, 3.8, 3.2), energy=2200.0, color=(1.0, 0.90, 0.74), radius=0.8)
-    _add_point_light("Fortress_BoardroomLight", (13.0, 10.5, 3.3), energy=2400.0, color=(0.76, 0.94, 1.0), radius=0.9)
-    _add_point_light("Gatehouse_CanopyFill", (-12.5, -5.5, 3.6), energy=1200.0, color=(1.0, 0.90, 0.70), radius=0.8)
+    # Architectural interior glow inside Board Fortress Foyer/Boardroom & Gatehouse guardhouse
+    _add_point_light("Fortress_FoyerLight", (12.2, 3.6, 3.1), energy=2600.0, color=(1.0, 0.88, 0.68), radius=0.9)
+    _add_point_light("Fortress_BoardroomLight", (13.0, 10.2, 3.2), energy=2600.0, color=(0.82, 0.94, 1.0), radius=0.9)
+    _add_point_light("Fortress_UpperLight", (13.0, 5.2, 6.2), energy=1800.0, color=(1.0, 0.88, 0.66), radius=0.8)
+    _add_point_light("Gatehouse_CanopyFill", (-12.5, -5.5, 3.6), energy=1400.0, color=(1.0, 0.90, 0.70), radius=0.8)
 
-    _place_camera(pos=(-3.0, -32.5, 10.6), target=(0.8, 1.5, 2.6), lens=25.0)
+    _place_camera(pos=(-3.2, -32.0, 9.2), target=(0.8, 1.8, 3.2), lens=25.5)
     bpy.context.scene.render.filepath = out_png
     bpy.ops.render.render(write_still=True)
     print(f"[PREVIEW] Rendered {out_png}")

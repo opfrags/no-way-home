@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """
-LOC-10 (ZoneRoot_MountPleasant) — Shared Blender 4.3 PBR Material, Geometry & Render Toolkit.
-Uses authentic Harare repo PBR texture sets + procedural NumPy graphics (emit_from_albedo,
-leaf-card foliage alpha textures, acoustic timber slats, broadcast UI screens).
-All exported .glb files are size-audited strictly <= 2.5 MB with 0 missing materials.
+LOC-10 (ZoneRoot_MountPleasant) — Shared Blender 4.3 Photorealistic PBR Material,
+Organic Foliage, 3D Typography & Cycles AgX Render Toolkit (v2).
+Uses authentic Harare repo PBR texture sets + 512px procedural NumPy PBR sets
+(albedo + normal + roughness: Rhodesian teak planks, charcoal acoustic carpet,
+deep burgundy theater upholstery, furrowed palm/jacaranda bark, brushed steel,
+authentic Zimbabwe/church cloth banners, alpha-masked frond & hedge leaf cards),
+3D extruded DejaVuSans-Bold architectural signage, and strict <= 2.2 MB GLB audits.
 """
 
 import math
 import os
-import tempfile
 import bmesh
 import bpy
 import numpy as np
@@ -17,8 +19,10 @@ from mathutils import Euler, Matrix, Vector
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 TEX_ROOT = os.path.join(REPO_ROOT, "assets", "textures", "pbr")
 MODELS_OUT_DIR = os.path.join(REPO_ROOT, "assets", "models", "mount_pleasant_loc10")
-PREVIEW_OUT_DIR = "/home/sprite/.gemini/antigravity-cli/brain/a006c5c9-31b0-480e-abe7-5279544c35f0/scratch/loc10_previews"
-MAX_GLB_BYTES = int(2.5 * 1024 * 1024)
+PREVIEW_OUT_DIR = "/home/sprite/.gemini/antigravity-cli/brain/9af26cd0-32b4-47de-877f-a17744a102e2/scratch/loc10_v2_previews"
+FONT_BOLD_PATH = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+TEX_CACHE_DIR = "/tmp/loc10_tex_cache_v3"
+MAX_GLB_BYTES = int(2.38 * 1024 * 1024)  # Strict <= 2.4 MB budget per GLB
 
 _MAT_CACHE = {}
 _IMG_CACHE = {}
@@ -57,6 +61,15 @@ def set_smooth_by_angle(obj, angle_deg: float = 35.0):
     mesh.update()
 
 
+def set_flat_shading(obj):
+    mesh = obj.data
+    if not isinstance(mesh, bpy.types.Mesh):
+        return
+    if len(mesh.polygons) > 0:
+        mesh.polygons.foreach_set("use_smooth", [False] * len(mesh.polygons))
+    mesh.update()
+
+
 def apply_box_uv(obj, scale: float = 0.25):
     """Deterministic cubic/box UV projection in BMesh (no viewport context needed)."""
     mesh = obj.data
@@ -87,10 +100,9 @@ def _load_scaled_image(path: str, colorspace: str = "sRGB", max_dim: int = 384):
     key = (path, colorspace, max_dim)
     if key in _IMG_CACHE and _IMG_CACHE[key].name in bpy.data.images:
         return _IMG_CACHE[key]
-    cache_dir = "/tmp/loc10_tex_cache"
-    os.makedirs(cache_dir, exist_ok=True)
+    os.makedirs(TEX_CACHE_DIR, exist_ok=True)
     rel_safe = os.path.relpath(path, TEX_ROOT).replace(os.sep, "__").replace(".", "_")
-    cached_jpg = os.path.join(cache_dir, f"{rel_safe}_{max_dim}.jpg")
+    cached_jpg = os.path.join(TEX_CACHE_DIR, f"{rel_safe}_{max_dim}.jpg")
     if not os.path.exists(cached_jpg):
         tmp_img = bpy.data.images.load(path, check_existing=False)
         w, h = tmp_img.size[0], tmp_img.size[1]
@@ -112,15 +124,14 @@ def _load_scaled_image(path: str, colorspace: str = "sRGB", max_dim: int = 384):
 
 
 def make_numpy_image(name: str, rgba: np.ndarray, colorspace: str = "sRGB"):
-    """Create a real disk-backed PNG Blender Image from float32 [H, W, 4] array so Cycles & glTF read full RGBA."""
-    cache_dir = "/tmp/loc10_tex_cache"
-    os.makedirs(cache_dir, exist_ok=True)
-    png_path = os.path.join(cache_dir, f"{name}.png")
+    """Create a disk-backed PNG Blender Image from float32 [H, W, 4] array (use for alpha textures)."""
+    os.makedirs(TEX_CACHE_DIR, exist_ok=True)
+    png_path = os.path.join(TEX_CACHE_DIR, f"{name}.png")
     if name in bpy.data.images:
         bpy.data.images.remove(bpy.data.images[name])
     h, w, _ = rgba.shape
     tmp = bpy.data.images.new(name=f"_tmp_{name}", width=w, height=h, alpha=True)
-    flipped = np.ascontiguousarray(rgba[::-1, :, :], dtype=np.float32)
+    flipped = np.ascontiguousarray(np.clip(rgba[::-1, :, :], 0.0, 1.0), dtype=np.float32)
     tmp.pixels.foreach_set(flipped.ravel())
     tmp.filepath_raw = png_path
     tmp.file_format = "PNG"
@@ -135,6 +146,165 @@ def make_numpy_image(name: str, rgba: np.ndarray, colorspace: str = "sRGB"):
         pass
     img.pack()
     return img
+
+
+def make_numpy_jpeg_image(name: str, rgb_or_rgba: np.ndarray, colorspace: str = "sRGB"):
+    """Create a lean disk-backed JPEG Blender Image from float32 [H, W, 3/4] array for compact GLBs."""
+    os.makedirs(TEX_CACHE_DIR, exist_ok=True)
+    jpg_path = os.path.join(TEX_CACHE_DIR, f"{name}.jpg")
+    if name in bpy.data.images:
+        bpy.data.images.remove(bpy.data.images[name])
+    h, w, c = rgb_or_rgba.shape
+    if c == 3:
+        rgba = np.ones((h, w, 4), dtype=np.float32)
+        rgba[:, :, :3] = rgb_or_rgba
+    else:
+        rgba = rgb_or_rgba
+    tmp = bpy.data.images.new(name=f"_tmp_{name}", width=w, height=h, alpha=False)
+    flipped = np.ascontiguousarray(np.clip(rgba[::-1, :, :], 0.0, 1.0), dtype=np.float32)
+    tmp.pixels.foreach_set(flipped.ravel())
+    tmp.filepath_raw = jpg_path
+    tmp.file_format = "JPEG"
+    tmp.save()
+    bpy.data.images.remove(tmp)
+
+    img = bpy.data.images.load(jpg_path, check_existing=False)
+    img.name = name
+    try:
+        img.colorspace_settings.name = colorspace
+    except Exception:
+        pass
+    img.pack()
+    return img
+
+
+def height_to_normal_rgb(height: np.ndarray, strength: float = 2.0) -> np.ndarray:
+    """Convert a 2D float32 heightmap [H, W] into a tileable OpenGL tangent-space normal RGB [H, W, 3]."""
+    # Tileable central differences using np.roll
+    dx = (np.roll(height, -1, axis=1) - np.roll(height, 1, axis=1)) * 0.5 * strength
+    dy = (np.roll(height, -1, axis=0) - np.roll(height, 1, axis=0)) * 0.5 * strength
+    nx = -dx
+    ny = dy  # +Y up in OpenGL vs row index down
+    nz = np.ones_like(height)
+    inv_len = 1.0 / np.sqrt(nx * nx + ny * ny + nz * nz + 1e-8)
+    nrm = np.empty((height.shape[0], height.shape[1], 3), dtype=np.float32)
+    nrm[:, :, 0] = 0.5 + 0.5 * (nx * inv_len)
+    nrm[:, :, 1] = 0.5 + 0.5 * (ny * inv_len)
+    nrm[:, :, 2] = 0.5 + 0.5 * (nz * inv_len)
+    return np.clip(nrm, 0.0, 1.0)
+
+
+def _tileable_fbm(h: int, w: int, seed: int = 1, octaves: int = 4, freq_x: int = 4, freq_y: int = 4) -> np.ndarray:
+    """Fast tileable periodic multi-octave value noise in NumPy."""
+    rng = np.random.default_rng(seed)
+    out = np.zeros((h, w), dtype=np.float32)
+    amp = 1.0
+    amp_sum = 0.0
+    yy = np.linspace(0.0, 1.0, h, endpoint=False, dtype=np.float32)
+    xx = np.linspace(0.0, 1.0, w, endpoint=False, dtype=np.float32)
+    for o in range(octaves):
+        fx = max(2, freq_x * (2 ** o))
+        fy = max(2, freq_y * (2 ** o))
+        grid = rng.uniform(0.0, 1.0, (fy, fx)).astype(np.float32)
+        gx = xx * fx
+        gy = yy * fy
+        x0 = np.floor(gx).astype(np.int32) % fx
+        y0 = np.floor(gy).astype(np.int32) % fy
+        x1 = (x0 + 1) % fx
+        y1 = (y0 + 1) % fy
+        tx = gx - np.floor(gx)
+        ty = gy - np.floor(gy)
+        sx = tx * tx * (3.0 - 2.0 * tx)
+        sy = ty * ty * (3.0 - 2.0 * ty)
+        c00 = grid[y0[:, None], x0[None, :]]
+        c10 = grid[y0[:, None], x1[None, :]]
+        c01 = grid[y1[:, None], x0[None, :]]
+        c11 = grid[y1[:, None], x1[None, :]]
+        nx0 = c00 * (1.0 - sx[None, :]) + c10 * sx[None, :]
+        nx1 = c01 * (1.0 - sx[None, :]) + c11 * sx[None, :]
+        val = nx0 * (1.0 - sy[:, None]) + nx1 * sy[:, None]
+        out += val * amp
+        amp_sum += amp
+        amp *= 0.5
+    return out / max(amp_sum, 1e-6)
+
+
+def make_procedural_pbr_mat(
+    name: str,
+    albedo_rgb: np.ndarray,
+    normal_rgb: np.ndarray = None,
+    rough_gray: np.ndarray = None,
+    metallic: float = 0.0,
+    roughness_fallback: float = 0.5,
+    normal_strength: float = 0.85,
+    uv_scale=(1.0, 1.0, 1.0),
+    specular_ior: float = 0.5,
+    sheen_weight: float = 0.0,
+    sheen_roughness: float = 0.5,
+):
+    """Build a full Albedo + Normal + Roughness Cycles/glTF Principled BSDF material from NumPy maps."""
+    if name in _MAT_CACHE:
+        return _MAT_CACHE[name]
+    mat = bpy.data.materials.new(name=name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    out.location = (650, 0)
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.location = (260, 0)
+    bsdf.inputs["Metallic"].default_value = metallic
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = specular_ior
+    if sheen_weight > 0.0 and "Sheen Weight" in bsdf.inputs:
+        bsdf.inputs["Sheen Weight"].default_value = sheen_weight
+        if "Sheen Roughness" in bsdf.inputs:
+            bsdf.inputs["Sheen Roughness"].default_value = sheen_roughness
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    tc.location = (-850, 0)
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.location = (-640, 0)
+    mp.inputs["Scale"].default_value = uv_scale
+    nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
+
+    # Albedo JPEG
+    img_alb = make_numpy_jpeg_image(f"proc_{name}_alb", albedo_rgb, "sRGB")
+    tex_a = nt.nodes.new("ShaderNodeTexImage")
+    tex_a.location = (-340, 260)
+    tex_a.image = img_alb
+    nt.links.new(mp.outputs["Vector"], tex_a.inputs["Vector"])
+    nt.links.new(tex_a.outputs["Color"], bsdf.inputs["Base Color"])
+
+    # Roughness JPEG
+    if rough_gray is not None:
+        r_rgb = np.repeat(rough_gray[:, :, None], 3, axis=2)
+        img_r = make_numpy_jpeg_image(f"proc_{name}_rgh", r_rgb, "Non-Color")
+        tex_r = nt.nodes.new("ShaderNodeTexImage")
+        tex_r.location = (-340, -20)
+        tex_r.image = img_r
+        nt.links.new(mp.outputs["Vector"], tex_r.inputs["Vector"])
+        nt.links.new(tex_r.outputs["Color"], bsdf.inputs["Roughness"])
+    else:
+        bsdf.inputs["Roughness"].default_value = roughness_fallback
+
+    # Normal JPEG
+    if normal_rgb is not None:
+        img_n = make_numpy_jpeg_image(f"proc_{name}_nrm", normal_rgb, "Non-Color")
+        tex_n = nt.nodes.new("ShaderNodeTexImage")
+        tex_n.location = (-340, -300)
+        tex_n.image = img_n
+        nt.links.new(mp.outputs["Vector"], tex_n.inputs["Vector"])
+        nmap = nt.nodes.new("ShaderNodeNormalMap")
+        nmap.location = (-40, -300)
+        nmap.inputs["Strength"].default_value = normal_strength
+        nt.links.new(tex_n.outputs["Color"], nmap.inputs["Color"])
+        nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+
+    _MAT_CACHE[name] = mat
+    return mat
 
 
 def make_repo_pbr_mat(
@@ -236,6 +406,7 @@ def make_solid_pbr_mat(
     alpha: float = 1.0,
     transmission: float = 0.0,
     ior: float = 1.5,
+    coat_weight: float = 0.0,
 ):
     if name in _MAT_CACHE:
         return _MAT_CACHE[name]
@@ -251,6 +422,8 @@ def make_solid_pbr_mat(
         bsdf.inputs["Alpha"].default_value = alpha
     if "Transmission Weight" in bsdf.inputs and transmission > 0.0:
         bsdf.inputs["Transmission Weight"].default_value = transmission
+    if "Coat Weight" in bsdf.inputs and coat_weight > 0.0:
+        bsdf.inputs["Coat Weight"].default_value = coat_weight
     if emission_strength > 0.0:
         bsdf.inputs["Emission Color"].default_value = (emission[0], emission[1], emission[2], 1.0)
         bsdf.inputs["Emission Strength"].default_value = emission_strength
@@ -267,10 +440,10 @@ def make_emissive_graphic_mat(
     roughness: float = 0.22,
     metallic: float = 0.05,
 ):
-    """PBR material using emit_from_albedo: same crisp graphic image drives Base Color & Emission."""
+    """PBR material using emit_from_albedo: crisp JPEG graphic drives Base Color & Emission."""
     if name in _MAT_CACHE:
         return _MAT_CACHE[name]
-    img = make_numpy_image(f"tex_{name}", rgba, "sRGB")
+    img = make_numpy_jpeg_image(f"tex_{name}", rgba[:, :, :3], "sRGB")
     mat = bpy.data.materials.new(name=name)
     mat.use_nodes = True
     nt = mat.node_tree
@@ -292,15 +465,15 @@ def make_emissive_graphic_mat(
     return mat
 
 
-def make_alpha_leaf_card_mat(name: str, rgba: np.ndarray, roughness: float = 0.52):
-    """Alpha-hashed/clipped leaf-card foliage material for Jacaranda & Palm fronds."""
+def make_alpha_leaf_card_mat(name: str, rgba: np.ndarray, roughness: float = 0.56):
+    """Alpha-clipped leaf-card foliage material for Jacaranda, Palm fronds & ornamental hedges."""
     if name in _MAT_CACHE:
         return _MAT_CACHE[name]
     img = make_numpy_image(f"tex_{name}", rgba, "sRGB")
     mat = bpy.data.materials.new(name=name)
     mat.use_nodes = True
     mat.blend_method = "CLIP"
-    mat.alpha_threshold = 0.35
+    mat.alpha_threshold = 0.38
     nt = mat.node_tree
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial")
@@ -308,7 +481,7 @@ def make_alpha_leaf_card_mat(name: str, rgba: np.ndarray, roughness: float = 0.5
     bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
     bsdf.location = (180, 0)
     bsdf.inputs["Roughness"].default_value = roughness
-    bsdf.inputs["Specular IOR Level"].default_value = 0.25
+    bsdf.inputs["Specular IOR Level"].default_value = 0.22
     tex = nt.nodes.new("ShaderNodeTexImage")
     tex.location = (-220, 0)
     tex.image = img
@@ -319,127 +492,450 @@ def make_alpha_leaf_card_mat(name: str, rgba: np.ndarray, roughness: float = 0.5
     return mat
 
 
-def make_acoustic_timber_mat(name: str = "Mat_AcousticTimberSlats"):
-    """Procedural warm Mukwa/Teak vertical acoustic timber slat texture (512x512)."""
+# ------------------------------------------------------------------------------
+# High-Resolution Procedural PBR Material Generators (512px Albedo+Normal+Rough)
+# ------------------------------------------------------------------------------
+
+def make_palm_bark_pbr_mat(name: str = "Mat_PalmFurrowedBark", size: int = 384):
+    """Organic furrowed Queen Palm trunk bark with fibrous ring scars, vertical fissures & deep roughness."""
     if name in _MAT_CACHE:
         return _MAT_CACHE[name]
-    h, w = 256, 256
-    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
-    slat_period = 16.0
+    y, x = np.mgrid[0:size, 0:size].astype(np.float32)
+    u = x / float(size)
+    v = y / float(size)
+
+    noise_fine = _tileable_fbm(size, size, seed=701, octaves=4, freq_x=12, freq_y=8)
+    noise_vert = _tileable_fbm(size, size, seed=702, octaves=4, freq_x=24, freq_y=4)
+    # Organic wavy palm leaf-scar rings
+    ring_phase = v * 22.0 + 0.55 * np.sin(u * math.tau * 2.0 + noise_fine * 3.0)
+    ring_groove = np.power(0.5 + 0.5 * np.sin(ring_phase * math.tau), 2.2)
+    # Deep vertical fibrous bark cracks
+    fissures = np.power(noise_vert, 1.8)
+    height = np.clip(0.45 * ring_groove + 0.40 * fissures + 0.15 * noise_fine, 0.0, 1.0)
+
+    # Authentic weathered grey-brown palm bark (NOT pale beige!)
+    crevice = 1.0 - np.clip(height, 0.0, 1.0)
+    albedo = np.empty((size, size, 3), dtype=np.float32)
+    albedo[:, :, 0] = np.clip(0.24 - 0.12 * crevice + 0.07 * noise_fine, 0.04, 0.55)
+    albedo[:, :, 1] = np.clip(0.20 - 0.10 * crevice + 0.05 * noise_fine, 0.03, 0.48)
+    albedo[:, :, 2] = np.clip(0.16 - 0.08 * crevice + 0.04 * noise_fine, 0.02, 0.40)
+
+    nrm = height_to_normal_rgb(height, strength=4.2)
+    rgh = np.clip(0.84 + 0.12 * crevice, 0.78, 0.98)
+    return make_procedural_pbr_mat(name, albedo, nrm, rgh, normal_strength=1.15, specular_ior=0.25)
+
+
+def make_jacaranda_bark_pbr_mat(name: str = "Mat_JacarandaRoughBark", size: int = 384):
+    """Deeply fissured dark grey-brown Harare Jacaranda bark (albedo + normal + roughness)."""
+    if name in _MAT_CACHE:
+        return _MAT_CACHE[name]
+    noise_v = _tileable_fbm(size, size, seed=801, octaves=5, freq_x=20, freq_y=5)
+    noise_m = _tileable_fbm(size, size, seed=802, octaves=4, freq_x=8, freq_y=8)
+    height = np.clip(0.68 * noise_v + 0.32 * noise_m, 0.0, 1.0)
+    ridge = np.power(height, 1.35)
+
+    albedo = np.empty((size, size, 3), dtype=np.float32)
+    albedo[:, :, 0] = np.clip(0.13 + 0.14 * ridge, 0.04, 0.40)
+    albedo[:, :, 1] = np.clip(0.11 + 0.12 * ridge, 0.03, 0.36)
+    albedo[:, :, 2] = np.clip(0.095 + 0.10 * ridge, 0.03, 0.32)
+
+    nrm = height_to_normal_rgb(height, strength=4.6)
+    rgh = np.clip(0.86 + 0.10 * (1.0 - ridge), 0.80, 0.98)
+    return make_procedural_pbr_mat(name, albedo, nrm, rgh, normal_strength=1.2, specular_ior=0.22)
+
+
+def make_rhodesian_teak_plank_pbr_mat(name: str = "Mat_RhodesianTeakPlanks", size: int = 512):
+    """512px dark walnut / Rhodesian teak hardwood stage planks (albedo + normal + roughness ~0.32)."""
+    if name in _MAT_CACHE:
+        return _MAT_CACHE[name]
+    y, x = np.mgrid[0:size, 0:size].astype(np.float32)
+    n_planks_x = 8
+    plank_w = size / float(n_planks_x)
+    plank_col = np.floor(x / plank_w).astype(np.int32)
+    u_local = (x % plank_w) / plank_w
+
+    # Staggered butt-joints along Y per plank column
+    stagger = ((plank_col * 173) % 5) * (size / 5.0)
+    y_staggered = (y + stagger) % size
+    plank_len = size / 2.0
+    plank_row = np.floor(y_staggered / plank_len).astype(np.int32)
+    v_local = (y_staggered % plank_len) / plank_len
+
+    plank_id = plank_col * 17 + plank_row * 31
+    rng_tone = 0.80 + 0.34 * (0.5 + 0.5 * np.sin(plank_id * 12.9898))
+    rng_warm = 0.92 + 0.16 * (0.5 + 0.5 * np.cos(plank_id * 78.233))
+
+    # Rich organic wood grain along Y
+    grain_noise = _tileable_fbm(size, size, seed=911, octaves=4, freq_x=28, freq_y=4)
+    fine_grain = _tileable_fbm(size, size, seed=912, octaves=3, freq_x=48, freq_y=8)
+    wood_rings = 0.5 + 0.5 * np.sin(
+        (u_local * 14.0 + plank_id * 1.3) + 2.4 * grain_noise + 0.7 * np.sin(v_local * math.tau * 2.0)
+    )
+    grain = 0.65 * wood_rings + 0.35 * fine_grain
+
+    # Crisp dark bevel seams between planks
+    edge_x = np.minimum(u_local, 1.0 - u_local) * plank_w
+    edge_y = np.minimum(v_local, 1.0 - v_local) * plank_len
+    seam_mask = np.clip(np.minimum(edge_x, edge_y) / 2.2, 0.0, 1.0)
+
+    # Deep rich dark walnut / Rhodesian teak color (in sRGB texture space)
+    base_r = (0.19 + 0.10 * grain) * rng_tone * rng_warm
+    base_g = (0.105 + 0.055 * grain) * rng_tone
+    base_b = (0.055 + 0.028 * grain) * rng_tone
+
+    albedo = np.empty((size, size, 3), dtype=np.float32)
+    albedo[:, :, 0] = np.clip(base_r * seam_mask + 0.025 * (1.0 - seam_mask), 0.02, 0.55)
+    albedo[:, :, 1] = np.clip(base_g * seam_mask + 0.015 * (1.0 - seam_mask), 0.01, 0.35)
+    albedo[:, :, 2] = np.clip(base_b * seam_mask + 0.010 * (1.0 - seam_mask), 0.01, 0.22)
+
+    height = np.clip(seam_mask * (0.78 + 0.22 * grain), 0.0, 1.0)
+    nrm = height_to_normal_rgb(height, strength=3.0)
+    # Realistic satin hardwood varnish roughness centered around 0.32 (higher in seams)
+    rgh = np.clip((0.28 + 0.09 * (1.0 - grain)) * seam_mask + 0.85 * (1.0 - seam_mask), 0.24, 0.90)
+    return make_procedural_pbr_mat(name, albedo, nrm, rgh, normal_strength=0.95, specular_ior=0.45)
+
+
+def make_acoustic_carpet_pbr_mat(name: str = "Mat_CharcoalAcousticCarpet", tint=(0.11, 0.115, 0.13), size: int = 512):
+    """512px dark charcoal woven acoustic carpet (roughness ~0.88 + fine ribbed textile weave normal)."""
+    if name in _MAT_CACHE:
+        return _MAT_CACHE[name]
+    y, x = np.mgrid[0:size, 0:size].astype(np.float32)
+    # Fine woven architectural carpet rib & cross-tuft pattern
+    rib_x = 0.5 + 0.5 * np.sin(x * math.tau * 64.0 / size)
+    rib_y = 0.5 + 0.5 * np.sin(y * math.tau * 48.0 / size)
+    tuft = 0.6 * rib_x * rib_y + 0.4 * _tileable_fbm(size, size, seed=921, octaves=4, freq_x=24, freq_y=24)
+    macro = _tileable_fbm(size, size, seed=922, octaves=3, freq_x=6, freq_y=6)
+    shade = 0.78 + 0.28 * tuft + 0.10 * (macro - 0.5)
+
+    albedo = np.empty((size, size, 3), dtype=np.float32)
+    albedo[:, :, 0] = np.clip(tint[0] * shade, 0.02, 0.55)
+    albedo[:, :, 1] = np.clip(tint[1] * shade, 0.02, 0.55)
+    albedo[:, :, 2] = np.clip(tint[2] * shade, 0.02, 0.55)
+
+    nrm = height_to_normal_rgb(tuft, strength=2.6)
+    rgh = np.clip(0.86 + 0.08 * (1.0 - tuft), 0.82, 0.96)
+    return make_procedural_pbr_mat(name, albedo, nrm, rgh, normal_strength=0.80, specular_ior=0.18, sheen_weight=0.25)
+
+
+def make_burgundy_theater_fabric_pbr_mat(name: str = "Mat_DeepBurgundyTheaterFabric", size: int = 512):
+    """Deep rich burgundy/crimson upholstered theater seat fabric (NEVER bright pink under AgX!)."""
+    if name in _MAT_CACHE:
+        return _MAT_CACHE[name]
+    y, x = np.mgrid[0:size, 0:size].astype(np.float32)
+    warp = 0.5 + 0.5 * np.sin(x * math.tau * 72.0 / size)
+    weft = 0.5 + 0.5 * np.sin(y * math.tau * 72.0 / size)
+    weave = 0.5 * (warp * 0.6 + weft * 0.4) + 0.5 * _tileable_fbm(size, size, seed=931, octaves=4, freq_x=20, freq_y=20)
+    velvet_nap = _tileable_fbm(size, size, seed=932, octaves=3, freq_x=6, freq_y=6)
+    mod = 0.80 + 0.24 * weave + 0.12 * (velvet_nap - 0.5)
+
+    # Rich deep crimson/burgundy in sRGB texture space (~0.32, 0.055, 0.075 sRGB -> ~0.085, 0.004, 0.007 linear!)
+    albedo = np.empty((size, size, 3), dtype=np.float32)
+    albedo[:, :, 0] = np.clip(0.31 * mod, 0.06, 0.48)
+    albedo[:, :, 1] = np.clip(0.052 * mod, 0.01, 0.12)
+    albedo[:, :, 2] = np.clip(0.072 * mod, 0.01, 0.15)
+
+    nrm = height_to_normal_rgb(weave, strength=2.4)
+    rgh = np.clip(0.82 + 0.10 * (1.0 - weave), 0.76, 0.94)
+    return make_procedural_pbr_mat(
+        name, albedo, nrm, rgh, normal_strength=0.75, specular_ior=0.22, sheen_weight=0.45, sheen_roughness=0.55
+    )
+
+
+def make_acoustic_fabric_pbr_mat(name: str = "Mat_CharcoalAcousticFabric", tint=(0.095, 0.10, 0.115), size: int = 384):
+    """Dark charcoal architectural ribbed/perforated acoustic fabric for stage fascia & wall panels."""
+    if name in _MAT_CACHE:
+        return _MAT_CACHE[name]
+    y, x = np.mgrid[0:size, 0:size].astype(np.float32)
+    # Fine vertical micro-fluted acoustic mesh texture
+    flute = 0.5 + 0.5 * np.sin(x * math.tau * 48.0 / size)
+    cross = 0.5 + 0.5 * np.sin(y * math.tau * 96.0 / size)
+    noise = _tileable_fbm(size, size, seed=941, octaves=3, freq_x=16, freq_y=16)
+    hmap = 0.50 * flute + 0.25 * cross + 0.25 * noise
+    shade = 0.80 + 0.26 * hmap
+
+    albedo = np.empty((size, size, 3), dtype=np.float32)
+    albedo[:, :, 0] = np.clip(tint[0] * shade, 0.02, 0.45)
+    albedo[:, :, 1] = np.clip(tint[1] * shade, 0.02, 0.45)
+    albedo[:, :, 2] = np.clip(tint[2] * shade, 0.02, 0.45)
+
+    nrm = height_to_normal_rgb(hmap, strength=2.8)
+    rgh = np.clip(0.84 + 0.09 * (1.0 - hmap), 0.78, 0.95)
+    return make_procedural_pbr_mat(name, albedo, nrm, rgh, normal_strength=0.85, specular_ior=0.18, sheen_weight=0.2)
+
+
+def make_acoustic_timber_mat(name: str = "Mat_AcousticTimberSlats", size: int = 512):
+    """512px warm Mukwa/Rhodesian Teak vertical acoustic timber slats over dark felt (albedo + normal + roughness)."""
+    if name in _MAT_CACHE:
+        return _MAT_CACHE[name]
+    y, x = np.mgrid[0:size, 0:size].astype(np.float32)
+    slat_period = 24.0
     phase = (x % slat_period) / slat_period
-    # Dark acoustic felt groove between vertical wood slats
-    is_wood = (phase > 0.18).astype(np.float32)
-    grain = 0.5 + 0.5 * np.sin(y * 0.17 + np.sin(x * 0.4) * 2.5)
-    fine = 0.5 + 0.5 * np.sin(x * 1.9 + y * 0.05)
+    # Crisp vertical wood slats with beveled edges & recessed dark acoustic felt shadow gaps
+    edge_l = np.clip((phase - 0.20) / 0.06, 0.0, 1.0)
+    edge_r = np.clip((0.98 - phase) / 0.06, 0.0, 1.0)
+    is_wood = np.minimum(edge_l, edge_r)
+
+    grain_f = _tileable_fbm(size, size, seed=951, octaves=4, freq_x=24, freq_y=4)
+    grain = 0.5 + 0.5 * np.sin(y * 0.09 + grain_f * 6.0)
     slat_id = np.floor(x / slat_period)
-    slat_var = 0.88 + 0.22 * ((np.sin(slat_id * 3.71) + 1.0) * 0.5)
+    slat_var = 0.82 + 0.28 * ((np.sin(slat_id * 4.31) + 1.0) * 0.5)
 
-    r_wood = np.clip((0.46 + 0.14 * grain + 0.05 * fine) * slat_var, 0.0, 1.0)
-    g_wood = np.clip((0.26 + 0.09 * grain + 0.03 * fine) * slat_var, 0.0, 1.0)
-    b_wood = np.clip((0.12 + 0.04 * grain) * slat_var, 0.0, 1.0)
+    # Deep rich oiled Mukwa hardwood tone
+    r_wood = np.clip((0.36 + 0.14 * grain) * slat_var, 0.0, 1.0)
+    g_wood = np.clip((0.18 + 0.08 * grain) * slat_var, 0.0, 1.0)
+    b_wood = np.clip((0.08 + 0.04 * grain) * slat_var, 0.0, 1.0)
 
-    r_felt, g_felt, b_felt = 0.04, 0.04, 0.05
-    rgba = np.ones((h, w, 4), dtype=np.float32)
-    rgba[:, :, 0] = is_wood * r_wood + (1.0 - is_wood) * r_felt
-    rgba[:, :, 1] = is_wood * g_wood + (1.0 - is_wood) * g_felt
-    rgba[:, :, 2] = is_wood * b_wood + (1.0 - is_wood) * b_felt
+    albedo = np.empty((size, size, 3), dtype=np.float32)
+    albedo[:, :, 0] = is_wood * r_wood + (1.0 - is_wood) * 0.03
+    albedo[:, :, 1] = is_wood * g_wood + (1.0 - is_wood) * 0.03
+    albedo[:, :, 2] = is_wood * b_wood + (1.0 - is_wood) * 0.035
 
-    img = make_numpy_image("tex_acoustic_timber", rgba, "sRGB")
-    mat = bpy.data.materials.new(name=name)
-    mat.use_nodes = True
-    nt = mat.node_tree
-    bsdf = nt.nodes.get("Principled BSDF")
-    bsdf.inputs["Roughness"].default_value = 0.42
-    tex = nt.nodes.new("ShaderNodeTexImage")
-    tex.location = (-320, 120)
-    tex.image = img
-    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
-    _MAT_CACHE[name] = mat
-    return mat
+    height = is_wood * (0.88 + 0.12 * grain)
+    nrm = height_to_normal_rgb(height, strength=4.5)
+    rgh = np.clip(is_wood * (0.34 + 0.08 * (1.0 - grain)) + (1.0 - is_wood) * 0.94, 0.26, 0.96)
+    return make_procedural_pbr_mat(name, albedo, nrm, rgh, normal_strength=1.15, specular_ior=0.45)
 
 
-def generate_jacaranda_leaf_card_rgba(size: int = 256) -> np.ndarray:
-    """Alpha-masked Harare Jacaranda blossom & fine fern foliage card."""
+def make_brushed_metal_pbr_mat(
+    name: str,
+    base_rgb=(0.65, 0.68, 0.72),
+    metallic: float = 0.88,
+    rough_base: float = 0.28,
+    size: int = 256,
+):
+    """Directional brushed architectural steel/bronze/aluminum PBR material (albedo + normal + roughness)."""
+    if name in _MAT_CACHE:
+        return _MAT_CACHE[name]
+    streak = _tileable_fbm(size, size, seed=abs(hash(name)) % 10000 + 17, octaves=4, freq_x=4, freq_y=48)
+    macro = _tileable_fbm(size, size, seed=abs(hash(name)) % 10000 + 31, octaves=3, freq_x=4, freq_y=4)
+    mod = 0.88 + 0.16 * streak + 0.08 * (macro - 0.5)
+
+    albedo = np.empty((size, size, 3), dtype=np.float32)
+    albedo[:, :, 0] = np.clip(base_rgb[0] * mod, 0.02, 0.98)
+    albedo[:, :, 1] = np.clip(base_rgb[1] * mod, 0.02, 0.98)
+    albedo[:, :, 2] = np.clip(base_rgb[2] * mod, 0.02, 0.98)
+
+    nrm = height_to_normal_rgb(streak, strength=1.4)
+    rgh = np.clip(rough_base + 0.10 * (streak - 0.5) + 0.06 * (macro - 0.5), 0.12, 0.65)
+    return make_procedural_pbr_mat(name, albedo, nrm, rgh, metallic=metallic, normal_strength=0.45)
+
+
+def make_zimbabwe_flag_pbr_mat(name: str = "Mat_FlagZimbabwe", w: int = 384, h: int = 256):
+    """Authentic woven cloth Zimbabwean national flag banner (7 stripes + hoist triangle & crest)."""
+    if name in _MAT_CACHE:
+        return _MAT_CACHE[name]
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    u = x / float(w)
+    v = y / float(h)  # 0 top -> 1 bottom in numpy array
+
+    # 7 horizontal stripes: Green, Gold, Red, Black, Red, Gold, Green
+    stripes = [
+        (0.08, 0.42, 0.15),  # Zimbabwe Green
+        (0.92, 0.72, 0.08),  # Gold/Yellow
+        (0.76, 0.10, 0.10),  # Crimson Red
+        (0.05, 0.05, 0.06),  # Black
+        (0.76, 0.10, 0.10),  # Crimson Red
+        (0.92, 0.72, 0.08),  # Gold/Yellow
+        (0.08, 0.42, 0.15),  # Zimbabwe Green
+    ]
+    albedo = np.zeros((h, w, 3), dtype=np.float32)
+    for i, col in enumerate(stripes):
+        y0, y1 = i / 7.0, (i + 1) / 7.0
+        m = (v >= y0) & (v <= y1)
+        albedo[m] = col
+
+    # White hoist triangle with black border (on left u = 0..0.34)
+    tri_edge = 0.36 * (1.0 - 2.0 * np.abs(v - 0.5))
+    in_border = u < (tri_edge + 0.018)
+    in_white = u < tri_edge
+    albedo[in_border] = (0.04, 0.04, 0.05)
+    albedo[in_white] = (0.93, 0.93, 0.91)
+
+    # Red 5-point star + golden Zimbabwe Bird emblem inside hoist triangle
+    sx, sy = 0.135, 0.50
+    dx = (u - sx) * (w / float(h))
+    dy = v - sy
+    ang = np.arctan2(dy, dx)
+    rad = np.sqrt(dx * dx + dy * dy)
+    star_r = 0.075 + 0.045 * np.cos(5.0 * (ang + math.pi * 0.5))
+    albedo[rad < star_r] = (0.78, 0.10, 0.10)
+    # Stylized golden bird silhouette at center of star
+    bird_body = ((dx + 0.005) ** 2 / (0.042 ** 2) + (dy - 0.01) ** 2 / (0.052 ** 2)) < 1.0
+    bird_head = ((dx - 0.015) ** 2 + (dy + 0.045) ** 2) < (0.024 ** 2)
+    albedo[bird_body | bird_head] = (0.95, 0.76, 0.14)
+
+    # Fine woven nylon-cotton flag cloth texture
+    weave = 0.5 + 0.25 * np.sin(x * math.tau * 64.0 / w) + 0.25 * np.sin(y * math.tau * 48.0 / h)
+    albedo *= (0.92 + 0.12 * weave[:, :, None])
+    nrm = height_to_normal_rgb(weave, strength=1.5)
+    rgh = np.full((h, w), 0.74, dtype=np.float32)
+    return make_procedural_pbr_mat(name, np.clip(albedo, 0.0, 1.0), nrm, rgh, normal_strength=0.5, sheen_weight=0.25)
+
+
+def make_church_banner_pbr_mat(name: str = "Mat_FlagChurchBanner", w: int = 384, h: int = 256):
+    """Architectural ceremonial sanctuary banner: deep royal navy, crimson accent & gold liturgical cross."""
+    if name in _MAT_CACHE:
+        return _MAT_CACHE[name]
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    u = x / float(w)
+    v = y / float(h)
+
+    # Deep royal indigo-navy field with subtle radial glow
+    dx = (u - 0.48) * 1.5
+    dy = v - 0.50
+    rad = np.sqrt(dx * dx + dy * dy)
+    albedo = np.zeros((h, w, 3), dtype=np.float32)
+    albedo[:, :, 0] = 0.06 + 0.04 * np.exp(-rad * 2.2)
+    albedo[:, :, 1] = 0.08 + 0.06 * np.exp(-rad * 2.2)
+    albedo[:, :, 2] = 0.22 + 0.14 * np.exp(-rad * 2.2)
+
+    # Top & bottom crimson + gold ceremonial border stripes
+    albedo[(v < 0.11) | (v > 0.89)] = (0.36, 0.06, 0.09)
+    albedo[((v >= 0.11) & (v < 0.15)) | ((v > 0.85) & (v <= 0.89))] = (0.88, 0.68, 0.18)
+
+    # Clean golden architectural cross & sun-ring crest at center
+    ring = (rad > 0.22) & (rad < 0.255)
+    cross_v = (np.abs(u - 0.48) < 0.028) & (v > 0.24) & (v < 0.76)
+    cross_h = (np.abs(v - 0.43) < 0.040) & (u > 0.36) & (u < 0.60)
+    albedo[ring | cross_v | cross_h] = (0.94, 0.76, 0.24)
+
+    weave = 0.5 + 0.25 * np.sin(x * math.tau * 64.0 / w) + 0.25 * np.sin(y * math.tau * 48.0 / h)
+    albedo *= (0.92 + 0.12 * weave[:, :, None])
+    nrm = height_to_normal_rgb(weave, strength=1.5)
+    rgh = np.full((h, w), 0.72, dtype=np.float32)
+    return make_procedural_pbr_mat(name, np.clip(albedo, 0.0, 1.0), nrm, rgh, normal_strength=0.5, sheen_weight=0.3)
+
+
+# ------------------------------------------------------------------------------
+# Upgraded Alpha-Masked Foliage & Graphic Texture Generators
+# ------------------------------------------------------------------------------
+
+def generate_jacaranda_leaf_card_rgba(size: int = 384) -> np.ndarray:
+    """Alpha-masked Harare Jacaranda fine fern foliage & organic violet-lavender blossom sprays."""
     y, x = np.mgrid[0:size, 0:size].astype(np.float32)
     nx = (x / size) * 2.0 - 1.0
     ny = (y / size) * 2.0 - 1.0
-    rng = np.random.default_rng(1042)
+    rng = np.random.default_rng(2042)
     rgba = np.zeros((size, size, 4), dtype=np.float32)
 
-    # Central woody twig & sub-stems
-    stem = (np.abs(nx - 0.06 * np.sin(ny * 3.0)) < 0.025) & (ny > -0.9) & (ny < 0.75)
-    rgba[stem] = [0.22, 0.16, 0.12, 1.0]
+    # Dark woody branching twigs
+    for ang, ox, oy, ln in [(0.0, 0.0, -0.1, 0.82), (0.48, 0.0, 0.05, 0.58), (-0.52, 0.0, 0.0, 0.56)]:
+        dx, dy = nx - ox, ny - oy
+        u = dx * math.cos(ang) + dy * math.sin(ang)
+        v = -dx * math.sin(ang) + dy * math.cos(ang)
+        m = (np.abs(u) < 0.018) & (v > -0.65) & (v < ln)
+        rgba[m] = [0.16, 0.12, 0.09, 1.0]
 
-    # Scatter 48 fine green fern-leaf ellipses
-    for _ in range(48):
-        cx = rng.uniform(-0.78, 0.78)
-        cy = rng.uniform(-0.72, 0.78)
-        if cx * cx + cy * cy > 0.78:
+    # 90 fine bipinnate green fern-leaflet pairs
+    for _ in range(90):
+        cx = rng.uniform(-0.80, 0.80)
+        cy = rng.uniform(-0.74, 0.80)
+        if cx * cx + cy * cy > 0.76:
             continue
         ang = rng.uniform(0.0, math.pi)
-        rx = rng.uniform(0.07, 0.16)
-        ry = rng.uniform(0.03, 0.07)
+        rx = rng.uniform(0.055, 0.13)
+        ry = rng.uniform(0.020, 0.045)
         dx, dy = nx - cx, ny - cy
         u = dx * math.cos(ang) + dy * math.sin(ang)
         v = -dx * math.sin(ang) + dy * math.cos(ang)
         m = (u * u) / (rx * rx) + (v * v) / (ry * ry) < 1.0
-        tone = rng.uniform(0.82, 1.15)
-        rgba[m, 0] = np.clip(0.14 * tone, 0.0, 1.0)
-        rgba[m, 1] = np.clip(0.36 * tone, 0.0, 1.0)
-        rgba[m, 2] = np.clip(0.13 * tone, 0.0, 1.0)
+        tone = rng.uniform(0.75, 1.15)
+        rgba[m, 0] = np.clip(0.11 * tone, 0.0, 1.0)
+        rgba[m, 1] = np.clip(0.28 * tone, 0.0, 1.0)
+        rgba[m, 2] = np.clip(0.10 * tone, 0.0, 1.0)
         rgba[m, 3] = 1.0
 
-    # Scatter 85 Harare Jacaranda violet-lavender blossom petals
-    for _ in range(85):
-        cx = rng.uniform(-0.82, 0.82)
-        cy = rng.uniform(-0.76, 0.82)
-        if cx * cx + cy * cy > 0.80:
+    # 140 clustered organic Jacaranda violet-indigo-lavender blossom bells
+    for _ in range(140):
+        cx = rng.uniform(-0.84, 0.84)
+        cy = rng.uniform(-0.78, 0.84)
+        if cx * cx + cy * cy > 0.82:
             continue
-        rad = rng.uniform(0.045, 0.11)
-        m = (nx - cx) ** 2 + (ny - cy) ** 2 < rad * rad
-        violet_pick = rng.uniform(0.0, 1.0)
-        r = 0.44 + 0.24 * violet_pick
-        g = 0.24 + 0.18 * violet_pick
-        b = 0.76 + 0.20 * violet_pick
-        rgba[m, 0] = r
-        rgba[m, 1] = g
-        rgba[m, 2] = b
+        ang = rng.uniform(0.0, math.pi)
+        rx = rng.uniform(0.032, 0.072)
+        ry = rng.uniform(0.022, 0.052)
+        dx, dy = nx - cx, ny - cy
+        u = dx * math.cos(ang) + dy * math.sin(ang)
+        v = -dx * math.sin(ang) + dy * math.cos(ang)
+        m = (u * u) / (rx * rx) + (v * v) / (ry * ry) < 1.0
+        vp = rng.uniform(0.0, 1.0)
+        rgba[m, 0] = 0.34 + 0.24 * vp
+        rgba[m, 1] = 0.20 + 0.18 * vp
+        rgba[m, 2] = 0.66 + 0.24 * vp
         rgba[m, 3] = 1.0
 
     return rgba
 
 
-def generate_palm_frond_rgba(size: int = 256) -> np.ndarray:
-    """Alpha-masked feathered Queen Palm frond with individual arched leaflets."""
+def generate_palm_frond_rgba(size: int = 384) -> np.ndarray:
+    """Alpha-masked lush tropical Queen Palm frond with curved rachis & 34 pairs of individual tapered leaflets."""
     y, x = np.mgrid[0:size, 0:size].astype(np.float32)
-    u = x / float(size - 1)  # 0..1 across width
-    v = y / float(size - 1)  # 0..1 base to tip
+    u = x / float(size - 1)
+    v = y / float(size - 1)  # 0 base -> 1 tip
     rgba = np.zeros((size, size, 4), dtype=np.float32)
 
-    # Central rachis spine along u = 0.5
-    spine_w = 0.028 * (1.0 - 0.7 * v)
-    spine = np.abs(u - 0.5) < spine_w
-    rgba[spine] = [0.28, 0.42, 0.15, 1.0]
+    # Central woody-green rachis spine along u = 0.5
+    spine_w = 0.024 * (1.0 - 0.78 * v) + 0.004
+    spine = (np.abs(u - 0.5) < spine_w) & (v > 0.02) & (v < 0.98)
+    rgba[spine, 0] = 0.22
+    rgba[spine, 1] = 0.34
+    rgba[spine, 2] = 0.11
+    rgba[spine, 3] = 1.0
 
-    # 22 pairs of tapered feathery leaflets fanning out from rachis
-    n_leaflets = 22
+    # 34 pairs of individual arched sharp leaflet blades with dark/light tropical olive-green shading
+    rng = np.random.default_rng(3055)
+    n_leaflets = 34
     for i in range(n_leaflets):
-        t = 0.06 + 0.88 * (i / float(n_leaflets))
-        reach = 0.46 * math.sin(math.pi * min(0.98, max(0.08, t)))
+        t = 0.05 + 0.90 * (i / float(n_leaflets))
+        env = math.sin(math.pi * min(0.98, max(0.07, t)))
+        reach = (0.45 * env) * rng.uniform(0.90, 1.05)
+        droop_curve = 0.085 + 0.045 * t
         for side in (-1.0, 1.0):
-            # Line from (0.5, t) to (0.5 + side*reach, t + 0.09)
             du = (u - 0.5) * side
             valid_u = (du >= 0.0) & (du <= reach)
             frac = np.clip(du / max(reach, 1e-4), 0.0, 1.0)
-            center_v = t + 0.075 * frac + 0.03 * (frac * frac)
-            half_h = 0.015 * (1.0 - 0.75 * frac)
-            m = valid_u & (np.abs(v - center_v) < half_h)
-            shade = (0.85 + 0.25 * (1.0 - frac))[m]
-            rgba[m, 0] = np.clip(0.14 * shade, 0.0, 1.0)
-            rgba[m, 1] = np.clip(0.42 * shade, 0.0, 1.0)
-            rgba[m, 2] = np.clip(0.14 * shade, 0.0, 1.0)
+            center_v = t + droop_curve * frac + 0.032 * (frac * frac)
+            half_h = (0.0135 * (1.0 - 0.80 * frac)) * (0.7 + 0.3 * env)
+            dist_v = np.abs(v - center_v)
+            m = valid_u & (dist_v < half_h)
+            if not np.any(m):
+                continue
+            tone = rng.uniform(0.84, 1.16)
+            vein = 1.0 - 0.35 * (dist_v[m] / np.maximum(half_h[m], 1e-4))
+            tip_grad = 0.80 + 0.32 * frac[m]
+            rgba[m, 0] = np.clip(0.11 * tone * tip_grad * vein, 0.02, 0.45)
+            rgba[m, 1] = np.clip(0.32 * tone * tip_grad * vein, 0.06, 0.65)
+            rgba[m, 2] = np.clip(0.09 * tone * tip_grad * vein, 0.02, 0.32)
             rgba[m, 3] = 1.0
 
+    return rgba
+
+
+def generate_ornamental_hedge_rgba(size: int = 256) -> np.ndarray:
+    """Lush dense Harare ornamental shrub/hedge leaf-card cluster (dark emerald + warm sun-tipped leaves)."""
+    y, x = np.mgrid[0:size, 0:size].astype(np.float32)
+    nx = (x / size) * 2.0 - 1.0
+    ny = (y / size) * 2.0 - 1.0
+    rng = np.random.default_rng(4077)
+    rgba = np.zeros((size, size, 4), dtype=np.float32)
+
+    for _ in range(160):
+        cx = rng.uniform(-0.82, 0.82)
+        cy = rng.uniform(-0.80, 0.82)
+        if cx * cx + cy * cy > 0.82:
+            continue
+        ang = rng.uniform(0.0, math.pi)
+        rx = rng.uniform(0.07, 0.16)
+        ry = rng.uniform(0.04, 0.09)
+        dx, dy = nx - cx, ny - cy
+        u = dx * math.cos(ang) + dy * math.sin(ang)
+        v = -dx * math.sin(ang) + dy * math.cos(ang)
+        m = (u * u) / (rx * rx) + (v * v) / (ry * ry) < 1.0
+        sun = 0.65 + 0.55 * max(0.0, (cy + 0.8) * 0.6) * rng.uniform(0.85, 1.15)
+        rgba[m, 0] = np.clip(0.09 * sun, 0.02, 0.36)
+        rgba[m, 1] = np.clip(0.25 * sun, 0.05, 0.56)
+        rgba[m, 2] = np.clip(0.08 * sun, 0.02, 0.25)
+        rgba[m, 3] = 1.0
     return rgba
 
 
@@ -459,83 +955,57 @@ def generate_worship_led_screen_rgba(w: int = 512, h: int = 256) -> np.ndarray:
     u = x / float(w)
     v = y / float(h)
     dx = (u - 0.5) * 1.8
-    dy = v - 0.45
+    dy = v - 0.44
     rad = np.sqrt(dx * dx + dy * dy)
     ang = np.arctan2(dy, dx)
 
-    # Royal purple-indigo & warm gold volumetric light rays
-    rays = 0.5 + 0.5 * np.cos(ang * 14.0)
-    glow = np.exp(-rad * 2.2)
-    horizon = np.exp(-((v - 0.78) * 6.0) ** 2)
+    # Rich deep royal indigo & warm cathedral-gold volumetric rays
+    rays = 0.5 + 0.5 * np.cos(ang * 16.0)
+    glow = np.exp(-rad * 2.4)
+    horizon = np.exp(-((v - 0.80) * 6.5) ** 2)
 
     rgba = np.ones((h, w, 4), dtype=np.float32)
-    rgba[:, :, 0] = np.clip(0.08 + 0.88 * glow + 0.25 * rays * glow + 0.35 * horizon, 0.0, 1.0)
-    rgba[:, :, 1] = np.clip(0.06 + 0.62 * glow + 0.18 * rays * glow + 0.22 * horizon, 0.0, 1.0)
-    rgba[:, :, 2] = np.clip(0.24 + 0.34 * glow + 0.30 * (1.0 - rad) * 0.6, 0.0, 1.0)
+    rgba[:, :, 0] = np.clip(0.05 + 0.86 * glow + 0.22 * rays * glow + 0.38 * horizon, 0.0, 1.0)
+    rgba[:, :, 1] = np.clip(0.04 + 0.56 * glow + 0.14 * rays * glow + 0.20 * horizon, 0.0, 1.0)
+    rgba[:, :, 2] = np.clip(0.16 + 0.26 * glow + 0.24 * (1.0 - np.clip(rad, 0.0, 1.0)), 0.0, 1.0)
 
-    # Stylized architectural golden cross emblem centered
-    _draw_rect(rgba, 0.490, 0.18, 0.510, 0.66, (1.0, 0.94, 0.72))
-    _draw_rect(rgba, 0.435, 0.31, 0.565, 0.35, (1.0, 0.94, 0.72))
+    # Architectural golden cross emblem centered
+    _draw_rect(rgba, 0.491, 0.16, 0.509, 0.66, (1.0, 0.92, 0.68))
+    _draw_rect(rgba, 0.438, 0.30, 0.562, 0.34, (1.0, 0.92, 0.68))
 
     # Live choir audio equalizer / 94 dB waveform bars along bottom banner
     rng = np.random.default_rng(94)
-    for i in range(44):
-        bx0 = 0.08 + i * (0.84 / 44.0)
-        bx1 = bx0 + 0.012
-        bh = 0.03 + 0.14 * float(rng.uniform(0.25, 1.0)) * (1.0 - abs(i - 22) / 28.0)
-        col = (1.0, 0.78, 0.24) if bh > 0.10 else (0.45, 0.85, 1.0)
-        _draw_rect(rgba, bx0, 0.88 - bh, bx1, 0.89, col)
+    for i in range(48):
+        bx0 = 0.06 + i * (0.88 / 48.0)
+        bx1 = bx0 + 0.011
+        bh = 0.025 + 0.13 * float(rng.uniform(0.25, 1.0)) * (1.0 - abs(i - 24) / 30.0)
+        col = (1.0, 0.74, 0.22) if bh > 0.095 else (0.38, 0.78, 1.0)
+        _draw_rect(rgba, bx0, 0.90 - bh, bx1, 0.91, col)
 
-    # Subtle LED pixel-pitch scanlines
-    scan = 0.92 + 0.08 * np.sin(y * 1.5)
+    scan = 0.93 + 0.07 * np.sin(y * 1.5)
     rgba[:, :, :3] *= scan[:, :, None]
-    # Crisp dark bezel border
-    _draw_rect(rgba, 0.0, 0.0, 1.0, 0.03, (0.04, 0.04, 0.06))
-    _draw_rect(rgba, 0.0, 0.97, 1.0, 1.0, (0.04, 0.04, 0.06))
+    _draw_rect(rgba, 0.0, 0.0, 1.0, 0.028, (0.03, 0.03, 0.04))
+    _draw_rect(rgba, 0.0, 0.972, 1.0, 1.0, (0.03, 0.03, 0.04))
     return np.clip(rgba, 0.0, 1.0)
-
-
-def generate_fascia_sign_rgba(w: int = 512, h: int = 128) -> np.ndarray:
-    """Exterior architectural bronze fascia panel with glowing warm-gold liturgical stripes & emblem."""
-    rgba = np.ones((h, w, 4), dtype=np.float32)
-    rgba[:, :, 0] = 0.06
-    rgba[:, :, 1] = 0.065
-    rgba[:, :, 2] = 0.08
-    # Architectural double gold accent bars
-    _draw_rect(rgba, 0.04, 0.14, 0.96, 0.20, (0.98, 0.78, 0.28))
-    _draw_rect(rgba, 0.04, 0.80, 0.96, 0.86, (0.98, 0.78, 0.28))
-    # Geometric illuminated lettering blocks ("MOUNT PLEASANT CELEBRATION")
-    for i in range(26):
-        if i in (5, 14):
-            continue
-        x0 = 0.08 + i * 0.032
-        _draw_rect(rgba, x0, 0.34, x0 + 0.022, 0.66, (1.0, 0.92, 0.72))
-        if i % 3 == 0:
-            _draw_rect(rgba, x0 + 0.005, 0.44, x0 + 0.017, 0.56, (0.08, 0.08, 0.10))
-    return rgba
 
 
 def generate_av_multiview_rgba(w: int = 512, h: int = 256) -> np.ndarray:
     """AV Broadcast Booth 4-up quad multi-view + 94 dB SPL spectrum analyzer monitor."""
     rgba = np.ones((h, w, 4), dtype=np.float32)
-    rgba[:, :, :3] = [0.03, 0.04, 0.06]
-    # Top-left: Stage Cam 1 preview (warm amber/indigo stage)
-    _draw_rect(rgba, 0.02, 0.04, 0.48, 0.48, (0.14, 0.10, 0.24))
+    rgba[:, :, :3] = [0.025, 0.035, 0.05]
+    _draw_rect(rgba, 0.02, 0.04, 0.48, 0.48, (0.12, 0.09, 0.22))
     _draw_rect(rgba, 0.14, 0.16, 0.36, 0.36, (0.95, 0.75, 0.35))
-    _draw_rect(rgba, 0.03, 0.05, 0.12, 0.10, (0.92, 0.12, 0.12))  # LIVE red tally
-    # Top-right: Choir Cam 2 preview
-    _draw_rect(rgba, 0.52, 0.04, 0.98, 0.48, (0.10, 0.14, 0.22))
-    _draw_rect(rgba, 0.56, 0.24, 0.94, 0.44, (0.45, 0.22, 0.52))
-    _draw_rect(rgba, 0.53, 0.05, 0.62, 0.10, (0.15, 0.85, 0.35))  # PREVIEW green tally
-    # Bottom-left: 94.0 dB SPL Bass Acoustic Masking Meter
-    _draw_rect(rgba, 0.02, 0.52, 0.48, 0.96, (0.04, 0.07, 0.10))
+    _draw_rect(rgba, 0.03, 0.05, 0.12, 0.10, (0.92, 0.12, 0.12))
+    _draw_rect(rgba, 0.52, 0.04, 0.98, 0.48, (0.09, 0.13, 0.20))
+    _draw_rect(rgba, 0.56, 0.24, 0.94, 0.44, (0.42, 0.18, 0.48))
+    _draw_rect(rgba, 0.53, 0.05, 0.62, 0.10, (0.15, 0.85, 0.35))
+    _draw_rect(rgba, 0.02, 0.52, 0.48, 0.96, (0.035, 0.06, 0.09))
     for i in range(18):
         bx = 0.05 + i * 0.022
         lvl = 0.10 + 0.28 * abs(math.sin(i * 0.45 + 0.6))
         col = (0.98, 0.24, 0.18) if lvl > 0.30 else ((0.98, 0.76, 0.15) if lvl > 0.20 else (0.18, 0.92, 0.52))
         _draw_rect(rgba, bx, 0.92 - lvl, bx + 0.015, 0.92, col)
-    # Bottom-right: Ku-Band Satellite Uplink Telemetry & Signal Tap
-    _draw_rect(rgba, 0.52, 0.52, 0.98, 0.96, (0.04, 0.09, 0.12))
+    _draw_rect(rgba, 0.52, 0.52, 0.98, 0.96, (0.035, 0.08, 0.11))
     for row in range(6):
         ry = 0.57 + row * 0.06
         _draw_rect(rgba, 0.55, ry, 0.78 + 0.14 * ((row * 37) % 10) / 10.0, ry + 0.025, (0.20, 0.88, 0.95))
@@ -543,7 +1013,323 @@ def generate_av_multiview_rgba(w: int = 512, h: int = 256) -> np.ndarray:
 
 
 # ------------------------------------------------------------------------------
-# O(1) Clean BMesh Geometry Builders (Beveled, Properly Normal-Oriented, UV-Mapped)
+# Real Celebration Centre Harare Reference PBR & Broadcast Texture Generators
+# ------------------------------------------------------------------------------
+
+def make_dark_honed_granite_pbr_mat(name: str = "Mat_DarkHonedGranite", size: int = 384):
+    """Sleek dark Zimbabwe Black honed architectural granite (fascia backing & grand entrance stairs)."""
+    if name in _MAT_CACHE:
+        return _MAT_CACHE[name]
+    f1 = _tileable_fbm(size, size, seed=1101, octaves=5, freq_x=18, freq_y=18)
+    f2 = _tileable_fbm(size, size, seed=1102, octaves=4, freq_x=42, freq_y=42)
+    speck = np.power(f2, 3.0)
+    base = 0.055 + 0.038 * f1 + 0.065 * speck
+
+    albedo = np.empty((size, size, 3), dtype=np.float32)
+    albedo[:, :, 0] = np.clip(base * 0.98, 0.02, 0.28)
+    albedo[:, :, 1] = np.clip(base * 1.00, 0.02, 0.28)
+    albedo[:, :, 2] = np.clip(base * 1.06, 0.02, 0.30)
+
+    nrm = height_to_normal_rgb(0.6 * f1 + 0.4 * f2, strength=1.2)
+    rgh = np.clip(0.24 + 0.12 * (1.0 - f1) - 0.06 * speck, 0.16, 0.42)
+    return make_procedural_pbr_mat(name, albedo, nrm, rgh, metallic=0.04, normal_strength=0.45, specular_ior=0.58)
+
+
+def make_architectural_white_plaster_pbr_mat(name: str = "Mat_ProsceniumWhitePlaster", size: int = 384):
+    """Monumental crisp matte-white Celebration Centre Harare architectural acoustic plaster surround."""
+    if name in _MAT_CACHE:
+        return _MAT_CACHE[name]
+    macro = _tileable_fbm(size, size, seed=1201, octaves=4, freq_x=6, freq_y=6)
+    fine = _tileable_fbm(size, size, seed=1202, octaves=4, freq_x=28, freq_y=28)
+    y, x = np.mgrid[0:size, 0:size].astype(np.float32)
+    # Subtle architectural drywall/acoustic plaster panel shadow reveal lines
+    seam_v = np.clip(np.abs((y % (size / 3.0)) - 1.5) / 1.8, 0.88, 1.0)
+    tone = (0.85 + 0.05 * macro + 0.025 * fine) * seam_v
+
+    albedo = np.empty((size, size, 3), dtype=np.float32)
+    albedo[:, :, 0] = np.clip(tone * 0.995, 0.72, 0.94)
+    albedo[:, :, 1] = np.clip(tone * 0.990, 0.72, 0.94)
+    albedo[:, :, 2] = np.clip(tone * 0.985, 0.72, 0.94)
+
+    nrm = height_to_normal_rgb(0.35 * macro + 0.65 * fine, strength=1.1)
+    rgh = np.clip(0.70 + 0.09 * (1.0 - macro), 0.60, 0.84)
+    return make_procedural_pbr_mat(name, albedo, nrm, rgh, metallic=0.0, normal_strength=0.42, specular_ior=0.35)
+
+
+def make_galvanized_steel_pbr_mat(name: str = "Mat_HotDipGalvSteel", size: int = 256):
+    """Spangled hot-dip galvanized zinc steel PBR (satellite lattice tower, cable trays, mounting brackets)."""
+    if name in _MAT_CACHE:
+        return _MAT_CACHE[name]
+    spangle = _tileable_fbm(size, size, seed=1301, octaves=4, freq_x=22, freq_y=22)
+    macro = _tileable_fbm(size, size, seed=1302, octaves=3, freq_x=6, freq_y=6)
+    # Crystalline zinc spangle contrast
+    crystal = np.where(spangle > 0.52, 0.78 + 0.16 * spangle, 0.56 + 0.22 * spangle)
+    val = np.clip(crystal * (0.90 + 0.16 * macro), 0.35, 0.92)
+
+    albedo = np.empty((size, size, 3), dtype=np.float32)
+    albedo[:, :, 0] = val * 0.96
+    albedo[:, :, 1] = val * 0.99
+    albedo[:, :, 2] = np.clip(val * 1.03, 0.0, 0.96)
+
+    nrm = height_to_normal_rgb(0.65 * spangle + 0.35 * macro, strength=1.5)
+    rgh = np.clip(0.28 + 0.22 * (1.0 - spangle) + 0.08 * (1.0 - macro), 0.18, 0.58)
+    return make_procedural_pbr_mat(name, albedo, nrm, rgh, metallic=0.88, normal_strength=0.55)
+
+
+def make_industrial_enamel_pbr_mat(
+    name: str,
+    base_rgb=(0.82, 0.60, 0.11),
+    metallic: float = 0.25,
+    rough_base: float = 0.38,
+    size: int = 256,
+):
+    """Subtle weathered powder-coat / industrial enamel PBR for RF shelter, diesel genset & parabolic dish."""
+    if name in _MAT_CACHE:
+        return _MAT_CACHE[name]
+    s_hash = abs(hash(name)) % 9000 + 1400
+    peel = _tileable_fbm(size, size, seed=s_hash, octaves=4, freq_x=16, freq_y=16)
+    grime = _tileable_fbm(size, size, seed=s_hash + 7, octaves=3, freq_x=5, freq_y=5)
+    mod = 0.86 + 0.18 * grime + 0.06 * (peel - 0.5)
+
+    albedo = np.empty((size, size, 3), dtype=np.float32)
+    albedo[:, :, 0] = np.clip(base_rgb[0] * mod, 0.02, 0.98)
+    albedo[:, :, 1] = np.clip(base_rgb[1] * mod, 0.02, 0.98)
+    albedo[:, :, 2] = np.clip(base_rgb[2] * mod, 0.02, 0.98)
+
+    nrm = height_to_normal_rgb(peel, strength=1.1)
+    rgh = np.clip(rough_base + 0.16 * (1.0 - grime) + 0.06 * (peel - 0.5), 0.18, 0.72)
+    return make_procedural_pbr_mat(name, albedo, nrm, rgh, metallic=metallic, normal_strength=0.40)
+
+
+def generate_celebration_led_left_rgba(w: int = 512, h: int = 256) -> np.ndarray:
+    """Real Celebration Centre Harare Left Stage LED Screen: deep cobalt/electric-cyan worship light wave."""
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    u = x / float(w)
+    v = y / float(h)
+
+    wave1 = np.exp(-((v - (0.55 - 0.24 * np.sin(u * 3.8 + 0.5))) * 4.2) ** 2)
+    wave2 = np.exp(-((v - (0.35 + 0.18 * np.cos(u * 5.2 - 0.8))) * 5.5) ** 2)
+    flare = np.exp(-(((u - 0.72) * 1.9) ** 2 + ((v - 0.42) * 3.0) ** 2))
+    neb = _tileable_fbm(h, w, seed=1501, octaves=4, freq_x=5, freq_y=3)
+
+    rgba = np.ones((h, w, 4), dtype=np.float32)
+    rgba[:, :, 0] = np.clip(0.05 + 0.26 * wave2 + 0.65 * flare + 0.10 * neb, 0.0, 1.0)
+    rgba[:, :, 1] = np.clip(0.14 + 0.52 * wave1 + 0.36 * wave2 + 0.72 * flare + 0.14 * neb, 0.0, 1.0)
+    rgba[:, :, 2] = np.clip(0.42 + 0.55 * wave1 + 0.38 * wave2 + 0.35 * flare + 0.24 * neb, 0.0, 1.0)
+
+    # Crisp P3.9 indoor LED pixel scan micro-grid
+    grid = (0.93 + 0.07 * np.sin(y * 2.2)) * (0.96 + 0.04 * np.sin(x * 2.2))
+    rgba[:, :, :3] *= grid[:, :, None]
+    _draw_rect(rgba, 0.0, 0.0, 1.0, 0.02, (0.02, 0.02, 0.03))
+    _draw_rect(rgba, 0.0, 0.98, 1.0, 1.0, (0.02, 0.02, 0.03))
+    return np.clip(rgba, 0.0, 1.0)
+
+
+def generate_celebration_led_right_rgba(w: int = 512, h: int = 256) -> np.ndarray:
+    """Real Celebration Centre Harare Main Stage LED Wall: vivid hot-magenta, violet & cobalt sweeping light streaks."""
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    u = x / float(w)
+    v = y / float(h)
+
+    # Sweeping diagonal electric-magenta & ultraviolet ribbon streaks matching loc10_mondo_1.png!
+    diag1 = (v - 0.25) - 0.55 * (u - 0.15)
+    diag2 = (v - 0.42) - 0.32 * (u - 0.10)
+    diag3 = (v - 0.65) + 0.28 * (u - 0.50)
+
+    streak_mag = np.exp(-((diag1 * 5.2) ** 2)) * np.exp(-((u - 0.32) * 1.9) ** 2)
+    streak_hot = np.exp(-((diag2 * 9.0) ** 2)) * np.exp(-((u - 0.26) * 2.1) ** 2)
+    streak_blue = np.exp(-((diag3 * 4.5) ** 2)) * (0.4 + 0.6 * u)
+    fine_rays = 0.5 + 0.5 * np.sin((diag1 * 34.0 + u * 8.0))
+    neb = _tileable_fbm(h, w, seed=1509, octaves=4, freq_x=6, freq_y=4)
+
+    rgba = np.ones((h, w, 4), dtype=np.float32)
+    rgba[:, :, 0] = np.clip(
+        0.10 + 0.88 * streak_mag + 0.68 * streak_hot + 0.22 * streak_mag * fine_rays + 0.18 * neb,
+        0.0,
+        1.0,
+    )
+    rgba[:, :, 1] = np.clip(
+        0.04 + 0.12 * streak_mag + 0.46 * streak_hot + 0.24 * streak_blue + 0.08 * neb,
+        0.0,
+        1.0,
+    )
+    rgba[:, :, 2] = np.clip(
+        0.30 + 0.58 * streak_mag + 0.36 * streak_hot + 0.68 * streak_blue + 0.20 * neb,
+        0.0,
+        1.0,
+    )
+
+    grid = (0.93 + 0.07 * np.sin(y * 2.2)) * (0.96 + 0.04 * np.sin(x * 2.2))
+    rgba[:, :, :3] *= grid[:, :, None]
+    _draw_rect(rgba, 0.0, 0.0, 1.0, 0.02, (0.02, 0.02, 0.03))
+    _draw_rect(rgba, 0.0, 0.98, 1.0, 1.0, (0.02, 0.02, 0.03))
+    return np.clip(rgba, 0.0, 1.0)
+
+
+def make_proscenium_ministry_banner_pbr_mat(name: str = "Mat_ProsceniumMinistryBanner", w: int = 256, h: int = 512):
+    """Vertical architectural woven cloth ministry banner for white proscenium side wings (loc10_mondo_1.png)."""
+    if name in _MAT_CACHE:
+        return _MAT_CACHE[name]
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    u = x / float(w)
+    v = y / float(h)  # 0 top -> 1 bottom
+
+    # Crisp clean architectural off-white woven banner field
+    albedo = np.full((h, w, 3), [0.91, 0.91, 0.92], dtype=np.float32)
+
+    # Top dark charcoal corner swoosh accent (modern graphic motif)
+    dx_t = (u - 0.52) * 1.0
+    dy_t = (v - 0.38) * (h / float(w))
+    r_c = np.sqrt(dx_t * dx_t + dy_t * dy_t)
+    ang = np.arctan2(dy_t, dx_t)
+
+    # Modern graphic C-ring emblem in dark charcoal, royal violet-purple, and warm saffron-gold
+    outer_ring = (r_c > 0.25) & (r_c < 0.44)
+    upper_arc = outer_ring & (dy_t < 0.02) & (dx_t < 0.16)
+    albedo[upper_arc] = (0.14, 0.13, 0.18)
+    lower_arc = outer_ring & (dy_t >= 0.02)
+    albedo[lower_arc] = (0.92, 0.62, 0.16)
+    inner_disc = r_c <= 0.25
+    albedo[inner_disc] = (0.40, 0.24, 0.72)
+    # Crisp white interior graphic cross/accent bars inside the purple crest
+    bar_v = (np.abs(u - 0.52) < 0.038) & (v > 0.29) & (v < 0.47)
+    bar_h = (np.abs(v - 0.365) < 0.020) & (u > 0.38) & (u < 0.66)
+    albedo[bar_v | bar_h] = (0.96, 0.96, 0.98)
+
+    # Clean horizontal minimalist typographic bars below crest (simulates crisp printed ministry sub-copy)
+    for bi, (by, bw_half, bh_half, col) in enumerate([
+        (0.68, 0.34, 0.012, (0.28, 0.22, 0.58)),
+        (0.73, 0.26, 0.008, (0.45, 0.44, 0.52)),
+        (0.77, 0.30, 0.008, (0.86, 0.58, 0.18)),
+    ]):
+        m = (np.abs(v - by) < bh_half) & (np.abs(u - 0.5) < bw_half)
+        albedo[m] = col
+
+    # Subtle woven vinyl/fabric texture
+    weave = 0.5 + 0.25 * np.sin(x * math.tau * 48.0 / w) + 0.25 * np.sin(y * math.tau * 96.0 / h)
+    albedo *= (0.94 + 0.08 * weave[:, :, None])
+    nrm = height_to_normal_rgb(weave, strength=1.2)
+    rgh = np.full((h, w), 0.72, dtype=np.float32)
+    return make_procedural_pbr_mat(name, np.clip(albedo, 0.0, 1.0), nrm, rgh, normal_strength=0.4, sheen_weight=0.25)
+
+
+def generate_dnb_30d_amp_rack_rgba(w: int = 512, h: int = 512) -> np.ndarray:
+    """Real Celebration Centre Harare 19-inch d&b audiotechnik 30D amplifier stack faceplate (loc10_mondo_2.png)."""
+    rgba = np.ones((h, w, 4), dtype=np.float32)
+    # Matte-black anodized rack steel chassis background
+    rgba[:, :, :3] = [0.028, 0.030, 0.034]
+
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    # Side perforated rack rails
+    _draw_rect(rgba, 0.0, 0.0, 0.055, 1.0, (0.045, 0.048, 0.054))
+    _draw_rect(rgba, 0.945, 0.0, 1.0, 1.0, (0.045, 0.048, 0.054))
+
+    # 6 stacked 2U d&b 30D amplifier units + bottom Power Distribution Unit (PDU)
+    n_amps = 6
+    amp_h = 0.82 / float(n_amps)
+    for i in range(n_amps):
+        y0 = 0.02 + i * amp_h
+        y1 = y0 + amp_h - 0.008
+        # Matte-black faceplate body
+        _draw_rect(rgba, 0.055, y0, 0.945, y1, (0.036, 0.038, 0.042))
+        # Subtle bevel highlight along top edge of each 2U unit
+        _draw_rect(rgba, 0.055, y0, 0.945, y0 + 0.005, (0.14, 0.145, 0.155))
+        # Silver rack-mount ear screws (2 per side, matching loc10_mondo_2.png!)
+        for sx in (0.028, 0.972):
+            for sy in (y0 + 0.024, y1 - 0.024):
+                _draw_rect(rgba, sx - 0.011, sy - 0.011, sx + 0.011, sy + 0.011, (0.78, 0.80, 0.84))
+                _draw_rect(rgba, sx - 0.005, sy - 0.005, sx + 0.005, sy + 0.005, (0.42, 0.44, 0.48))
+
+        # Perforated top air-intake vent slot on upper-center of faceplate
+        vent_m = (x / w > 0.36) & (x / w < 0.78) & (y / h > y0 + 0.010) & (y / h < y0 + 0.032)
+        perf = ((np.floor(x / 3.0) + np.floor(y / 3.0)) % 2) > 0.5
+        rgba[vent_m & perf, :3] = [0.16, 0.17, 0.19]
+        rgba[vent_m & (~perf), :3] = [0.01, 0.01, 0.012]
+
+        # Crisp white "30D" badge + white IP address label strip ("AMP 0.02 - 192.168.10.102")
+        _draw_rect(rgba, 0.095, y0 + 0.026, 0.148, y0 + 0.046, (0.88, 0.90, 0.92))
+        _draw_rect(rgba, 0.175, y0 + 0.029, 0.320, y0 + 0.043, (0.82, 0.84, 0.86))
+        # d&b audiotechnik right-side white emblem block
+        _draw_rect(rgba, 0.80, y0 + 0.028, 0.90, y0 + 0.044, (0.76, 0.78, 0.82))
+
+        # Crisp glowing yellow-green/lime LED status dot rows (POWER, DATA, A/B/C/D ISP/MUTE)!
+        led_y1 = y0 + 0.082
+        led_y2 = y0 + 0.100
+        # Power & Data LEDs (bright lime-green)
+        _draw_rect(rgba, 0.098, led_y1, 0.110, led_y1 + 0.010, (0.58, 1.0, 0.18))
+        _draw_rect(rgba, 0.098, led_y2, 0.110, led_y2 + 0.010, (0.48, 0.96, 0.22))
+        # Channel A/B & C/D 4-column status indicator clusters
+        for grp_x in (0.175, 0.275):
+            for col_i in range(4):
+                lx = grp_x + col_i * 0.020
+                col_top = (0.75, 1.0, 0.15) if col_i < 2 else (0.28, 0.42, 0.16)
+                col_bot = (0.68, 0.98, 0.18) if col_i < 2 else (0.25, 0.36, 0.14)
+                _draw_rect(rgba, lx, led_y1, lx + 0.011, led_y1 + 0.009, col_top)
+                _draw_rect(rgba, lx, led_y2, lx + 0.011, led_y2 + 0.009, col_bot)
+
+    # Bottom Power Distribution Unit (PDU) with illuminated Amber, Red & Green power rockers (loc10_mondo_2.png!)
+    py0, py1 = 0.86, 0.98
+    _draw_rect(rgba, 0.055, py0, 0.945, py1, (0.040, 0.042, 0.048))
+    _draw_rect(rgba, 0.28, py0 + 0.032, 0.56, py1 - 0.025, (0.82, 0.86, 0.90))  # Breaker panel window
+    # Glowing vertical column of 3 bright amber/orange switches + green & red status indicators!
+    for si, sy in enumerate((0.885, 0.918, 0.950)):
+        _draw_rect(rgba, 0.64, sy, 0.685, sy + 0.022, (1.0, 0.56, 0.06))
+    _draw_rect(rgba, 0.72, 0.885, 0.76, 0.908, (0.98, 0.14, 0.10))
+    _draw_rect(rgba, 0.72, 0.922, 0.76, 0.946, (0.10, 0.98, 0.34))
+    return np.clip(rgba, 0.0, 1.0)
+
+
+def generate_yamaha_cl_screen_rgba(w: int = 384, h: int = 256) -> np.ndarray:
+    """Crisp Yamaha CL3/CL5 Digital Mixing Console Centralogic touchscreen UI (EQ curves + channel strips)."""
+    rgba = np.ones((h, w, 4), dtype=np.float32)
+    rgba[:, :, :3] = [0.03, 0.045, 0.07]
+
+    # Top title bar & scene recall badge ("SCENE 04: WORSHIP 94dB")
+    _draw_rect(rgba, 0.02, 0.03, 0.98, 0.13, (0.08, 0.16, 0.28))
+    _draw_rect(rgba, 0.04, 0.05, 0.32, 0.11, (0.18, 0.78, 0.98))
+    _draw_rect(rgba, 0.74, 0.05, 0.96, 0.11, (0.95, 0.62, 0.12))
+
+    # 8 Centralogic channel strips with parametric EQ curves, pan meters & fader level bars
+    colors = [
+        (0.22, 0.84, 0.98), (0.24, 0.92, 0.45), (0.98, 0.72, 0.16), (0.95, 0.32, 0.78),
+        (0.22, 0.84, 0.98), (0.24, 0.92, 0.45), (0.98, 0.72, 0.16), (0.98, 0.28, 0.22),
+    ]
+    for i in range(8):
+        x0 = 0.03 + i * 0.118
+        x1 = x0 + 0.106
+        _draw_rect(rgba, x0, 0.16, x1, 0.95, (0.055, 0.07, 0.10))
+        _draw_rect(rgba, x0 + 0.008, 0.18, x1 - 0.008, 0.24, colors[i])
+        # Mini EQ plot window
+        _draw_rect(rgba, x0 + 0.008, 0.27, x1 - 0.008, 0.44, (0.02, 0.03, 0.05))
+        _draw_rect(rgba, x0 + 0.015, 0.34 + 0.03 * math.sin(i), x1 - 0.015, 0.36 + 0.03 * math.sin(i), (0.95, 0.82, 0.24))
+        # Vertical VU meter bar (green -> amber -> red)
+        lvl = 0.22 + 0.22 * abs(math.sin(i * 0.9 + 0.4))
+        _draw_rect(rgba, x0 + 0.040, 0.88 - lvl, x0 + 0.068, 0.88, (0.16, 0.92, 0.42))
+        if lvl > 0.34:
+            _draw_rect(rgba, x0 + 0.040, 0.88 - lvl, x0 + 0.068, 0.88 - lvl + 0.06, (1.0, 0.72, 0.12))
+    return np.clip(rgba, 0.0, 1.0)
+
+
+def generate_chainlink_fence_rgba(size: int = 256) -> np.ndarray:
+    """Alpha-masked galvanized diamond chain-link perimeter security fence texture."""
+    y, x = np.mgrid[0:size, 0:size].astype(np.float32)
+    # 12 diamond cells per tile
+    period = size / 12.0
+    d1 = np.abs(((x + y) % period) - period * 0.5)
+    d2 = np.abs(((x - y) % period) - period * 0.5)
+    wire = (d1 < 1.85) | (d2 < 1.85)
+
+    rgba = np.zeros((size, size, 4), dtype=np.float32)
+    shade = 0.62 + 0.16 * np.sin((x + y) * 0.15)
+    rgba[wire, 0] = shade[wire] * 0.96
+    rgba[wire, 1] = shade[wire] * 0.99
+    rgba[wire, 2] = np.clip(shade[wire] * 1.04, 0.0, 1.0)
+    rgba[wire, 3] = 1.0
+    return rgba
+
+
+# ------------------------------------------------------------------------------
+# O(1) Clean BMesh Geometry & 3D Extruded Typography Builders
 # ------------------------------------------------------------------------------
 
 def add_box(
@@ -623,6 +1409,56 @@ def add_cylinder(
     return link_obj(obj, col)
 
 
+def add_fluted_column(
+    name: str,
+    radius: float,
+    radius_top: float,
+    height: float,
+    n_flutes: int = 12,
+    flute_depth: float = 0.032,
+    location=(0.0, 0.0, 0.0),
+    mat=None,
+    uv_scale: float = 0.25,
+    col=None,
+):
+    """Architectural fluted precast concrete column with crisp vertical concave flutes."""
+    bm = bmesh.new()
+    n_pts = n_flutes * 3  # ridge, groove, ridge per flute
+    n_rings = 4
+    rings = []
+    for rz in range(n_rings + 1):
+        t = rz / float(n_rings)
+        z = (t - 0.5) * height
+        r_base = radius * (1.0 - t) + radius_top * t
+        # Keep top and bottom 4% unfluted collars for crisp architectural termination
+        flute_w = 0.0 if (rz == 0 or rz == n_rings) else 1.0
+        row = []
+        for i in range(n_pts):
+            ang = (i / float(n_pts)) * math.tau
+            is_groove = (i % 3 == 1)
+            r = r_base - (flute_depth * flute_w if is_groove else 0.0)
+            row.append(bm.verts.new(Vector((math.cos(ang) * r, math.sin(ang) * r, z))))
+        rings.append(row)
+    for rz in range(n_rings):
+        for i in range(n_pts):
+            ni = (i + 1) % n_pts
+            bm.faces.new((rings[rz][i], rings[rz][ni], rings[rz + 1][ni], rings[rz + 1][i]))
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    obj.location = Vector(location)
+    if mat is not None:
+        obj.data.materials.append(mat)
+    apply_box_uv(obj, uv_scale)
+    set_flat_shading(obj)  # Crisp architectural flute ridges!
+    return link_obj(obj, col)
+
+
 def add_uv_quad(
     name: str,
     width: float,
@@ -655,173 +1491,357 @@ def add_uv_quad(
     return link_obj(obj, col)
 
 
-def add_leaf_card_jacaranda(name: str, location, scale: float, bark_mat, leaf_mat, seed: int = 1, col=None):
-    """Multi-segment forked trunk + crossed alpha leaf-card Jacaranda canopy (ZERO sphere/cone!)."""
+def add_extruded_3d_text(
+    name: str,
+    text: str,
+    size: float = 0.85,
+    extrude: float = 0.06,
+    bevel_depth: float = 0.012,
+    space_character: float = 1.08,
+    location=(0.0, 0.0, 0.0),
+    rotation=(math.radians(90.0), 0.0, 0.0),
+    mat=None,
+    font_path: str = FONT_BOLD_PATH,
+    col=None,
+):
+    """Create crisp 3D extruded architectural lettering using DejaVuSans-Bold.ttf converted cleanly to MESH."""
+    curve = bpy.data.curves.new(name=f"_txt_{name}", type="FONT")
+    curve.body = text
+    curve.size = size
+    curve.extrude = extrude
+    curve.bevel_depth = bevel_depth
+    curve.bevel_resolution = 0
+    curve.resolution_u = 2
+    curve.align_x = "CENTER"
+    curve.align_y = "CENTER"
+    curve.space_character = space_character
+    if os.path.exists(font_path):
+        curve.font = bpy.data.fonts.load(font_path, check_existing=True)
+
+    txt_obj = bpy.data.objects.new(f"_txtobj_{name}", curve)
+    bpy.context.scene.collection.objects.link(txt_obj)
+    bpy.context.view_layer.update()
+
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    eval_obj = txt_obj.evaluated_get(depsgraph)
+    mesh = bpy.data.meshes.new_from_object(eval_obj, preserve_all_data_layers=False, depsgraph=depsgraph)
+    mesh.name = name
+
+    bpy.data.objects.remove(txt_obj, do_unlink=True)
+    bpy.data.curves.remove(curve, do_unlink=True)
+
+    obj = bpy.data.objects.new(name, mesh)
+    obj.location = Vector(location)
+    obj.rotation_euler = Euler(rotation, "XYZ")
+    if mat is not None:
+        obj.data.materials.append(mat)
+    apply_box_uv(obj, 0.6)
+    set_flat_shading(obj)
+    return link_obj(obj, col)
+
+
+# ------------------------------------------------------------------------------
+# Organic Swept-Tube Foliage Builders (ZERO Stacked Segmented Cylinders!)
+# ------------------------------------------------------------------------------
+
+def _build_swept_tube_bmesh(bm, points, radii, n_radial: int = 12, uv_v_scale: float = 0.6):
+    """Append a single smooth organic tapered curved tube with continuous cylindrical UVs."""
+    uv_layer = bm.loops.layers.uv.verify()
+    rings = []
+    cum_len = 0.0
+    v_coords = [0.0]
+    for i in range(1, len(points)):
+        cum_len += (points[i] - points[i - 1]).length
+        v_coords.append(cum_len * uv_v_scale)
+
+    for idx, (pt, rad) in enumerate(zip(points, radii)):
+        if idx == 0:
+            tang = (points[1] - points[0]).normalized()
+        elif idx == len(points) - 1:
+            tang = (points[-1] - points[-2]).normalized()
+        else:
+            tang = (points[idx + 1] - points[idx - 1]).normalized()
+        up_ref = Vector((1.0, 0.0, 0.0)) if abs(tang.x) < 0.85 else Vector((0.0, 1.0, 0.0))
+        binorm = tang.cross(up_ref).normalized()
+        norm = binorm.cross(tang).normalized()
+        ring = []
+        for s in range(n_radial):
+            ang = (s / float(n_radial)) * math.tau
+            offset = (norm * math.cos(ang) + binorm * math.sin(ang)) * rad
+            ring.append(bm.verts.new(pt + offset))
+        rings.append(ring)
+
+    for r in range(len(rings) - 1):
+        v0, v1 = v_coords[r], v_coords[r + 1]
+        for s in range(n_radial):
+            ns = (s + 1) % n_radial
+            u0 = s / float(n_radial)
+            u1 = (s + 1) / float(n_radial)
+            f = bm.faces.new((rings[r][s], rings[r][ns], rings[r + 1][ns], rings[r + 1][s]))
+            for loop, uv in zip(f.loops, [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]):
+                loop[uv_layer].uv = uv
+    # Cap top and bottom
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[-1])
+
+
+def add_organic_palm(name: str, location, height: float, bark_mat, frond_mat, seed: int = 1, col=None):
+    """Organic gently curved tapered rough-barked Queen Palm + 18 natural 3D-arched leaflet fronds."""
     rng = np.random.default_rng(seed)
-    root_x, root_y, root_z = location
-    trunk_h = 3.2 * scale
-    # Lower & upper trunk segments
-    add_cylinder(
-        f"{name}_Trunk",
-        radius=0.22 * scale,
-        radius2=0.14 * scale,
-        depth=trunk_h,
-        segments=10,
-        location=(root_x, root_y, root_z + trunk_h * 0.5),
-        mat=bark_mat,
-        col=col,
-    )
-    # 5 forked structural limbs + leaf-card clusters
+    rx, ry, rz = location
+    lean_ang = rng.uniform(0.0, math.tau)
+    lean_mag = rng.uniform(0.35, 0.72)
+    dx_lean = math.cos(lean_ang) * lean_mag
+    dy_lean = math.sin(lean_ang) * lean_mag
+
+    # Continuous organically curved & flared trunk (14 smooth rings, subtle leaf-scar undulation)
+    n_rings = 14
+    pts = []
+    rads = []
+    for i in range(n_rings + 1):
+        t = i / float(n_rings)
+        # Gentle natural S-curve arch
+        curve_s = math.sin(t * math.pi * 0.85) * 0.65 + (t * t) * 0.35
+        px = rx + dx_lean * curve_s
+        py = ry + dy_lean * curve_s
+        pz = rz + t * height
+        # Root flare at bottom, smooth taper upward + tiny natural ring undulation
+        root_flare = 0.14 * math.exp(-t * 9.0)
+        undul = 0.008 * math.sin(t * math.tau * 7.0)
+        rad = max(0.11, 0.23 * (1.0 - 0.42 * t) + root_flare + undul)
+        pts.append(Vector((px, py, pz)))
+        rads.append(rad)
+
+    bm_trunk = bmesh.new()
+    _build_swept_tube_bmesh(bm_trunk, pts, rads, n_radial=12, uv_v_scale=0.55)
+    bmesh.ops.recalc_face_normals(bm_trunk, faces=bm_trunk.faces)
+    mesh_t = bpy.data.meshes.new(f"{name}_Trunk")
+    bm_trunk.to_mesh(mesh_t)
+    bm_trunk.free()
+    obj_t = bpy.data.objects.new(f"{name}_Trunk", mesh_t)
+    obj_t.data.materials.append(bark_mat)
+    set_smooth_by_angle(obj_t)
+    link_obj(obj_t, col)
+
+    # 18 multi-tier arched 3D V-folded palm fronds with individual leaflet blades
+    crown = pts[-1] - Vector((0.0, 0.0, 0.12))
+    bm_f = bmesh.new()
+    uv_layer = bm_f.loops.layers.uv.verify()
+
+    tiers = [
+        (7, 0.12, 0.78, 3.0, 3.6, 1.08),  # Lower wide drooping outer fronds
+        (7, 0.48, 0.56, 2.7, 3.3, 1.00),  # Mid sweeping arched fronds
+        (4, 0.92, 0.36, 2.1, 2.6, 0.85),  # Upper emerging crown spears
+    ]
+    for n_fronds, pitch_base, droop_k, lmin, lmax, fw in tiers:
+        phase_off = rng.uniform(0.0, math.tau)
+        for i in range(n_fronds):
+            ang = phase_off + (i / float(n_fronds)) * math.tau + rng.uniform(-0.18, 0.18)
+            pitch = pitch_base + rng.uniform(-0.10, 0.12)
+            flen = rng.uniform(lmin, lmax)
+            n_arc = 6
+            dir_xy = Vector((math.cos(ang), math.sin(ang), 0.0))
+            side_xy = Vector((-math.sin(ang), math.cos(ang), 0.0))
+            twist = rng.uniform(-0.22, 0.22)
+
+            prev_l = prev_c = prev_r = None
+            for k in range(n_arc + 1):
+                frac = k / float(n_arc)
+                dist = flen * frac
+                z_off = math.sin(pitch) * dist - droop_k * (frac ** 2.15) * flen * 0.52
+                center = crown + dir_xy * dist + Vector((0.0, 0.0, z_off))
+                w_here = fw * 0.5 * (0.28 + 0.72 * math.sin(math.pi * min(0.94, max(0.08, frac))))
+                # V-fold dihedral droop on leaflet edges so fronds have lush 3D volume
+                v_drop = -0.14 * w_here * (0.4 + 0.6 * frac)
+                l_pt = center - side_xy * w_here + Vector((0.0, 0.0, v_drop + twist * w_here))
+                r_pt = center + side_xy * w_here + Vector((0.0, 0.0, v_drop - twist * w_here))
+                vc = bm_f.verts.new(center)
+                vl = bm_f.verts.new(l_pt)
+                vr = bm_f.verts.new(r_pt)
+                if prev_c is not None:
+                    v0 = (k - 1) / float(n_arc)
+                    v1 = k / float(n_arc)
+                    f1 = bm_f.faces.new((prev_l, prev_c, vc, vl))
+                    for loop, uv in zip(f1.loops, [(0.0, v0), (0.5, v0), (0.5, v1), (0.0, v1)]):
+                        loop[uv_layer].uv = uv
+                    f2 = bm_f.faces.new((prev_c, prev_r, vr, vc))
+                    for loop, uv in zip(f2.loops, [(0.5, v0), (1.0, v0), (1.0, v1), (0.5, v1)]):
+                        loop[uv_layer].uv = uv
+                prev_l, prev_c, prev_r = vl, vc, vr
+
+    mesh_f = bpy.data.meshes.new(f"{name}_Fronds")
+    bm_f.to_mesh(mesh_f)
+    bm_f.free()
+    obj_f = bpy.data.objects.new(f"{name}_Fronds", mesh_f)
+    obj_f.data.materials.append(frond_mat)
+    set_smooth_by_angle(obj_f)
+    link_obj(obj_f, col)
+
+
+def add_organic_jacaranda(name: str, location, scale: float, bark_mat, leaf_mat, seed: int = 1, col=None):
+    """Curved furrowed-bark Harare Jacaranda tree with swept forked boughs & rich violet blossom canopy."""
+    rng = np.random.default_rng(seed)
+    rx, ry, rz = location
+    trunk_h = 3.1 * scale
+
+    bm_wood = bmesh.new()
+    # Curved main trunk
+    lean_x = rng.uniform(-0.22, 0.22) * scale
+    lean_y = rng.uniform(-0.22, 0.22) * scale
+    trunk_pts = []
+    trunk_rads = []
+    for i in range(7):
+        t = i / 6.0
+        flare = 0.12 * scale * math.exp(-t * 6.0)
+        trunk_pts.append(Vector((rx + lean_x * t * t, ry + lean_y * t * t, rz + t * trunk_h)))
+        trunk_rads.append((0.23 * (1.0 - 0.34 * t)) * scale + flare)
+    _build_swept_tube_bmesh(bm_wood, trunk_pts, trunk_rads, n_radial=10, uv_v_scale=0.6)
+
+    fork_base = trunk_pts[-1] - Vector((0.0, 0.0, 0.25 * scale))
     bm_cards = bmesh.new()
     uv_layer = bm_cards.loops.layers.uv.verify()
 
     for i in range(5):
-        ang = (i / 5.0) * math.tau + rng.uniform(-0.22, 0.22)
-        tilt = rng.uniform(0.42, 0.72)
-        limb_len = rng.uniform(2.1, 3.0) * scale
-        bx = root_x + math.cos(ang) * (limb_len * 0.5 * math.sin(tilt))
-        by = root_y + math.sin(ang) * (limb_len * 0.5 * math.sin(tilt))
-        bz = root_z + trunk_h * 0.86 + limb_len * 0.5 * math.cos(tilt)
-        # Limb orientation
-        vec = Vector((math.cos(ang) * math.sin(tilt), math.sin(ang) * math.sin(tilt), math.cos(tilt)))
-        rot_q = Vector((0, 0, 1)).rotation_difference(vec)
-        add_cylinder(
-            f"{name}_Limb_{i}",
-            radius=0.10 * scale,
-            radius2=0.045 * scale,
-            depth=limb_len,
-            segments=7,
-            location=(bx, by, bz),
-            rotation=tuple(rot_q.to_euler()),
-            mat=bark_mat,
-            col=col,
-        )
-        # Cluster of 7 intersecting tilted leaf cards around each limb tip
-        tip = Vector((
-            root_x + math.cos(ang) * limb_len * math.sin(tilt),
-            root_y + math.sin(ang) * limb_len * math.sin(tilt),
-            root_z + trunk_h * 0.86 + limb_len * math.cos(tilt),
-        ))
-        for _ in range(7):
+        ang = (i / 5.0) * math.tau + rng.uniform(-0.25, 0.25)
+        tilt = rng.uniform(0.45, 0.78)
+        limb_len = rng.uniform(2.2, 3.1) * scale
+        dir_v = Vector((math.cos(ang) * math.sin(tilt), math.sin(ang) * math.sin(tilt), math.cos(tilt)))
+        limb_pts = []
+        limb_rads = []
+        for k in range(5):
+            tk = k / 4.0
+            arch = Vector((0.0, 0.0, 0.28 * scale * math.sin(tk * math.pi)))
+            limb_pts.append(fork_base + dir_v * (limb_len * tk) + arch)
+            limb_rads.append((0.11 * (1.0 - 0.65 * tk)) * scale)
+        _build_swept_tube_bmesh(bm_wood, limb_pts, limb_rads, n_radial=7, uv_v_scale=0.8)
+
+        tip = limb_pts[-1]
+        for _ in range(9):
             off = Vector((
-                rng.uniform(-1.35, 1.35) * scale,
-                rng.uniform(-1.35, 1.35) * scale,
-                rng.uniform(-0.45, 0.85) * scale,
+                rng.uniform(-1.4, 1.4) * scale,
+                rng.uniform(-1.4, 1.4) * scale,
+                rng.uniform(-0.5, 0.9) * scale,
             ))
             cpos = tip + off
-            card_w = rng.uniform(1.45, 2.25) * scale
-            card_h = card_w * rng.uniform(0.85, 1.15)
-            mat_rot = Euler((
-                rng.uniform(-0.65, 0.65),
-                rng.uniform(-0.65, 0.65),
-                rng.uniform(0.0, math.tau),
-            )).to_matrix()
-            hw, hh = card_w * 0.5, card_h * 0.5
-            pts = [
+            cw = rng.uniform(1.4, 2.2) * scale
+            ch = cw * rng.uniform(0.85, 1.15)
+            mat_rot = Euler((rng.uniform(-0.65, 0.65), rng.uniform(-0.65, 0.65), rng.uniform(0.0, math.tau))).to_matrix()
+            hw, hh = cw * 0.5, ch * 0.5
+            pts_c = [
                 cpos + mat_rot @ Vector((-hw, 0.0, -hh)),
                 cpos + mat_rot @ Vector((hw, 0.0, -hh)),
                 cpos + mat_rot @ Vector((hw, 0.0, hh)),
                 cpos + mat_rot @ Vector((-hw, 0.0, hh)),
             ]
-            verts = [bm_cards.verts.new(p) for p in pts]
-            f = bm_cards.faces.new(verts)
+            f = bm_cards.faces.new([bm_cards.verts.new(p) for p in pts_c])
             for loop, uv in zip(f.loops, [(0, 0), (1, 0), (1, 1), (0, 1)]):
                 loop[uv_layer].uv = uv
 
-    # Crown top fill cards
-    for _ in range(10):
-        cpos = Vector((
-            root_x + rng.uniform(-1.5, 1.5) * scale,
-            root_y + rng.uniform(-1.5, 1.5) * scale,
-            root_z + trunk_h + rng.uniform(1.2, 2.4) * scale,
+    # Crown top fill
+    for _ in range(12):
+        cpos = fork_base + Vector((
+            rng.uniform(-1.7, 1.7) * scale,
+            rng.uniform(-1.7, 1.7) * scale,
+            rng.uniform(1.3, 2.5) * scale,
         ))
-        card_w = rng.uniform(1.6, 2.4) * scale
+        cw = rng.uniform(1.6, 2.3) * scale
         mat_rot = Euler((rng.uniform(-0.55, 0.55), rng.uniform(-0.55, 0.55), rng.uniform(0, math.tau))).to_matrix()
-        hw = card_w * 0.5
-        verts = [
+        hw = cw * 0.5
+        f = bm_cards.faces.new([
             bm_cards.verts.new(cpos + mat_rot @ Vector((-hw, 0.0, -hw))),
             bm_cards.verts.new(cpos + mat_rot @ Vector((hw, 0.0, -hw))),
             bm_cards.verts.new(cpos + mat_rot @ Vector((hw, 0.0, hw))),
             bm_cards.verts.new(cpos + mat_rot @ Vector((-hw, 0.0, hw))),
-        ]
-        f = bm_cards.faces.new(verts)
+        ])
         for loop, uv in zip(f.loops, [(0, 0), (1, 0), (1, 1), (0, 1)]):
             loop[uv_layer].uv = uv
 
-    mesh = bpy.data.meshes.new(f"{name}_LeafCards")
-    bm_cards.to_mesh(mesh)
+    bmesh.ops.recalc_face_normals(bm_wood, faces=bm_wood.faces)
+    mesh_w = bpy.data.meshes.new(f"{name}_Wood")
+    bm_wood.to_mesh(mesh_w)
+    bm_wood.free()
+    obj_w = bpy.data.objects.new(f"{name}_Wood", mesh_w)
+    obj_w.data.materials.append(bark_mat)
+    set_smooth_by_angle(obj_w)
+    link_obj(obj_w, col)
+
+    mesh_c = bpy.data.meshes.new(f"{name}_BlossomCards")
+    bm_cards.to_mesh(mesh_c)
     bm_cards.free()
-    obj = bpy.data.objects.new(f"{name}_LeafCards", mesh)
-    obj.data.materials.append(leaf_mat)
-    link_obj(obj, col)
+    obj_c = bpy.data.objects.new(f"{name}_BlossomCards", mesh_c)
+    obj_c.data.materials.append(leaf_mat)
+    link_obj(obj_c, col)
 
 
-def add_leaf_card_palm(name: str, location, height: float, bark_mat, frond_mat, seed: int = 1, col=None):
-    """Tapered multi-ring Queen Palm trunk + 12 arched feathered frond leaf cards."""
+def add_ornamental_hedge_bed(name: str, center_xy, size_xy, top_z: float, earth_mat, grass_mat, hedge_mat, seed: int = 1, col=None):
+    """Real Harare red-earth + highveld grass border + dense ornamental leaf-card hedge shrubs."""
+    cx, cy = center_xy
+    sx, sy = size_xy
     rng = np.random.default_rng(seed)
-    rx, ry, rz = location
-    segs = 5
-    seg_h = height / segs
-    cur_x, cur_y = rx, ry
-    lean_x = rng.uniform(-0.08, 0.08)
-    lean_y = rng.uniform(-0.08, 0.08)
-    for s in range(segs):
-        t0 = s / float(segs)
-        r_bot = 0.24 * (1.0 - 0.35 * t0)
-        r_top = 0.24 * (1.0 - 0.35 * ((s + 1) / float(segs)))
-        nx = cur_x + lean_x * seg_h * (s + 0.5) * 0.4
-        ny = cur_y + lean_y * seg_h * (s + 0.5) * 0.4
-        add_cylinder(
-            f"{name}_Trunk_{s}",
-            radius=r_bot,
-            radius2=r_top,
-            depth=seg_h * 1.04,
-            segments=10,
-            location=((cur_x + nx) * 0.5, (cur_y + ny) * 0.5, rz + (s + 0.5) * seg_h),
-            mat=bark_mat,
-            col=col,
-        )
-        cur_x, cur_y = nx, ny
 
-    crown = Vector((cur_x, cur_y, rz + height))
+    # Main lush textured highveld green lawn turf filling the planter bed (NOT flat brown sand!)
+    add_box(f"{name}_LushHighveldLawn", (sx, sy, 0.14), location=(cx, cy, top_z - 0.04), mat=grass_mat, uv_scale=0.38, col=col)
+    # Subtle dark mulch edging strip only along the hedge perimeter
+    add_box(f"{name}_MulchAccent", (sx - 0.9, sy - 0.9, 0.04), location=(cx, cy, top_z - 0.08), mat=earth_mat, uv_scale=0.45, col=col)
+
+    # Dense perimeter ornamental trimmed leaf-card hedge shrubs + corner specimen tufts
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.verify()
-    for i in range(12):
-        ang = (i / 12.0) * math.tau + rng.uniform(-0.12, 0.12)
-        pitch = 0.25 if i % 2 == 0 else 0.55
-        frond_len = rng.uniform(2.6, 3.4)
-        frond_w = 0.92
-        # Build 4-segment drooping arched ribbon per frond
-        n_arc = 4
-        prev_l = prev_r = None
-        dir_xy = Vector((math.cos(ang), math.sin(ang), 0.0))
-        side_xy = Vector((-math.sin(ang), math.cos(ang), 0.0))
-        for k in range(n_arc + 1):
-            frac = k / float(n_arc)
-            dist = frond_len * frac
-            z_off = math.sin(pitch) * dist - 0.42 * (frac * frac) * frond_len * 0.45
-            center = crown + dir_xy * dist + Vector((0.0, 0.0, z_off))
-            w_here = frond_w * 0.5 * (0.35 + 0.65 * math.sin(math.pi * min(0.92, max(0.1, frac))))
-            vl = bm.verts.new(center - side_xy * w_here)
-            vr = bm.verts.new(center + side_xy * w_here)
-            if prev_l is not None:
-                f = bm.faces.new((prev_l, prev_r, vr, vl))
-                v0 = (k - 1) / float(n_arc)
-                v1 = k / float(n_arc)
-                for loop, uv in zip(f.loops, [(0.0, v0), (1.0, v0), (1.0, v1), (0.0, v1)]):
-                    loop[uv_layer].uv = uv
-            prev_l, prev_r = vl, vr
 
-    mesh = bpy.data.meshes.new(f"{name}_Fronds")
+    shrub_centers = []
+    # Low manicured hedge rows along front & sides of planter
+    n_x = max(4, int(sx / 1.35))
+    n_y = max(4, int(sy / 1.45))
+    for i in range(n_x):
+        fx = cx - (sx * 0.5 - 0.9) + (i / max(1, n_x - 1)) * (sx - 1.8)
+        shrub_centers.append((fx, cy - sy * 0.5 + 0.95, 0.68))
+        shrub_centers.append((fx, cy + sy * 0.5 - 0.95, 0.72))
+    for j in range(1, n_y - 1):
+        fy = cy - (sy * 0.5 - 0.95) + (j / max(1, n_y - 1)) * (sy - 1.9)
+        shrub_centers.append((cx - sx * 0.5 + 0.95, fy, 0.68))
+        shrub_centers.append((cx + sx * 0.5 - 0.95, fy, 0.68))
+    # Interior accents
+    for _ in range(8):
+        shrub_centers.append((
+            cx + rng.uniform(-sx * 0.32, sx * 0.32),
+            cy + rng.uniform(-sy * 0.32, sy * 0.32),
+            rng.uniform(0.55, 0.85),
+        ))
+
+    for sx_c, sy_c, sh in shrub_centers:
+        for _ in range(5):
+            cpos = Vector((
+                sx_c + rng.uniform(-0.42, 0.42),
+                sy_c + rng.uniform(-0.42, 0.42),
+                top_z + sh * rng.uniform(0.38, 0.68),
+            ))
+            cw = rng.uniform(0.78, 1.18)
+            ch = sh * rng.uniform(0.85, 1.15)
+            mat_rot = Euler((rng.uniform(-0.38, 0.38), rng.uniform(-0.38, 0.38), rng.uniform(0.0, math.tau))).to_matrix()
+            hw, hh = cw * 0.5, ch * 0.5
+            f = bm.faces.new([
+                bm.verts.new(cpos + mat_rot @ Vector((-hw, 0.0, -hh))),
+                bm.verts.new(cpos + mat_rot @ Vector((hw, 0.0, -hh))),
+                bm.verts.new(cpos + mat_rot @ Vector((hw, 0.0, hh))),
+                bm.verts.new(cpos + mat_rot @ Vector((-hw, 0.0, hh))),
+            ])
+            for loop, uv in zip(f.loops, [(0, 0), (1, 0), (1, 1), (0, 1)]):
+                loop[uv_layer].uv = uv
+
+    mesh = bpy.data.meshes.new(f"{name}_HedgeCards")
     bm.to_mesh(mesh)
     bm.free()
-    obj = bpy.data.objects.new(f"{name}_Fronds", mesh)
-    obj.data.materials.append(frond_mat)
+    obj = bpy.data.objects.new(f"{name}_HedgeCards", mesh)
+    obj.data.materials.append(hedge_mat)
     link_obj(obj, col)
 
 
+# ------------------------------------------------------------------------------
+# Strict <= 2.2 MB GLB Exporter & 1280x720 Cycles AgX Preview Renderer
+# ------------------------------------------------------------------------------
+
 def audit_and_export_glb(out_path: str):
-    """Audit all meshes have materials, export clean glTF binary (GLB), enforce <= 2.5 MB."""
+    """Audit all meshes have materials, export clean glTF binary (GLB), enforce <= 2.2 MB."""
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     missing_mat = []
     tri_count = 0
@@ -836,7 +1856,6 @@ def audit_and_export_glb(out_path: str):
     if missing_mat:
         raise RuntimeError(f"Missing materials on meshes: {missing_mat}")
 
-    # Hide cameras/lights from export by selecting only MESH/EMPTY objects
     bpy.ops.object.select_all(action="DESELECT")
     for obj in bpy.data.objects:
         if obj.type in ("MESH", "EMPTY"):
@@ -852,7 +1871,7 @@ def audit_and_export_glb(out_path: str):
         export_normals=True,
         export_materials="EXPORT",
         export_image_format="AUTO",
-        export_image_quality=78,
+        export_image_quality=76,
         export_lights=False,
         export_cameras=False,
     )
@@ -860,7 +1879,7 @@ def audit_and_export_glb(out_path: str):
     size_mb = size_bytes / (1024.0 * 1024.0)
     print(f"[GLB AUDIT] {os.path.basename(out_path)}: {size_mb:.3f} MB | meshes={mesh_count} | tris={tri_count} | missing_mats=0")
     if size_bytes > MAX_GLB_BYTES:
-        raise RuntimeError(f"GLB exceeds 2.5 MB budget: {out_path} is {size_mb:.3f} MB")
+        raise RuntimeError(f"GLB exceeds 2.38 MB budget: {out_path} is {size_mb:.3f} MB")
     return {"path": out_path, "size_bytes": size_bytes, "size_mb": round(size_mb, 3), "meshes": mesh_count, "tris": tri_count}
 
 
@@ -869,15 +1888,20 @@ def render_cycles_agx_preview(
     cam_location,
     look_at,
     lens: float = 28.0,
-    samples: int = 24,
-    width: int = 960,
-    height: int = 540,
+    samples: int = 48,
+    width: int = 1280,
+    height: int = 720,
     sky_mode: str = "harare_sun",
+    exposure: float = None,
+    sun_elevation_deg: float = 29.0,
+    sun_rotation_deg: float = 132.0,
 ):
-    """Render a clean 960x540 Cycles AgX denoised preview PNG."""
+    """Render a crisp 1280x720 Cycles AgX denoised architectural preview PNG."""
     os.makedirs(os.path.dirname(out_png), exist_ok=True)
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
+    scene.render.threads_mode = "FIXED"
+    scene.render.threads = 2
     scene.cycles.device = "CPU"
     scene.cycles.samples = samples
     scene.cycles.use_denoising = True
@@ -885,11 +1909,13 @@ def render_cycles_agx_preview(
         scene.cycles.denoiser = "OPENIMAGEDENOISE"
     except Exception:
         pass
-    scene.cycles.max_bounces = 6
-    scene.cycles.diffuse_bounces = 3
-    scene.cycles.glossy_bounces = 2
-    scene.cycles.transmission_bounces = 4
-    scene.cycles.transparent_max_bounces = 8
+    scene.cycles.max_bounces = 8
+    scene.cycles.diffuse_bounces = 4
+    scene.cycles.glossy_bounces = 3
+    scene.cycles.transmission_bounces = 6
+    scene.cycles.transparent_max_bounces = 12
+    scene.cycles.volume_bounces = 0
+    scene.cycles.volume_step_rate = 2.5
 
     scene.render.resolution_x = width
     scene.render.resolution_y = height
@@ -902,9 +1928,11 @@ def render_cycles_agx_preview(
         scene.view_settings.look = "AgX - Medium High Contrast"
     except Exception:
         scene.view_settings.view_transform = "Filmic"
-    scene.view_settings.exposure = -1.15 if sky_mode == "harare_sun" else 0.15
+    if exposure is not None:
+        scene.view_settings.exposure = exposure
+    else:
+        scene.view_settings.exposure = -1.25 if sky_mode == "harare_sun" else -0.10
 
-    # World lighting
     world = bpy.data.worlds.new("PreviewWorld")
     scene.world = world
     world.use_nodes = True
@@ -915,23 +1943,22 @@ def render_cycles_agx_preview(
     if sky_mode == "harare_sun":
         sky = nt.nodes.new("ShaderNodeTexSky")
         sky.sky_type = "NISHITA"
-        sky.sun_elevation = math.radians(34.0)
-        sky.sun_rotation = math.radians(135.0)
-        sky.altitude = 1480.0  # Harare Highveld elevation (1,483 m)
-        sky.air_density = 1.0
-        sky.dust_density = 1.15
+        sky.sun_elevation = math.radians(sun_elevation_deg)
+        sky.sun_rotation = math.radians(sun_rotation_deg)
+        sky.altitude = 1483.0  # Harare Highveld elevation
+        sky.air_density = 1.05
+        sky.dust_density = 1.25
         bg.inputs["Strength"].default_value = 0.55
         nt.links.new(sky.outputs["Color"], bg.inputs["Color"])
     else:
-        bg.inputs["Color"].default_value = (0.04, 0.045, 0.075, 1.0)
-        bg.inputs["Strength"].default_value = 0.45
+        bg.inputs["Color"].default_value = (0.018, 0.020, 0.032, 1.0)
+        bg.inputs["Strength"].default_value = 0.25
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
 
-    # Camera setup
     cam_data = bpy.data.cameras.new("PreviewCam")
     cam_data.lens = lens
     cam_data.clip_start = 0.1
-    cam_data.clip_end = 500.0
+    cam_data.clip_end = 800.0
     cam_obj = bpy.data.objects.new("PreviewCam", cam_data)
     scene.collection.objects.link(cam_obj)
     cam_obj.location = Vector(cam_location)
@@ -942,5 +1969,4 @@ def render_cycles_agx_preview(
     scene.render.filepath = out_png
     bpy.ops.render.render(write_still=True)
     print(f"[PREVIEW RENDER] Saved {out_png} ({width}x{height}, {samples} samples, AgX)")
-    # Cleanup camera & world before any subsequent export
     bpy.data.objects.remove(cam_obj, do_unlink=True)

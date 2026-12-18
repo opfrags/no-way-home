@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
 """
-LOC-10 (ZoneRoot_MountPleasant) — Walkable 6,000-Seat Megachurch Auditorium & Worship Stage.
-Inspired by real Harare Celebration Centre interior acoustics & stage production:
-  - Open grand foyer threshold leading straight down a wide walkable central aisle + 2 radial side aisles
-  - Sweeping curved terraced stadium seating bowl (lower + elevated risers, contoured burgundy-velvet seating rows)
-  - Wide elevated curved worship stage (22m W x 11m D x 1.35m H) with twin walkable side steps
-  - Dramatic vertical Mukwa/Teak acoustic timber slat backdrop with warm recessed cove LED strips
-  - Panoramic glowing main worship LED screen wall (14m x 5.2m) + twin IMAG side screens (emit_from_albedo)
-  - Transparent acrylic pulpit lectern, 3-tier curved choir risers with chrome rails, drum shield & stage monitors
-  - Authentic twin hung d&b-style J-curve line-array speaker clusters + hung subwoofers (94 dB choir bass!)
-  - Overhead galvanized steel box lighting trusses with moving-head stage spotlights & acoustic wall baffles
+LOC-10 (ZoneRoot_MountPleasant) — Walkable 6,000-Seat Megachurch Auditorium & Worship Stage (v3 — Real Celebration Centre Harare Reference).
+Matched directly to real Celebration Centre Harare (Mondo-DR Awards) photography:
+  - Monumental crisp matte-white architectural proscenium surround & acoustic side wings with vertical ministry banners
+  - Recessed matte-black proscenium stage box with black velvet side drapes & vertical ribbed Rhodesian teak flanking slats
+  - THREE flown curved black d&b Y-Series line-array clusters (Left, Center, Right) + flown subwoofers suspended from angled dark ceiling ports
+  - Straight upstage & angled diagonal overhead aluminum concert trusses rigged with moving-head lights
+  - High-contrast split panoramic stage LED walls (vivid cobalt/cyan left + hot-magenta/violet/cobalt streaking main screen)
+  - 512px dark walnut / Rhodesian teak hardwood stage floor + dark charcoal acoustic curved fascia
+  - Clear multi-panel acrylic drum shield w/ full drum kit, tiered choir risers w/ chrome rails, ebony baby grand piano + synth rig, clear acrylic pulpit
+  - Curved rows of plush deep-burgundy auditorium seats w/ dark wood/steel armrests & charcoal carpeted stepped aisles
+  - Dramatic royal-blue, electric-magenta & warm-amber concert lighting + subtle bounded stage haze for Cycles AgX 1280x720 preview
 
 Blender coords (Z-up, -Y south entry -> +Y north stage; Godot Y-up, +Z south entry -> -Z north stage).
-Exports: assets/models/mount_pleasant_loc10/megachurch_auditorium_stage.glb
-Preview: .../scratch/loc10_previews/02_auditorium_stage_av.png (rendered with auditorium stage + elevated AV booth glass overlook!)
+Exports: assets/models/mount_pleasant_loc10/megachurch_auditorium_stage.glb (<= 2.38 MB)
+Preview: .../scratch/loc10_v2_previews/02_auditorium_stage_av.png (1280x720, 48 samples, AgX)
 """
 
 import math
@@ -21,63 +22,68 @@ import os
 import sys
 import bmesh
 import bpy
-from mathutils import Euler, Vector
+from mathutils import Euler, Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(__file__))
 import pbr_materials_common as pbr
 
 
-def build_auditorium_floor_and_terraced_bowl(col, mat_carpet, mat_aisle, mat_step_glow, mat_velvet, mat_walnut, mat_acoustic_wall):
-    """Walkable central/side aisles + curved terraced seating risers & contoured upholstered chair banks."""
+def build_auditorium_floor_and_terraced_bowl(
+    col, mat_carpet, mat_aisle, mat_step_glow, mat_burgundy, mat_seat_steel, mat_arm_wood, mat_acoustic_fabric, mat_timber_slats, mat_bronze
+):
+    """Walkable central/side aisles, charcoal carpet risers, contoured deep-burgundy theater seats & architectural acoustic walls."""
     # Main sanctuary floor slab (Z = 0.0 flush walkable top surface)
-    pbr.add_box("AuditoriumFloorBase", (49.5, 36.5, 0.24), location=(0.0, 0.5, -0.12), mat=mat_carpet, uv_scale=0.22, col=col)
+    pbr.add_box("AuditoriumFloorBase", (50.0, 37.5, 0.24), location=(0.0, 0.8, -0.12), mat=mat_carpet, uv_scale=0.35, col=col)
     # Central grand aisle carpet runner (X in [-2.6, 2.6], Y from -17.5 foyer to +4.2 stage apron)
-    pbr.add_box("CentralGrandAisle", (4.8, 22.0, 0.03), location=(0.0, -6.5, 0.015), mat=mat_aisle, uv_scale=0.35, col=col)
-    # Luminous recessed floor guide strips along central aisle
+    pbr.add_box("CentralGrandAisle", (4.8, 22.0, 0.025), location=(0.0, -6.5, 0.012), mat=mat_aisle, uv_scale=0.45, col=col)
     for side in (-1.0, 1.0):
-        pbr.add_box(f"AisleGuideStrip_{'E' if side > 0 else 'W'}", (0.08, 21.4, 0.025), location=(side * 2.38, -6.5, 0.025), mat=mat_step_glow, col=col)
+        s_tag = "E" if side > 0 else "W"
+        pbr.add_box(f"AisleBronzeEdge_{s_tag}", (0.10, 21.8, 0.026), location=(side * 2.44, -6.5, 0.014), mat=mat_bronze, col=col)
+        pbr.add_box(f"AisleGuideStrip_{s_tag}", (0.06, 21.4, 0.028), location=(side * 2.34, -6.5, 0.018), mat=mat_step_glow, col=col)
 
-    # Curved terraced amphitheatre seating bowl (8 sweeping concentric tiers on East & West wings + upper rear balcony)
-    # Keeps central grand aisle (X in [-3.2, 3.2]) and rear cross-concourse cleanly walkable!
-    bm_seats = bmesh.new()
-    bm_backs = bmesh.new()
-    bm_arms = bmesh.new()
+    # Curved terraced stadium seating bowl — plush deep-burgundy upholstered seats w/ wooden armrest caps & dark steel frames!
+    bm_cush = bmesh.new()
+    bm_frame = bmesh.new()
+    bm_wood_arm = bmesh.new()
+    bm_step_led = bmesh.new()
 
-    def _bm_box(bm, cx, cy, cz, sx, sy, sz, rot_z=0.0):
-        m = Euler((0.0, 0.0, rot_z)).to_matrix().to_4x4()
+    def _bm_box(bm, cx, cy, cz, sx, sy, sz, rot_z=0.0, rot_x=0.0):
+        m = Euler((rot_x, 0.0, rot_z), "XYZ").to_matrix().to_4x4()
         m.translation = Vector((cx, cy, cz))
         res = bmesh.ops.create_cube(bm, size=1.0)
         bmesh.ops.scale(bm, vec=Vector((sx, sy, sz)), verts=res["verts"])
         bmesh.ops.transform(bm, matrix=m, verts=res["verts"])
 
-    for row in range(8):
-        # Row 0 closest to stage (Y = +1.8), row 7 toward rear (Y = -11.5)
-        tier_z = 0.0 if row < 2 else (row - 1) * 0.28
-        base_y = 1.6 - row * 1.85
-        radius = 16.5 + row * 1.95
-        # Flanking seating arcs on West (-X) and East (+X), split by radial side aisles
+    for row in range(7):
+        tier_z = 0.0 if row < 2 else (row - 1) * 0.30
+        radius = 16.4 + row * 2.05
         for sector_start, sector_end in [(-56.0, -34.0), (-29.0, -11.0), (11.0, 29.0), (34.0, 56.0)]:
             mid_deg = 0.5 * (sector_start + sector_end)
             arc_rad = math.radians(sector_end - sector_start)
-            chord_w = radius * arc_rad * 0.98
+            chord_w = radius * arc_rad * 0.99
             ang_m = math.radians(mid_deg)
             rx = math.sin(ang_m) * radius
             ry = 14.2 - math.cos(ang_m) * radius
             if ry < -13.5 or abs(rx) > 22.8:
                 continue
-            # Terraced riser platform slab
+            # Terraced charcoal acoustic carpet riser platform + recessed warm LED step nosing
             if tier_z > 0.01:
                 pbr.add_box(
                     f"SeatingRiser_R{row}_{int(mid_deg)}",
-                    (chord_w, 1.65, tier_z),
+                    (chord_w, 1.82, tier_z),
                     location=(rx, ry, tier_z * 0.5),
                     rotation=(0.0, 0.0, ang_m),
                     mat=mat_carpet,
                     bevel=0.02,
+                    uv_scale=0.38,
                     col=col,
                 )
-            # Continuous contoured upholstered chair bank along sector (high detail, low draw-call via merged BMesh!)
-            n_chairs = max(4, int(chord_w / 0.62))
+                nx = math.sin(ang_m) * (radius - 0.90)
+                ny = 14.2 - math.cos(ang_m) * (radius - 0.90)
+                _bm_box(bm_step_led, nx, ny, tier_z - 0.03, chord_w * 0.96, 0.045, 0.035, ang_m)
+
+            # Plush contoured deep-burgundy theater chairs along curved row (lean 4-box silhouette per chair!)
+            n_chairs = max(4, int(chord_w / 0.86))
             for ci in range(n_chairs):
                 frac = (ci + 0.5) / float(n_chairs)
                 c_deg = sector_start + frac * (sector_end - sector_start)
@@ -86,281 +92,718 @@ def build_auditorium_floor_and_terraced_bowl(col, mat_carpet, mat_aisle, mat_ste
                 cy = 14.2 - math.cos(c_ang) * radius
                 if cy < -13.4 or abs(cx) > 22.5:
                     continue
-                # Seat cushion
-                _bm_box(bm_seats, cx, cy, tier_z + 0.44, 0.52, 0.48, 0.11, c_ang)
-                # Contoured backrest angled slightly toward stage (+Y)
-                bx = cx - math.sin(c_ang) * 0.21
-                by = cy + math.cos(c_ang) * 0.21
-                _bm_box(bm_backs, bx, by, tier_z + 0.78, 0.52, 0.11, 0.56, c_ang)
-                # Walnut armrests + steel leg stanchion
-                ax = cx + math.cos(c_ang) * 0.27
-                ay = cy + math.sin(c_ang) * 0.27
-                _bm_box(bm_arms, ax, ay, tier_z + 0.34, 0.06, 0.44, 0.56, c_ang)
+                fwd_x, fwd_y = -math.sin(c_ang), math.cos(c_ang)
+                right_x, right_y = math.cos(c_ang), math.sin(c_ang)
 
-    for bname, bm, mat in [
-        ("AuditoriumChairs_Cushions", bm_seats, mat_velvet),
-        ("AuditoriumChairs_Backrests", bm_backs, mat_velvet),
-        ("AuditoriumChairs_WalnutArms", bm_arms, mat_walnut),
+                # Plush cushioned seat pan + ergonomic angled backrest
+                _bm_box(bm_cush, cx, cy, tier_z + 0.44, 0.56, 0.48, 0.12, c_ang, rot_x=math.radians(4.0))
+                bx = cx - fwd_x * 0.22
+                by = cy - fwd_y * 0.22
+                _bm_box(bm_cush, bx, by, tier_z + 0.80, 0.56, 0.12, 0.62, c_ang, rot_x=math.radians(-11.0))
+
+                # Shared steel stanchion leg + dark Rhodesian teak wooden armrest cap
+                arm_offsets = [0.32] if ci > 0 else [-0.32, 0.32]
+                for a_off in arm_offsets:
+                    ax = cx + right_x * a_off
+                    ay = cy + right_y * a_off
+                    _bm_box(bm_frame, ax, ay, tier_z + 0.30, 0.06, 0.10, 0.60, c_ang)
+                    _bm_box(bm_wood_arm, ax - fwd_x * 0.02, ay - fwd_y * 0.02, tier_z + 0.615, 0.08, 0.44, 0.055, c_ang)
+
+    for bname, bm, mat, uvs in [
+        ("AuditoriumChairs_BurgundyCushions", bm_cush, mat_burgundy, 0.9),
+        ("AuditoriumChairs_CharcoalFrames", bm_frame, mat_seat_steel, 0.6),
+        ("AuditoriumChairs_WoodArmrests", bm_wood_arm, mat_arm_wood, 0.8),
+        ("AuditoriumRiser_StepNosingsLED", bm_step_led, mat_step_glow, 0.5),
     ]:
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
         mesh = bpy.data.meshes.new(bname)
         bm.to_mesh(mesh)
         bm.free()
         obj = bpy.data.objects.new(bname, mesh)
         obj.data.materials.append(mat)
-        pbr.apply_box_uv(obj, 0.5)
+        pbr.apply_box_uv(obj, uvs)
         pbr.set_smooth_by_angle(obj)
         pbr.link_obj(obj, col)
 
-    # Interior angled acoustic wall baffle panels along East & West walls
+    # Outer Auditorium Side Walls (alternating vertical Rhodesian teak slats & dark charcoal acoustic panels)
     for side in (-1.0, 1.0):
+        s_tag = "E" if side > 0 else "W"
+        pbr.add_box(f"AuditoriumSideEnclosure_{s_tag}", (0.42, 36.5, 15.8), location=(side * 24.8, 0.5, 7.9), mat=mat_acoustic_fabric, uv_scale=0.28, col=col)
         for i in range(9):
-            py = -13.0 + i * 3.6
+            py = -12.5 + i * 3.5
+            panel_mat = mat_timber_slats if i % 2 == 0 else mat_acoustic_fabric
             pbr.add_box(
-                f"AcousticWallBaffle_{'E' if side > 0 else 'W'}_{i}",
-                (0.45, 2.8, 9.2),
-                location=(side * 24.4, py, 6.2),
-                rotation=(0.0, 0.0, side * math.radians(14.0)),
-                mat=mat_acoustic_wall,
+                f"AcousticWallPanel_{s_tag}_{i}",
+                (0.46, 2.85, 10.6),
+                location=(side * 24.15, py, 6.6),
+                rotation=(0.0, 0.0, side * math.radians(12.0)),
+                mat=panel_mat,
                 bevel=0.04,
-                uv_scale=0.25,
+                uv_scale=0.35,
                 col=col,
             )
             pbr.add_box(
-                f"AcousticBaffleAccent_{'E' if side > 0 else 'W'}_{i}",
-                (0.08, 0.16, 8.4),
-                location=(side * 24.12, py - 1.35, 6.2),
-                mat=mat_step_glow,
+                f"AcousticPanelFrame_{s_tag}_{i}",
+                (0.14, 2.95, 0.16),
+                location=(side * 23.92, py, 1.35),
+                rotation=(0.0, 0.0, side * math.radians(12.0)),
+                mat=mat_bronze,
                 col=col,
             )
 
+    # Full dark acoustic ceiling roof deck
+    pbr.add_box("AuditoriumCeilingDeck", (51.0, 38.0, 0.35), location=(0.0, 0.5, 15.8), mat=mat_acoustic_fabric, uv_scale=0.20, col=col)
 
-def build_worship_stage_led_and_choir(col, mat_stage_wood, mat_timber_slats, mat_led_screen, mat_bronze, mat_gold, mat_acrylic, mat_dark_steel, mat_cove_glow):
-    """Elevated wide worship stage, timber-slat acoustic backdrop, glowing LED screen wall, choir risers & pulpit."""
-    stage_h = 1.35
-    # Main wide stage deck (23m W x 11.5m D) + offset curved front stage apron (no coplanar z-fighting!)
-    pbr.add_box("WorshipStageDeck", (23.0, 11.5, stage_h), location=(0.0, 10.2, stage_h * 0.5), mat=mat_stage_wood, bevel=0.04, uv_scale=0.22, col=col)
-    pbr.add_cylinder("WorshipStageApron", radius=7.6, depth=stage_h - 0.02, segments=28, location=(0.0, 5.2, (stage_h - 0.02) * 0.5), mat=mat_stage_wood, uv_scale=0.20, col=col)
-    # Rich dark carpet rug inlay on front apron center
-    pbr.add_cylinder("WorshipStageApronInlay", radius=6.4, depth=0.02, segments=24, location=(0.0, 5.2, stage_h - 0.005), mat=mat_bronze, col=col)
-    # Warm under-apron LED stage lip
-    pbr.add_box("StageApronGlowStrip", (22.6, 0.14, 0.10), location=(0.0, 4.42, stage_h - 0.12), mat=mat_cove_glow, col=col)
 
-    # Walkable stage access stairs on East & West flanks (5 wide treads each)
+def build_celebration_proscenium_surround(
+    col, mat_white_plaster, mat_black_stage, mat_timber_slats, mat_ministry_banner, mat_bronze, mat_dark_steel
+):
+    """
+    REAL Celebration Centre Harare (loc10_mondo_1.png) monumental crisp matte-white architectural proscenium surround,
+    vertical cloth ministry banners, recessed matte-black stage box, pleated black stage drapes & angled ceiling speaker ports!
+    """
+    # 1. Monumental White Architectural Proscenium Side Wings flanking the recessed matte-black stage opening (X in [-11.4, +11.4])
     for side in (-1.0, 1.0):
-        for s in range(5):
-            sh = (s + 1) * (stage_h / 5.0)
-            pbr.add_box(
-                f"StageStep_{'E' if side > 0 else 'W'}_{s}",
-                (2.6, 0.52, sh),
-                location=(side * 9.8, 2.3 + s * 0.46, sh * 0.5),
-                mat=mat_stage_wood,
-                bevel=0.02,
-                col=col,
-            )
-
-    # Dramatic vertical Mukwa/Teak acoustic timber slat backdrop behind stage (Y = 16.0)
-    pbr.add_box("StageBackdrop_Center", (18.0, 0.55, 11.8), location=(0.0, 16.2, 6.4), mat=mat_timber_slats, bevel=0.04, uv_scale=0.35, col=col)
-    for side in (-1.0, 1.0):
+        s_tag = "E" if side > 0 else "W"
+        wing_x = side * 15.8
+        wing_y = 4.65
+        wing_rot = side * math.radians(9.0)
         pbr.add_box(
-            f"StageBackdrop_Wing_{'E' if side > 0 else 'W'}",
-            (8.6, 0.55, 11.2),
-            location=(side * 12.6, 14.8, 6.2),
-            rotation=(0.0, 0.0, side * math.radians(22.0)),
-            mat=mat_timber_slats,
+            f"ProsceniumWhiteWing_{s_tag}",
+            (9.2, 0.85, 15.2),
+            location=(wing_x, wing_y, 7.6),
+            rotation=(0.0, 0.0, wing_rot),
+            mat=mat_white_plaster,
             bevel=0.04,
-            uv_scale=0.35,
+            uv_scale=0.18,
             col=col,
         )
-        # Warm vertical recessed cove LED light pillars framing LED screen
-        pbr.add_box(f"StageCoveLight_{'E' if side > 0 else 'W'}", (0.18, 0.22, 9.6), location=(side * 8.2, 15.85, 6.8), mat=mat_cove_glow, col=col)
+        # Subtle recessed architectural vertical reveal trim on inner proscenium jamb edge
+        pbr.add_box(
+            f"ProsceniumInnerReveal_{s_tag}",
+            (0.28, 1.25, 11.4),
+            location=(side * 11.35, 5.25, 5.7),
+            mat=mat_dark_steel,
+            bevel=0.02,
+            col=col,
+        )
+        # Tall Vertical Woven Ministry Cloth Banner mounted on each white proscenium side wing (loc10_mondo_1.png!)
+        bx = side * 14.35
+        by = 4.02
+        pbr.add_box(
+            f"MinistryBannerRailTop_{s_tag}",
+            (2.82, 0.08, 0.08),
+            location=(bx, by, 7.98),
+            rotation=(0.0, 0.0, wing_rot),
+            mat=mat_dark_steel,
+            col=col,
+        )
+        pbr.add_box(
+            f"MinistryBannerRailBot_{s_tag}",
+            (2.82, 0.08, 0.08),
+            location=(bx, by, 2.92),
+            rotation=(0.0, 0.0, wing_rot),
+            mat=mat_dark_steel,
+            col=col,
+        )
+        pbr.add_uv_quad(
+            f"MinistryBannerCloth_{s_tag}",
+            width=2.72,
+            height=4.98,
+            location=(bx - side * 0.03, by - 0.04, 5.45),
+            rotation=(0.0, 0.0, wing_rot),
+            mat=mat_ministry_banner,
+            col=col,
+        )
+        # Outer white architectural splayed transition wall tying proscenium wings seamlessly to auditorium side walls
+        pbr.add_box(
+            f"ProsceniumOuterSplay_{s_tag}",
+            (6.4, 0.72, 15.2),
+            location=(side * 22.0, 3.0, 7.6),
+            rotation=(0.0, 0.0, side * math.radians(26.0)),
+            mat=mat_white_plaster,
+            bevel=0.04,
+            uv_scale=0.18,
+            col=col,
+        )
 
-    # Panoramic Main Glowing Worship LED Screen Wall (14.2m W x 5.2m H) + bezel frame
-    pbr.add_box("MainLedScreenFrame", (14.6, 0.34, 5.55), location=(0.0, 15.65, 6.9), mat=mat_dark_steel, bevel=0.04, col=col)
-    pbr.add_uv_quad("MainLedScreenSurface", width=14.1, height=5.1, location=(0.0, 15.44, 6.9), rotation=(0.0, 0.0, 0.0), mat=mat_led_screen, col=col)
+    # 2. Massive Crisp Off-White Proscenium Header Beam spanning above the stage opening (Z = 10.9..14.4)
+    pbr.add_box(
+        "ProsceniumWhiteHeaderBeam",
+        (25.0, 0.95, 3.65),
+        location=(0.0, 5.05, 12.75),
+        mat=mat_white_plaster,
+        bevel=0.04,
+        uv_scale=0.18,
+        col=col,
+    )
+    # Recessed dark steel header soffit lip along the top of the stage opening
+    pbr.add_box("ProsceniumHeaderLip", (23.2, 1.35, 0.24), location=(0.0, 5.30, 10.92), mat=mat_dark_steel, col=col)
 
-    # Twin angled IMAG Side Projection Screens (5.2m x 3.0m) flanking the stage
+    # 3. Sloped White Architectural Acoustic Ceiling Fascia with 3 Recessed Dark Ceiling Speaker Ports (loc10_mondo_1.png!)
+    pbr.add_box(
+        "ProsceniumCeilingFascia_W",
+        (11.5, 4.4, 0.36),
+        location=(-16.5, 2.5, 14.35),
+        rotation=(math.radians(10.0), 0.0, 0.0),
+        mat=mat_white_plaster,
+        uv_scale=0.18,
+        col=col,
+    )
+    pbr.add_box(
+        "ProsceniumCeilingFascia_E",
+        (11.5, 4.4, 0.36),
+        location=(16.5, 2.5, 14.35),
+        rotation=(math.radians(10.0), 0.0, 0.0),
+        mat=mat_white_plaster,
+        uv_scale=0.18,
+        col=col,
+    )
+    pbr.add_box(
+        "ProsceniumCeilingFascia_MidL",
+        (7.4, 4.4, 0.36),
+        location=(-5.4, 2.5, 14.35),
+        rotation=(math.radians(10.0), 0.0, 0.0),
+        mat=mat_white_plaster,
+        uv_scale=0.18,
+        col=col,
+    )
+    pbr.add_box(
+        "ProsceniumCeilingFascia_MidR",
+        (7.4, 4.4, 0.36),
+        location=(5.4, 2.5, 14.35),
+        rotation=(math.radians(10.0), 0.0, 0.0),
+        mat=mat_white_plaster,
+        uv_scale=0.18,
+        col=col,
+    )
+    # 3 Recessed Dark Acoustic Speaker Rigging Ports with warm mahogany/bronze trim frames (Left, Center, Right)
+    for port_name, px, pw in [("Left", -10.5, 3.0), ("Center", 0.0, 4.0), ("Right", 10.5, 3.0)]:
+        pbr.add_box(
+            f"CeilingSpeakerPortRecess_{port_name}",
+            (pw, 3.8, 0.55),
+            location=(px, 2.5, 14.65),
+            rotation=(math.radians(10.0), 0.0, 0.0),
+            mat=mat_black_stage,
+            col=col,
+        )
+        pbr.add_box(
+            f"CeilingSpeakerPortFrame_{port_name}",
+            (pw + 0.28, 3.95, 0.14),
+            location=(px, 2.48, 14.15),
+            rotation=(math.radians(10.0), 0.0, 0.0),
+            mat=mat_bronze,
+            col=col,
+        )
+
+    # 4. Recessed Matte-Black Proscenium Stage Box (Y = 5.2..16.4) + Vertical Ribbed Teak Acoustic Flanks
+    pbr.add_box("StageBox_BackBlackWall", (28.0, 0.45, 14.6), location=(0.0, 16.35, 7.6), mat=mat_black_stage, uv_scale=0.25, col=col)
+    pbr.add_box("StageBox_UpperBlackWall", (48.0, 0.45, 4.5), location=(0.0, 16.5, 13.8), mat=mat_black_stage, uv_scale=0.25, col=col)
     for side in (-1.0, 1.0):
-        sx = side * 12.5
-        sy = 14.1
-        rot_z = side * math.radians(22.0)
-        pbr.add_box(f"ImagScreenFrame_{'E' if side > 0 else 'W'}", (5.4, 0.28, 3.2), location=(sx, sy, 7.1), rotation=(0.0, 0.0, rot_z), mat=mat_dark_steel, bevel=0.03, col=col)
-        # Offset quad slightly toward viewer (-Y in local rotated frame)
-        qx = sx + math.sin(rot_z) * 0.18
-        qy = sy - math.cos(rot_z) * 0.18
-        pbr.add_uv_quad(f"ImagScreenFace_{'E' if side > 0 else 'W'}", width=5.1, height=2.9, location=(qx, qy, 7.1), rotation=(0.0, 0.0, rot_z), mat=mat_led_screen, col=col)
+        s_tag = "E" if side > 0 else "W"
+        # Matte-black stage wing enclosure walls
+        pbr.add_box(f"StageBox_SideBlackWall_{s_tag}", (0.45, 11.4, 14.6), location=(side * 13.4, 10.8, 7.6), mat=mat_black_stage, uv_scale=0.25, col=col)
+        # Pleated matte-black stage velvet leg curtains framing proscenium opening
+        for p_i in range(4):
+            pbr.add_cylinder(
+                f"StageProsceniumDrape_{s_tag}_{p_i}",
+                radius=0.18,
+                depth=10.2,
+                segments=10,
+                location=(side * (11.15 - p_i * 0.22), 5.85 + p_i * 0.12, 6.1),
+                mat=mat_black_stage,
+                col=col,
+            )
+        # Vertical ribbed Rhodesian teak acoustic slat flank panels tucked cleanly inside the stage wings!
+        pbr.add_box(
+            f"StageFlankTeakSlats_{s_tag}",
+            (0.32, 7.6, 8.8),
+            location=(side * 12.6, 11.6, 5.8),
+            rotation=(0.0, 0.0, side * math.radians(6.0)),
+            mat=mat_timber_slats,
+            bevel=0.03,
+            uv_scale=0.38,
+            col=col,
+        )
 
-    # 3-Tier Curved Choir Risers (Rear of stage, accommodating Harare Celebration-style 300-voice choir)
-    for tier in range(3):
-        th = 0.34 * (tier + 1)
-        ty = 11.4 + tier * 1.18
-        tw = 13.8 + tier * 1.1
-        pbr.add_box(f"ChoirRiserTier_{tier}", (tw, 1.12, th), location=(0.0, ty, stage_h + th * 0.5), mat=mat_stage_wood, bevel=0.02, col=col)
-        pbr.add_box(f"ChoirRiserGlow_{tier}", (tw * 0.96, 0.06, 0.05), location=(0.0, ty - 0.56, stage_h + th - 0.06), mat=mat_cove_glow, col=col)
-    # Rear chrome safety rail behind top choir riser
-    pbr.add_box("ChoirRearSafetyRail", (15.8, 0.06, 0.06), location=(0.0, 14.35, stage_h + 1.95), mat=mat_gold, col=col)
-    for rx in (-7.6, -3.8, 0.0, 3.8, 7.6):
-        pbr.add_cylinder(f"ChoirRailPost_{int(rx)}", 0.03, 0.95, 8, (rx, 14.35, stage_h + 1.48), mat=mat_gold, col=col)
 
-    # Transparent Acrylic Preacher Pulpit / Lectern at center apron + gooseneck mic + monitor wedges
-    pbr.add_box("PulpitBase", (1.25, 0.78, 0.12), location=(0.0, 3.6, stage_h + 0.06), mat=mat_bronze, bevel=0.02, col=col)
-    pbr.add_box("PulpitAcrylicColumn", (0.58, 0.24, 1.05), location=(0.0, 3.6, stage_h + 0.64), mat=mat_acrylic, col=col)
-    pbr.add_box("PulpitReadingDeck", (1.15, 0.62, 0.06), location=(0.0, 3.6, stage_h + 1.20), rotation=(math.radians(14.0), 0.0, 0.0), mat=mat_acrylic, col=col)
-    for mx in (-0.28, 0.28):
-        pbr.add_cylinder(f"PulpitMic_{int(mx*10)}", 0.012, 0.34, 8, (mx, 3.72, stage_h + 1.38), rotation=(math.radians(-20.0), 0.0, 0.0), mat=mat_dark_steel, col=col)
+def build_podium_drumkit_and_grand_piano(
+    col, stage_h, mat_brushed_steel, mat_clear_acrylic, mat_walnut, mat_gold, mat_ebony, mat_dark_steel, mat_chrome, mat_burgundy, mat_ivory
+):
+    """Clear acrylic architectural pulpit w/ gooseneck mics, full drum kit behind clear multi-panel acrylic drum shield, ebony baby grand piano & synth rig."""
+    # 1. Clear Acrylic & Brushed-Steel Architectural Pulpit at Front Center Apron (0.0, 3.55, stage_h)
+    px, py, pz = 0.0, 3.55, stage_h
+    pbr.add_box("PulpitBaseWalnut", (1.24, 0.78, 0.08), location=(px, py, pz + 0.04), mat=mat_walnut, bevel=0.02, uv_scale=0.5, col=col)
+    pbr.add_box("PulpitBaseSteelTrim", (1.12, 0.66, 0.045), location=(px, py, pz + 0.105), mat=mat_brushed_steel, bevel=0.015, col=col)
+    for sx in (-0.38, 0.38):
+        pbr.add_box(
+            f"PulpitAcrylicSide_{int(sx*100)}",
+            (0.045, 0.28, 1.06),
+            location=(px + sx, py, pz + 0.64),
+            rotation=(math.radians(-6.0), 0.0, 0.0),
+            mat=mat_clear_acrylic,
+            bevel=0.008,
+            col=col,
+        )
+        pbr.add_cylinder(
+            f"PulpitChromeRod_{int(sx*100)}",
+            0.018, 1.08, 10, (px + sx, py - 0.12, pz + 0.64),
+            rotation=(math.radians(-6.0), 0.0, 0.0), mat=mat_chrome, col=col,
+        )
+    pbr.add_box(
+        "PulpitClearAcrylicFront",
+        (0.76, 0.03, 0.98),
+        location=(px, py - 0.14, pz + 0.64),
+        rotation=(math.radians(-6.0), 0.0, 0.0),
+        mat=mat_clear_acrylic,
+        bevel=0.006,
+        col=col,
+    )
+    pbr.add_box("PulpitCrossV", (0.032, 0.022, 0.40), location=(px, py - 0.165, pz + 0.72), rotation=(math.radians(-6.0), 0.0, 0.0), mat=mat_gold, col=col)
+    pbr.add_box("PulpitCrossH", (0.22, 0.022, 0.032), location=(px, py - 0.175, pz + 0.81), rotation=(math.radians(-6.0), 0.0, 0.0), mat=mat_gold, col=col)
+    pbr.add_box("PulpitAcrylicDeck", (1.16, 0.62, 0.042), location=(px, py, pz + 1.18), rotation=(math.radians(15.0), 0.0, 0.0), mat=mat_clear_acrylic, bevel=0.01, col=col)
+    pbr.add_box("PulpitPaperLip", (1.06, 0.03, 0.045), location=(px, py + 0.27, pz + 1.28), rotation=(math.radians(15.0), 0.0, 0.0), mat=mat_chrome, col=col)
+    for side in (-1.0, 1.0):
+        mx = px + side * 0.28
+        s_tag = "E" if side > 0 else "W"
+        pbr.add_cylinder(f"PulpitMicBase_{s_tag}", 0.032, 0.03, 10, (mx, py - 0.18, pz + 1.16), mat=mat_dark_steel, col=col)
+        pbr.add_cylinder(f"PulpitMicStemLow_{s_tag}", 0.008, 0.22, 8, (mx, py - 0.16, pz + 1.28), rotation=(math.radians(12.0), 0.0, 0.0), mat=mat_dark_steel, col=col)
+        pbr.add_cylinder(f"PulpitMicStemTop_{s_tag}", 0.007, 0.18, 8, (mx - side * 0.04, py - 0.08, pz + 1.41), rotation=(math.radians(52.0), side * math.radians(16.0), 0.0), mat=mat_dark_steel, col=col)
+        pbr.add_cylinder(f"PulpitMicCapsule_{s_tag}", 0.018, 0.055, 10, (mx - side * 0.08, py - 0.01, pz + 1.46), rotation=(math.radians(65.0), side * math.radians(20.0), 0.0), mat=mat_dark_steel, col=col)
 
-    # 6 angled floor monitor wedges along front stage apron + clear acrylic drum shield on stage right
-    for mx in (-6.5, -4.0, -1.6, 1.6, 4.0, 6.5):
-        pbr.add_box(f"StageMonitorWedge_{int(mx*10)}", (0.68, 0.42, 0.32), location=(mx, 2.5, stage_h + 0.16), rotation=(math.radians(28.0), 0.0, 0.0), mat=mat_dark_steel, bevel=0.03, col=col)
-
-    # Acoustic acrylic drum shield cage + grand keyboard workstation on stage wings
+    # 2. Acoustic Drum Kit behind Clear 5-Panel Hinged Acrylic Drum Shield (Center-Right: X = +2.2, Y = 9.4 — exact loc10_mondo_1.png placement!)
+    dx, dy, dz = 2.2, 9.4, stage_h
+    pbr.add_box("DrumRiserPlatform", (3.6, 3.0, 0.22), location=(dx, dy, dz + 0.11), mat=mat_dark_steel, bevel=0.02, col=col)
+    dz_d = dz + 0.22
+    # 5-panel curved crystal-clear acrylic drum shield + bright vertical chrome hinge strips (iconic silhouette in loc10_mondo_1.png!)
     for panel_i in range(5):
-        ang = math.radians(-60.0 + panel_i * 30.0)
-        dx = -7.8 + math.sin(ang) * 1.45
-        dy = 9.2 - math.cos(ang) * 1.45
-        pbr.add_box(f"DrumShieldPanel_{panel_i}", (0.76, 0.04, 1.65), location=(dx, dy, stage_h + 0.84), rotation=(0.0, 0.0, ang), mat=mat_acrylic, col=col)
-    pbr.add_cylinder("KickDrumShell", 0.34, 0.48, 16, (-7.8, 9.2, stage_h + 0.38), rotation=(math.radians(90.0), 0.0, 0.0), mat=mat_bronze, col=col)
-    # Worship synth/keyboard rig on East stage wing
-    pbr.add_box("WorshipKeyboardBody", (1.65, 0.46, 0.14), location=(7.5, 8.6, stage_h + 0.88), rotation=(0.0, 0.0, math.radians(-18.0)), mat=mat_dark_steel, bevel=0.02, col=col)
-    for kx in (-0.65, 0.65):
-        pbr.add_cylinder(f"KeyboardStandLeg_{int(kx*10)}", 0.03, 0.84, 8, (7.5 + kx, 8.6, stage_h + 0.42), mat=mat_dark_steel, col=col)
+        ang = math.radians(-58.0 + panel_i * 29.0)
+        sx = dx + math.sin(ang) * 1.62
+        sy = dy - math.cos(ang) * 1.62
+        pbr.add_box(f"DrumShieldPanel_{panel_i}", (0.84, 0.025, 1.82), location=(sx, sy, dz_d + 0.91), rotation=(0.0, 0.0, ang), mat=mat_clear_acrylic, col=col)
+        pbr.add_box(f"DrumShieldTopTrim_{panel_i}", (0.85, 0.032, 0.032), location=(sx, sy, dz_d + 1.82), rotation=(0.0, 0.0, ang), mat=mat_chrome, col=col)
+        if panel_i < 4:
+            ang_h = math.radians(-43.5 + panel_i * 29.0)
+            hx = dx + math.sin(ang_h) * 1.62
+            hy = dy - math.cos(ang_h) * 1.62
+            pbr.add_cylinder(f"DrumShieldHinge_{panel_i}", 0.020, 1.84, 8, (hx, hy, dz_d + 0.92), mat=mat_chrome, col=col)
+
+    # Kick drum, rack toms, snare, floor tom, bronze cymbals & throne inside shield
+    pbr.add_cylinder("Drum_KickShell", 0.35, 0.50, 20, (dx, dy - 0.12, dz_d + 0.39), rotation=(math.radians(90.0), 0.0, 0.0), mat=mat_burgundy, col=col)
+    pbr.add_cylinder("Drum_KickFrontHead", 0.33, 0.03, 20, (dx, dy - 0.38, dz_d + 0.39), rotation=(math.radians(90.0), 0.0, 0.0), mat=mat_ivory, col=col)
+    pbr.add_cylinder("Drum_RackTom1", 0.16, 0.24, 14, (dx - 0.20, dy + 0.02, dz_d + 0.88), rotation=(math.radians(-28.0), 0.0, 0.0), mat=mat_burgundy, col=col)
+    pbr.add_cylinder("Drum_RackTom2", 0.18, 0.26, 14, (dx + 0.20, dy + 0.04, dz_d + 0.86), rotation=(math.radians(-26.0), 0.0, 0.0), mat=mat_burgundy, col=col)
+    pbr.add_cylinder("Drum_Snare", 0.19, 0.15, 16, (dx - 0.42, dy + 0.34, dz_d + 0.68), mat=mat_chrome, col=col)
+    pbr.add_cylinder("Drum_SnareStand", 0.02, 0.62, 8, (dx - 0.42, dy + 0.34, dz_d + 0.31), mat=mat_chrome, col=col)
+    pbr.add_cylinder("Drum_FloorTom", 0.24, 0.44, 16, (dx + 0.56, dy + 0.28, dz_d + 0.46), mat=mat_burgundy, col=col)
+    for cname, ox, oy, cz_h, crad, tilt_deg in [
+        ("HiHat", -0.68, 0.18, 1.06, 0.19, 0.0),
+        ("CrashL", -0.66, -0.22, 1.38, 0.26, 16.0),
+        ("CrashR", 0.54, -0.24, 1.42, 0.28, -15.0),
+        ("Ride", 0.72, 0.12, 1.24, 0.31, -22.0),
+    ]:
+        pbr.add_cylinder(f"DrumStand_{cname}", 0.015, cz_h, 8, (dx + ox, dy + oy, dz_d + cz_h * 0.5), mat=mat_chrome, col=col)
+        pbr.add_cylinder(
+            f"DrumCymbal_{cname}", crad, 0.014, 18, (dx + ox, dy + oy, dz_d + cz_h),
+            rotation=(math.radians(tilt_deg), math.radians(tilt_deg * 0.4), 0.0), mat=mat_gold, col=col,
+        )
+    pbr.add_cylinder("DrumThroneSeat", 0.19, 0.10, 14, (dx - 0.05, dy + 0.68, dz_d + 0.54), mat=mat_dark_steel, col=col)
+    pbr.add_cylinder("DrumThroneLeg", 0.025, 0.50, 8, (dx - 0.05, dy + 0.68, dz_d + 0.25), mat=mat_chrome, col=col)
+
+    # 3. Glossy Ebony Baby Grand Piano + Dual-Tier Worship Synth Rig (Stage East: X = +7.4, Y = 8.8)
+    gx, gy, gz = 7.4, 8.8, stage_h
+    piano_rot = math.radians(-148.0)
+    outline_2d = [
+        (-0.76, -0.82), (0.76, -0.82),
+        (0.76, -0.30), (0.66, 0.10), (0.48, 0.55), (0.28, 0.92),
+        (0.02, 1.12), (-0.36, 1.14), (-0.64, 0.95), (-0.76, 0.55),
+    ]
+    bm_p = bmesh.new()
+    bot_vs = [bm_p.verts.new(Vector((x, y, 0.68))) for x, y in outline_2d]
+    top_vs = [bm_p.verts.new(Vector((x, y, 0.98))) for x, y in outline_2d]
+    bm_p.faces.new(list(reversed(bot_vs)))
+    bm_p.faces.new(top_vs)
+    n_o = len(outline_2d)
+    for i in range(n_o):
+        ni = (i + 1) % n_o
+        bm_p.faces.new((bot_vs[i], bot_vs[ni], top_vs[ni], top_vs[i]))
+    bmesh.ops.recalc_face_normals(bm_p, faces=bm_p.faces)
+    m_piano = bpy.data.meshes.new("GrandPiano_Body")
+    bm_p.to_mesh(m_piano)
+    bm_p.free()
+    obj_piano = bpy.data.objects.new("GrandPiano_Body", m_piano)
+    obj_piano.location = Vector((gx, gy, gz))
+    obj_piano.rotation_euler = Euler((0.0, 0.0, piano_rot), "XYZ")
+    obj_piano.data.materials.append(mat_ebony)
+    pbr.apply_box_uv(obj_piano, 0.5)
+    pbr.set_smooth_by_angle(obj_piano)
+    pbr.link_obj(obj_piano, col)
+
+    bm_lid = bmesh.new()
+    l_bot = [bm_lid.verts.new(Vector((x, y, 0.0))) for x, y in outline_2d]
+    l_top = [bm_lid.verts.new(Vector((x, y, 0.04))) for x, y in outline_2d]
+    bm_lid.faces.new(list(reversed(l_bot)))
+    bm_lid.faces.new(l_top)
+    for i in range(n_o):
+        ni = (i + 1) % n_o
+        bm_lid.faces.new((l_bot[i], l_bot[ni], l_top[ni], l_top[i]))
+    bmesh.ops.recalc_face_normals(bm_lid, faces=bm_lid.faces)
+    m_lid = bpy.data.meshes.new("GrandPiano_ProppedLid")
+    bm_lid.to_mesh(m_lid)
+    bm_lid.free()
+    obj_lid = bpy.data.objects.new("GrandPiano_ProppedLid", m_lid)
+    obj_lid.location = Vector((gx, gy, gz + 1.00))
+    obj_lid.rotation_euler = Euler((0.0, math.radians(-30.0), piano_rot), "XYZ")
+    obj_lid.data.materials.append(mat_ebony)
+    pbr.set_smooth_by_angle(obj_lid)
+    pbr.link_obj(obj_lid, col)
+
+    rot_m = Euler((0.0, 0.0, piano_rot)).to_matrix()
+    for li, (lx, ly) in enumerate([(-0.62, -0.64), (0.62, -0.64), (-0.18, 0.88)]):
+        lp = Vector((gx, gy, gz + 0.34)) + rot_m @ Vector((lx, ly, 0.0))
+        pbr.add_cylinder(f"GrandPiano_Leg_{li}", 0.055, 0.68, 10, tuple(lp), radius2=0.032, mat=mat_ebony, col=col)
+    keys_p = Vector((gx, gy, gz + 0.78)) + rot_m @ Vector((0.0, -0.84, 0.0))
+    pbr.add_box("GrandPiano_Keys", (1.32, 0.16, 0.05), location=tuple(keys_p), rotation=(0.0, 0.0, piano_rot), mat=mat_ivory, col=col)
+    lyre_p = Vector((gx, gy, gz + 0.34)) + rot_m @ Vector((0.0, -0.45, 0.0))
+    pbr.add_box("GrandPiano_Lyre", (0.28, 0.08, 0.62), location=tuple(lyre_p), rotation=(0.0, 0.0, piano_rot), mat=mat_gold, col=col)
+    bench_p = Vector((gx, gy, gz + 0.48)) + rot_m @ Vector((0.0, -1.28, 0.0))
+    pbr.add_box("GrandPiano_Bench", (0.86, 0.38, 0.10), location=tuple(bench_p), rotation=(0.0, 0.0, piano_rot), mat=mat_ebony, bevel=0.02, col=col)
+
+    # Dual-tier Worship Synth Keyboard Rig beside piano
+    kx, ky = 9.4, 7.2
+    krot = math.radians(-24.0)
+    pbr.add_box("WorshipSynth_Lower", (1.52, 0.42, 0.12), location=(kx, ky, gz + 0.84), rotation=(0.0, 0.0, krot), mat=mat_dark_steel, bevel=0.02, col=col)
+    pbr.add_box("WorshipSynth_Upper", (1.32, 0.34, 0.10), location=(kx + 0.05, ky + 0.12, gz + 1.12), rotation=(math.radians(14.0), 0.0, krot), mat=mat_dark_steel, bevel=0.02, col=col)
+    pbr.add_box("WorshipSynth_Keys", (1.38, 0.18, 0.03), location=(kx - 0.04, ky - 0.10, gz + 0.90), rotation=(0.0, 0.0, krot), mat=mat_ivory, col=col)
+    for sx in (-0.56, 0.56):
+        lp = Vector((kx, ky, gz + 0.42)) + Euler((0.0, 0.0, krot)).to_matrix() @ Vector((sx, 0.0, 0.0))
+        pbr.add_cylinder(f"WorshipSynth_Leg_{int(sx*100)}", 0.028, 0.84, 8, tuple(lp), mat=mat_dark_steel, col=col)
 
 
-def build_line_arrays_and_lighting_trusses(col, mat_truss, mat_speaker, mat_spot_lens, mat_spot_cool):
-    """Pro-audio hung d&b-style J-curve line-array speaker clusters + overhead galvanized steel lighting trusses."""
-    # Twin Hung Line-Array Speaker Clusters (8 angled cabinets per side + 2 flown subwoofers = 94 dB bass!)
+def build_worship_stage_led_and_choir(
+    col,
+    mat_stage_teak,
+    mat_acoustic_fabric,
+    mat_carpet,
+    mat_led_left,
+    mat_led_right,
+    mat_gold,
+    mat_brushed_steel,
+    mat_clear_acrylic,
+    mat_dark_steel,
+    mat_chrome,
+    mat_ebony,
+    mat_burgundy,
+    mat_ivory,
+    mat_cove_glow,
+    mat_blue_lip_led,
+):
+    """Dark Rhodesian teak stage deck, charcoal acoustic curved fascia, split panoramic Celebration LED walls, choir risers & instruments."""
+    stage_h = 1.35
+
+    # Main stage structure: dark charcoal acoustic fascia + dark Rhodesian teak plank deck!
+    pbr.add_box("WorshipStage_FasciaBase", (23.0, 11.4, stage_h - 0.08), location=(0.0, 10.2, (stage_h - 0.08) * 0.5), mat=mat_acoustic_fabric, uv_scale=0.32, col=col)
+    pbr.add_box("WorshipStage_TeakDeck", (23.2, 11.6, 0.09), location=(0.0, 10.2, stage_h - 0.045), mat=mat_stage_teak, bevel=0.02, uv_scale=0.32, col=col)
+
+    # Curved front stage apron: dark charcoal acoustic fascia + overhanging dark teak deck + subtle cool-blue/warm lip glow
+    pbr.add_cylinder("WorshipStageApron_AcousticFascia", radius=7.55, depth=stage_h - 0.09, segments=36, location=(0.0, 5.2, (stage_h - 0.09) * 0.5), mat=mat_acoustic_fabric, uv_scale=0.32, col=col)
+    pbr.add_cylinder("WorshipStageApron_TeakDeck", radius=7.72, depth=0.09, segments=36, location=(0.0, 5.2, stage_h - 0.045), mat=mat_stage_teak, uv_scale=0.32, col=col)
+    n_arc_leds = 14
+    for li in range(n_arc_leds):
+        a0 = math.radians(-162.0 + li * (144.0 / n_arc_leds))
+        a1 = math.radians(-162.0 + (li + 1) * (144.0 / n_arc_leds))
+        am = 0.5 * (a0 + a1)
+        lx = math.cos(am) * 7.62
+        ly = 5.2 + math.sin(am) * 7.62
+        seg_w = 2.0 * 7.62 * math.sin(0.5 * (a1 - a0))
+        pbr.add_box(f"ApronCurveLED_{li}", (seg_w, 0.05, 0.042), location=(lx, ly, stage_h - 0.115), rotation=(0.0, 0.0, am + math.pi * 0.5), mat=mat_blue_lip_led, col=col)
+
+    # Walkable stage access stairs on East & West flanks
     for side in (-1.0, 1.0):
-        ax = side * 11.2
-        ay = 4.6
-        # Rigging bumper frame + steel suspension chains
-        pbr.add_box(f"LineArrayBumper_{'E' if side > 0 else 'W'}", (1.35, 0.85, 0.18), location=(ax, ay, 11.2), mat=mat_truss, col=col)
-        for chain_y in (-0.32, 0.32):
-            pbr.add_cylinder(f"LineArrayChain_{'E' if side > 0 else 'W'}_{int(chain_y*10)}", 0.025, 3.6, 8, (ax, ay + chain_y, 13.0), mat=mat_truss, col=col)
-        # 8 curved J-array cabinets
-        for c in range(8):
-            tilt = math.radians(3.5 * c)
-            cz = 10.85 - c * 0.38
-            cy = ay - 0.06 * (c * c) * 0.35
+        s_tag = "E" if side > 0 else "W"
+        for s in range(5):
+            sh = (s + 1) * (stage_h / 5.0)
+            sy = 2.3 + s * 0.46
+            pbr.add_box(f"StageStepRiser_{s_tag}_{s}", (2.6, 0.48, sh - 0.05), location=(side * 9.8, sy, (sh - 0.05) * 0.5), mat=mat_acoustic_fabric, uv_scale=0.35, col=col)
+            pbr.add_box(f"StageStepTread_{s_tag}_{s}", (2.68, 0.54, 0.06), location=(side * 9.8, sy - 0.02, sh - 0.03), mat=mat_stage_teak, bevel=0.015, uv_scale=0.35, col=col)
+            pbr.add_box(f"StageStepNosingLED_{s_tag}_{s}", (2.56, 0.04, 0.03), location=(side * 9.8, sy - 0.28, sh - 0.065), mat=mat_cove_glow, col=col)
+
+    # REAL Celebration Centre Harare Split Panoramic Stage LED Backdrop (loc10_mondo_1.png!)
+    # Left cobalt/electric-cyan panoramic LED wall (8.6m W x 2.65m H) behind the choir risers
+    pbr.add_box("LedWallLeft_Frame", (8.85, 0.28, 2.85), location=(-5.6, 15.05, 5.45), mat=mat_dark_steel, bevel=0.03, col=col)
+    pbr.add_uv_quad("LedWallLeft_Surface", width=8.55, height=2.55, location=(-5.6, 14.88, 5.45), rotation=(0.0, 0.0, 0.0), mat=mat_led_left, col=col)
+    # Main Center-Right vibrant hot-magenta/violet/cobalt panoramic LED wall (10.4m W x 4.35m H) behind drum shield & band!
+    pbr.add_box("LedWallRight_Frame", (10.70, 0.30, 4.60), location=(4.7, 15.05, 5.55), mat=mat_dark_steel, bevel=0.03, col=col)
+    pbr.add_uv_quad("LedWallRight_Surface", width=10.35, height=4.28, location=(4.7, 14.87, 5.55), rotation=(0.0, 0.0, 0.0), mat=mat_led_right, col=col)
+    # Slim steel suspension rigging frames holding LED screens to overhead back truss
+    for lx in (-9.2, -2.0, 0.4, 9.0):
+        pbr.add_cylinder(f"LedRigDrop_{int(lx*10)}", 0.032, 4.8, 8, (lx, 15.05, 9.8), mat=mat_dark_steel, col=col)
+
+    # 3-Tier Choir Risers on Stage Left (X = -5.6, Y = 10.6..13.8 — matching loc10_mondo_1.png!) with brushed-chrome safety rails!
+    for tier in range(3):
+        th = 0.36 * (tier + 1)
+        ty = 10.6 + tier * 1.15
+        tw = 9.2 + tier * 0.4
+        pbr.add_box(f"ChoirRiserBase_{tier}", (tw, 1.12, th - 0.05), location=(-5.5, ty, stage_h + (th - 0.05) * 0.5), mat=mat_acoustic_fabric, col=col)
+        pbr.add_box(f"ChoirRiserTop_{tier}", (tw + 0.08, 1.16, 0.06), location=(-5.5, ty, stage_h + th - 0.03), mat=mat_carpet, bevel=0.015, uv_scale=0.35, col=col)
+        pbr.add_box(f"ChoirRiserGlow_{tier}", (tw * 0.96, 0.05, 0.04), location=(-5.5, ty - 0.58, stage_h + th - 0.065), mat=mat_blue_lip_led, col=col)
+    # Brushed-chrome rear & side choir safety railings
+    pbr.add_box("ChoirRearSafetyRailTop", (10.0, 0.055, 0.055), location=(-5.5, 13.52, stage_h + 2.02), mat=mat_chrome, col=col)
+    pbr.add_box("ChoirRearSafetyRailMid", (10.0, 0.045, 0.045), location=(-5.5, 13.52, stage_h + 1.56), mat=mat_chrome, col=col)
+    for rx in (-10.2, -7.8, -5.5, -3.2, -0.8):
+        pbr.add_cylinder(f"ChoirRailPost_{int(rx*10)}", 0.026, 0.98, 8, (rx, 13.52, stage_h + 1.54), mat=mat_chrome, col=col)
+    # 4 vocal/choir floor mic stands across stage front
+    for cmx, cmy in [(-6.8, 8.8), (-4.2, 8.6), (-1.6, 8.5), (5.2, 7.8)]:
+        pbr.add_cylinder(f"StageMicBase_{int(cmx*10)}", 0.14, 0.03, 12, (cmx, cmy, stage_h + 0.015), mat=mat_dark_steel, col=col)
+        pbr.add_cylinder(f"StageMicStand_{int(cmx*10)}", 0.013, 1.55, 8, (cmx, cmy, stage_h + 0.78), mat=mat_chrome, col=col)
+
+    # 6 matte-black d&b M4/MAX2 floor monitor wedges along front stage apron lip
+    for mx in (-5.8, -3.5, -1.4, 1.4, 3.5, 5.8):
+        my = 2.0 + 0.10 * (mx * mx) * 0.12
+        pbr.add_box(f"StageMonitorWedge_{int(mx*10)}", (0.64, 0.42, 0.30), location=(mx, my, stage_h + 0.15), rotation=(math.radians(28.0), 0.0, 0.0), mat=mat_dark_steel, bevel=0.025, col=col)
+
+    # Clear acrylic pulpit, clear acrylic drum shield + full drum kit & ebony baby grand piano + worship synth rig
+    build_podium_drumkit_and_grand_piano(
+        col, stage_h, mat_brushed_steel, mat_clear_acrylic, mat_stage_teak,
+        mat_gold, mat_ebony, mat_dark_steel, mat_chrome, mat_burgundy, mat_ivory,
+    )
+
+
+def _add_truss_segment(col, prefix: str, p0: Vector, p1: Vector, width: float, mat_truss, n_bays: int = 8):
+    """Build a crisp 4-chord galvanized aluminum concert box truss between any two 3D points p0 -> p1."""
+    vec = p1 - p0
+    length = vec.length
+    mid = (p0 + p1) * 0.5
+    q = Vector((1.0, 0.0, 0.0)).rotation_difference(vec.normalized())
+    rot_m = q.to_matrix()
+    rot_e = tuple(q.to_euler())
+    hw = width * 0.5
+    for dy in (-hw, hw):
+        for dz in (-hw, hw):
+            off = rot_m @ Vector((0.0, dy, dz))
+            pbr.add_box(f"{prefix}_Chord_{int(dy*100)}_{int(dz*100)}", (length, 0.055, 0.055), location=tuple(mid + off), rotation=rot_e, mat=mat_truss, col=col)
+    for b in range(n_bays + 1):
+        frac = (b / float(n_bays)) - 0.5
+        bpos = mid + rot_m @ Vector((frac * length, 0.0, 0.0))
+        pbr.add_box(f"{prefix}_Frame_{b}", (0.045, width + 0.04, width + 0.04), location=tuple(bpos), rotation=rot_e, mat=mat_truss, col=col)
+
+
+def build_dnb_line_arrays_and_concert_trusses(
+    col, mat_truss, mat_speaker, mat_dark_steel, mat_chrome, mat_lens_blue, mat_lens_magenta, mat_lens_amber
+):
+    """
+    REAL Celebration Centre Harare (loc10_mondo_1.png) audio & lighting rig:
+      - THREE flown curved black d&b Y-Series line-array clusters (Left, Center, Right) + flown subwoofers
+      - Straight upstage aluminum concert truss + TWO angled diagonal overhead aluminum stage trusses
+      - Moving-head concert fixtures glowing royal-blue, electric-magenta & warm-amber!
+    """
+    # 1. THREE Flown Curved Black d&b Y-Series Line-Array Clusters (Left, Center, Right) hung from ceiling speaker ports!
+    cluster_specs = [
+        ("Left", -10.5, 3.05, 10, 4, math.radians(10.0), 12.65),
+        ("Center", 0.0, 3.00, 6, 3, 0.0, 12.85),
+        ("Right", 10.5, 3.05, 10, 4, math.radians(-10.0), 12.65),
+    ]
+    for tag, ax, ay, n_cabs, n_subs, yaw, top_z in cluster_specs:
+        # Black steel rigging spreader frame & suspension chains rising into the dark ceiling port
+        pbr.add_box(f"DnbRigFrame_{tag}", (1.65, 1.35, 0.16), location=(ax, ay + 0.25, top_z + 0.35), rotation=(0.0, 0.0, yaw), mat=mat_dark_steel, col=col)
+        for ch_x in (-0.55, 0.55):
+            for ch_y in (-0.35, 0.55):
+                pbr.add_cylinder(f"DnbHoistChain_{tag}_{int(ch_x*10)}_{int(ch_y*10)}", 0.022, 2.2, 8, (ax + ch_x, ay + ch_y, top_z + 1.40), mat=mat_dark_steel, col=col)
+        # Curved J-array of matte-black d&b Y-Series cabinets with silver rigging link pins
+        for c in range(n_cabs):
+            tilt = math.radians(2.8 * c + (4.0 if tag == "Center" else 0.0))
+            cz = top_z - c * 0.34
+            cy = ay - 0.045 * (c * c) * 0.32
             pbr.add_box(
-                f"LineArrayCab_{'E' if side > 0 else 'W'}_{c}",
-                (1.18, 0.56, 0.34),
+                f"DnbLineArrayCab_{tag}_{c}",
+                (1.18 if tag != "Center" else 1.28, 0.56, 0.31),
                 location=(ax, cy, cz),
-                rotation=(tilt, 0.0, side * math.radians(8.0)),
+                rotation=(tilt, 0.0, yaw),
                 mat=mat_speaker,
                 bevel=0.02,
                 col=col,
             )
-        # Dual flown 18-inch subwoofers directly behind main hang (drives the 94 dB acoustic masking waves!)
-        for s in range(2):
+            # Crisp side rigging links
+            if c % 2 == 0:
+                pbr.add_box(f"DnbLink_{tag}_{c}", (1.24, 0.08, 0.12), location=(ax, cy, cz), rotation=(tilt, 0.0, yaw), mat=mat_chrome, col=col)
+        # Flown Cardioid Subwoofers directly behind each line array cluster (matching loc10_mondo_1.png!)
+        for s in range(n_subs):
+            sz = top_z - 0.18 - s * 0.68
             pbr.add_box(
-                f"FlownSubwoofer_{'E' if side > 0 else 'W'}_{s}",
-                (1.22, 0.92, 0.68),
-                location=(ax - side * 1.45, ay + 0.65, 10.6 - s * 0.74),
+                f"DnbFlownSub_{tag}_{s}",
+                (1.26 if tag != "Center" else 1.65, 0.88, 0.62),
+                location=(ax, ay + 0.85, sz),
+                rotation=(0.0, 0.0, yaw),
                 mat=mat_speaker,
-                bevel=0.03,
+                bevel=0.025,
                 col=col,
             )
 
-    # 3 Overhead Steel Box Lighting Trusses spanning auditorium ceiling (front wash, mid-stage, backlight)
-    truss_ys = [-4.0, 4.2, 11.8]
-    for tidx, ty in enumerate(truss_ys):
-        tz = 12.6 if tidx > 0 else 11.8
-        span = 28.0 if tidx > 0 else 32.0
-        # 4 longitudinal aluminum truss chords
-        for dy in (-0.28, 0.28):
-            for dz in (-0.28, 0.28):
-                pbr.add_box(f"TrussChord_{tidx}_{int(dy*10)}_{int(dz*10)}", (span, 0.07, 0.07), location=(0.0, ty + dy, tz + dz), mat=mat_truss, col=col)
-        # Diagonal lacing struts every 2.0m
-        n_bays = int(span / 2.0)
-        for b in range(n_bays):
-            bx = -span * 0.5 + (b + 0.5) * 2.0
-            pbr.add_box(f"TrussWeb_{tidx}_{b}", (0.06, 0.62, 0.62), location=(bx, ty, tz), mat=mat_truss, col=col)
-        # Moving-head stage spotlights mounted along underside of truss
-        for sx in range(-10, 12, 4):
-            pbr.add_box(f"SpotYoke_{tidx}_{sx}", (0.34, 0.26, 0.36), location=(float(sx), ty, tz - 0.48), mat=mat_speaker, bevel=0.02, col=col)
-            pbr.add_cylinder(
-                f"SpotHead_{tidx}_{sx}",
-                radius=0.14,
-                depth=0.38,
-                segments=12,
-                location=(float(sx), ty + 0.08, tz - 0.74),
-                rotation=(math.radians(52.0 if tidx < 2 else -38.0), 0.0, 0.0),
-                mat=mat_spot_lens if (sx + tidx) % 2 == 0 else mat_spot_cool,
-                col=col,
-            )
+    # 2. Upstage Straight Aluminum Box Truss across the recessed black stage box (Y = 12.6, Z = 9.7)
+    _add_truss_segment(col, "UpstageTruss", Vector((-10.8, 12.6, 9.7)), Vector((10.8, 12.6, 9.7)), 0.48, mat_truss, n_bays=12)
+    # Mid-stage higher lighting bar truss (Y = 8.4, Z = 10.6)
+    _add_truss_segment(col, "MidStageTruss", Vector((-10.4, 8.4, 10.6)), Vector((10.4, 8.4, 10.6)), 0.44, mat_truss, n_bays=10)
+    # TWO Iconic Angled Diagonal Aluminum Stage Trusses (exact loc10_mondo_1.png silhouette!)
+    _add_truss_segment(col, "AngledTruss_W", Vector((-9.4, 7.6, 9.95)), Vector((-3.2, 11.4, 10.55)), 0.44, mat_truss, n_bays=7)
+    _add_truss_segment(col, "AngledTruss_E", Vector((3.2, 11.4, 10.55)), Vector((9.4, 7.6, 9.95)), 0.44, mat_truss, n_bays=7)
 
-    # Suspended dark acoustic ceiling cloud baffles
-    for cy in (-8.5, -0.5, 7.5):
-        for cx in (-11.0, 0.0, 11.0):
-            pbr.add_box(f"CeilingAcousticCloud_{int(cx)}_{int(cy)}", (8.2, 4.2, 0.22), location=(cx, cy, 14.1), rotation=(math.radians(5.0), 0.0, 0.0), mat=mat_speaker, bevel=0.03, col=col)
+    # Moving-head concert spotlights rigged across upstage & angled trusses (vivid royal-blue, magenta & amber lenses!)
+    lens_cycle = [mat_lens_blue, mat_lens_amber, mat_lens_magenta, mat_lens_blue, mat_lens_amber]
+    # Upstage truss fixtures
+    for idx, sx in enumerate(range(-9, 10, 2)):
+        lmat = lens_cycle[idx % len(lens_cycle)]
+        pbr.add_box(f"UpstageSpotYoke_{idx}", (0.30, 0.24, 0.34), location=(float(sx), 12.6, 9.25), mat=mat_speaker, bevel=0.02, col=col)
+        pbr.add_cylinder(f"UpstageSpotLens_{idx}", 0.13, 0.28, 12, (float(sx), 12.48, 9.02), rotation=(math.radians(48.0), 0.0, 0.0), mat=lmat, col=col)
+
+    # Mid-stage & angled truss royal-blue + magenta wash fixtures
+    for side in (-1.0, 1.0):
+        s_tag = "E" if side > 0 else "W"
+        for k in range(5):
+            t = (k + 0.5) / 5.0
+            px = side * (3.2 + t * 6.2)
+            py = 11.4 - t * 3.8
+            pz = 10.55 - t * 0.60
+            lmat = mat_lens_blue if k % 2 == 0 else mat_lens_magenta
+            pbr.add_box(f"AngledSpotYoke_{s_tag}_{k}", (0.28, 0.24, 0.32), location=(px, py, pz - 0.42), mat=mat_speaker, bevel=0.02, col=col)
+            pbr.add_cylinder(f"AngledSpotLens_{s_tag}_{k}", 0.13, 0.26, 12, (px, py - 0.06, pz - 0.64), rotation=(math.radians(38.0), 0.0, 0.0), mat=lmat, col=col)
+
+    # High Front-of-House Technical Catwalk Truss (placed high at Z = 13.8, Y = -4.5 so it NEVER blocks the proscenium view!)
+    _add_truss_segment(col, "FohCatwalkTruss", Vector((-16.0, -4.5, 13.8)), Vector((16.0, -4.5, 13.8)), 0.52, mat_truss, n_bays=14)
+    pbr.add_box("FohCatwalkDeck", (34.0, 0.95, 0.08), location=(0.0, -5.45, 13.9), mat=mat_dark_steel, col=col)
+    for sx in (-10.0, -5.0, 0.0, 5.0, 10.0):
+        pbr.add_box(f"FohSpotYoke_{int(sx)}", (0.34, 0.28, 0.36), location=(sx, -4.5, 13.35), mat=mat_speaker, col=col)
+        pbr.add_cylinder(f"FohSpotLens_{int(sx)}", 0.14, 0.30, 12, (sx, -4.35, 13.10), rotation=(math.radians(52.0), 0.0, 0.0), mat=mat_lens_blue if abs(sx) > 6.0 else mat_lens_amber, col=col)
 
 
-def _add_preview_stage_lights():
-    """Temporary dramatic Cycles worship lighting strictly for preview 02 (not exported into GLB)."""
-    lights = []
+def _add_preview_celebration_concert_lighting():
+    """
+    REAL Celebration Centre Harare (loc10_mondo_1.png) atmospheric concert lighting for Preview 02 ONLY:
+      - Vivid royal-blue, electric-magenta & warm golden-amber concert spotlights from stage trusses
+      - Cool royal-blue / violet architectural uplights washing the crisp white proscenium side wings & banners
+      - Subtle bounded theatrical haze box inside the recessed proscenium stage so real light beams show crisply!
+    """
+    pcol = pbr.ensure_collection("PreviewOnly_ConcertLights")
     specs = [
-        ("PrevSpot_Center", "SPOT", (0.0, -4.5, 11.2), (math.radians(52.0), 0.0, 0.0), 42000.0, (1.0, 0.88, 0.68), 65.0),
-        ("PrevSpot_Left", "SPOT", (-9.0, -3.5, 11.2), (math.radians(48.0), 0.0, math.radians(-22.0)), 28000.0, (0.58, 0.72, 1.0), 58.0),
-        ("PrevSpot_Right", "SPOT", (9.0, -3.5, 11.2), (math.radians(48.0), 0.0, math.radians(22.0)), 28000.0, (0.95, 0.62, 1.0), 58.0),
-        ("PrevArea_BowlFill", "AREA", (0.0, -9.0, 10.5), (math.radians(15.0), 0.0, 0.0), 12000.0, (0.85, 0.82, 0.96), 80.0),
+        # Vivid Royal-Blue overhead stage wash spotlights slashing across upstage & angled trusses
+        ("PrevConcert_BlueL", "SPOT", (-6.2, 8.8, 10.1), (math.radians(18.0), math.radians(-16.0), 0.0), 42000.0, (0.06, 0.22, 1.0), 34.0, 0.45),
+        ("PrevConcert_BlueC", "SPOT", (0.0, 9.2, 10.2), (math.radians(12.0), 0.0, 0.0), 38000.0, (0.08, 0.28, 1.0), 38.0, 0.50),
+        ("PrevConcert_BlueR", "SPOT", (6.2, 8.8, 10.1), (math.radians(18.0), math.radians(16.0), 0.0), 42000.0, (0.06, 0.22, 1.0), 34.0, 0.45),
+        # Electric-Magenta accent beams sweeping over the drum shield, keyboard rig & stage center
+        ("PrevConcert_MagR", "SPOT", (4.8, 11.4, 9.2), (math.radians(-22.0), math.radians(18.0), 0.0), 34000.0, (1.0, 0.08, 0.72), 32.0, 0.42),
+        ("PrevConcert_MagL", "SPOT", (-4.8, 11.4, 9.2), (math.radians(-20.0), math.radians(-14.0), 0.0), 26000.0, (0.94, 0.12, 0.85), 34.0, 0.48),
+        # Warm Golden-Amber / Yellow concert beams punching dramatically down onto choir risers & drum kit (loc10_mondo_1.png!)
+        ("PrevConcert_AmberL", "SPOT", (-4.4, 12.2, 9.1), (math.radians(-26.0), math.radians(-10.0), 0.0), 40000.0, (1.0, 0.82, 0.18), 26.0, 0.35),
+        ("PrevConcert_AmberR", "SPOT", (3.6, 12.2, 9.1), (math.radians(-24.0), math.radians(12.0), 0.0), 38000.0, (1.0, 0.84, 0.22), 26.0, 0.35),
+        # Crisp warm-white FOH key light illuminating pulpit, stage apron & band cleanly
+        ("PrevConcert_FohKey", "SPOT", (0.0, -4.0, 12.6), (math.radians(46.0), 0.0, 0.0), 28000.0, (1.0, 0.90, 0.76), 44.0, 0.58),
+        # Iconic Royal-Blue / Violet uplights grazing the crisp WHITE proscenium side wings & banners (loc10_mondo_1.png!)
+        ("PrevProsceniumUplight_W", "SPOT", (-14.8, 2.2, 0.8), (math.radians(158.0), math.radians(-8.0), 0.0), 16000.0, (0.30, 0.40, 1.0), 68.0, 0.65),
+        ("PrevProsceniumUplight_E", "SPOT", (14.8, 2.2, 0.8), (math.radians(158.0), math.radians(8.0), 0.0), 16000.0, (0.42, 0.34, 1.0), 68.0, 0.65),
+        # Soft neutral-cool architectural fill illuminating the white proscenium header & 3 flown black d&b line arrays!
+        ("PrevProsceniumHeaderFill", "AREA", (0.0, -3.5, 11.5), (math.radians(72.0), 0.0, 0.0), 5800.0, (0.86, 0.88, 1.0), 0.0, 0.0),
+        # Subtle warm-low house bowl accent so deep burgundy auditorium seats read plush & rich
+        ("PrevHouseBowl_W", "SPOT", (-9.5, -8.5, 11.0), (math.radians(18.0), 0.0, math.radians(-10.0)), 4400.0, (1.0, 0.82, 0.66), 76.0, 0.75),
+        ("PrevHouseBowl_E", "SPOT", (9.5, -8.5, 11.0), (math.radians(18.0), 0.0, math.radians(10.0)), 4400.0, (1.0, 0.82, 0.66), 76.0, 0.75),
     ]
-    for name, ltype, loc, rot, energy, col_rgb, spot_deg in specs:
+    for name, ltype, loc, rot, energy, col_rgb, spot_deg, blend in specs:
         ld = bpy.data.lights.new(name, type=ltype)
         ld.energy = energy
         ld.color = col_rgb
         if ltype == "SPOT":
             ld.spot_size = math.radians(spot_deg)
-            ld.spot_blend = 0.45
+            ld.spot_blend = blend
+            ld.shadow_soft_size = 0.42
         elif ltype == "AREA":
-            ld.size = 10.0
+            ld.size = 16.0
         lo = bpy.data.objects.new(name, ld)
         lo.location = Vector(loc)
         lo.rotation_euler = Euler(rot, "XYZ")
-        bpy.context.scene.collection.objects.link(lo)
-        lights.append(lo)
-    return lights
+        pcol.objects.link(lo)
+
+    # Bounded subtle theatrical stage haze volume inside the recessed stage box ONLY (fast, volume_bounces=0)
+    mat_haze = bpy.data.materials.new("PreviewOnly_StageHazeVol")
+    mat_haze.use_nodes = True
+    nt = mat_haze.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    vol = nt.nodes.new("ShaderNodeVolumeScatter")
+    vol.inputs["Color"].default_value = (0.82, 0.88, 1.0, 1.0)
+    vol.inputs["Density"].default_value = 0.0085
+    vol.inputs["Anisotropy"].default_value = 0.72
+    nt.links.new(vol.outputs["Volume"], out.inputs["Volume"])
+    pbr.add_box("PreviewOnly_StageHazeBox", (22.0, 10.2, 9.6), location=(0.0, 10.5, 6.2), mat=mat_haze, col=pcol)
 
 
 def main():
     pbr.clear_scene()
     col = pbr.ensure_collection("MountPleasant_Megachurch_Auditorium")
 
-    mat_carpet = pbr.make_solid_pbr_mat("Mat_AuditoriumCarpet", (0.14, 0.13, 0.16), roughness=0.92)
-    mat_aisle = pbr.make_solid_pbr_mat("Mat_GrandAisleRunner", (0.28, 0.10, 0.14), roughness=0.88)
-    mat_velvet = pbr.make_solid_pbr_mat("Mat_BurgundyVelvetSeat", (0.38, 0.06, 0.10), roughness=0.82)
-    mat_walnut = pbr.make_solid_pbr_mat("Mat_DarkWalnutTrim", (0.18, 0.10, 0.06), roughness=0.44)
-    mat_stage_wood = pbr.make_solid_pbr_mat("Mat_StageHardwood", (0.14, 0.08, 0.045), roughness=0.42)
-    mat_timber_slats = pbr.make_acoustic_timber_mat("Mat_AcousticTimberSlats")
-    mat_acoustic_wall = pbr.make_repo_pbr_mat("Mat_AcousticConcretePanel", "facades/modern_concrete", tint=(0.45, 0.43, 0.46), uv_scale=(1.2, 1.2, 1.0), roughness_mult=0.92)
-    mat_led_screen = pbr.make_emissive_graphic_mat("Mat_WorshipLedWall", pbr.generate_worship_led_screen_rgba(512, 256), emission_strength=3.0, roughness=0.18)
-    mat_bronze = pbr.make_solid_pbr_mat("Mat_StageBronze", (0.16, 0.13, 0.10), metallic=0.80, roughness=0.32)
-    mat_gold = pbr.make_solid_pbr_mat("Mat_StageBrassGold", (0.85, 0.68, 0.25), metallic=0.90, roughness=0.25)
-    mat_acrylic = pbr.make_solid_pbr_mat("Mat_ClearAcrylic", (0.86, 0.94, 0.98), metallic=0.0, roughness=0.06, alpha=0.34, transmission=0.82)
-    mat_dark_steel = pbr.make_solid_pbr_mat("Mat_StageRigBlackSteel", (0.07, 0.075, 0.085), metallic=0.65, roughness=0.40)
-    mat_truss = pbr.make_solid_pbr_mat("Mat_GalvanizedTrussAlum", (0.72, 0.75, 0.78), metallic=0.88, roughness=0.28)
-    mat_speaker = pbr.make_solid_pbr_mat("Mat_LineArrayMatteEnclosure", (0.06, 0.06, 0.065), metallic=0.25, roughness=0.58)
-    mat_step_glow = pbr.make_solid_pbr_mat("Mat_AisleStepLED", (1.0, 0.78, 0.35), roughness=0.2, emission=(1.0, 0.76, 0.28), emission_strength=2.8)
-    mat_cove_glow = pbr.make_solid_pbr_mat("Mat_StageCoveWarmLED", (1.0, 0.84, 0.56), roughness=0.2, emission=(1.0, 0.80, 0.44), emission_strength=3.4)
-    mat_spot_lens = pbr.make_solid_pbr_mat("Mat_SpotWarmLens", (1.0, 0.92, 0.76), roughness=0.1, emission=(1.0, 0.88, 0.62), emission_strength=5.0)
-    mat_spot_cool = pbr.make_solid_pbr_mat("Mat_SpotIndigoLens", (0.55, 0.75, 1.0), roughness=0.1, emission=(0.45, 0.68, 1.0), emission_strength=4.5)
+    # Full PBR materials calibrated against real Celebration Centre Harare (loc10_mondo_1.png)
+    mat_stage_teak = pbr.make_rhodesian_teak_plank_pbr_mat("Mat_StageRhodesianTeak", size=384)
+    mat_carpet = pbr.make_acoustic_carpet_pbr_mat("Mat_CharcoalAcousticCarpet", tint=(0.09, 0.095, 0.11), size=256)
+    mat_aisle = pbr.make_acoustic_carpet_pbr_mat("Mat_GrandAisleCharcoalRunner", tint=(0.12, 0.052, 0.068), size=256)
+    mat_burgundy = pbr.make_burgundy_theater_fabric_pbr_mat("Mat_DeepBurgundyTheaterSeat", size=256)
+    mat_acoustic_fabric = pbr.make_acoustic_fabric_pbr_mat("Mat_CharcoalAcousticFabric", tint=(0.065, 0.068, 0.080), size=256)
+    mat_black_stage = pbr.make_acoustic_fabric_pbr_mat("Mat_ProsceniumMatteBlack", tint=(0.024, 0.025, 0.030), size=192)
+    mat_white_plaster = pbr.make_architectural_white_plaster_pbr_mat("Mat_ProsceniumWhitePlaster", size=256)
+    mat_timber_slats = pbr.make_acoustic_timber_mat("Mat_AcousticTimberSlats", size=256)
+    mat_ministry_banner = pbr.make_proscenium_ministry_banner_pbr_mat("Mat_ProsceniumMinistryBanner", w=256, h=512)
 
-    build_auditorium_floor_and_terraced_bowl(col, mat_carpet, mat_aisle, mat_step_glow, mat_velvet, mat_walnut, mat_acoustic_wall)
-    build_worship_stage_led_and_choir(col, mat_stage_wood, mat_timber_slats, mat_led_screen, mat_bronze, mat_gold, mat_acrylic, mat_dark_steel, mat_cove_glow)
-    build_line_arrays_and_lighting_trusses(col, mat_truss, mat_speaker, mat_spot_lens, mat_spot_cool)
+    # Split high-contrast vibrant LED stage walls matching loc10_mondo_1.png!
+    mat_led_left = pbr.make_emissive_graphic_mat("Mat_CelebrationLedLeft", pbr.generate_celebration_led_left_rgba(512, 256), emission_strength=3.2, roughness=0.18)
+    mat_led_right = pbr.make_emissive_graphic_mat("Mat_CelebrationLedRight", pbr.generate_celebration_led_right_rgba(512, 256), emission_strength=3.4, roughness=0.18)
 
-    # Export clean GLB before adding temporary preview lights
+    mat_brushed_steel = pbr.make_brushed_metal_pbr_mat("Mat_LecternBrushedSteel", (0.74, 0.76, 0.80), metallic=0.90, rough_base=0.25, size=192)
+    mat_bronze = pbr.make_solid_pbr_mat("Mat_StageBronze", (0.14, 0.10, 0.075), metallic=0.82, roughness=0.32)
+    mat_gold = pbr.make_solid_pbr_mat("Mat_StageBrassGold", (0.86, 0.66, 0.22), metallic=0.92, roughness=0.24)
+    mat_chrome = pbr.make_solid_pbr_mat("Mat_StageChrome", (0.88, 0.90, 0.92), metallic=0.96, roughness=0.14)
+    mat_clear_acrylic = pbr.make_solid_pbr_mat("Mat_ClearAcrylicShield", (0.86, 0.94, 0.98), metallic=0.02, roughness=0.04, alpha=0.16, transmission=0.0, ior=1.15)
+    mat_ebony = pbr.make_solid_pbr_mat("Mat_GrandPianoEbony", (0.025, 0.025, 0.030), metallic=0.05, roughness=0.10, coat_weight=0.85)
+    mat_ivory = pbr.make_solid_pbr_mat("Mat_InstrumentIvory", (0.88, 0.86, 0.80), roughness=0.42)
+    mat_dark_steel = pbr.make_solid_pbr_mat("Mat_StageRigBlackSteel", (0.045, 0.048, 0.055), metallic=0.68, roughness=0.38)
+    mat_seat_steel = pbr.make_solid_pbr_mat("Mat_TheaterSeatFrameSteel", (0.042, 0.045, 0.052), metallic=0.55, roughness=0.45)
+    mat_truss = pbr.make_solid_pbr_mat("Mat_GalvanizedTrussAlum", (0.72, 0.75, 0.79), metallic=0.90, roughness=0.26)
+    mat_speaker = pbr.make_solid_pbr_mat("Mat_DnbLineArrayBlack", (0.032, 0.034, 0.038), metallic=0.20, roughness=0.62)
+
+    mat_step_glow = pbr.make_solid_pbr_mat("Mat_AisleStepLED", (1.0, 0.74, 0.30), roughness=0.2, emission=(1.0, 0.72, 0.24), emission_strength=2.8)
+    mat_cove_glow = pbr.make_solid_pbr_mat("Mat_StageCoveWarmLED", (1.0, 0.80, 0.46), roughness=0.2, emission=(1.0, 0.76, 0.38), emission_strength=3.2)
+    mat_blue_lip_led = pbr.make_solid_pbr_mat("Mat_StageBlueLipLED", (0.28, 0.56, 1.0), roughness=0.2, emission=(0.22, 0.50, 1.0), emission_strength=3.0)
+    mat_lens_blue = pbr.make_solid_pbr_mat("Mat_ConcertLensBlue", (0.14, 0.38, 1.0), roughness=0.1, emission=(0.12, 0.35, 1.0), emission_strength=9.0)
+    mat_lens_magenta = pbr.make_solid_pbr_mat("Mat_ConcertLensMagenta", (1.0, 0.14, 0.76), roughness=0.1, emission=(1.0, 0.12, 0.72), emission_strength=9.0)
+    mat_lens_amber = pbr.make_solid_pbr_mat("Mat_ConcertLensAmber", (1.0, 0.86, 0.30), roughness=0.1, emission=(1.0, 0.82, 0.24), emission_strength=9.0)
+
+    build_auditorium_floor_and_terraced_bowl(
+        col, mat_carpet, mat_aisle, mat_step_glow, mat_burgundy, mat_seat_steel, mat_stage_teak, mat_acoustic_fabric, mat_timber_slats, mat_bronze
+    )
+    build_celebration_proscenium_surround(
+        col, mat_white_plaster, mat_black_stage, mat_timber_slats, mat_ministry_banner, mat_bronze, mat_dark_steel
+    )
+    build_worship_stage_led_and_choir(
+        col, mat_stage_teak, mat_acoustic_fabric, mat_carpet, mat_led_left, mat_led_right,
+        mat_gold, mat_brushed_steel, mat_clear_acrylic, mat_dark_steel, mat_chrome, mat_ebony,
+        mat_burgundy, mat_ivory, mat_cove_glow, mat_blue_lip_led,
+    )
+    build_dnb_line_arrays_and_concert_trusses(
+        col, mat_truss, mat_speaker, mat_dark_steel, mat_chrome, mat_lens_blue, mat_lens_magenta, mat_lens_amber
+    )
+
+    # Export clean GLB strictly <= 2.38 MB BEFORE adding temporary preview concert lights & haze!
     out_glb = os.path.join(pbr.MODELS_OUT_DIR, "megachurch_auditorium_stage.glb")
     pbr.audit_and_export_glb(out_glb)
 
-    # Add temporary Cycles dramatic worship lights + subtle AV console foreground sill for preview 02
-    _add_preview_stage_lights()
+    # Add dramatic Celebration Centre Harare royal-blue / magenta / amber concert lighting & bounded haze for Preview 02
+    _add_preview_celebration_concert_lighting()
     out_png = os.path.join(pbr.PREVIEW_OUT_DIR, "02_auditorium_stage_av.png")
     pbr.render_cycles_agx_preview(
         out_png,
-        cam_location=(0.0, -14.8, 5.2),  # Viewpoint right from the elevated glass-fronted AV Broadcast Booth!
-        look_at=(0.0, 9.5, 4.6),
+        cam_location=(0.0, -14.2, 4.8),
+        look_at=(0.0, 8.8, 5.6),
         lens=24.0,
-        samples=24,
+        samples=48,
+        width=1280,
+        height=720,
         sky_mode="interior_worship",
+        exposure=0.15,
     )
 
 
