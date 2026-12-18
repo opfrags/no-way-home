@@ -1,70 +1,126 @@
 {
+  "schema_version": "1.0.0",
   "zone_id": "LOC-08",
   "zone_root": "ZoneRoot_Highlands",
+  "city": "Harare, Zimbabwe",
+  "harare_geo": {
+    "unit_meters": 1.0,
+    "axes": "+X_east_-Z_north_+Y_up",
+    "anchor_world_pos": [4005.81, 0.0, -3339.33],
+    "local_bounds_min": [-180.0, -20.0, -180.0],
+    "local_bounds_max": [180.0, 100.0, 180.0]
+  },
+  "heat_system": "4-Tier Shadow Heat",
   "missions": {
-    "M06": {
-      "title": "The Architect's Test",
-      "act": "Act I",
-      "precinct": "highlands_solar_mansion",
-      "socket": "Socket_M06_ArchitectsTestGate",
-      "position": [-42.0, 0.2, -0.5],
-      "local_position": [0.0, 0.2, 27.5],
-      "required_states": ["GRID_NORMAL"],
-      "notes": "Reconnaissance and security-probe vantage outside the 3m electric durawall main driveway gate of the Highlands Fortified Solar Mansion."
-    },
-    "M12": {
-      "title": "Diesel and Dust",
-      "act": "Act II",
-      "precinct": "highlands_solar_mansion",
-      "socket": "Socket_M12_GeneratorFuelValve",
-      "position": [-20.0, 0.5, -11.5],
-      "local_position": [22.0, 0.5, 16.5],
-      "required_states": ["GRID_NORMAL", "GENSET_60KVA_ONLINE"],
-      "notes": "60kVA Generator House exterior fuel-intake manifold and contamination valve tied to the 10,000L diesel bowser sabotage."
-    },
-    "M13": {
-      "title": "The Blackout Protocol",
-      "act": "Act II",
-      "precinct": "highlands_solar_mansion",
-      "socket": "Socket_M13_BlackoutProtocolBreaker",
-      "position": [-21.5, 1.1, -14.5],
-      "local_position": [20.5, 1.1, 13.5],
-      "required_states": ["SABOTAGED_POWER_CUT_90S"],
-      "power_cut_timer_s": 90.0,
-      "notes": "60kVA Generator House ATS breaker and solar inverter cutoff switch initiating the 90-second sabotaged power-cut timer, de-energizing the 3m electric durawall and vault maglock."
-    },
-    "M21": {
-      "title": "The Chikwanda Tape",
-      "act": "Act III",
-      "precinct": "highlands_solar_mansion",
-      "socket": "Socket_M21_ChikwandaVaultConsole",
-      "position": [-42.0, -4.2, -36.5],
-      "local_position": [0.0, -4.2, -8.5],
-      "required_states": ["SABOTAGED_POWER_CUT_90S"],
-      "notes": "Subterranean Vault archival console beneath the Highlands Solar Mansion for extracting the Chikwanda tape before the 90-second blackout window expires."
-    },
-    "S07_01": {
-      "title": "Queen of Hearts — Highlands Park After Dark (NITE-01)",
-      "act": "Side Arc 07 (Harare After Dark)",
-      "precinct": "queen_of_hearts_market",
-      "socket": "Socket_S07_01_QueenOfHeartsLounge",
-      "position": [30.0, 0.2, 18.0],
-      "local_position": [-8.0, 0.2, -4.0],
-      "secondary_sockets": [
-        {
-          "socket": "Socket_S07_01_FootbridgePARelay",
-          "position": [44.0, 3.8, 40.0],
-          "local_position": [6.0, 3.8, 18.0],
-          "role": "Tendai PA relay tap on the elevated Highlands Park / Queen of Hearts footbridge"
-        },
-        {
-          "socket": "Socket_S07_01_DesignQuartersVantage",
-          "position": [18.0, 0.2, 20.0],
-          "local_position": [-20.0, 0.2, -2.0],
-          "role": "Design Quarters terrace rendezvous & Zim TikTok lifestyle influencer distraction point"
-        }
-      ],
-      "notes": "1 Hurworth Rd fairy-lit lounge, craft bars, Design Quarters, and pedestrian footbridge for Aria badge clone and Tendai PA relay tap."
-    }
+    "M06": [
+      {
+        "socket_id": "HLD_M06_MANSION_GATE_RECON",
+        "landmark": "Highlands Fortified Solar Mansion South Gatehouse",
+        "role": "perimeter_recon",
+        "local_pos": [3.2, 0.0, -31.5],
+        "world_pos": [4009.01, 0.0, -3370.83],
+        "facing_yaw_deg": 0.0,
+        "shadow_heat_tier": 1,
+        "bench_vision_tags": ["bench_electric_durawall", "bench_cctv_cone", "bench_gate_intercom"]
+      },
+      {
+        "socket_id": "HLD_M06_DURAWALL_SCAN",
+        "landmark": "Highlands Solar Mansion East Service Breach",
+        "role": "wire_trace",
+        "local_pos": [15.5, 0.0, -37.5],
+        "world_pos": [4021.31, 0.0, -3376.83],
+        "facing_yaw_deg": 90.0,
+        "shadow_heat_tier": 1,
+        "bench_vision_tags": ["bench_electric_durawall", "bench_zesa_conduit", "bench_solar_bus"]
+      }
+    ],
+    "M12": [
+      {
+        "socket_id": "HLD_M12_GENSET_FUEL_VALVE",
+        "landmark": "Highlands 60kVA Generator House Fuel Day-Tank",
+        "role": "diesel_sabotage",
+        "local_pos": [20.3, 0.0, -52.2],
+        "world_pos": [4026.11, 0.0, -3391.53],
+        "facing_yaw_deg": 270.0,
+        "shadow_heat_tier": 2,
+        "bench_vision_tags": ["bench_diesel_sabotage", "bench_60kva_genset", "bench_90s_blackout"]
+      },
+      {
+        "socket_id": "HLD_M12_SERVICE_GATE_ENTRY",
+        "landmark": "Highlands Generator House South Entry",
+        "role": "stealth_ingress",
+        "local_pos": [22.0, 0.0, -49.0],
+        "world_pos": [4027.81, 0.0, -3388.33],
+        "facing_yaw_deg": 0.0,
+        "shadow_heat_tier": 1,
+        "bench_vision_tags": ["bench_shadow_cover", "bench_60kva_genset"]
+      }
+    ],
+    "M13": [
+      {
+        "socket_id": "HLD_M13_SUBTERRANEAN_VAULT_CORE",
+        "landmark": "Highlands Mansion Subterranean Bullion Vault",
+        "role": "vault_infiltration",
+        "local_pos": [22.0, -3.6, -61.5],
+        "world_pos": [4027.81, -3.6, -3400.83],
+        "facing_yaw_deg": 0.0,
+        "shadow_heat_tier": 3,
+        "bench_vision_tags": ["bench_vault_keypad", "bench_90s_blackout", "bench_red_strobe", "bench_bullion_ledger"]
+      },
+      {
+        "socket_id": "HLD_M13_ATS_BLACKOUT_SYNC",
+        "landmark": "Highlands 60kVA Generator House ATS Switchgear",
+        "role": "blackout_trigger",
+        "local_pos": [19.4, 0.0, -50.6],
+        "world_pos": [4025.21, 0.0, -3389.93],
+        "facing_yaw_deg": 270.0,
+        "shadow_heat_tier": 2,
+        "bench_vision_tags": ["bench_ats_switchover", "bench_12s_blind_spot", "bench_90s_blackout"]
+      }
+    ],
+    "M21": [
+      {
+        "socket_id": "HLD_M21_MANSION_COURTYARD_EXFIL",
+        "landmark": "Highlands Fortified Solar Mansion Motor Court",
+        "role": "tape_extraction",
+        "local_pos": [-1.0, 0.0, -38.8],
+        "world_pos": [4004.81, 0.0, -3378.13],
+        "facing_yaw_deg": 180.0,
+        "shadow_heat_tier": 3,
+        "bench_vision_tags": ["bench_tape_pickup", "bench_electric_durawall", "bench_exfil_route"]
+      }
+    ],
+    "S07_01": [
+      {
+        "socket_id": "HLD_S07_01_ARIA_BADGE_CLONE",
+        "landmark": "Queen of Hearts Night Market Craft Bar (1 Hurworth Rd)",
+        "role": "aria_badge_clone",
+        "local_pos": [-42.0, 0.0, 23.8],
+        "world_pos": [3963.81, 0.0, -3315.53],
+        "facing_yaw_deg": 0.0,
+        "shadow_heat_tier": 1,
+        "bench_vision_tags": ["street_read_badge_clone", "nite_01_queen_of_hearts", "bench_civilian_blend"]
+      },
+      {
+        "socket_id": "HLD_S07_01_TENDAI_PA_RELAY_TAP",
+        "landmark": "Highlands Park Design Quarters Footbridge PA Relay",
+        "role": "tendai_pa_relay_tap",
+        "local_pos": [38.0, 0.9, 28.8],
+        "world_pos": [4043.81, 0.9, -3310.53],
+        "facing_yaw_deg": 0.0,
+        "shadow_heat_tier": 1,
+        "bench_vision_tags": ["bench_pa_relay_tap", "nite_01_footbridge", "bench_rf_signal"]
+      },
+      {
+        "socket_id": "HLD_S07_01_MARKET_CROWD_BLEND",
+        "landmark": "Queen of Hearts Fairy-Lit Courtyard Pergola",
+        "role": "crowd_blend_anchor",
+        "local_pos": [-42.0, 0.0, 29.5],
+        "world_pos": [3963.81, 0.0, -3309.83],
+        "facing_yaw_deg": 45.0,
+        "shadow_heat_tier": 0,
+        "bench_vision_tags": ["street_read_crowd_exit", "nite_01_tiktok_creators", "bench_heat_cooldown"]
+      }
+    ]
   }
 }

@@ -1,39 +1,71 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=10 format=3]
 
-[ext_resource type="Script" path="res://scripts/world/highlands_loc08/highlands_zone_controller.gd" id="1_zone_ctrl"]
-[ext_resource type="PackedScene" path="res://scenes/world/zones/highlands_loc08/highlands_solar_mansion.tscn" id="2_solar_mansion"]
-[ext_resource type="PackedScene" path="res://scenes/world/zones/highlands_loc08/queen_of_hearts_market.tscn" id="3_qoh_market"]
+[ext_resource type="Script" path="res://scripts/world/highlands_loc08/highlands_zone_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/world/highlands_loc08/highlands_filler_stripper.gd" id="2_strip"]
+[ext_resource type="Script" path="res://scripts/world/highlands_loc08/highlands_mission_socket_registry.gd" id="3_reg"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/highlands_loc08/highlands_solar_mansion.tscn" id="4_mansion"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/highlands_loc08/highlands_genset_vault.tscn" id="5_vault"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/highlands_loc08/queen_of_hearts_market.tscn" id="6_qoh"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/highlands_loc08/design_quarters_footbridge.tscn" id="7_dq"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/highlands_loc08/zesa_highlands_grid.tscn" id="8_zesa"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/highlands_loc08/highlands_ambience_crowd_rig.tscn" id="9_amb"]
 
-[sub_resource type="NavigationMesh" id="NavigationMesh_highlands"]
-agent_height = 1.8
-agent_radius = 0.45
-agent_max_climb = 0.4
-agent_max_slope = 45.0
-
-[node name="ZoneRoot_Highlands" type="Node3D" groups=["loc08_zone_root", "zesa_grid_listener"]]
-script = ExtResource("1_zone_ctrl")
+[node name="ZoneRoot_Highlands" type="Node3D" groups=["loc08_zone_root", "zesa_listener"]]
+script = ExtResource("1_ctrl")
 precinct_sockets_path = NodePath("PrecinctSockets")
-solar_mansion_path = NodePath("PrecinctSockets/HighlandsSolarMansion")
-queen_of_hearts_path = NodePath("PrecinctSockets/QueenOfHeartsMarket")
-manifest_json_path = "res://data/zones/loc08_highlands_manifest.json"
-mission_sockets_json_path = "res://data/zones/loc08_highlands_mission_sockets.json"
-initial_zesa_powered = true
-mount_optional_glbs_on_ready = true
-metadata/zone_id = "LOC-08"
-metadata/district_id = "highlands_loc08"
-metadata/display_name = "Highlands — Fortified Solar Mansion & Queen of Hearts Market"
+zesa_root_path = NodePath("ZesaHighlandsRoot")
+ambience_root_path = NodePath("AmbienceCrowdRoot")
+filler_stripper_path = NodePath("FillerStripper")
+mission_registry_path = NodePath("MissionSocketRegistry")
+mission_markers_root_path = NodePath("MissionSockets")
 
-[node name="HighlandsNavRegion" type="NavigationRegion3D" parent="."]
-navigation_mesh = SubResource("NavigationMesh_highlands")
+[node name="FillerStripper" type="Node" parent="."]
+script = ExtResource("2_strip")
+zone_root_path = NodePath("..")
+
+[node name="MissionSocketRegistry" type="Node" parent="."]
+script = ExtResource("3_reg")
+
+[node name="MissionSockets" type="Node3D" parent="."]
+
+[node name="Socket_M06_MansionGateRecon" type="Marker3D" parent="MissionSockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, -31.5)
+metadata/mission_id = "M06"
+
+[node name="Socket_M12_GensetFuelValve" type="Marker3D" parent="MissionSockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.3, 0, -52.2)
+metadata/mission_id = "M12"
+
+[node name="Socket_M13_SubterraneanVault" type="Marker3D" parent="MissionSockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.0, -3.6, -61.5)
+metadata/mission_id = "M13"
+
+[node name="Socket_M21_MansionCourtyardExfil" type="Marker3D" parent="MissionSockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 0, -38.8)
+metadata/mission_id = "M21"
+
+[node name="Socket_S07_01_QueenOfHeartsNite01" type="Marker3D" parent="MissionSockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.0, 0, 23.8)
+metadata/mission_id = "S07_01"
 
 [node name="PrecinctSockets" type="Node3D" parent="."]
 
-[node name="HighlandsSolarMansion" parent="PrecinctSockets" instance=ExtResource("2_solar_mansion")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 0, -28)
+[node name="HighlandsSolarMansion" parent="PrecinctSockets" instance=ExtResource("4_mansion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -45)
 
-[node name="QueenOfHeartsMarket" parent="PrecinctSockets" instance=ExtResource("3_qoh_market")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 0, 22)
+[node name="HighlandsGensetVault" parent="PrecinctSockets" instance=ExtResource("5_vault")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -52)
 
-[node name="HighlandsEnterpriseGateMount" type="Node3D" parent="PrecinctSockets" groups=["loc08_glb_mount", "pbr_landmark"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 44)
-metadata/glb_path = "res://assets/blender/highlands_park/highlands_enterprise_gate.glb"
+[node name="QueenOfHeartsMarket" parent="PrecinctSockets" instance=ExtResource("6_qoh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 0, 28)
+
+[node name="DesignQuartersFootbridge" parent="PrecinctSockets" instance=ExtResource("7_dq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 0, 26)
+
+[node name="ZesaHighlandsRoot" type="Node3D" parent="."]
+
+[node name="ZesaHighlandsGrid" parent="ZesaHighlandsRoot" instance=ExtResource("8_zesa")]
+
+[node name="AmbienceCrowdRoot" type="Node3D" parent="."]
+
+[node name="HighlandsAmbienceCrowdRig" parent="AmbienceCrowdRoot" instance=ExtResource("9_amb")]

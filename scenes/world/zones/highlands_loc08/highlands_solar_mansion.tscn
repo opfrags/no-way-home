@@ -1,244 +1,102 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=11 format=3]
 
-[ext_resource type="Script" path="res://scripts/world/highlands_loc08/solar_mansion_power_controller.gd" id="1_power_ctrl"]
+[ext_resource type="Script" path="res://scripts/world/highlands_loc08/highlands_glb_mount.gd" id="1_glb_mount"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_compound_ground"]
-size = Vector3(64, 0.4, 52)
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(34, 0.4, 28)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_durawall_ns"]
-size = Vector3(64, 3.0, 0.35)
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ns"]
+size = Vector3(32, 3.1, 0.5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_durawall_ew"]
-size = Vector3(0.35, 3.0, 52)
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_sw"]
+size = Vector3(11.6, 3.1, 0.5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_durawall_gate"]
-size = Vector3(6.0, 3.0, 0.4)
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_se"]
+size = Vector3(13.6, 3.1, 0.5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_durawall_hazard"]
-size = Vector3(64.4, 0.7, 52.4)
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_w"]
+size = Vector3(0.5, 3.1, 26)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_en"]
+size = Vector3(0.5, 3.1, 18.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mansion_core"]
-size = Vector3(22.0, 7.2, 16.0)
+size = Vector3(15.6, 7.2, 10.2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_genset_house"]
-size = Vector3(7.5, 3.4, 6.0)
+[sub_resource type="BoxShape3D" id="BoxShape3D_fence_hazard"]
+size = Vector3(32.4, 1.0, 26.4)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_genset_sabotage"]
-size = Vector3(4.0, 2.5, 4.0)
+[sub_resource type="BoxShape3D" id="BoxShape3D_intercom_sock"]
+size = Vector3(2.2, 2.2, 2.2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_vault_floor"]
-size = Vector3(14.0, 0.4, 12.0)
+[node name="HighlandsSolarMansion" type="Node3D" groups=["loc08_mounted", "pbr_landmark"]]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_vault_maglock"]
-size = Vector3(2.4, 2.8, 0.45)
+[node name="MansionGeometry" type="Node3D" parent="."]
+script = ExtResource("1_glb_mount")
+glb_path = "res://assets/models/highlands_loc08/highlands_solar_mansion.glb"
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_vault_zone"]
-size = Vector3(13.0, 3.2, 11.0)
-
-[node name="HighlandsSolarMansion" type="Node3D" groups=["pbr_landmark", "loc08_mounted", "loc08_mansion_power", "zesa_grid_listener"]]
-script = ExtResource("1_power_ctrl")
-district_id = "highlands_loc08"
-genset_id = "highlands_mansion_60kva"
-power_cut_duration_s = 90.0
-switchover_blind_spot_s = 12.0
-initial_zesa_powered = true
-solar_inverter_available = true
-diesel_fuel_clean = true
-durawall_hazard_path = NodePath("ElectricDurawall/DurawallElectricHazard")
-vault_maglock_path = NodePath("SubterraneanVault/VaultMaglockDoor")
-generator_hum_beacon_path = NodePath("GeneratorHouse60kVA/GensetStatusLight")
-security_lights_root_path = NodePath("SecurityLights")
-emergency_lights_root_path = NodePath("EmergencyBackupLights")
-metadata/precinct_id = &"highlands_solar_mansion"
-metadata/display_name = "Highlands Fortified Solar Mansion"
-
-[node name="SolarMansionModelMount" type="Node3D" parent="." groups=["loc08_glb_mount", "pbr_landmark"]]
-metadata/glb_path = "res://assets/blender/highlands_loc08/highlands_solar_mansion_pbr.glb"
-
-[node name="CompoundGroundCollider" type="StaticBody3D" parent="."]
+[node name="WorldCollision" type="StaticBody3D" parent="."]
 collision_layer = 1
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CompoundGroundCollider"]
+[node name="CompoundGroundCol" type="CollisionShape3D" parent="WorldCollision"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
-shape = SubResource("BoxShape3D_compound_ground")
+shape = SubResource("BoxShape3D_ground")
 
-[node name="MansionStructureCollider" type="StaticBody3D" parent="."]
-collision_layer = 1
-collision_mask = 0
+[node name="DurawallNorthCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -13)
+shape = SubResource("BoxShape3D_wall_ns")
 
-[node name="MainVillaBody" type="CollisionShape3D" parent="MansionStructureCollider"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, -4)
+[node name="DurawallSouthWestCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 1.55, 13)
+shape = SubResource("BoxShape3D_wall_sw")
+
+[node name="DurawallSouthEastCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 1.55, 13)
+shape = SubResource("BoxShape3D_wall_se")
+
+[node name="DurawallWestCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.55, 0)
+shape = SubResource("BoxShape3D_wall_w")
+
+[node name="DurawallEastNorthCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1.55, -3.75)
+shape = SubResource("BoxShape3D_wall_en")
+
+[node name="MansionBodyCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 3.6, -4.6)
 shape = SubResource("BoxShape3D_mansion_core")
 
-[node name="ElectricDurawall" type="Node3D" parent="." groups=["highlands_mansion_security"]]
-metadata/wall_height_m = 3.0
-
-[node name="DurawallPerimeterBody" type="StaticBody3D" parent="ElectricDurawall"]
-collision_layer = 1
-collision_mask = 0
-
-[node name="WallNorth" type="CollisionShape3D" parent="ElectricDurawall/DurawallPerimeterBody"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -26)
-shape = SubResource("BoxShape3D_durawall_ns")
-
-[node name="WallSouth" type="CollisionShape3D" parent="ElectricDurawall/DurawallPerimeterBody"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 26)
-shape = SubResource("BoxShape3D_durawall_ns")
-
-[node name="WallEast" type="CollisionShape3D" parent="ElectricDurawall/DurawallPerimeterBody"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.5, 0)
-shape = SubResource("BoxShape3D_durawall_ew")
-
-[node name="WallWest" type="CollisionShape3D" parent="ElectricDurawall/DurawallPerimeterBody"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 1.5, 0)
-shape = SubResource("BoxShape3D_durawall_ew")
-
-[node name="MotorizedDrivewayGate" type="StaticBody3D" parent="ElectricDurawall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 26.2)
-collision_layer = 1
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ElectricDurawall/MotorizedDrivewayGate"]
-shape = SubResource("BoxShape3D_durawall_gate")
-
-[node name="DurawallElectricHazard" type="Area3D" parent="ElectricDurawall" groups=["highlands_mansion_security", "electric_fence_hazard"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.15, 0)
+[node name="ElectricFenceHazard" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.55, 0)
 collision_layer = 0
-collision_mask = 1
-monitoring = true
-monitorable = true
-metadata/energized = true
-metadata/voltage_kv = 9.0
+collision_mask = 2
+monitorable = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ElectricDurawall/DurawallElectricHazard"]
-shape = SubResource("BoxShape3D_durawall_hazard")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ElectricFenceHazard"]
+shape = SubResource("BoxShape3D_fence_hazard")
 
-[node name="GeneratorHouse60kVA" type="Node3D" parent="." groups=["highlands_mansion_security", "zesa_genset"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 14)
-metadata/capacity_kva = 60.0
-metadata/genset_id = "highlands_mansion_60kva"
+[node name="InteractionSockets" type="Node3D" parent="."]
 
-[node name="GeneratorHouseModelMount" type="Node3D" parent="GeneratorHouse60kVA" groups=["loc08_glb_mount", "pbr_landmark"]]
-metadata/glb_path = "res://assets/blender/highlands_loc08/highlands_generator_house_60kva_pbr.glb"
-
-[node name="GeneratorHouseCollider" type="StaticBody3D" parent="GeneratorHouse60kVA"]
-collision_layer = 1
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneratorHouse60kVA/GeneratorHouseCollider"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
-shape = SubResource("BoxShape3D_genset_house")
-
-[node name="SabotageInteractionArea" type="Area3D" parent="GeneratorHouse60kVA" groups=["mission_interactable"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.25, 2.5)
+[node name="GateIntercomSocket" type="Area3D" parent="InteractionSockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 1.1, 13.6)
 collision_layer = 0
-collision_mask = 1
-monitoring = true
-monitorable = true
-metadata/mission_ids = PackedStringArray("M12", "M13")
-metadata/action_id = "sabotage_60kva_genset_and_ats"
+collision_mask = 2
+monitorable = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneratorHouse60kVA/SabotageInteractionArea"]
-shape = SubResource("BoxShape3D_genset_sabotage")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionSockets/GateIntercomSocket"]
+shape = SubResource("BoxShape3D_intercom_sock")
 
-[node name="GensetStatusLight" type="OmniLight3D" parent="GeneratorHouse60kVA"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.7, 3.2)
-light_color = Color(0.22, 0.72, 1, 1)
-light_energy = 1.1
-omni_range = 8.0
+[node name="Lighting" type="Node3D" parent="."]
 
-[node name="SubterraneanVault" type="Node3D" parent="." groups=["highlands_mansion_security", "loc08_subterranean_vault"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.5, -6)
-metadata/vault_depth_m = -4.5
-metadata/requires_power_cut_s = 90.0
-
-[node name="VaultFloorCollider" type="StaticBody3D" parent="SubterraneanVault"]
-collision_layer = 1
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SubterraneanVault/VaultFloorCollider"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
-shape = SubResource("BoxShape3D_vault_floor")
-
-[node name="VaultMaglockDoor" type="StaticBody3D" parent="SubterraneanVault" groups=["highlands_mansion_security"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 4.5)
-collision_layer = 1
-collision_mask = 0
-metadata/maglock_locked = true
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SubterraneanVault/VaultMaglockDoor"]
-shape = SubResource("BoxShape3D_vault_maglock")
-
-[node name="VaultSecurityZone" type="Area3D" parent="SubterraneanVault" groups=["mission_interactable"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
-collision_layer = 0
-collision_mask = 1
-monitoring = true
-monitorable = true
-metadata/mission_ids = PackedStringArray("M13", "M21")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SubterraneanVault/VaultSecurityZone"]
-shape = SubResource("BoxShape3D_vault_zone")
-
-[node name="SecurityLights" type="Node3D" parent="." groups=["harare_streetlights"]]
-
-[node name="PerimeterFlood_NorthWest" type="OmniLight3D" parent="SecurityLights" groups=["highlands_zesa_lights", "zesa_grid_light"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 5.2, -18)
-light_color = Color(0.92, 0.96, 1, 1)
-light_energy = 2.4
-omni_range = 24.0
-
-[node name="PerimeterFlood_SouthEast" type="OmniLight3D" parent="SecurityLights" groups=["highlands_zesa_lights", "zesa_grid_light"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 5.2, 18)
-light_color = Color(0.92, 0.96, 1, 1)
-light_energy = 2.4
-omni_range = 24.0
-
-[node name="DrivewayGateLamp" type="OmniLight3D" parent="SecurityLights" groups=["highlands_zesa_lights", "zesa_grid_light"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, 24)
-light_color = Color(1, 0.92, 0.76, 1)
-light_energy = 2.1
-omni_range = 20.0
-
-[node name="EmergencyBackupLights" type="Node3D" parent="."]
-
-[node name="VaultEmergencyStrobe" type="OmniLight3D" parent="EmergencyBackupLights" groups=["highlands_emergency_lights"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.1, -6)
-visible = false
-light_color = Color(1, 0.18, 0.14, 1)
-light_energy = 1.6
-omni_range = 12.0
-
-[node name="GensetEmergencyLamp" type="OmniLight3D" parent="EmergencyBackupLights" groups=["highlands_emergency_lights"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 3.1, 16.5)
-visible = false
-light_color = Color(1, 0.42, 0.15, 1)
+[node name="VerandaWarmLight" type="OmniLight3D" parent="Lighting" groups=["zesa_backup_power"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 3.1, 1.8)
+light_color = Color(1, 0.88, 0.68, 1)
 light_energy = 1.4
-omni_range = 10.0
+omni_range = 14.0
 
-[node name="MissionSockets" type="Node3D" parent="."]
-
-[node name="Socket_M06_ArchitectsTestGate" type="Marker3D" parent="MissionSockets" groups=["loc08_mission_socket"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 27.5)
-gizmo_extents = 1.5
-metadata/mission_id = "M06"
-metadata/precinct_id = &"highlands_solar_mansion"
-
-[node name="Socket_M12_GeneratorFuelValve" type="Marker3D" parent="MissionSockets" groups=["loc08_mission_socket"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.5, 16.5)
-gizmo_extents = 1.5
-metadata/mission_id = "M12"
-metadata/precinct_id = &"highlands_solar_mansion"
-
-[node name="Socket_M13_BlackoutProtocolBreaker" type="Marker3D" parent="MissionSockets" groups=["loc08_mission_socket"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 1.1, 13.5)
-gizmo_extents = 1.5
-metadata/mission_id = "M13"
-metadata/precinct_id = &"highlands_solar_mansion"
-
-[node name="Socket_M21_ChikwandaVaultConsole" type="Marker3D" parent="MissionSockets" groups=["loc08_mission_socket"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.2, -8.5)
-gizmo_extents = 1.5
-metadata/mission_id = "M21"
-metadata/precinct_id = &"highlands_solar_mansion"
+[node name="GatehouseSecurityLight" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 3.9, 13.0)
+light_color = Color(1, 0.92, 0.78, 1)
+light_energy = 1.25
+omni_range = 12.0

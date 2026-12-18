@@ -1,0 +1,51 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/highlands_loc08/highlands_ambience_audio_rig.gd" id="1_rig"]
+
+[node name="HighlandsAmbienceCrowdRig" type="Node3D" groups=["zesa_listener"]]
+script = ExtResource("1_rig")
+garden_birds_player_path = NodePath("AudioAnchors/HighlandsGardenBirds")
+enterprise_traffic_player_path = NodePath("AudioAnchors/EnterpriseRdTraffic")
+queen_of_hearts_player_path = NodePath("AudioAnchors/QueenOfHeartsNightMarket")
+genset_hum_player_path = NodePath("AudioAnchors/Mansion60kVAGensetHum")
+vault_klaxon_player_path = NodePath("AudioAnchors/VaultEmergencyKlaxon")
+patrol_root_path = NodePath("PatrolAndCrowdAnchors")
+
+[node name="AudioAnchors" type="Node3D" parent="."]
+
+[node name="HighlandsGardenBirds" type="AudioStreamPlayer3D" parent="AudioAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4.5, -40)
+max_distance = 75.0
+
+[node name="EnterpriseRdTraffic" type="AudioStreamPlayer3D" parent="AudioAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 2.0, 32)
+max_distance = 90.0
+
+[node name="QueenOfHeartsNightMarket" type="AudioStreamPlayer3D" parent="AudioAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 3.0, 26)
+max_distance = 65.0
+
+[node name="Mansion60kVAGensetHum" type="AudioStreamPlayer3D" parent="AudioAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 1.5, -52)
+max_distance = 55.0
+
+[node name="VaultEmergencyKlaxon" type="AudioStreamPlayer3D" parent="AudioAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, -2.0, -61.5)
+max_distance = 45.0
+
+[node name="PatrolAndCrowdAnchors" type="Node3D" parent="."]
+
+[node name="Patrol_MansionGatehouse" type="Marker3D" parent="PatrolAndCrowdAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -33.5)
+
+[node name="Patrol_GensetAlley" type="Marker3D" parent="PatrolAndCrowdAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -49.5)
+
+[node name="Crowd_QueenOfHeartsBar" type="Marker3D" parent="PatrolAndCrowdAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 0, 23.5)
+
+[node name="Crowd_TikTokFoodCreator" type="Marker3D" parent="PatrolAndCrowdAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.5, 0, 29)
+
+[node name="Crowd_FootbridgeStroll" type="Marker3D" parent="PatrolAndCrowdAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 0.9, 30.5)

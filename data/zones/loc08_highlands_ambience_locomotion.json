@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "zone_id": "LOC-08",
+  "zone_root": "ZoneRoot_Highlands",
+  "district_label": "Highlands & Queen of Hearts (1 Hurworth Rd / Enterprise Rd)",
+  "acoustic_profiles": {
+    "day_uptown": {
+      "highlands_garden_birds": -5.0,
+      "enterprise_rd_traffic": -10.5,
+      "queen_of_hearts_night_market": -22.0,
+      "mansion_60kva_genset_hum": -80.0,
+      "vault_emergency_klaxon": -80.0
+    },
+    "night_market": {
+      "highlands_garden_birds": -20.0,
+      "enterprise_rd_traffic": -13.0,
+      "queen_of_hearts_night_market": -3.5,
+      "mansion_60kva_genset_hum": -28.0,
+      "vault_emergency_klaxon": -80.0
+    },
+    "zesa_blackout": {
+      "highlands_garden_birds": -18.0,
+      "enterprise_rd_traffic": -14.5,
+      "queen_of_hearts_night_market": -11.0,
+      "mansion_60kva_genset_hum": -3.0,
+      "vault_emergency_klaxon": -8.5
+    },
+    "sabotaged_vault_alert": {
+      "highlands_garden_birds": -24.0,
+      "enterprise_rd_traffic": -18.0,
+      "queen_of_hearts_night_market": -16.0,
+      "mansion_60kva_genset_hum": -80.0,
+      "vault_emergency_klaxon": -2.5
+    }
+  },
+  "crowd_and_patrol_anchors": [
+    {
+      "marker_name": "Patrol_MansionGatehouse",
+      "role": "syndicate_guard",
+      "local_pos": [5.0, 0.0, -33.5],
+      "gait": "armed_perimeter_pace"
+    },
+    {
+      "marker_name": "Patrol_GensetAlley",
+      "role": "syndicate_guard",
+      "local_pos": [18.0, 0.0, -49.5],
+      "gait": "flashlight_check"
+    },
+    {
+      "marker_name": "Crowd_QueenOfHeartsBar",
+      "role": "uptown_nightlife_patrons",
+      "local_pos": [-42.0, 0.0, 23.5],
+      "gait": "cocktail_lounge_idle"
+    },
+    {
+      "marker_name": "Crowd_TikTokFoodCreator",
+      "role": "zim_tiktok_influencer",
+      "local_pos": [-48.5, 0.0, 29.0],
+      "gait": "ringlight_skit_filming"
+    },
+    {
+      "marker_name": "Crowd_FootbridgeStroll",
+      "role": "highlands_park_shoppers",
+      "local_pos": [38.0, 0.9, 30.5],
+      "gait": "relaxed_promenade_walk"
+    }
+  ]
+}
