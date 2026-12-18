@@ -5,6 +5,19 @@
 **Scope:** Complete 64+ Hour Harare Open-World Production — **32 Main Missions (`M01-M32`)**, **5 Canonical Playable Endings (`E01-E05`)**, **24 Core Faction Side Missions (`S01-S06`)**, and **4 Harare Nightlife & Cultural Event Missions (`S07_01-S07_04` / `NITE-01-NITE-04`)** = **65 Playable Mission Scripts (95 Total Files, 377,285+ Words, 3,250+ Photo Reference Slots + 500+ Video/Ambience/Motion Reference Targets, 100% Approved)**.
 **Setting Lock:** **100% Harare, Zimbabwe.** Non-Harare cities are strictly excluded. Zero gun shops. Zero generic police chases (4-Tier Shadow Heat only).
 
+
+## MANDATORY VISUAL DIRECTION BENCHMARK (LOCKED TARGET LOOK — ALL AGENTS MUST MATCH)
+**Master Polish Board:** [`FINAL_PRODUCT_TASKBOARD.md`](FINAL_PRODUCT_TASKBOARD.md) · **Visual Target Plates:** [`docs/visual_targets/`](docs/visual_targets/README.md)
+
+Every district, interior, vehicle, character rig, animation, VFX pass, and UI HUD in `opfrags/no-way-home` MUST be iteratively upgraded until it matches our locked photorealistic Godot 4.3 Forward+ PBR target look:
+- **Interiors, Props & Dark-Glass HUD (`SYS-08`):** `docs/visual_targets/sys08_flat3b_workbench_hud.jpg` — Warm practical lamps, authentic Zimbabwean 3-pin plugs & backup inverter battery, worn wood/concrete PBR, physical USD bill stacks, sleek dark-translucent minimal HUD.
+- **Night Markets & Social Stealth (`NITE-01`):** `docs/visual_targets/nite01_queen_of_hearts_highlands.jpg` — Mature Jacaranda trees, warm amber festoon string-light bokeh, weathered timber stalls & footbridge, grounded Harare patrons & ZimTok creators.
+- **Vehicles, Motorsport & Volumetrics (`NITE-02`):** `docs/visual_targets/nite02_donnybrook_burnouts.jpg` — True artist-modeled car silhouettes (BMW E30 325is Gusheshe, Mark X, Altezza), rubber-scuffed PBR asphalt, harsh floodlight shafts cutting through dense volumetric tyre smoke.
+- **High-Density Streets & ZESA Blackouts (`NITE-03`):** `docs/visual_targets/nite03_kugusha_christmas_lights.jpg` — High-contrast December LED arches & precast durawalls vs. sudden pitch-dark ZESA blackout pockets, authentic Harare traffic (Honda Fit, HiAce kombis), corrugated-iron roofs.
+- **Festivals, Crowds & Nightlife (`NITE-04`):** `docs/visual_targets/nite04_ama2k_fest_old_hararians.jpg` — Concert LED mainstage & volumetric beams, elevated timber/truss VIP decks, fenced backstage diesel generators, lively Zimbabwean crowds & street skits.
+
+> **Hard Gate:** Zero low-poly blockouts, zero plastic/cartoon shading, zero floating feet. Every PR must upgrade existing game files toward `docs/visual_targets/` parity and `FINAL_PRODUCT_TASKBOARD.md` acceptance gates before merging to `main`.
+
 ## 1. AGENT CLAIMING, ANTI-COLLISION & QUALITY GATES (MANDATORY)
 1. **Check & Lock via `TASK_LOCKS.json`:** Register `agent_id`, `task_id`, `branch`, and `timestamp` in `TASK_LOCKS.json` on `main` BEFORE editing any file. Never touch another agent's locked task. Release lock on merge.
 2. **Dedicated Branch Rule:** Branch off latest `main` as `agent/<agent-name>/<task-id>`.
