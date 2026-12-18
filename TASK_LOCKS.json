@@ -168,15 +168,16 @@
       "updated_utc": "2026-12-17T21:27:00Z"
     },
     "BLDG-01": {
-      "status": "OPEN",
-      "ready_to_claim": true,
-      "owner": null,
-      "branch": null,
+      "status": "MERGED",
+      "ready_to_claim": false,
+      "owner": "sprite-antigravity",
+      "branch": "agent/sprite-antigravity/BLDG-01",
       "priority": "P1_BUILDINGS_AND_INTERIORS",
       "title": "Eastgate Centre Biomimetic Facade & Walkable Glass Atrium Interior Lookalike",
       "scope": "assets/landmarks/eastgate_centre/, scenes/zones/central_harare/eastgate_fourth_st/",
       "reference_requirements": "Real photos of Eastgate Centre Harare (terracotta concrete chimneys, deep-set stone/brick bays, central glass-roofed pedestrian atrium, steel walkways, ground retail).",
-      "updated_utc": "2026-12-17T21:27:00Z"
+      "updated_utc": "2026-12-18T08:45:00Z",
+      "verified_godot": "4.3.stable.official.77dcf97d8 (core_tests 42/42 PASS, 21 modular GLBs 307368 tris 0 missing mats, solo+co-op atrium & walk-in store walkthrough PASS)"
     },
     "BLDG-02": {
       "status": "OPEN",

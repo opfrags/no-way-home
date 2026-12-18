@@ -4,6 +4,16 @@ Every agent must append a short entry here after each commit so the next agent c
 
 ---
 
+### 2026-12-18 — `sprite-antigravity` (`BLDG-01` Merged: Eastgate Centre Biomimetic Facade, Walkable Glass Atrium & Real Furnished Harare Stores)
+- **Built & Merged (`agent/sprite-antigravity/BLDG-01`):**
+  - `assets/landmarks/eastgate_centre/build_eastgate_centre_blender.py` — High-detail headless Blender 4.3 (`bpy`) PBR generator built from real Harare Eastgate Centre photos (`307,368` triangles, `52` PBR materials, beveled stone overhangs/teeth, flared woven-steel basket crowns, 32 banded terracotta chimneys + sawtooth vents, leaf-card ficus trees, bolted steel skybridges, central mint-sage lift tower, continuous blue-slate ribbed arcade canopy, double wavy brackets, sage-rimmed circular blade signs, spherical frosted globe sconces, and 9 real Harare retail store typologies including 4 walkable 4.6×5.6 m flagship stores).
+  - `assets/landmarks/eastgate_centre/parts/eastgate_part_01.glb`..`eastgate_part_21.glb` — 21 modular `.glb` parts (`23.4 MB` total, max `2.1 MB`/part, `0` missing materials).
+  - `scenes/zones/central_harare/eastgate_fourth_st/eastgate_fourth_st_dressing.gd` — Loads all 21 Eastgate modular parts with `walkable_eastgate_atrium` open 4-wall + 4 carved walk-in flagship store colliders (open 2.16 m doorways), perimeter sidewalk ring, and atrium + shop `OmniLight3D` fixtures.
+  - `HANDOFFS/BLDG-01.md` — Full reference lock, file inventory, and Godot 4.3 verification log.
+- **Verified in Godot 4.3 (`4.3.stable.official.77dcf97d8`):** Modular GLB audit (`21/21` parts, `307,368` tris, `0` missing mats), `res://tests/core_tests.tscn` (`42/42` PASS), and solo + 2-player co-op atrium/cross-arcade/walk-in `HI-FI & APPLIANCES` store walkthrough (`0` failures).
+- **Deleted/Pruned:** Replaced monolithic 24 MB single GLB with 21 clean modular `< 2.1 MB` GLB parts (zero duplicates).
+- **Next open P1 building lanes:** `BLDG-02` (RBZ Tower), `BLDG-03` (National Heroes Acre), `BLDG-04` (Avondale Shopping Centre).
+
 ### 2026-12-15 — Gemini (Greater Harare Map Waves Complete: `MAP-11`–`MAP-26` Merged)
 - **Built & Merged into `main`:**
   - **14 Greater Harare Districts (`MAP-12`–`MAP-25`)** on `ZoneRoot` with verified `[lat_min, lat_max, lon_min, lon_max]` OSM JSONs, 56 enterable landmarks, Layer 1 collision, `visibility_range_end = 900.0`, and `"harare_streetlights"`.
