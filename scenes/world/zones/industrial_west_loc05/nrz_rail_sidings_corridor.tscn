@@ -1,0 +1,104 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/industrial_west_loc05/rail_siding_switch_controller.gd" id="1_rail_switch"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ballast_ground"]
+size = Vector3(96, 0.4, 22)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_freight_wagon"]
+size = Vector3(14, 3.8, 3.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_switch_interact"]
+size = Vector3(2.2, 2.0, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stealth_corridor"]
+size = Vector3(72, 4.5, 12)
+
+[node name="NrzRailSidingsCorridor" type="Node3D" groups=["pbr_landmark", "loc05_mounted", "nrz_rail_infrastructure"]]
+metadata/precinct_id = &"nrz_rail_sidings"
+metadata/display_name = "NRZ Goods Rail Sidings & Escape Corridor"
+
+[node name="BallastGroundCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BallastGroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("BoxShape3D_ballast_ground")
+
+[node name="ParkedWagonsCover" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="GoodsWagon_West" type="CollisionShape3D" parent="ParkedWagonsCover"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 1.9, -4.2)
+shape = SubResource("BoxShape3D_freight_wagon")
+
+[node name="GoodsWagon_East" type="CollisionShape3D" parent="ParkedWagonsCover"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.9, 4.2)
+shape = SubResource("BoxShape3D_freight_wagon")
+
+[node name="NrzRailSwitchLever" type="Node3D" parent="." groups=["loc05_rail_switches", "nrz_rail_infrastructure"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+script = ExtResource("1_rail_switch")
+switch_id = "nrz_lytton_siding_switch_01"
+initial_state = 0
+lever_pivot_path = NodePath("SwitchLeverPivot")
+signal_lamp_path = NodePath("SwitchSignalLamp")
+main_line_angle_deg = -22.0
+siding_spur_angle_deg = 22.0
+locked = false
+
+[node name="SwitchLeverPivot" type="Node3D" parent="NrzRailSwitchLever"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="SwitchInteractArea" type="Area3D" parent="NrzRailSwitchLever" groups=["interactable_rail_switch"]]
+collision_layer = 0
+collision_mask = 1
+monitorable = true
+monitoring = true
+metadata/switch_id = "nrz_lytton_siding_switch_01"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NrzRailSwitchLever/SwitchInteractArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("BoxShape3D_switch_interact")
+
+[node name="SwitchSignalLamp" type="OmniLight3D" parent="NrzRailSwitchLever"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+light_color = Color(0.25, 0.95, 0.35, 1)
+light_energy = 1.4
+omni_range = 8.0
+
+[node name="StealthEscapeCorridorTrigger" type="Area3D" parent="." groups=["loc05_stealth_corridor"]]
+collision_layer = 0
+collision_mask = 1
+monitorable = true
+monitoring = true
+metadata/mission_ids = PackedStringArray("M24", "S05_02")
+metadata/corridor_role = "goods_siding_stealth_escape"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StealthEscapeCorridorTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+shape = SubResource("BoxShape3D_stealth_corridor")
+
+[node name="ZesaSidingLights" type="Node3D" parent="." groups=["harare_streetlights"]]
+
+[node name="SidingMast_West" type="OmniLight3D" parent="ZesaSidingLights" groups=["industrial_west_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 6.5, -7)
+light_color = Color(1, 0.8, 0.48, 1)
+light_energy = 2.0
+omni_range = 24.0
+
+[node name="SidingMast_East" type="OmniLight3D" parent="ZesaSidingLights" groups=["industrial_west_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 6.5, 7)
+light_color = Color(1, 0.8, 0.48, 1)
+light_energy = 2.0
+omni_range = 24.0
+
+[node name="MissionSockets" type="Node3D" parent="."]
+
+[node name="Socket_M24_NrzSidingEscape" type="Marker3D" parent="MissionSockets" groups=["loc05_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.2, 0)
+gizmo_extents = 1.5
+metadata/mission_id = "M24"
+metadata/precinct_id = &"nrz_rail_sidings"

@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/industrial_west_loc05/industrial_west_zone_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/world/industrial_west_loc05/industrial_west_filler_stripper.gd" id="2_strip"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/industrial_west_loc05/workington_zesa_substation_precinct.tscn" id="3_substation"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/industrial_west_loc05/southerton_lytton_yards_precinct.tscn" id="4_yards"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/industrial_west_loc05/nrz_rail_sidings_corridor.tscn" id="5_sidings"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_industrial_west"]
+agent_height = 1.8
+agent_radius = 0.45
+agent_max_climb = 0.4
+agent_max_slope = 45.0
+
+[node name="ZoneRoot_IndustrialWest" type="Node3D" groups=["loc05_zone_root", "zesa_grid_listener", "zesa_power_consumer"]]
+script = ExtResource("1_ctrl")
+precinct_sockets_path = NodePath("PrecinctSockets")
+filler_stripper_path = NodePath("FillerStripper")
+mission_sockets_path = NodePath("MissionSockets")
+manifest_path = "res://data/zones/loc05_industrial_west_manifest.json"
+strip_fillers_on_ready = true
+initial_zesa_powered = true
+
+[node name="FillerStripper" type="Node" parent="."]
+script = ExtResource("2_strip")
+scan_root_path = NodePath("../..")
+protected_zone_root_path = NodePath("..")
+industrial_west_bounds = AABB(-480, -20, -480, 960, 180, 960)
+target_name_prefixes = PackedStringArray("IndustrialWest_Filler", "Southerton_Filler", "Workington_Filler", "FillerBlock", "Placeholder_", "Blockout_", "LegacyIndustrial_", "Greybox_")
+target_groups = PackedStringArray("industrial_west_filler", "legacy_placeholder", "blockout_mesh")
+protected_groups = PackedStringArray("pbr_landmark", "loc05_mounted", "loc05_zone_root")
+dry_run = false
+
+[node name="IndustrialWestNavMesh" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_industrial_west")
+
+[node name="PrecinctSockets" type="Node3D" parent="."]
+
+[node name="WorkingtonZesaSubstationPrecinct" parent="PrecinctSockets" instance=ExtResource("3_substation")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 0, -18)
+
+[node name="SouthertonLyttonYardsPrecinct" parent="PrecinctSockets" instance=ExtResource("4_yards")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, -8)
+
+[node name="NrzRailSidingsCorridor" parent="PrecinctSockets" instance=ExtResource("5_sidings")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 34)
+
+[node name="MissionSockets" type="Node3D" parent="."]
+metadata/supported_missions = PackedStringArray("M09", "M12", "M13", "M24", "S05_02")
