@@ -2231,5 +2231,118 @@
     "owner": "agent/gemini/v15-10",
     "status": "IN_PROGRESS",
     "claimed_at": "2026-12-18T00:00:00Z"
-  }
+  },
+  "fixes_test_board_locks": [
+    {
+      "task_id": "FIX-01",
+      "board": "FIXES_TASKBOARD.md",
+      "priority": "P0_CRITICAL",
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "owner": null,
+      "branch": "agent/<agent-name>/FIX-01",
+      "title": "Ground-Contact & Anti-Floating Fix (Zero Air-Walking for Player & All NPCs)",
+      "locked_files": [
+        "scripts/v5/v5_player_controller.gd",
+        "scripts/v5/v5_npc_crowd_manager.gd",
+        "scripts/v5/v5_cbd_showcase_loader.gd",
+        "scripts/v5/v5_world_collision_builder.gd"
+      ]
+    },
+    {
+      "task_id": "FIX-02",
+      "board": "FIXES_TASKBOARD.md",
+      "priority": "P0_CRITICAL",
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "owner": null,
+      "branch": "agent/<agent-name>/FIX-02",
+      "title": "Real Mocap Animated Characters (Player + All Harare CBD & District NPCs)",
+      "locked_files": [
+        "scripts/v5/v5_animation_driver.gd",
+        "scripts/v5/v5_arp_character_animator.gd",
+        "assets/characters/",
+        "assets/animations/"
+      ]
+    },
+    {
+      "task_id": "FIX-03",
+      "board": "FIXES_TASKBOARD.md",
+      "priority": "P0_HIGH",
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "owner": null,
+      "branch": "agent/<agent-name>/FIX-03",
+      "title": "Natural Human NPC Street Behavior & Living Harare Pedestrian AI",
+      "locked_files": [
+        "scripts/v5/v5_npc_crowd_manager.gd",
+        "scripts/v5/v5_npc_ambient_chatter.gd",
+        "scripts/ai/"
+      ]
+    },
+    {
+      "task_id": "FIX-04",
+      "board": "FIXES_TASKBOARD.md",
+      "priority": "P0_CRITICAL",
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "owner": null,
+      "branch": "agent/<agent-name>/FIX-04",
+      "title": "Active Driving Traffic with Full 3D Car Interiors & Animated AI Drivers/Passengers Inside",
+      "locked_files": [
+        "assets/vehicles/",
+        "assets/models/vehicles/",
+        "scripts/v5/v5_harare_traffic_manager.gd",
+        "scripts/v4/v4_driveable_vehicle.gd"
+      ]
+    },
+    {
+      "task_id": "FIX-05",
+      "board": "FIXES_TASKBOARD.md",
+      "priority": "P0_CRITICAL",
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "owner": null,
+      "branch": "agent/<agent-name>/FIX-05",
+      "title": "GTA 6-Quality Smooth Vehicle Entry / Exit & Steering-Wheel Driving Animations",
+      "locked_files": [
+        "scripts/v5/v5_player_controller.gd",
+        "scripts/v4/v4_driveable_vehicle.gd",
+        "scripts/vehicles/"
+      ]
+    },
+    {
+      "task_id": "FIX-06",
+      "board": "FIXES_TASKBOARD.md",
+      "priority": "P0_CRITICAL",
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "owner": null,
+      "branch": "agent/<agent-name>/FIX-06",
+      "title": "D3 / Real 3D Photo-Referenced Building Standard (Textures, Real Signage, Outside & Inside Doors, 100% Enterable Interiors)",
+      "locked_files": [
+        "assets/landmarks/",
+        "assets/blender/central_harare/",
+        "assets/references/buildings/",
+        "scripts/v5/v5_cbd_architecture.gd",
+        "scripts/v5/v5_cbd_enterable_buildings.gd"
+      ]
+    },
+    {
+      "task_id": "FIX-07",
+      "board": "FIXES_TASKBOARD.md",
+      "priority": "P1_HIGH",
+      "status": "OPEN",
+      "ready_to_claim": true,
+      "owner": null,
+      "branch": "agent/<agent-name>/FIX-07",
+      "title": "Missing GitHub .glb Binary Push Audit & Integrated-GPU / 8 GB Laptop Performance Stability",
+      "locked_files": [
+        "assets/models/",
+        "scripts/v5/v5_cbd_streetscape.gd",
+        "scripts/v5/v5_cbd_showcase_loader.gd",
+        "project.godot"
+      ]
+    }
+  ]
 }

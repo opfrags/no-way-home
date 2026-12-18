@@ -5,7 +5,7 @@
 > 2. **NEVER work on old branches or old version folders.** The old `v6/` folder and obsolete `v3`/`v4`/`v5`/`v6` feature branches have been deleted.
 > 3. **Internal path note:** `scenes/v5/`, `scripts/v5/`, and `data/v5/` at the root ARE the live latest V13 files (named `v5` solely to preserve Godot `res://` UIDs/paths).
 > 4. **Always delete/replace old superseded files** when pushing new replacements—never leave duplicate version folders in the repo.
-> 5. **Always check & update `TASKS.md` and `TASK_LOCKS.json`** on `main` before editing any files.
+> 5. **Always check & update `FIXES_TASKBOARD.md`, `TASKS.md`, and `TASK_LOCKS.json`** on `main` before editing any files. **`FIXES_TASKBOARD.md` ("Fixes Test Board") is the TOP OWNER PRIORITY board for the next playable build** (grounding, animated characters, natural NPC behavior, driving traffic with interiors & AI occupants, GTA 6 smooth car entry/exit animations, and D3/3D reference-first buildings with signage, doors & 100% enterable interiors).
 
 ---
 

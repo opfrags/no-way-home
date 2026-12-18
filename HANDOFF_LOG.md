@@ -4,6 +4,17 @@ Every agent must append a short entry here after each commit so the next agent c
 
 ---
 
+### 2026-12-18 — Owner Directive: `FIXES_TASKBOARD.md` ("Fixes Test Board") Published on `main`
+- **Created:** `FIXES_TASKBOARD.md` with 7 detailed, open `FIX-01`..`FIX-07` tasks registered in `TASK_LOCKS.json` (`fixes_test_board_locks`) and prioritized in `AGENTS.md`:
+  - `FIX-01` (P0): Fix floating player & NPCs ("walking in the air") — true raycast ground-snap, exact shoe-sole alignment, remove floating black shadow cards.
+  - `FIX-02` (P0): Real mocap animated characters for player & all Harare NPCs (zero stiff/T-pose/foot-sliding).
+  - `FIX-03` (P0): Natural human NPC street behavior & living Harare pedestrian AI.
+  - `FIX-04` (P0): Active driving traffic with real 3D transparent-glass interiors & animated AI drivers/passengers inside cars.
+  - `FIX-05` (P0): GTA 6-quality smooth multi-stage vehicle entry/exit animations with hinged doors & hands-on-wheel IK.
+  - `FIX-06` (P0): D3 / Real 3D photo-referenced building standard — real PBR textures, authentic signage, detailed outside+inside doors, 100% enterable furnished interiors.
+  - `FIX-07` (P1): Missing GitHub `.glb` binary push audit (`VEH-01..06`, `LOC-02`, `LOC-11..14`) + `MultiMeshInstance3D` streetscape & `< 750 MB` VRAM laptop stability gate.
+- **Next for all agents:** Pull `main` and claim open `FIX-01`..`FIX-07` tasks in `TASK_LOCKS.json` before branching `agent/<agent-name>/FIX-XX`.
+
 ### 2026-12-18 — `sprite-antigravity-coordinator` (5 Sub-Agents, `LOC-10` Merged: Mount Pleasant Megachurch PBR District (6,000-Seat Auditorium, AV Booth, Backstage Vault, Satellite Uplink & 94 dB Choir Bass Masking))
 - **Built & Merged (`agent/sprite-antigravity/LOC-10`):** `31` files strictly inside `LOC-10` scope (50-slot photo + 14 video/audio/locomotion media manifest, 4 high-detail Blender 4.3 PBR `.glb` landmarks/interiors `<= 1.88 MB` each with zero static cars and leaf-card foliage, Godot 4.3 `ZoneRoot` + precinct scenes, strictly-typed GDScript controllers, ZESA 12s/90s bridge, data JSONs, and unit + solo/co-op walkthrough test).
 - **Verified in Godot `4.3.stable.official.77dcf97d8`:** 103/103 checks PASS (LOC10_MOUNT_PLEASANT_TEST_OK); 4 PBR GLBs <= 1.88 MB (37,236 tris, 0 missing mats); 94.0 dB choir bass masking + 12s/90s ZESA sabotage + solo/2P co-op Auditorium/AV Booth/Vault walkthrough PASS.
