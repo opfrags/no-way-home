@@ -1,0 +1,142 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/south_high_density_loc11/south_high_density_optional_glb_mount.gd" id="1_glb_mount"]
+[ext_resource type="Script" path="res://scripts/world/south_high_density_loc11/kugusha_festive_lights_controller.gd" id="2_festive_ctrl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_corridor_ground"]
+size = Vector3(60, 0.4, 34)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stall_row"]
+size = Vector3(4.4, 2.6, 2.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_roof_relay_zone"]
+size = Vector3(6.0, 5.5, 6.0)
+
+[node name="KuGushaChristmasLightsPrecinct" type="Node3D" groups=["pbr_landmark", "loc11_mounted"]]
+metadata/precinct_id = &"kugusha_christmas_lights"
+metadata/display_name = "KuGusha Christmas Lights Festive Night-Drive Corridor (NITE-03)"
+
+[node name="KuGushaCorridorModel" type="Node3D" parent="." groups=["pbr_landmark", "loc11_mounted"]]
+script = ExtResource("1_glb_mount")
+glb_path = "res://assets/models/south_high_density_loc11/kugusha_lights_corridor_pbr.glb"
+auto_mount_on_ready = true
+metadata/glb_path = "res://assets/models/south_high_density_loc11/kugusha_lights_corridor_pbr.glb"
+
+[node name="CorridorGroundCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CorridorGroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("BoxShape3D_corridor_ground")
+
+[node name="RoadsideStall_SW_Collider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoadsideStall_SW_Collider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 1.3, 7.2)
+shape = SubResource("BoxShape3D_stall_row")
+
+[node name="RoadsideStall_NE_Collider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoadsideStall_NE_Collider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 1.3, -7.2)
+shape = SubResource("BoxShape3D_stall_row")
+
+[node name="RoofRelayClimbArea" type="Area3D" parent="." groups=["loc11_roof_relay_zone"]]
+collision_layer = 0
+collision_mask = 1
+monitorable = true
+monitoring = true
+metadata/mission_ids = PackedStringArray("S07_03", "NITE-03")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoofRelayClimbArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2.75, -11.5)
+shape = SubResource("BoxShape3D_roof_relay_zone")
+
+[node name="KuGushaNightDriveAnchor" type="Marker3D" parent="." groups=["loc11_vehicle_anchor"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.0, 0.0, 0.0)
+gizmo_extents = 2.0
+metadata/anchor_role = "kugusha_festive_night_drive_start"
+metadata/allow_low_poly_placeholder = false
+
+[node name="KuGushaFestiveLightsController" type="Node3D" parent="." groups=["loc11_kugusha_lights_controller", "zesa_grid_listener"]]
+script = ExtResource("2_festive_ctrl")
+festive_light_paths = Array[NodePath]([NodePath("FestiveArchLight_01"), NodePath("FestiveArchLight_02"), NodePath("FestiveArchLight_03"), NodePath("FestiveArchLight_04")])
+stall_light_paths = Array[NodePath]([NodePath("StallTungstenLight_01"), NodePath("StallTungstenLight_02")])
+generator_switchover_delay_sec = 2.0
+festive_base_energy = 2.2
+generator_energy_scale = 0.85
+twinkle_amplitude = 0.32
+twinkle_speed_hz = 3.6
+powered_glare_factor = 1.0
+blackout_glare_factor = 0.12
+generator_glare_factor = 0.78
+
+[node name="FestiveArchLight_01" type="OmniLight3D" parent="KuGushaFestiveLightsController" groups=["loc11_festive_string_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 5.2, 0)
+light_color = Color(1, 0.78, 0.28, 1)
+light_energy = 2.2
+omni_range = 16.0
+
+[node name="FestiveArchLight_02" type="OmniLight3D" parent="KuGushaFestiveLightsController" groups=["loc11_festive_string_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 5.2, 0)
+light_color = Color(1, 0.18, 0.16, 1)
+light_energy = 2.2
+omni_range = 16.0
+
+[node name="FestiveArchLight_03" type="OmniLight3D" parent="KuGushaFestiveLightsController" groups=["loc11_festive_string_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 5.2, 0)
+light_color = Color(0.16, 0.96, 0.4, 1)
+light_energy = 2.2
+omni_range = 16.0
+
+[node name="FestiveArchLight_04" type="OmniLight3D" parent="KuGushaFestiveLightsController" groups=["loc11_festive_string_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.0, 5.2, 0)
+light_color = Color(0.22, 0.7, 1, 1)
+light_energy = 2.2
+omni_range = 16.0
+
+[node name="StallTungstenLight_01" type="OmniLight3D" parent="KuGushaFestiveLightsController" groups=["loc11_stall_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 2.3, 6.8)
+light_color = Color(1, 0.68, 0.26, 1)
+light_energy = 1.8
+omni_range = 12.0
+
+[node name="StallTungstenLight_02" type="OmniLight3D" parent="KuGushaFestiveLightsController" groups=["loc11_stall_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 2.3, -6.8)
+light_color = Color(1, 0.68, 0.26, 1)
+light_energy = 1.8
+omni_range = 12.0
+
+[node name="ZesaCorridorStreetlights" type="Node3D" parent="." groups=["harare_streetlights"]]
+
+[node name="KuGushaZesaLamp_West" type="OmniLight3D" parent="ZesaCorridorStreetlights" groups=["south_high_density_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 6.5, 3.8)
+light_color = Color(1, 0.85, 0.58, 1)
+light_energy = 2.0
+omni_range = 20.0
+
+[node name="KuGushaZesaLamp_Center" type="OmniLight3D" parent="ZesaCorridorStreetlights" groups=["south_high_density_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 6.5, -3.8)
+light_color = Color(1, 0.85, 0.58, 1)
+light_energy = 2.0
+omni_range = 20.0
+
+[node name="KuGushaZesaLamp_East" type="OmniLight3D" parent="ZesaCorridorStreetlights" groups=["south_high_density_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.0, 6.5, 3.8)
+light_color = Color(1, 0.85, 0.58, 1)
+light_energy = 2.0
+omni_range = 20.0
+
+[node name="MissionSockets" type="Node3D" parent="."]
+
+[node name="Socket_S07_03_KuGushaFestiveRun" type="Marker3D" parent="MissionSockets" groups=["loc11_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 3.8, -11.9)
+gizmo_extents = 1.5
+metadata/mission_id = "S07_03"
+metadata/alias_id = "NITE-03"
+metadata/precinct_id = &"kugusha_christmas_lights"
