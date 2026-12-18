@@ -1,0 +1,154 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/industrial_west_loc05/industrial_west_optional_glb_mount.gd" id="1_glb_mount"]
+[ext_resource type="Script" path="res://scripts/world/industrial_west_loc05/workington_substation_switchgear.gd" id="2_switchgear"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_substation_ground"]
+size = Vector3(54, 0.4, 44)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_turbine_hall"]
+size = Vector3(28, 9.5, 16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_transformer_bay"]
+size = Vector3(5.6, 4.2, 4.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_breaker_panel"]
+size = Vector3(2.4, 2.2, 1.6)
+
+[node name="WorkingtonZesaSubstationPrecinct" type="Node3D" groups=["pbr_landmark", "loc05_mounted"]]
+metadata/precinct_id = &"workington_zesa_substation"
+metadata/display_name = "Workington ZESA 132kV Substation & Turbine Hall"
+
+[node name="WorkingtonSubstationModel" type="Node3D" parent="." groups=["pbr_landmark", "loc05_mounted"]]
+script = ExtResource("1_glb_mount")
+glb_path = "res://assets/models/industrial_west_loc05/workington_zesa_substation_pbr.glb"
+auto_mount_on_ready = true
+metadata/glb_path = "res://assets/models/industrial_west_loc05/workington_zesa_substation_pbr.glb"
+
+[node name="SubstationGroundCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubstationGroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("BoxShape3D_substation_ground")
+
+[node name="TurbineHallCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TurbineHallCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.75, -12)
+shape = SubResource("BoxShape3D_turbine_hall")
+
+[node name="HVTransformerBays" type="Node3D" parent="." groups=["loc05_hv_transformer_bays"]]
+
+[node name="TransformerBay_01" type="StaticBody3D" parent="HVTransformerBays"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 6)
+collision_layer = 1
+collision_mask = 0
+metadata/bay_id = "hv_bay_01"
+metadata/voltage_kv = 132
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HVTransformerBays/TransformerBay_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("BoxShape3D_transformer_bay")
+
+[node name="TransformerBay_02" type="StaticBody3D" parent="HVTransformerBays"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+collision_layer = 1
+collision_mask = 0
+metadata/bay_id = "hv_bay_02"
+metadata/voltage_kv = 132
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HVTransformerBays/TransformerBay_02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("BoxShape3D_transformer_bay")
+
+[node name="TransformerBay_03" type="StaticBody3D" parent="HVTransformerBays"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 6)
+collision_layer = 1
+collision_mask = 0
+metadata/bay_id = "hv_bay_03"
+metadata/voltage_kv = 132
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HVTransformerBays/TransformerBay_03"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("BoxShape3D_transformer_bay")
+
+[node name="WorkingtonSubstationSwitchgear" type="Node3D" parent="." groups=["zesa_grid_controllers", "loc05_substation_switchgear", "zesa_grid_listener"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.5)
+script = ExtResource("2_switchgear")
+substation_id = "workington_zesa_substation"
+primary_feeder_id = "feeder_workington_132kv"
+cascade_target_districts = PackedStringArray("industrial_west", "cbd", "highlands")
+arc_flash_light_path = NodePath("ArcFlashLight")
+breaker_status_light_path = NodePath("BreakerPanelStatusLight")
+arc_flash_peak_energy = 16.0
+arc_flash_duration_seconds = 1.6
+default_cascade_duration_seconds = 90.0
+
+[node name="SabotageBreakerPanel" type="Area3D" parent="WorkingtonSubstationSwitchgear" groups=["loc05_sabotage_panel", "interactable_sabotage"]]
+collision_layer = 0
+collision_mask = 1
+monitorable = true
+monitoring = true
+metadata/mission_ids = PackedStringArray("M12", "M13")
+metadata/panel_id = "workington_132kv_breaker_panel"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorkingtonSubstationSwitchgear/SabotageBreakerPanel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("BoxShape3D_breaker_panel")
+
+[node name="ArcFlashLight" type="OmniLight3D" parent="WorkingtonSubstationSwitchgear" groups=["loc05_arc_flash_fx"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 2.5)
+visible = false
+light_color = Color(0.62, 0.88, 1, 1)
+light_energy = 0.0
+omni_range = 28.0
+
+[node name="BreakerPanelStatusLight" type="OmniLight3D" parent="WorkingtonSubstationSwitchgear"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0.8)
+light_color = Color(0.2, 1, 0.35, 1)
+light_energy = 1.6
+omni_range = 6.0
+
+[node name="ZesaSubstationLights" type="Node3D" parent="." groups=["harare_streetlights"]]
+
+[node name="SubstationFlood_NW" type="OmniLight3D" parent="ZesaSubstationLights" groups=["industrial_west_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 7.5, -6)
+light_color = Color(0.95, 0.88, 0.72, 1)
+light_energy = 2.6
+omni_range = 24.0
+
+[node name="SubstationFlood_NE" type="OmniLight3D" parent="ZesaSubstationLights" groups=["industrial_west_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 7.5, -6)
+light_color = Color(0.95, 0.88, 0.72, 1)
+light_energy = 2.6
+omni_range = 24.0
+
+[node name="SubstationFlood_SW" type="OmniLight3D" parent="ZesaSubstationLights" groups=["industrial_west_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 6.8, 12)
+light_color = Color(1, 0.82, 0.54, 1)
+light_energy = 2.2
+omni_range = 22.0
+
+[node name="SubstationFlood_SE" type="OmniLight3D" parent="ZesaSubstationLights" groups=["industrial_west_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 6.8, 12)
+light_color = Color(1, 0.82, 0.54, 1)
+light_energy = 2.2
+omni_range = 22.0
+
+[node name="MissionSockets" type="Node3D" parent="."]
+
+[node name="Socket_M12_SubstationFeeder" type="Marker3D" parent="MissionSockets" groups=["loc05_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.2, 10)
+gizmo_extents = 1.5
+metadata/mission_id = "M12"
+metadata/precinct_id = &"workington_zesa_substation"
+
+[node name="Socket_M13_BlackoutSwitchgear" type="Marker3D" parent="MissionSockets" groups=["loc05_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -1.5)
+gizmo_extents = 1.5
+metadata/mission_id = "M13"
+metadata/precinct_id = &"workington_zesa_substation"
