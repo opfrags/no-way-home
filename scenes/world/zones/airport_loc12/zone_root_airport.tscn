@@ -1,0 +1,38 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/airport_loc12/airport_zone_controller.gd" id="1_zone_ctrl"]
+[ext_resource type="Script" path="res://scripts/world/airport_loc12/airport_filler_stripper.gd" id="2_filler_stripper"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/airport_loc12/airport_rd_expressway_precinct.tscn" id="3_expressway"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/airport_loc12/rgm_cargo_terminal_precinct.tscn" id="4_cargo"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/airport_loc12/private_charter_hangar_precinct.tscn" id="5_hangar"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_airport_loc12"]
+cell_size = 0.35
+cell_height = 0.25
+agent_height = 1.8
+agent_radius = 0.45
+agent_max_climb = 0.45
+agent_max_slope = 35.0
+
+[node name="ZoneRoot_Airport" type="Node3D" groups=["harare_streetlights", "loc12_zone_root", "zesa_grid_listener"]]
+script = ExtResource("1_zone_ctrl")
+manifest_path = "res://data/zones/loc12_airport_manifest.json"
+strip_bounds_min = Vector3(-90, -5, -90)
+strip_bounds_max = Vector3(130, 45, 90)
+ats_transfer_delay_sec = 12.0
+sabotage_blackout_sec = 90.0
+
+[node name="FillerStripper" type="Node" parent="."]
+script = ExtResource("2_filler_stripper")
+
+[node name="AirportNavMesh" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_airport_loc12")
+
+[node name="PrecinctSockets" type="Node3D" parent="."]
+
+[node name="AirportRdExpresswayPrecinct" parent="PrecinctSockets" instance=ExtResource("3_expressway")]
+
+[node name="RgmCargoTerminalPrecinct" parent="PrecinctSockets" instance=ExtResource("4_cargo")]
+
+[node name="PrivateCharterHangarPrecinct" parent="PrecinctSockets" instance=ExtResource("5_hangar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, -32)
