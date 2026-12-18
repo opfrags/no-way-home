@@ -1,6 +1,6 @@
 {
   "schema_version": "v5_full_city_harare_taskboard",
-  "updated_at": "2026-12-18T18:29:55Z",
+  "updated_at": "2026-12-18T19:20:00Z",
   "policy": {
     "active_phase": "V5_FULL_CITY_HARARE_AND_GAMEPLAY",
     "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT_4_3_OPENGL3",
@@ -2382,6 +2382,16 @@
         "scripts/v5/v5_cbd_showcase_loader.gd",
         "project.godot"
       ]
+    }
+  ],
+  "final_product_locks": [
+    {
+      "task_id": "FP-07",
+      "status": "CLAIMED",
+      "owner": "sprite-antigravity",
+      "branch": "agent/sprite-antigravity/FP-07",
+      "scope": "Photogrammetry PBR material, micro-detail, & architectural realism overhaul (LOC-07..10 first wave -> LOC-01..14)",
+      "claimed_at": "2026-12-18T19:20:00Z"
     }
   ]
 }
