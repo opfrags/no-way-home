@@ -1,0 +1,105 @@
+{
+  "zone_id": "LOC-06",
+  "zone_root": "ZoneRoot_WestHighDensity",
+  "district_id": "west_high_density",
+  "display_name": "West High Density — KwaMereki, Highfield Machipisa & Mdhara Chibwe's Yard",
+  "corridor": "Warren Park D / Highfield Machipisa",
+  "scene_root": "res://scenes/world/zones/west_high_density_loc06/zone_root_west_high_density.tscn",
+  "bounds_aabb": {
+    "position": [-520.0, -20.0, -520.0],
+    "size": [1040.0, 180.0, 1040.0]
+  },
+  "precincts": {
+    "kwamereki_gochigochi": {
+      "node_name": "KwaMerekiGochiGochiPrecinct",
+      "scene_path": "res://scenes/world/zones/west_high_density_loc06/kwamereki_gochigochi_precinct.tscn",
+      "glb_path": "res://assets/models/west_high_density_loc06/kwamereki_gochigochi_pbr.glb",
+      "offset": [-44.0, 0.0, -14.0],
+      "gameplay_role": "Warren Park D open-air gochi-gochi butcheries, split-drum braai pits, ember lighting, and acoustic wiretap cover."
+    },
+    "highfield_machipisa": {
+      "node_name": "HighfieldMachipisaPrecinct",
+      "scene_path": "res://scenes/world/zones/west_high_density_loc06/highfield_machipisa_precinct.tscn",
+      "glb_path": "res://assets/models/west_high_density_loc06/highfield_machipisa_chibwe_pbr.glb",
+      "offset": [38.0, 0.0, -12.0],
+      "gameplay_role": "1950s-60s Highfield Machipisa council homes, precast durawalls, and community shopping frontage."
+    },
+    "mdhara_chibwe_yard": {
+      "node_name": "MdharaChibweYardPrecinct",
+      "scene_path": "res://scenes/world/zones/west_high_density_loc06/mdhara_chibwe_yard_precinct.tscn",
+      "glb_path": "res://assets/models/west_high_density_loc06/highfield_machipisa_chibwe_pbr.glb",
+      "offset": [6.0, 0.0, 36.0],
+      "gameplay_role": "Mdhara Chibwe's Highfield homestead yard hosting the clean VEH-07 anchor for his 1978 Peugeot 504 (zero low-poly cars)."
+    }
+  },
+  "braai_ambience": {
+    "powered_noise_floor_db": 72.0,
+    "blackout_noise_floor_db": 69.0,
+    "ember_light_count": 3,
+    "embers_persist_during_blackout": true
+  },
+  "vehicle_anchors": {
+    "veh07_peugeot_504_1978": {
+      "node_name": "VEH07_Peugeot504_Anchor",
+      "precinct": "mdhara_chibwe_yard",
+      "veh_task_id": "VEH-07",
+      "display_name": "Mdhara Chibwe's 1978 Peugeot 504",
+      "expected_scene_path": "res://scenes/vehicles/veh07_peugeot_504.tscn",
+      "expected_vehicle_glb_path": "res://assets/models/vehicles/veh07_peugeot_504_pbr.glb",
+      "expected_glb_path": "res://assets/models/vehicles/veh07_peugeot_504_pbr.glb",
+      "allow_low_poly_placeholder": false,
+      "position": [10.5, 0.0, 39.0]
+    }
+  },
+  "missions": {
+    "M07": {
+      "title": "Gochi-Gochi Wiretap",
+      "precinct": "kwamereki_gochigochi",
+      "socket": "Socket_M07_GochiGochiWiretap",
+      "position": [-40.0, 0.2, -17.0],
+      "notes": "Plant directional wiretap near KwaMereki braai stalls under charcoal-smoke & crowd noise cover."
+    },
+    "M21": {
+      "title": "The Chikwanda Tape",
+      "precinct": "highfield_machipisa",
+      "socket": "Socket_M21_ChikwandaTapeDrop",
+      "position": [30.0, 0.2, -6.0],
+      "notes": "Dead-drop retrieval along Machipisa council home lanes in Highfield."
+    },
+    "M29": {
+      "title": "Highfield Rally Prep (Act V)",
+      "precinct": "highfield_machipisa",
+      "socket": "Socket_M29_HighfieldRallyPrep",
+      "position": [44.0, 0.2, -16.0],
+      "notes": "Coordinate community witnesses across Machipisa prior to Act V push."
+    },
+    "E05": {
+      "title": "Ending 5 — Community Shield",
+      "precinct": "highfield_machipisa",
+      "socket": "Socket_E05_MachipisaSolidarity",
+      "position": [38.0, 0.2, 0.0],
+      "notes": "Highfield Machipisa community mobilization anchor for Ending 5."
+    },
+    "S01_01": {
+      "title": "Echoes of the Bush — Part 1",
+      "precinct": "mdhara_chibwe_yard",
+      "socket": "Socket_S01_01_ChibweYardEchoes",
+      "position": [3.0, 0.2, 38.0],
+      "notes": "Meet Mdhara Chibwe in his Highfield yard beside his 1978 Peugeot 504 (VEH-07 anchor)."
+    },
+    "S02_01": {
+      "title": "KwaMereki Nights — Part 1",
+      "precinct": "kwamereki_gochigochi",
+      "socket": "Socket_S02_01_KwaMerekiBraaiMeet",
+      "position": [-50.0, 0.2, -9.0],
+      "notes": "Evening braai informant rendezvous at KwaMereki open-air tables."
+    },
+    "S02_04": {
+      "title": "KwaMereki Nights — Part 4",
+      "precinct": "kwamereki_gochigochi",
+      "socket": "Socket_S02_04_KwaMerekiFinale",
+      "position": [-34.0, 0.2, -6.0],
+      "notes": "KwaMereki Nights arc finale and Ending 5 prerequisite lock-in."
+    }
+  }
+}

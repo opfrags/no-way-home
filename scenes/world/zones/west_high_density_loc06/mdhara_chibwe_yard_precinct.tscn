@@ -1,0 +1,83 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/west_high_density_loc06/west_high_density_optional_glb_mount.gd" id="1_glb_mount"]
+[ext_resource type="Script" path="res://scripts/world/west_high_density_loc06/chibwe_yard_vehicle_anchor.gd" id="2_veh_anchor"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yard_ground"]
+size = Vector3(28, 0.4, 24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cottage"]
+size = Vector3(11, 3.6, 8.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_durawall"]
+size = Vector3(28, 2.2, 0.35)
+
+[node name="MdharaChibweYardPrecinct" type="Node3D" groups=["pbr_landmark", "loc06_mounted"]]
+metadata/precinct_id = &"mdhara_chibwe_yard"
+metadata/display_name = "Mdhara Chibwe's Yard (Highfield)"
+metadata/zero_low_poly_cars = true
+
+[node name="MdharaChibweYardModel" type="Node3D" parent="." groups=["pbr_landmark", "loc06_mounted"]]
+script = ExtResource("1_glb_mount")
+glb_path = "res://assets/models/west_high_density_loc06/highfield_machipisa_chibwe_pbr.glb"
+auto_mount_on_ready = true
+metadata/glb_path = "res://assets/models/west_high_density_loc06/highfield_machipisa_chibwe_pbr.glb"
+
+[node name="YardGroundCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="YardGroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("BoxShape3D_yard_ground")
+
+[node name="ChibweCottageCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ChibweCottageCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.8, -5.5)
+shape = SubResource("BoxShape3D_cottage")
+
+[node name="YardPerimeterDurawall" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="NorthWall" type="CollisionShape3D" parent="YardPerimeterDurawall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -11.8)
+shape = SubResource("BoxShape3D_durawall")
+
+[node name="VEH07_Peugeot504_Anchor" type="Marker3D" parent="." groups=["loc06_vehicle_anchor", "veh07_peugeot_504_anchor"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 3)
+gizmo_extents = 2.2
+script = ExtResource("2_veh_anchor")
+vehicle_id = "veh07_peugeot_504_1978"
+vehicle_display_name = "Mdhara Chibwe's 1978 Peugeot 504"
+expected_vehicle_scene_path = "res://scenes/vehicles/veh07_peugeot_504.tscn"
+expected_vehicle_glb_path = "res://assets/models/vehicles/veh07_peugeot_504_pbr.glb"
+allow_low_poly_placeholder = false
+auto_mount_on_ready = true
+metadata/veh_task_id = "VEH-07"
+metadata/vehicle_model = "1978 Peugeot 504"
+
+[node name="ZesaYardLights" type="Node3D" parent="." groups=["harare_streetlights"]]
+
+[node name="VerandaBulb" type="OmniLight3D" parent="ZesaYardLights" groups=["west_high_density_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.8, -0.5)
+light_color = Color(1, 0.86, 0.62, 1)
+light_energy = 1.8
+omni_range = 14.0
+
+[node name="DrivewayFlood" type="OmniLight3D" parent="ZesaYardLights" groups=["west_high_density_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 3.6, 5.5)
+light_color = Color(1, 0.82, 0.56, 1)
+light_energy = 2.0
+omni_range = 16.0
+
+[node name="MissionSockets" type="Node3D" parent="."]
+
+[node name="Socket_S01_01_ChibweYardEchoes" type="Marker3D" parent="MissionSockets" groups=["loc06_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.2, 2)
+gizmo_extents = 1.5
+metadata/mission_id = "S01_01"
+metadata/precinct_id = &"mdhara_chibwe_yard"
