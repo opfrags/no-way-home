@@ -1,6 +1,6 @@
 {
   "schema_version": "v5_full_city_harare_taskboard",
-  "updated_at": "2026-12-18T02:05:00Z",
+  "updated_at": "2026-12-18T02:45:00Z",
   "policy": {
     "active_phase": "V5_FULL_CITY_HARARE_AND_GAMEPLAY",
     "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT_4_3_OPENGL3",
@@ -1332,6 +1332,23 @@
         "HANDOFFS/LOC03_*.md"
       ],
       "notes": "Claimed next open task on MISSION_TASKBOARD.md (LOC-03: Mbare PBR District \u2014 Mbare Musika stalls, Magaba/Siyaso metalworking yards, Matapi Flats, Stodart Hall, Mbare Flyover, crowd-blend navmesh, and Mbare vendor movement/audio refs under ZoneRoot_Mbare)."
+    },
+    {
+      "task_id": "SYS-03",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "DONE",
+      "agent_id": "hermes-agent",
+      "branch": "agent/hermes/SYS-03",
+      "claimed_at": "2026-12-18T02:45:00Z",
+      "locked_paths": [
+        "scripts/systems/shadow_heat_director.gd",
+        "scripts/systems/zesa_grid_controller.gd",
+        "scripts/v5/v5_cbd_showcase_loader.gd",
+        "tests/test_shadow_heat.gd",
+        "tests/test_sys03_live_scene.gd",
+        "HANDOFFS/SYS03_SHADOW_HEAT_AI.md"
+      ],
+      "notes": "SYS-03 4-Tier Shadow Heat AI Director delivered on the live V13 build: heat 0..100 with sustained-qualifier escalation (2.5 s) and hysteresis de-escalation (4 s), Tier 1 Static Spotters (seeded at 4 CBD corners), Tier 2 Silent ZRP Box-In (120 m ring at last known position, no sirens), Tier 3 Viper's Sweep (squad dispatch + RF trace killed by Air-Gap Mode), Tier 4 Citywide Blackout (bridged to SYS-02 ZesaGridController trigger_citywide_blackout). Mounted by scripts/v5/v5_cbd_showcase_loader.gd step 31 ([B] +30 heat, [Y] clear). Tests: SYS03_SHADOW_HEAT_TEST_OK (26/26), SYS03_LIVE_SCENE_OK (18/18)."
     }
   ],
   "V15-01": {

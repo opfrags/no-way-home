@@ -119,6 +119,19 @@ func has_district(district_id: String) -> bool:
 	return _districts.has(district_id)
 
 
+func get_registered_districts() -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	for district_id: String in _districts.keys():
+		out.append(district_id)
+	return out
+
+
+## SYS-03 Tier 4 hook: trips the feeder for every registered district at once.
+func trigger_citywide_blackout(duration_s: float = 120.0, reason: String = "citywide") -> void:
+	for district_id: String in _districts.keys():
+		trigger_zesa_blackout(district_id, duration_s, reason)
+
+
 # -----------------------------------------------------------------------------
 # Clock
 # -----------------------------------------------------------------------------

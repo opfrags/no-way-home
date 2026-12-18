@@ -522,6 +522,7 @@ const JOINA_ECONET_SHOP_PATH := "res://scripts/v5/v5_joina_econet_shop.gd"
 const MISSION1_CUTSCENE_PATH := "res://scripts/v5/v5_mission1_cutscene.gd"
 const WORLD_COLLISION_BUILDER_PATH := "res://scripts/v5/v5_world_collision_builder.gd"
 const ZESA_GRID_PATH := "res://scripts/systems/zesa_grid_controller.gd"
+const SHADOW_HEAT_PATH := "res://scripts/systems/shadow_heat_director.gd"
 const _WORLD_COLLISION_BUILDER := preload("res://scripts/v5/v5_world_collision_builder.gd")
 
 const LANDMARK_DIR_CANDIDATES: PackedStringArray = [
@@ -583,6 +584,7 @@ var v10_world_props_node: Node = null
 var harare_missions_node: Node = null
 var day_night_cycle_node: Node = null
 var zesa_grid_node: Node = null
+var shadow_heat_node: Node = null
 var harare_audio_manager_node: Node = null
 var wardrobe_system_node: Node = null
 var harare_minimap_node: Node = null
@@ -786,6 +788,9 @@ func build_showcase() -> Dictionary:
 	# ZesaCbdGridController in group "zesa_grid_controllers".
 	var sys02_zesa_src: String = _setup_sys02_zesa_controller()
 
+	# 31. SYS-03 4-Tier Shadow Heat AI Director ([B] +30 heat, [Y] clear heat)
+	var sys03_heat_src: String = _setup_sys03_shadow_heat_director()
+
 	_summary = {
 		"lighting": lighting_src,
 		"sky_material": "ProceduralSkyMaterial",
@@ -825,6 +830,7 @@ func build_showcase() -> Dictionary:
 		"v10_joina_econet_shop": v10_econet_shop_src,
 		"v10_mission1_cutscene": v10_mission1_cutscene_src,
 		"sys02_zesa_grid": sys02_zesa_src,
+		"sys03_shadow_heat": sys03_heat_src,
 		"world_collisions": _world_collision_summary,
 	}
 	showcase_ready.emit(_summary)
@@ -1090,6 +1096,38 @@ func _setup_sys02_zesa_controller() -> String:
 	inst.call("register_district", "cbd_core", [[22.0, 23.5]], {"id": "cbd_genset_01", "capacity_kva": 600.0})
 	zesa_grid_node = inst
 	return ZESA_GRID_PATH
+
+
+
+func _setup_sys03_shadow_heat_director() -> String:
+	if not ResourceLoader.exists(SHADOW_HEAT_PATH):
+		return "not_found"
+	var res: Resource = load(SHADOW_HEAT_PATH)
+	if res == null:
+		return "load_failed"
+	var inst: Node = _instantiate_resource(res)
+	if inst == null:
+		return "instantiate_failed"
+	inst.name = "ShadowHeatDirector"
+	if inst.get("debug_keys") != null:
+		inst.set("debug_keys", true)
+	add_child(inst)
+	if is_instance_valid(zesa_grid_node):
+		if inst.has_method("set_zesa_controller"):
+			inst.call("set_zesa_controller", zesa_grid_node)
+	# Tier 1 static spotters on real CBD corners (Joina, RBZ, Eastgate, Africa Unity Sq).
+	var corners: Array[Vector3] = [
+		Vector3(-517.37, 0.0, 245.0), Vector3(-290.46, 0.0, -305.0),
+		Vector3(54.6, 0.0, 235.0), Vector3(31.79, 0.0, 33.17),
+	]
+	for i: int in corners.size():
+		inst.call("register_spotter", "cbd_corner_%d" % i, corners[i])
+	shadow_heat_node = inst
+	return SHADOW_HEAT_PATH
+
+
+func get_shadow_heat_node() -> Node:
+	return shadow_heat_node
 
 
 func get_zesa_grid_node() -> Node:

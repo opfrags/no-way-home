@@ -87,3 +87,9 @@ Owner requested maximum useful parallel support. Split the eight entrance failur
 - Re-wired SYS-02 into the live V13 scene (`scenes/v5/v5_harare_cbd_test.tscn` -> `scripts/v5/v5_cbd_showcase_loader.gd` step 30); removed the superseded V5-era entry files (`scripts/v5/v5_game_main.gd`, `scenes/v5/v5_harare_cbd.tscn`, `tests/v5_playtest.gd`) and restored `run/main_scene = res://scenes/v5/v5_harare_cbd_test.tscn`.
 - Bridges to LOC-01 `ZesaCbdGridController` (group `zesa_grid_controllers`) and `harare_streetlights`; fixed re-arming of the 12 s/90 s timers when a schedule window opens mid-blackout.
 - Tests: `tests/test_zesa_grid.gd` (SYS02_ZESA_GRID_TEST_OK 31/31) + `tests/test_sys02_live_scene.gd` (SYS02_LIVE_SCENE_OK 14/14, loads live V13 scene headless).
+
+## 2026-12-18T02:45:00Z — hermes-agent (`SYS-03` 4-Tier Shadow Heat AI Director)
+- **Claimed + delivered:** `SYS-03` on `MISSION_TASKBOARD.md` / `TASK_LOCKS.json` (owner `hermes-agent`, branch `agent/hermes/SYS-03`).
+- **Built:** `scripts/systems/shadow_heat_director.gd` — heat 0..100, sustained escalation (2.5 s) without tier skipping, hysteresis decay (4 s), Tier 1 static spotters, Tier 2 silent ZRP box-in ring, Tier 3 Viper's sweep with Air-Gap Mode RF-trace kill, Tier 4 citywide blackout via `ZesaGridController.trigger_citywide_blackout` (SYS-02). Mounted by the live V13 loader step 31 (`[B]` +30 heat, `[Y]` clear).
+- **Tests:** `tests/test_shadow_heat.gd` (SYS03_SHADOW_HEAT_TEST_OK 26/26), `tests/test_sys03_live_scene.gd` (SYS03_LIVE_SCENE_OK 18/18), SYS-02 live suite re-run green.
+- **Handoff:** `HANDOFFS/SYS03_SHADOW_HEAT_AI.md`.
