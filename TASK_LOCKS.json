@@ -1,6 +1,6 @@
 {
   "schema_version": "v5_full_city_harare_taskboard",
-  "updated_at": "2026-12-18T01:05:00Z",
+  "updated_at": "2026-12-18T03:15:00Z",
   "policy": {
     "active_phase": "V5_FULL_CITY_HARARE_AND_GAMEPLAY",
     "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT_4_3_OPENGL3",
@@ -1442,6 +1442,49 @@
         "HANDOFFS/LOC06_*.md"
       ],
       "notes": "Claimed LOC-06 (KwaMereki open-air gochi-gochi butcheries/braai drums, Highfield Machipisa council homes, Mdhara Chibwe's yard with VEH-07 anchor for 1978 Peugeot 504 under ZoneRoot_WestHighDensity). Two-pass PBR quality loop with 10 sub-agents, zero low-poly."
+    },
+    {
+      "task_id": "SYS-04",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "hermes-agent",
+      "branch": "agent/hermes/SYS-04",
+      "claimed_at": "2026-12-18T03:15:00Z",
+      "locked_paths": [
+        "scripts/systems/protagonist_switch_controller.gd",
+        "scripts/systems/partner_ai_controller.gd",
+        "tests/test_protagonist_switch.gd",
+        "tests/test_partner_ai.gd"
+      ],
+      "notes": "Dual-Protagonist Switching (Tendai <-> Aria) & Partner AI: seamless mid-mission switch, Aria Fast-Talk & Sync CQC takedowns. 5 parallel sub-agents (2 SYS-04, 2 SYS-05, 1 SYS-06)."
+    },
+    {
+      "task_id": "SYS-05",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "hermes-agent",
+      "branch": "agent/hermes/SYS-05",
+      "claimed_at": "2026-12-18T03:15:00Z",
+      "locked_paths": [
+        "scripts/systems/bench_vision.gd",
+        "scripts/systems/street_read.gd",
+        "tests/test_bench_vision.gd",
+        "tests/test_street_read.gd"
+      ],
+      "notes": "Bench Vision (Tendai: wiring, RF signals, CCTV cones, ZESA relays) & Street Read (Aria: NPC tells, guard shifts, crowd exits, social disguises)."
+    },
+    {
+      "task_id": "SYS-06",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "hermes-agent",
+      "branch": "agent/hermes/SYS-06",
+      "claimed_at": "2026-12-18T03:15:00Z",
+      "locked_paths": [
+        "scripts/systems/camera_blocking_rig.gd",
+        "tests/test_camera_blocking_rig.gd"
+      ],
+      "notes": "Natural Camera & Blocking Rig: handheld follow, steadicam, motivated OTS rack-focus, gameplay-to-cutscene handoffs, car-window framing, [CAMERA]/[ANIMATION & BLOCKING] parser."
     }
   ],
   "V15-01": {
