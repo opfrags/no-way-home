@@ -1,6 +1,6 @@
 {
   "schema_version": "v5_full_city_harare_taskboard",
-  "updated_at": "2026-12-18T08:40:30Z",
+  "updated_at": "2026-12-18T08:50:00Z",
   "policy": {
     "active_phase": "V5_FULL_CITY_HARARE_AND_GAMEPLAY",
     "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT_4_3_OPENGL3",
@@ -1562,6 +1562,115 @@
         "tests/test_camera_blocking_rig.gd"
       ],
       "notes": "Natural Camera & Blocking Rig: handheld follow, steadicam, motivated OTS rack-focus, gameplay-to-cutscene handoffs, car-window framing, [CAMERA]/[ANIMATION & BLOCKING] parser."
+    },
+    {
+      "task_id": "LOC-07",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "sprite-antigravity-coordinator",
+      "branch": "agent/sprite-antigravity/LOC-07",
+      "claimed_at": "2026-12-18T08:50:00Z",
+      "subagent_count": 5,
+      "missions_supported": [
+        "M02",
+        "M17",
+        "M25",
+        "S04_01",
+        "S04_02",
+        "S04_03"
+      ],
+      "locked_paths": [
+        "assets/references/LOC-07/",
+        "assets/blender/mid_ring_west_loc07/",
+        "assets/models/mid_ring_west_loc07/",
+        "scenes/world/zones/mid_ring_west_loc07/",
+        "scripts/world/mid_ring_west_loc07/",
+        "data/zones/loc07_mid_ring_west_*.json",
+        "tests/test_loc07_mid_ring_west.gd",
+        "HANDOFFS/LOC07_*.md"
+      ],
+      "notes": "Claimed LOC-07 (Avondale Shopping Centre, Mai Moyo's garden flat interior, Second St Ext ex-Jap dealerships, Westgate & Belvedere under ZoneRoot_MidRingWest) with 5-subagent team."
+    },
+    {
+      "task_id": "LOC-08",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "sprite-antigravity-coordinator",
+      "branch": "agent/sprite-antigravity/LOC-08",
+      "claimed_at": "2026-12-18T08:50:00Z",
+      "subagent_count": 5,
+      "missions_supported": [
+        "M06",
+        "M12",
+        "M13",
+        "M21",
+        "S07_01"
+      ],
+      "locked_paths": [
+        "assets/references/LOC-08/",
+        "assets/blender/highlands_loc08/",
+        "assets/models/highlands_loc08/",
+        "scenes/world/zones/highlands_loc08/",
+        "scripts/world/highlands_loc08/",
+        "data/zones/loc08_highlands_*.json",
+        "tests/test_loc08_highlands.gd",
+        "HANDOFFS/LOC08_*.md"
+      ],
+      "notes": "Claimed LOC-08 (Highlands Fortified Solar Mansion w/ 3m electric durawall, 60kVA Generator House, Subterranean Vault, 90s sabotaged blackout + Highlands Park & Queen of Hearts Market 1 Hurworth Rd fairy-lit lounge, Design Quarters & footbridge under ZoneRoot_Highlands) with 5-subagent team."
+    },
+    {
+      "task_id": "LOC-09",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "sprite-antigravity-coordinator",
+      "branch": "agent/sprite-antigravity/LOC-09",
+      "claimed_at": "2026-12-18T08:50:00Z",
+      "subagent_count": 5,
+      "missions_supported": [
+        "M06",
+        "M17",
+        "M23",
+        "M32",
+        "E02"
+      ],
+      "locked_paths": [
+        "assets/references/LOC-09/",
+        "assets/blender/borrowdale_loc09/",
+        "assets/models/borrowdale_loc09/",
+        "scenes/world/zones/borrowdale_loc09/",
+        "scripts/world/borrowdale_loc09/",
+        "data/zones/loc09_borrowdale_*.json",
+        "tests/test_loc09_borrowdale.gd",
+        "HANDOFFS/LOC09_*.md"
+      ],
+      "notes": "Claimed LOC-09 (Borrowdale Village wine bar & courtyard + Borrowdale Brooke gated golf-estate Board fortress under ZoneRoot_Borrowdale) with 5-subagent team."
+    },
+    {
+      "task_id": "LOC-10",
+      "taskboard": "MISSION_TASKBOARD.md",
+      "status": "CLAIMED",
+      "agent_id": "sprite-antigravity-coordinator",
+      "branch": "agent/sprite-antigravity/LOC-10",
+      "claimed_at": "2026-12-18T08:50:00Z",
+      "subagent_count": 5,
+      "missions_supported": [
+        "M08",
+        "M28",
+        "S03_01",
+        "S03_02",
+        "S03_03"
+      ],
+      "locked_paths": [
+        "assets/references/LOC-10/",
+        "assets/blender/mount_pleasant_loc10/",
+        "assets/models/mount_pleasant_loc10/",
+        "scenes/world/zones/mount_pleasant_loc10/",
+        "scripts/world/mount_pleasant_loc10/",
+        "data/zones/loc10_mount_pleasant_*.json",
+        "tests/test_loc10_mount_pleasant.gd",
+        "HANDOFFS/LOC10_*.md"
+      ],
+      "notes": "Claimed LOC-10 (Mount Pleasant Megachurch 6,000-seat auditorium, AV booth, vault, satellite uplink, 94 dB choir bass masking under ZoneRoot_MountPleasant) with 5-subagent team."
     }
   ],
   "V15-01": {
