@@ -1,0 +1,152 @@
+[gd_scene load_steps=10 format=3 uid="uid://c6loc02zesaav08"]
+
+[ext_resource type="Script" path="res://scripts/world/avenues_loc02/zesa_avenues_bridge.gd" id="1_bridge"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_feeder"]
+size = Vector3(1.1, 1.85, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="Mat_feeder"]
+albedo_color = Color(0.24, 0.31, 0.27, 1)
+metallic = 0.35
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_genset"]
+size = Vector3(2.8, 1.65, 1.35)
+
+[sub_resource type="StandardMaterial3D" id="Mat_genset"]
+albedo_color = Color(0.76, 0.62, 0.22, 1)
+metallic = 0.4
+roughness = 0.58
+
+[sub_resource type="BoxMesh" id="BoxMesh_inverter"]
+size = Vector3(0.46, 0.64, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="Mat_inverter"]
+albedo_color = Color(0.88, 0.89, 0.9, 1)
+metallic = 0.15
+roughness = 0.42
+
+[sub_resource type="BoxMesh" id="BoxMesh_fixture"]
+size = Vector3(0.32, 0.1, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="Mat_fixture"]
+albedo_color = Color(0.95, 0.86, 0.68, 1)
+roughness = 0.35
+
+[node name="ZesaAvenuesGrid" type="Node3D"]
+script = ExtResource("1_bridge")
+feeder_breaker_path = NodePath("AvenuesFeederBreaker")
+feeder_indicator_light_path = NodePath("AvenuesFeederBreaker/FeederStatusLight")
+baines_clinic_genset_path = NodePath("BainesMedicalStrip/BainesClinicGenset")
+baines_genset_light_path = NodePath("BainesMedicalStrip/BainesClinicGenset/GensetBeacon")
+fife_ave_genset_path = NodePath("BainesMedicalStrip/FifeAveBackupGenset")
+fife_genset_light_path = NodePath("BainesMedicalStrip/FifeAveBackupGenset/GensetBeacon")
+flat_3b_inverter_path = NodePath("ResidentialInverters/Flat3BWallInverter")
+flat_3b_inverter_light_path = NodePath("ResidentialInverters/Flat3BWallInverter/EmergencyLamp")
+kings_cutz_inverter_path = NodePath("ResidentialInverters/KingsCutzInverter")
+kings_cutz_inverter_light_path = NodePath("ResidentialInverters/KingsCutzInverter/ShopEmergencyLamp")
+stairwell_light_paths = Array[NodePath]([NodePath("StairwellEmergencyLights/StairwellLight_GF"), NodePath("StairwellEmergencyLights/StairwellLight_L1"), NodePath("StairwellEmergencyLights/StairwellLight_L2")])
+
+[node name="AvenuesFeederBreaker" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 0.925, 8.2)
+
+[node name="FeederKioskMesh" type="MeshInstance3D" parent="AvenuesFeederBreaker"]
+mesh = SubResource("BoxMesh_feeder")
+surface_material_override/0 = SubResource("Mat_feeder")
+
+[node name="FeederStatusLight" type="OmniLight3D" parent="AvenuesFeederBreaker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0.42)
+light_color = Color(0.25, 0.95, 0.45, 1)
+light_energy = 0.85
+omni_range = 3.2
+
+[node name="BainesMedicalStrip" type="Node3D" parent="."]
+
+[node name="BainesClinicGenset" type="Node3D" parent="BainesMedicalStrip"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.0, 0.825, -18.5)
+
+[node name="GensetCanopyMesh" type="MeshInstance3D" parent="BainesMedicalStrip/BainesClinicGenset"]
+mesh = SubResource("BoxMesh_genset")
+surface_material_override/0 = SubResource("Mat_genset")
+
+[node name="GensetBeacon" type="OmniLight3D" parent="BainesMedicalStrip/BainesClinicGenset"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+light_color = Color(1, 0.72, 0.25, 1)
+light_energy = 0.0
+omni_range = 6.0
+
+[node name="FifeAveBackupGenset" type="Node3D" parent="BainesMedicalStrip"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.4, 0.825, 11.0)
+
+[node name="GensetCanopyMesh" type="MeshInstance3D" parent="BainesMedicalStrip/FifeAveBackupGenset"]
+mesh = SubResource("BoxMesh_genset")
+surface_material_override/0 = SubResource("Mat_genset")
+
+[node name="GensetBeacon" type="OmniLight3D" parent="BainesMedicalStrip/FifeAveBackupGenset"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+light_color = Color(1, 0.72, 0.25, 1)
+light_energy = 0.0
+omni_range = 6.0
+
+[node name="ResidentialInverters" type="Node3D" parent="."]
+
+[node name="Flat3BWallInverter" type="Node3D" parent="ResidentialInverters"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 1.65, -2.4)
+
+[node name="InverterChassisMesh" type="MeshInstance3D" parent="ResidentialInverters/Flat3BWallInverter"]
+mesh = SubResource("BoxMesh_inverter")
+surface_material_override/0 = SubResource("Mat_inverter")
+
+[node name="EmergencyLamp" type="OmniLight3D" parent="ResidentialInverters/Flat3BWallInverter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0.25)
+light_color = Color(0.95, 0.98, 1, 1)
+light_energy = 1.1
+omni_range = 7.5
+
+[node name="KingsCutzInverter" type="Node3D" parent="ResidentialInverters"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 1.65, 14.8)
+
+[node name="InverterChassisMesh" type="MeshInstance3D" parent="ResidentialInverters/KingsCutzInverter"]
+mesh = SubResource("BoxMesh_inverter")
+surface_material_override/0 = SubResource("Mat_inverter")
+
+[node name="ShopEmergencyLamp" type="OmniLight3D" parent="ResidentialInverters/KingsCutzInverter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.28)
+light_color = Color(0.96, 0.98, 1, 1)
+light_energy = 1.15
+omni_range = 8.0
+
+[node name="StairwellEmergencyLights" type="Node3D" parent="."]
+
+[node name="StairwellLight_GF" type="OmniLight3D" parent="StairwellEmergencyLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0, 2.75, -1.0)
+light_color = Color(1, 0.93, 0.8, 1)
+light_energy = 1.35
+omni_range = 6.5
+
+[node name="FixtureMesh" type="MeshInstance3D" parent="StairwellEmergencyLights/StairwellLight_GF"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("BoxMesh_fixture")
+surface_material_override/0 = SubResource("Mat_fixture")
+
+[node name="StairwellLight_L1" type="OmniLight3D" parent="StairwellEmergencyLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0, 5.95, -1.0)
+light_color = Color(1, 0.93, 0.8, 1)
+light_energy = 1.35
+omni_range = 6.5
+
+[node name="FixtureMesh" type="MeshInstance3D" parent="StairwellEmergencyLights/StairwellLight_L1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("BoxMesh_fixture")
+surface_material_override/0 = SubResource("Mat_fixture")
+
+[node name="StairwellLight_L2" type="OmniLight3D" parent="StairwellEmergencyLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0, 9.15, -1.0)
+light_color = Color(1, 0.93, 0.8, 1)
+light_energy = 1.35
+omni_range = 6.5
+
+[node name="FixtureMesh" type="MeshInstance3D" parent="StairwellEmergencyLights/StairwellLight_L2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("BoxMesh_fixture")
+surface_material_override/0 = SubResource("Mat_fixture")

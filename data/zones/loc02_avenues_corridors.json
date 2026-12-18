@@ -1,0 +1,148 @@
+{
+  "zone_id": "LOC-02",
+  "zone_root": "ZoneRoot_Avenues",
+  "agent": "LOC02-A07",
+  "date": "2026-12-18",
+  "harare_geo": {
+    "unit_m": 1.0,
+    "axes": { "east": "+X", "north": "-Z", "up": "+Y" },
+    "ground_y": 0.0,
+    "avenues_z_bounds": [-180.0, -1350.0],
+    "collision_layers": { "world": 1, "players": 2, "vehicles": 4 }
+  },
+  "corridors": [
+    {
+      "id": "CORR_HERBERT_CHITEPO",
+      "name": "Herbert Chitepo Ave",
+      "axis": "E-W",
+      "anchor_xyz": [0.0, 0.0, -420.0],
+      "span_xyz": [[-320.0, 0.0, -420.0], [420.0, 0.0, -420.0]],
+      "road_width_m": 14.0,
+      "lanes": 4,
+      "curb_cutouts": [{ "id": "Curb_HerbertChitepo", "pos_xyz": [180.0, 0.09, -427.0], "width_m": 6.0 }]
+    },
+    {
+      "id": "CORR_FIFE",
+      "name": "Fife Ave",
+      "axis": "E-W",
+      "anchor_xyz": [0.0, 0.0, -580.0],
+      "span_xyz": [[-320.0, 0.0, -580.0], [140.0, 0.0, -580.0]],
+      "road_width_m": 12.0,
+      "lanes": 2,
+      "curb_cutouts": [{ "id": "Curb_FifeAve", "pos_xyz": [-40.0, 0.09, -586.0], "width_m": 6.0 }]
+    },
+    {
+      "id": "CORR_BAINES",
+      "name": "Baines Ave",
+      "axis": "E-W",
+      "anchor_xyz": [0.0, 0.0, -760.0],
+      "span_xyz": [[-320.0, 0.0, -760.0], [420.0, 0.0, -760.0]],
+      "road_width_m": 13.5,
+      "lanes": 2,
+      "medical_strip": [
+        { "id": "Marker_AvenuesClinic", "pos_xyz": [-110.0, 0.0, -772.0], "role": "trauma_drop" },
+        { "id": "Marker_BainesIntercare", "pos_xyz": [-15.0, 0.0, -748.0], "role": "clinic_entry" },
+        { "id": "Marker_MedicalChambersEast", "pos_xyz": [85.0, 0.0, -772.0], "role": "pharmacy_stash" }
+      ],
+      "curb_cutouts": [{ "id": "Curb_BainesAve", "pos_xyz": [-95.0, 0.09, -767.0], "width_m": 6.0 }]
+    },
+    {
+      "id": "CORR_JOSIAH_TONGOGARA",
+      "name": "Josiah Tongogara Ave",
+      "axis": "E-W",
+      "anchor_xyz": [0.0, 0.0, -1040.0],
+      "span_xyz": [[-320.0, 0.0, -1040.0], [420.0, 0.0, -1040.0]],
+      "road_width_m": 14.5,
+      "lanes": 4,
+      "curb_cutouts": [{ "id": "Curb_JosiahTongogara", "pos_xyz": [60.0, 0.09, -1047.0], "width_m": 6.0 }]
+    },
+    {
+      "id": "CORR_MAZOWE",
+      "name": "Mazowe St",
+      "axis": "N-S",
+      "anchor_xyz": [-140.0, 0.0, -730.0],
+      "span_xyz": [[-140.0, 0.0, -180.0], [-140.0, 0.0, -1350.0]],
+      "road_width_m": 13.0,
+      "lanes": 2,
+      "curb_cutouts": [{ "id": "Curb_MazoweSt", "pos_xyz": [-133.0, 0.09, -750.0], "width_m": 6.0 }]
+    },
+    {
+      "id": "CORR_BLAKISTON",
+      "name": "Blakiston St",
+      "axis": "N-S",
+      "anchor_xyz": [120.0, 0.0, -730.0],
+      "span_xyz": [[120.0, 0.0, -180.0], [120.0, 0.0, -1260.0]],
+      "road_width_m": 11.5,
+      "lanes": 2,
+      "curb_cutouts": [{ "id": "Curb_BlakistonSt", "pos_xyz": [113.0, 0.09, -595.0], "width_m": 6.0 }]
+    }
+  ],
+  "jacaranda_canopies": [
+    { "id": "Jacaranda_HC_01", "corridor": "CORR_HERBERT_CHITEPO", "pos_xyz": [-110.0, 5.5, -412.0], "radius_m": 4.5 },
+    { "id": "Jacaranda_Fife_01", "corridor": "CORR_FIFE", "pos_xyz": [-60.0, 5.5, -572.0], "radius_m": 4.5 },
+    { "id": "Jacaranda_Baines_01", "corridor": "CORR_BAINES", "pos_xyz": [20.0, 5.5, -752.0], "radius_m": 4.5 },
+    { "id": "Jacaranda_JT_01", "corridor": "CORR_JOSIAH_TONGOGARA", "pos_xyz": [80.0, 5.5, -1032.0], "radius_m": 4.5 },
+    { "id": "Jacaranda_Mazowe_01", "corridor": "CORR_MAZOWE", "pos_xyz": [-148.0, 5.5, -650.0], "radius_m": 4.5 },
+    { "id": "Jacaranda_Blakiston_01", "corridor": "CORR_BLAKISTON", "pos_xyz": [128.0, 5.5, -820.0], "radius_m": 4.5 }
+  ],
+  "streetlight_circuits": [
+    {
+      "circuit_id": "CKT_AVE_SOUTH",
+      "corridors": ["CORR_HERBERT_CHITEPO", "CORR_FIFE"],
+      "lamp_ids": ["Lamp_HC_01"],
+      "power_box_xyz": [-135.0, 0.0, -425.0],
+      "kelvin": 3000,
+      "loadshed_group": "A2"
+    },
+    {
+      "circuit_id": "CKT_AVE_MEDICAL",
+      "corridors": ["CORR_BAINES", "CORR_MAZOWE"],
+      "lamp_ids": ["Lamp_Baines_01"],
+      "power_box_xyz": [-115.0, 0.0, -768.0],
+      "kelvin": 5000,
+      "loadshed_group": "EXEMPT_HOSPITAL"
+    },
+    {
+      "circuit_id": "CKT_AVE_NORTH",
+      "corridors": ["CORR_JOSIAH_TONGOGARA", "CORR_BLAKISTON"],
+      "lamp_ids": ["Lamp_JT_01"],
+      "power_box_xyz": [116.0, 0.0, -1038.0],
+      "kelvin": 3000,
+      "loadshed_group": "A4"
+    }
+  ],
+  "greenwood_park": {
+    "bounds_xz": { "min_x": 140.0, "max_x": 360.0, "min_z": -710.0, "max_z": -430.0 },
+    "perimeter_gates_xyz": [
+      [140.0, 0.0, -580.0],
+      [250.0, 0.0, -430.0],
+      [250.0, 0.0, -710.0]
+    ],
+    "stealth_escape_sightlines": [
+      {
+        "id": "SL_GWP_BLAKISTON_CUT",
+        "from_xyz": [185.0, 1.5, -475.0],
+        "to_xyz": [120.0, 1.5, -580.0],
+        "cover": "hedge_and_bench",
+        "max_detection_m": 22.0,
+        "escape_corridor": "CORR_BLAKISTON"
+      },
+      {
+        "id": "SL_GWP_CHITEPO_CURB",
+        "from_xyz": [185.0, 1.5, -475.0],
+        "to_xyz": [180.0, 1.5, -427.0],
+        "cover": "fence_shadow_south",
+        "max_detection_m": 18.0,
+        "escape_corridor": "CORR_HERBERT_CHITEPO"
+      },
+      {
+        "id": "SL_GWP_BAINES_NORTH",
+        "from_xyz": [310.0, 1.5, -650.0],
+        "to_xyz": [250.0, 1.5, -760.0],
+        "cover": "jacaranda_canopy_belt",
+        "max_detection_m": 26.0,
+        "escape_corridor": "CORR_BAINES"
+      }
+    ]
+  }
+}

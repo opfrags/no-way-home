@@ -1,0 +1,142 @@
+[gd_scene load_steps=5 format=3 uid="uid://loc02_avenues_walkups"]
+
+[ext_resource type="PackedScene" path="res://assets/models/avenues_loc02/avenues_walkup_block.glb" id="1_walkup_glb"]
+
+[sub_resource type="GDScript" id="GDScript_loc02_root"]
+script/source = "extends Node3D
+
+@export var chitepo_court_path: NodePath = NodePath(\"ChitepoCourt\")
+@export var tongogara_mansions_path: NodePath = NodePath(\"TongogaraMansions\")
+@export var fife_lodge_path: NodePath = NodePath(\"FifeLodge\")
+@export var mazowe_flats_path: NodePath = NodePath(\"MazoweFlats\")
+
+var _blocks: Dictionary = {}
+
+func _ready() -> void:
+	var paths: Dictionary = {
+		\"chitepo_court\": chitepo_court_path,
+		\"tongogara_mansions\": tongogara_mansions_path,
+		\"fife_lodge\": fife_lodge_path,
+		\"mazowe_flats\": mazowe_flats_path,
+	}
+	for key: String in paths.keys():
+		var path: NodePath = paths[key]
+		if has_node(path):
+			_blocks[key] = get_node(path) as Node3D
+
+func get_block(block_id: String) -> Node3D:
+	return _blocks.get(block_id, null) as Node3D
+"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_walkup_body"]
+size = Vector3(18, 13.5, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stair_core"]
+size = Vector3(3.6, 14.2, 3.2)
+
+[node name="AvenuesWalkupBlocks" type="Node3D"]
+script = SubResource("GDScript_loc02_root")
+chitepo_court_path = NodePath("ChitepoCourt")
+tongogara_mansions_path = NodePath("TongogaraMansions")
+fife_lodge_path = NodePath("FifeLodge")
+mazowe_flats_path = NodePath("MazoweFlats")
+
+[node name="ChitepoCourt" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140, 0, -340)
+
+[node name="MeshSocket" type="MeshInstance3D" parent="ChitepoCourt"]
+
+[node name="WalkupGLB" parent="ChitepoCourt/MeshSocket" instance=ExtResource("1_walkup_glb")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="ChitepoCourt"]
+collision_layer = 1
+collision_mask = 1
+
+[node name="BodyCollider" type="CollisionShape3D" parent="ChitepoCourt/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.75, 0)
+shape = SubResource("BoxShape3D_walkup_body")
+
+[node name="StairCoreCollider" type="CollisionShape3D" parent="ChitepoCourt/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.1, 7.4)
+shape = SubResource("BoxShape3D_stair_core")
+
+[node name="RooftopMarker" type="Marker3D" parent="ChitepoCourt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.5, 0)
+
+[node name="BalconyMarker" type="Marker3D" parent="ChitepoCourt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 6.4, -6)
+
+[node name="TongogaraMansions" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 65, 0, -520)
+
+[node name="MeshSocket" type="MeshInstance3D" parent="TongogaraMansions"]
+
+[node name="WalkupGLB" parent="TongogaraMansions/MeshSocket" instance=ExtResource("1_walkup_glb")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="TongogaraMansions"]
+collision_layer = 1
+collision_mask = 1
+
+[node name="BodyCollider" type="CollisionShape3D" parent="TongogaraMansions/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.75, 0)
+shape = SubResource("BoxShape3D_walkup_body")
+
+[node name="StairCoreCollider" type="CollisionShape3D" parent="TongogaraMansions/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.1, 7.4)
+shape = SubResource("BoxShape3D_stair_core")
+
+[node name="RooftopMarker" type="Marker3D" parent="TongogaraMansions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.5, 0)
+
+[node name="BalconyMarker" type="Marker3D" parent="TongogaraMansions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 9.5, -6)
+
+[node name="FifeLodge" type="Node3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 245, 0, -230)
+
+[node name="MeshSocket" type="MeshInstance3D" parent="FifeLodge"]
+
+[node name="WalkupGLB" parent="FifeLodge/MeshSocket" instance=ExtResource("1_walkup_glb")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="FifeLodge"]
+collision_layer = 1
+collision_mask = 1
+
+[node name="BodyCollider" type="CollisionShape3D" parent="FifeLodge/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.75, 0)
+shape = SubResource("BoxShape3D_walkup_body")
+
+[node name="StairCoreCollider" type="CollisionShape3D" parent="FifeLodge/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.1, 7.4)
+shape = SubResource("BoxShape3D_stair_core")
+
+[node name="RooftopMarker" type="Marker3D" parent="FifeLodge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.5, 0)
+
+[node name="BalconyMarker" type="Marker3D" parent="FifeLodge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 3.3, -6)
+
+[node name="MazoweFlats" type="Node3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -195, 0, -435)
+
+[node name="MeshSocket" type="MeshInstance3D" parent="MazoweFlats"]
+
+[node name="WalkupGLB" parent="MazoweFlats/MeshSocket" instance=ExtResource("1_walkup_glb")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MazoweFlats"]
+collision_layer = 1
+collision_mask = 1
+
+[node name="BodyCollider" type="CollisionShape3D" parent="MazoweFlats/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.75, 0)
+shape = SubResource("BoxShape3D_walkup_body")
+
+[node name="StairCoreCollider" type="CollisionShape3D" parent="MazoweFlats/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.1, 7.4)
+shape = SubResource("BoxShape3D_stair_core")
+
+[node name="RooftopMarker" type="Marker3D" parent="MazoweFlats"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.5, 0)
+
+[node name="BalconyMarker" type="Marker3D" parent="MazoweFlats"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 6.4, -6)
