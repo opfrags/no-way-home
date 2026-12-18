@@ -1,0 +1,98 @@
+{
+  "vehicle_id": "VEH-02",
+  "display_name": "Toyota HiAce H200 Harare Kombi",
+  "category": "public_transport",
+  "sub_type": "commuter_omnibus_kombi",
+  "setting": "Harare, Zimbabwe",
+  "date_authored": "2026-12-18",
+  "reference_photo": "assets/references/VEH-02/ref_photos/toyota_hiace_h200.jpg",
+  "model_glb": "res://assets/models/vehicles/veh02_hiace_kombi_pbr.glb",
+  "scene_path": "res://scenes/vehicles/veh02_hiace_kombi.tscn",
+  "controller_script": "res://scripts/vehicles/veh02_kombi_controller.gd",
+  "dimensions_m": {
+    "length": 4.695,
+    "width": 1.695,
+    "height_roof": 1.980,
+    "height_with_rack": 2.115,
+    "wheelbase": 2.570,
+    "track_width": 1.470,
+    "wheel_radius": 0.335,
+    "ground_clearance": 0.185
+  },
+  "physics": {
+    "mass_kg": 1820.0,
+    "max_steer_rad": 0.45,
+    "steer_speed": 4.8,
+    "engine_power": 3250.0,
+    "brake_power": 15.0,
+    "top_speed_kmh": 110.0,
+    "handbrake_friction": 0.85,
+    "normal_rear_friction": 3.2,
+    "collision_layer": 4,
+    "collision_mask": 5
+  },
+  "rhd_layout": {
+    "driver_side": "right (+X)",
+    "sliding_door_side": "left (-X curb side)",
+    "passenger_capacity": 15,
+    "crew": ["driver", "hwindi"]
+  },
+  "registration_plates": {
+    "format": "ZW Post-2006 PSV",
+    "plate_number": "AFH 4821",
+    "front_style": "reflective_white_red_psv",
+    "rear_style": "reflective_yellow_zw"
+  },
+  "sliding_door": {
+    "mesh_node_name": "SlidingDoor_Left",
+    "pop_out_offset_m": [-0.10, 0.0, 0.0],
+    "slide_open_offset_m": [-0.10, 0.0, 0.92],
+    "open_duration_sec": 0.72,
+    "auto_open_on_boarding_crowd": true,
+    "hwindi_call_interval_sec": 4.5
+  },
+  "crowd_boarding_zone": {
+    "area_node_name": "CrowdBoardingArea",
+    "local_offset_m": [-1.75, 0.95, -0.16],
+    "extents_m": [1.8, 1.9, 2.2],
+    "max_boarded_passengers": 15,
+    "fare_usd": 0.50
+  },
+  "route_liveries": [
+    {
+      "id": "mbare_cbd",
+      "route_name": "Mbare - Copacabana - CBD",
+      "corridor": "Mbare Musika <-> Simon Mazorodze Rd <-> Copacabana / CBD",
+      "hwindi_chant": "Mbare! Mbare Musika! Copacabana! Pinda tiende!",
+      "primary_color_hex": "#117A3D",
+      "accent_color_hex": "#EAB822",
+      "secondary_color_hex": "#C81E24",
+      "stripe_texture": "res://assets/textures/veh02_kombi/liveries/livery_mbare_cbd_stripe.png",
+      "board_texture": "res://assets/textures/veh02_kombi/liveries/livery_mbare_cbd_board.png"
+    },
+    {
+      "id": "chitungwiza_copacabana",
+      "route_name": "Chitungwiza - Copacabana",
+      "corridor": "Makoni / Chikwanha <-> Seke Rd <-> Copacabana Rank",
+      "hwindi_chant": "Chitown! Makoni! Seke Road! Copacabana!",
+      "primary_color_hex": "#1653A6",
+      "accent_color_hex": "#2CA8E0",
+      "stripe_texture": "res://assets/textures/veh02_kombi/liveries/livery_chitungwiza_copacabana_stripe.png",
+      "board_texture": "res://assets/textures/veh02_kombi/liveries/livery_chitungwiza_copacabana_board.png"
+    },
+    {
+      "id": "highfield_market_square",
+      "route_name": "Highfield - Market Square",
+      "corridor": "Machipisa (Highfield) <-> Lytton Rd <-> Market Square",
+      "hwindi_chant": "Highfield! Machipisa! Market Square one dollar two!",
+      "primary_color_hex": "#117A3D",
+      "accent_color_hex": "#EAB822",
+      "stripe_texture": "res://assets/textures/veh02_kombi/liveries/livery_highfield_market_square_stripe.png",
+      "board_texture": "res://assets/textures/veh02_kombi/liveries/livery_highfield_market_square_board.png"
+    }
+  ],
+  "visual_previews": [
+    "assets/renders/veh02/veh02_kombi_hero_3q.png",
+    "assets/renders/veh02/veh02_kombi_sliding_door_detail.png"
+  ]
+}
