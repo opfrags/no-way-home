@@ -1,0 +1,108 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/south_high_density_loc11/south_high_density_optional_glb_mount.gd" id="1_glb_mount"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_seke_road"]
+size = Vector3(72, 0.4, 28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_unit_l_house"]
+size = Vector3(10.0, 3.6, 8.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_unit_l_durawall"]
+size = Vector3(15.0, 2.0, 0.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_veranda_hook"]
+size = Vector3(5.6, 3.0, 2.8)
+
+[node name="SekeChitungwizaUnitLPrecinct" type="Node3D" groups=["pbr_landmark", "loc11_mounted"]]
+metadata/precinct_id = &"seke_chitungwiza_unit_l"
+metadata/display_name = "Seke Rd Corridor & Chitungwiza Unit L (Retired Kernel Engineer's Rig)"
+
+[node name="ChitungwizaUnitLModel" type="Node3D" parent="." groups=["pbr_landmark", "loc11_mounted"]]
+script = ExtResource("1_glb_mount")
+glb_path = "res://assets/models/south_high_density_loc11/chitungwiza_glenview_pbr.glb"
+auto_mount_on_ready = true
+metadata/glb_path = "res://assets/models/south_high_density_loc11/chitungwiza_glenview_pbr.glb"
+
+[node name="SekeRoadGroundCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SekeRoadGroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("BoxShape3D_seke_road")
+
+[node name="KernelEngineerHouseCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KernelEngineerHouseCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 1.8, -8.2)
+shape = SubResource("BoxShape3D_unit_l_house")
+
+[node name="UnitLDurawallCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="UnitLDurawallCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 1.0, -15.6)
+shape = SubResource("BoxShape3D_unit_l_durawall")
+
+[node name="KernelRigVerandaArea" type="Area3D" parent="." groups=["loc11_kernel_rig_zone"]]
+collision_layer = 0
+collision_mask = 1
+monitorable = true
+monitoring = true
+metadata/mission_ids = PackedStringArray("M15", "S03_01")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KernelRigVerandaArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 1.5, -4.0)
+shape = SubResource("BoxShape3D_veranda_hook")
+
+[node name="KernelEngineerRigHook" type="Marker3D" parent="." groups=["loc11_kernel_rig_hook", "interior_entry_hook"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.15, 0.2, -4.0)
+gizmo_extents = 1.4
+metadata/hook_id = "chitungwiza_unit_l_kernel_rig_interior"
+metadata/veranda_accessible = true
+metadata/inverter_backup = true
+metadata/mission_id = "M15"
+
+[node name="SekeRdKombiLaybyAnchor" type="Marker3D" parent="." groups=["loc11_vehicle_anchor"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 0.0, 1.75)
+gizmo_extents = 2.0
+metadata/anchor_role = "seke_rd_kombi_layby"
+metadata/allow_low_poly_placeholder = false
+
+[node name="ZesaSekeStreetlights" type="Node3D" parent="." groups=["harare_streetlights"]]
+
+[node name="SekeRdLamp_West" type="OmniLight3D" parent="ZesaSekeStreetlights" groups=["south_high_density_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 6.8, 2.7)
+light_color = Color(1, 0.84, 0.56, 1)
+light_energy = 2.4
+omni_range = 22.0
+
+[node name="SekeRdLamp_Center" type="OmniLight3D" parent="ZesaSekeStreetlights" groups=["south_high_density_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.8, 2.7)
+light_color = Color(1, 0.84, 0.56, 1)
+light_energy = 2.4
+omni_range = 22.0
+
+[node name="SekeRdLamp_East" type="OmniLight3D" parent="ZesaSekeStreetlights" groups=["south_high_density_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 6.8, 2.7)
+light_color = Color(1, 0.84, 0.56, 1)
+light_energy = 2.4
+omni_range = 22.0
+
+[node name="MissionSockets" type="Node3D" parent="."]
+
+[node name="Socket_M15_ChitungwizaKernelRig" type="Marker3D" parent="MissionSockets" groups=["loc11_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.15, 0.2, -4.0)
+gizmo_extents = 1.5
+metadata/mission_id = "M15"
+metadata/precinct_id = &"seke_chitungwiza_unit_l"
+
+[node name="Socket_S03_01_SekeUnitLContact" type="Marker3D" parent="MissionSockets" groups=["loc11_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 0.2, 1.75)
+gizmo_extents = 1.5
+metadata/mission_id = "S03_01"
+metadata/precinct_id = &"seke_chitungwiza_unit_l"

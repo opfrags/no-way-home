@@ -1,0 +1,124 @@
+{
+  "zone_id": "LOC-11",
+  "zone_root": "ZoneRoot_SouthHighDensity",
+  "district_id": "south_high_density",
+  "display_name": "South High Density — Seke Rd, Chitungwiza Unit L, Glen View Area 8 & KuGusha Christmas Lights",
+  "corridor": "Seke Rd / Chitungwiza Unit L / Glen View Area 8 / KuGusha",
+  "scene_root": "res://scenes/world/zones/south_high_density_loc11/zone_root_south_high_density.tscn",
+  "bounds_aabb": {
+    "position": [-640.0, -20.0, -640.0],
+    "size": [1280.0, 180.0, 1280.0]
+  },
+  "precincts": {
+    "seke_chitungwiza_unit_l": {
+      "node_name": "SekeChitungwizaUnitLPrecinct",
+      "scene_path": "res://scenes/world/zones/south_high_density_loc11/seke_chitungwiza_unit_l_precinct.tscn",
+      "glb_path": "res://assets/models/south_high_density_loc11/chitungwiza_glenview_pbr.glb",
+      "offset": [-48.0, 0.0, -18.0],
+      "gameplay_role": "Seke Rd commuter corridor into Chitungwiza Unit L, including the retired kernel engineer's fortified veranda & interior rig hook (M15, S03_01)."
+    },
+    "glen_view_area8": {
+      "node_name": "GlenViewArea8Precinct",
+      "scene_path": "res://scenes/world/zones/south_high_density_loc11/glen_view_area8_precinct.tscn",
+      "glb_path": "res://assets/models/south_high_density_loc11/chitungwiza_glenview_pbr.glb",
+      "offset": [42.0, 0.0, -16.0],
+      "gameplay_role": "Glen View Area 8 high-density homes, sectional precast concrete durawalls, and informal timber/furniture workshop edge (S02_01-04)."
+    },
+    "kugusha_christmas_lights": {
+      "node_name": "KuGushaChristmasLightsPrecinct",
+      "scene_path": "res://scenes/world/zones/south_high_density_loc11/kugusha_christmas_lights_precinct.tscn",
+      "glb_path": "res://assets/models/south_high_density_loc11/kugusha_lights_corridor_pbr.glb",
+      "offset": [0.0, 0.0, 44.0],
+      "gameplay_role": "KuGusha December Christmas Lights festive night-drive corridor with overhead string lights, roadside stalls, roof-relay climb, and ZESA blackout vs generator switchover (S07_03 / NITE-03)."
+    }
+  },
+  "kugusha_festive_lights": {
+    "festive_arch_light_count": 4,
+    "stall_light_count": 2,
+    "generator_switchover_delay_sec": 2.0,
+    "powered_glare_factor": 1.0,
+    "blackout_glare_factor": 0.12,
+    "generator_glare_factor": 0.78
+  },
+  "interior_hooks": {
+    "chitungwiza_unit_l_kernel_rig_interior": {
+      "node_name": "KernelEngineerRigHook",
+      "precinct": "seke_chitungwiza_unit_l",
+      "mission_id": "M15",
+      "veranda_accessible": true,
+      "inverter_backup": true,
+      "position": [-55.15, 0.2, -22.0]
+    }
+  },
+  "vehicle_anchors": {
+    "seke_rd_kombi_layby": {
+      "node_name": "SekeRdKombiLaybyAnchor",
+      "precinct": "seke_chitungwiza_unit_l",
+      "allow_low_poly_placeholder": false,
+      "position": [-49.0, 0.0, -16.25]
+    },
+    "glen_view_area8_timber_drop": {
+      "node_name": "GlenViewDeliveryBayAnchor",
+      "precinct": "glen_view_area8",
+      "allow_low_poly_placeholder": false,
+      "position": [60.0, 0.0, -13.0]
+    },
+    "kugusha_festive_night_drive_start": {
+      "node_name": "KuGushaNightDriveAnchor",
+      "precinct": "kugusha_christmas_lights",
+      "allow_low_poly_placeholder": false,
+      "position": [-20.0, 0.0, 44.0]
+    }
+  },
+  "missions": {
+    "M15": {
+      "title": "Chitungwiza Ghost",
+      "precinct": "seke_chitungwiza_unit_l",
+      "socket": "Socket_M15_ChitungwizaKernelRig",
+      "position": [-55.15, 0.2, -22.0],
+      "notes": "Locate the retired kernel engineer's fortified Unit L veranda & interior rig off Seke Rd."
+    },
+    "S02_01": {
+      "title": "South High Density Trail — Part 1 (Area 8 Timber Yard)",
+      "precinct": "glen_view_area8",
+      "socket": "Socket_S02_01_Area8TimberYard",
+      "position": [61.6, 0.2, -19.2],
+      "notes": "Meet the furniture-workshop contact at Glen View Area 8 carpentry shed."
+    },
+    "S02_02": {
+      "title": "South High Density Trail — Part 2 (Area 8 Durawall Drop)",
+      "precinct": "glen_view_area8",
+      "socket": "Socket_S02_02_Area8DurawallDrop",
+      "position": [50.1, 0.2, -17.2],
+      "notes": "Retrieve hidden packet along Glen View Area 8 precast durawall lane."
+    },
+    "S02_03": {
+      "title": "South High Density Trail — Part 3 (Area 8 Tuckshop Lead)",
+      "precinct": "glen_view_area8",
+      "socket": "Socket_S02_03_Area8TuckshopLead",
+      "position": [59.8, 0.2, -14.2],
+      "notes": "Follow up with the blue corrugated tuckshop operator on the Area 8 corner."
+    },
+    "S02_04": {
+      "title": "South High Density Trail — Part 4 (Area 8 Finale)",
+      "precinct": "glen_view_area8",
+      "socket": "Socket_S02_04_Area8Finale",
+      "position": [54.0, 0.2, -22.5],
+      "notes": "Conclude the Glen View Area 8 stand investigation."
+    },
+    "S03_01": {
+      "title": "Seke Corridor Signal — Part 1",
+      "precinct": "seke_chitungwiza_unit_l",
+      "socket": "Socket_S03_01_SekeUnitLContact",
+      "position": [-49.0, 0.2, -16.25],
+      "notes": "Intercept commuter courier at the Seke Rd Unit L kombi lay-by."
+    },
+    "S07_03": {
+      "title": "KuGusha Christmas Lights Festive Run (NITE-03)",
+      "precinct": "kugusha_christmas_lights",
+      "socket": "Socket_S07_03_KuGushaFestiveRun",
+      "position": [0.5, 3.8, 32.1],
+      "notes": "Roof-relay climb & dead-drop timed to the ZESA blackout -> backup generator switchover window dodging Tier 2 silent ZRP box-ins."
+    }
+  }
+}
