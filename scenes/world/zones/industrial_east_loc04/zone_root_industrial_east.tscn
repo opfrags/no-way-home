@@ -1,0 +1,47 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/industrial_east_loc04/industrial_east_zone_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/world/industrial_east_loc04/industrial_east_filler_stripper.gd" id="2_strip"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/industrial_east_loc04/graniteside_yards_precinct.tscn" id="3_graniteside"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/industrial_east_loc04/bheki_foundry_interior.tscn" id="4_foundry"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/industrial_east_loc04/msasa_fuel_depot_precinct.tscn" id="5_msasa"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_industrial_east"]
+agent_height = 1.8
+agent_radius = 0.45
+agent_max_climb = 0.4
+agent_max_slope = 45.0
+
+[node name="ZoneRoot_IndustrialEast" type="Node3D" groups=["loc04_zone_root", "zesa_grid_listener", "harare_streetlights"]]
+script = ExtResource("1_ctrl")
+manifest_path = "res://data/zones/loc04_industrial_east_manifest.json"
+zesa_district_id = "industrial_east_feeder"
+precinct_sockets_path = NodePath("PrecinctSockets")
+filler_stripper_path = NodePath("FillerStripper")
+nav_region_path = NodePath("IndustrialEastNavMesh")
+strip_fillers_on_ready = true
+initial_zesa_powered = true
+
+[node name="FillerStripper" type="Node" parent="."]
+script = ExtResource("2_strip")
+scan_root_path = NodePath("../..")
+protected_zone_root_path = NodePath("..")
+industrial_east_bounds = AABB(-480, -20, -480, 960, 180, 960)
+target_name_prefixes = PackedStringArray("IndustrialEast_Filler", "Graniteside_Filler", "Msasa_Filler", "FillerBlock", "Placeholder_", "Blockout_", "LegacyIndustrial_", "Greybox_")
+target_groups = PackedStringArray("industrial_east_filler", "legacy_placeholder", "blockout_mesh")
+protected_groups = PackedStringArray("pbr_landmark", "loc04_mounted", "loc04_zone_root")
+dry_run = false
+
+[node name="IndustrialEastNavMesh" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_industrial_east")
+
+[node name="PrecinctSockets" type="Node3D" parent="."]
+
+[node name="GranitesideYardsPrecinct" parent="PrecinctSockets" instance=ExtResource("3_graniteside")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, 6)
+
+[node name="BhekiFoundryInterior" parent="PrecinctSockets" instance=ExtResource("4_foundry")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -14)
+
+[node name="MsasaFuelDepotPrecinct" parent="PrecinctSockets" instance=ExtResource("5_msasa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, -8)
