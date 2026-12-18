@@ -1,0 +1,53 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/outer_granite_loc13/outer_granite_zone_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/world/outer_granite_loc13/outer_granite_filler_stripper.gd" id="2_strip"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/outer_granite_loc13/harare_kopje_overlook_precinct.tscn" id="3_kopje"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/outer_granite_loc13/epworth_domboshava_granite_precinct.tscn" id="4_epworth"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/outer_granite_loc13/mabvuku_quarry_precinct.tscn" id="5_quarry"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/outer_granite_loc13/mazowe_tollgate_precinct.tscn" id="6_tollgate"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_outer_granite"]
+agent_height = 1.8
+agent_radius = 0.45
+agent_max_climb = 0.45
+agent_max_slope = 45.0
+
+[node name="ZoneRoot_OuterGranite" type="Node3D" groups=["loc13_zone_root", "zesa_grid_listener", "zesa_power_consumer"]]
+script = ExtResource("1_ctrl")
+precinct_sockets_path = NodePath("PrecinctSockets")
+filler_stripper_path = NodePath("FillerStripper")
+mission_sockets_path = NodePath("MissionSockets")
+manifest_path = "res://data/zones/loc13_outer_granite_manifest.json"
+strip_fillers_on_ready = true
+initial_zesa_powered = true
+
+[node name="FillerStripper" type="Node" parent="."]
+script = ExtResource("2_strip")
+scan_root_path = NodePath("../..")
+protected_zone_root_path = NodePath("..")
+outer_granite_bounds = AABB(-900, -40, -900, 1800, 260, 1800)
+target_name_prefixes = PackedStringArray("OuterGranite_Filler", "Kopje_Filler", "Epworth_Filler", "Domboshava_Filler", "Mabvuku_Filler", "Tollgate_Filler", "FillerBlock", "Placeholder_", "Blockout_", "LegacyGranite_", "Greybox_")
+target_groups = PackedStringArray("outer_granite_filler", "legacy_placeholder", "blockout_mesh")
+protected_groups = PackedStringArray("pbr_landmark", "loc13_mounted", "loc13_zone_root")
+dry_run = false
+
+[node name="OuterGraniteNavMesh" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_outer_granite")
+
+[node name="PrecinctSockets" type="Node3D" parent="."]
+
+[node name="HarareKopjeOverlookPrecinct" parent="PrecinctSockets" instance=ExtResource("3_kopje")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68, 0, -24)
+
+[node name="EpworthDomboshavaGranitePrecinct" parent="PrecinctSockets" instance=ExtResource("4_epworth")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, -32)
+
+[node name="MabvukuQuarryPrecinct" parent="PrecinctSockets" instance=ExtResource("5_quarry")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 92, 0, 48)
+
+[node name="MazoweTollgatePrecinct" parent="PrecinctSockets" instance=ExtResource("6_tollgate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 84)
+
+[node name="MissionSockets" type="Node3D" parent="."]
+metadata/supported_missions = PackedStringArray("M04", "M18", "M19", "M20", "S01_02", "S01_03", "S01_04")
