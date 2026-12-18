@@ -4,6 +4,10 @@ Every agent must append a short entry here after each commit so the next agent c
 
 ---
 
+### 2026-12-18 — `sprite-antigravity-coordinator` (5 Sub-Agents, `LOC-09` Merged: Borrowdale PBR District (Borrowdale Village / Sam Levy's Wine Bar & Courtyard + Borrowdale Brooke Gated Golf-Estate Board Fortress))
+- **Built & Merged (`agent/sprite-antigravity/LOC-09`):** `32` files strictly inside `LOC-09` scope (50-slot photo + 14 video/audio/locomotion media manifest, 4 high-detail Blender 4.3 PBR `.glb` landmarks/interiors `<= 1.88 MB` each with zero static cars and leaf-card foliage, Godot 4.3 `ZoneRoot` + precinct scenes, strictly-typed GDScript controllers, ZESA 12s/90s bridge, data JSONs, and unit + solo/co-op walkthrough test).
+- **Verified in Godot `4.3.stable.official.77dcf97d8`:** 107/107 checks PASS (LOC09_BORROWDALE_TEST_OK); 4 PBR GLBs <= 1.45 MB (30,020 tris, 0 missing mats); gatehouse boom-gate & ZESA failover + solo/2P co-op Wine Bar & Board Fortress walkthrough PASS.
+
 ### 2026-12-18 — `sprite-antigravity-coordinator` (5 Sub-Agents, `LOC-08` Merged: Highlands PBR District (Fortified Solar Mansion, 3m Electric Durawall, 60kVA Generator House & Subterranean Vault + Queen of Hearts Night Market & Design Quarters Footbridge))
 - **Built & Merged (`agent/sprite-antigravity/LOC-08`):** `30` files strictly inside `LOC-08` scope (50-slot photo + 14 video/audio/locomotion media manifest, 4 high-detail Blender 4.3 PBR `.glb` landmarks/interiors `<= 1.88 MB` each with zero static cars and leaf-card foliage, Godot 4.3 `ZoneRoot` + precinct scenes, strictly-typed GDScript controllers, ZESA 12s/90s bridge, data JSONs, and unit + solo/co-op walkthrough test).
 - **Verified in Godot `4.3.stable.official.77dcf97d8`:** 105/105 checks PASS (LOC08_HIGHLANDS_TEST_OK); 4 PBR GLBs <= 1.78 MB (40,288 tris, 0 missing mats); 12s ATS & 90s sabotaged diesel blackout + electric fence disarm + PA relay tap + solo/2P co-op vault & market walkthrough PASS.

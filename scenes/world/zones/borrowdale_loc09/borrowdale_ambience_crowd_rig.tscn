@@ -1,0 +1,70 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/borrowdale_loc09/borrowdale_ambience_audio_rig.gd" id="1_rig"]
+
+[node name="BorrowdaleAmbienceCrowdRig" type="Node3D" groups=["zesa_listener"]]
+script = ExtResource("1_rig")
+fountain_player_path = NodePath("AudioAnchors/VillageFountainCourtyard")
+wine_bar_player_path = NodePath("AudioAnchors/WineBarLoungeJazz")
+gatehouse_radio_player_path = NodePath("AudioAnchors/BrookeGatehouseRadio")
+golf_birds_player_path = NodePath("AudioAnchors/GolfFairwayBirds")
+fortress_genset_player_path = NodePath("AudioAnchors/FortressGensetHum")
+patrol_root_path = NodePath("CrowdPatrolAnchors")
+config_json_path = "res://data/zones/loc09_borrowdale_ambience_locomotion.json"
+
+[node name="AudioAnchors" type="Node3D" parent="."]
+
+[node name="VillageFountainCourtyard" type="AudioStreamPlayer3D" parent="AudioAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 2.2)
+volume_db = -80.0
+unit_size = 16.0
+max_distance = 75.0
+bus = &"Ambience"
+
+[node name="WineBarLoungeJazz" type="AudioStreamPlayer3D" parent="AudioAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2.6, -2)
+volume_db = -80.0
+unit_size = 12.0
+max_distance = 55.0
+bus = &"Ambience"
+
+[node name="BrookeGatehouseRadio" type="AudioStreamPlayer3D" parent="AudioAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 2.5, -95)
+volume_db = -80.0
+unit_size = 14.0
+max_distance = 65.0
+bus = &"Ambience"
+
+[node name="GolfFairwayBirds" type="AudioStreamPlayer3D" parent="AudioAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 6.5, -130)
+volume_db = -80.0
+unit_size = 28.0
+max_distance = 130.0
+bus = &"Ambience"
+
+[node name="FortressGensetHum" type="AudioStreamPlayer3D" parent="AudioAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 162.5, 1.5, -168.6)
+volume_db = -80.0
+unit_size = 15.0
+max_distance = 80.0
+bus = &"Ambience"
+
+[node name="CrowdPatrolAnchors" type="Node3D" parent="."]
+
+[node name="Shopper_VillageWest" type="Marker3D" parent="CrowdPatrolAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 4.5)
+
+[node name="Shopper_VillageEast" type="Marker3D" parent="CrowdPatrolAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 4.5)
+
+[node name="Patron_WineBarTerrace" type="Marker3D" parent="CrowdPatrolAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 6.2)
+
+[node name="Guard_BrookeGateSouth" type="Marker3D" parent="CrowdPatrolAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 0, -91.5)
+
+[node name="Guard_FortressPortico" type="Marker3D" parent="CrowdPatrolAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 152, 0, -155)
+
+[node name="Guard_FortressGenset" type="Marker3D" parent="CrowdPatrolAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 163, 0, -169)

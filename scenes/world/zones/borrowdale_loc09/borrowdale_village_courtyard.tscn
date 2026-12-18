@@ -1,0 +1,75 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/borrowdale_loc09/borrowdale_optional_glb_mount.gd" id="1_mount"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_courtyard_floor"]
+size = Vector3(30, 0.2, 22)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_north_arcade"]
+size = Vector3(26.4, 7.2, 4.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_west_wing"]
+size = Vector3(4.5, 6.4, 11.4)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_fountain"]
+height = 3.0
+radius = 2.9
+
+[node name="BorrowdaleVillageCourtyard" type="Node3D" groups=["loc09_mounted", "pbr_landmark"]]
+
+[node name="CourtyardGeometry" type="Node3D" parent="."]
+script = ExtResource("1_mount")
+glb_path = "res://assets/models/borrowdale_loc09/borrowdale_village_courtyard.glb"
+
+[node name="WorldCollision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CourtyardFloorCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_courtyard_floor")
+
+[node name="NorthArcadeCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, -8.2)
+shape = SubResource("BoxShape3D_north_arcade")
+
+[node name="WestWingCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 3.2, 0.5)
+shape = SubResource("BoxShape3D_west_wing")
+
+[node name="FountainCol" type="CollisionShape3D" parent="WorldCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 2.2)
+shape = SubResource("CylinderShape3D_fountain")
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="CourtyardLamp_NW" type="OmniLight3D" parent="Lighting" groups=["borrowdale_zesa_lights", "harare_streetlights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.9, -1.4)
+light_color = Color(1, 0.86, 0.62, 1)
+light_energy = 1.6
+omni_range = 12.0
+
+[node name="CourtyardLamp_NE" type="OmniLight3D" parent="Lighting" groups=["borrowdale_zesa_lights", "harare_streetlights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.9, -1.4)
+light_color = Color(1, 0.86, 0.62, 1)
+light_energy = 1.6
+omni_range = 12.0
+
+[node name="CourtyardLamp_SW" type="OmniLight3D" parent="Lighting" groups=["borrowdale_zesa_lights", "harare_streetlights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.9, 6.2)
+light_color = Color(1, 0.86, 0.62, 1)
+light_energy = 1.6
+omni_range = 12.0
+
+[node name="CourtyardLamp_SE" type="OmniLight3D" parent="Lighting" groups=["borrowdale_zesa_lights", "harare_streetlights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.9, 6.2)
+light_color = Color(1, 0.86, 0.62, 1)
+light_energy = 1.6
+omni_range = 12.0
+
+[node name="MissionMarkers" type="Node3D" parent="."]
+
+[node name="Socket_M06_CourtyardArrival" type="Marker3D" parent="MissionMarkers" groups=["loc09_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.5)
+metadata/mission_id = "M06"
+metadata/socket_id = "BRD_M06_VILLAGE_COURTYARD_ARRIVAL"
