@@ -1,0 +1,88 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/mbare_loc03/mbare_optional_glb_mount.gd" id="1_glb_mount"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lower_deck"]
+size = Vector3(68, 0.4, 24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_upper_deck"]
+size = Vector3(62, 0.5, 14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pier"]
+size = Vector3(2.2, 6.2, 2.2)
+
+[node name="MbareFlyoverCorridor" type="Node3D" groups=["pbr_landmark", "loc03_mounted"]]
+metadata/precinct_id = &"mbare_flyover"
+metadata/display_name = "Simon Mazorodze / Cripps Rd Flyover Corridor"
+
+[node name="MbareFlyoverModel" type="Node3D" parent="." groups=["pbr_landmark", "loc03_mounted"]]
+script = ExtResource("1_glb_mount")
+glb_path = "res://assets/models/mbare_loc03/mbare_flyover_pbr.glb"
+auto_mount_on_ready = true
+metadata/glb_path = "res://assets/models/mbare_loc03/mbare_flyover_pbr.glb"
+
+[node name="MbareStreetPropsMount" type="Node3D" parent="." groups=["pbr_landmark", "loc03_mounted"]]
+script = ExtResource("1_glb_mount")
+glb_path = "res://assets/models/mbare_loc03/mbare_street_props_pbr.glb"
+auto_mount_on_ready = true
+metadata/glb_path = "res://assets/models/mbare_loc03/mbare_street_props_pbr.glb"
+
+[node name="LowerDeckRoadCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LowerDeckRoadCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("BoxShape3D_lower_deck")
+
+[node name="UpperDeckViaductCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="UpperDeckViaductCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.2, 0)
+shape = SubResource("BoxShape3D_upper_deck")
+
+[node name="FlyoverPiersCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="PierWest" type="CollisionShape3D" parent="FlyoverPiersCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 3.1, 0)
+shape = SubResource("BoxShape3D_pier")
+
+[node name="PierCenter" type="CollisionShape3D" parent="FlyoverPiersCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+shape = SubResource("BoxShape3D_pier")
+
+[node name="PierEast" type="CollisionShape3D" parent="FlyoverPiersCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 3.1, 0)
+shape = SubResource("BoxShape3D_pier")
+
+[node name="ZesaSodiumLights" type="Node3D" parent="." groups=["harare_streetlights"]]
+
+[node name="SodiumLamp_West" type="OmniLight3D" parent="ZesaSodiumLights" groups=["mbare_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 10.5, 0)
+light_color = Color(1, 0.72, 0.32, 1)
+light_energy = 2.8
+omni_range = 28.0
+
+[node name="SodiumLamp_Center" type="OmniLight3D" parent="ZesaSodiumLights" groups=["mbare_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.5, 0)
+light_color = Color(1, 0.72, 0.32, 1)
+light_energy = 2.8
+omni_range = 28.0
+
+[node name="SodiumLamp_East" type="OmniLight3D" parent="ZesaSodiumLights" groups=["mbare_zesa_lights", "zesa_grid_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 10.5, 0)
+light_color = Color(1, 0.72, 0.32, 1)
+light_energy = 2.8
+omni_range = 28.0
+
+[node name="MissionSockets" type="Node3D" parent="."]
+
+[node name="Socket_S02_02_FlyoverUnderpass" type="Marker3D" parent="MissionSockets" groups=["loc03_mission_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -3.5)
+gizmo_extents = 1.5
+metadata/mission_id = "S02_02"
+metadata/precinct_id = &"mbare_flyover"

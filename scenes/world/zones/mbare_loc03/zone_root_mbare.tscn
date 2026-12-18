@@ -1,44 +1,77 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/mbare_loc03/mbare_zone_controller.gd" id="1_ctrl"]
 [ext_resource type="Script" path="res://scripts/world/mbare_loc03/mbare_filler_stripper.gd" id="2_strip"]
 [ext_resource type="Script" path="res://scripts/world/mbare_loc03/mbare_crowd_nav_controller.gd" id="3_nav"]
 [ext_resource type="Script" path="res://scripts/world/mbare_loc03/mbare_ambience_audio_rig.gd" id="4_amb"]
 [ext_resource type="Script" path="res://scripts/world/mbare_loc03/mbare_mission_socket_registry.gd" id="5_sock"]
-[ext_resource type="PackedScene" path="res://assets/models/mbare_loc03/mbare_musika_stalls_pbr.glb" id="6_musika"]
-[ext_resource type="PackedScene" path="res://assets/models/mbare_loc03/magaba_siyaso_metalworks_pbr.glb" id="7_siyaso"]
-[ext_resource type="PackedScene" path="res://assets/models/mbare_loc03/matapi_flats_block_pbr.glb" id="8_matapi"]
-[ext_resource type="PackedScene" path="res://assets/models/mbare_loc03/stodart_hall_pbr.glb" id="9_stodart"]
-[ext_resource type="PackedScene" path="res://assets/models/mbare_loc03/mbare_flyover_pbr.glb" id="10_flyover"]
+[ext_resource type="Script" path="res://scripts/world/mbare_loc03/mbare_optional_glb_mount.gd" id="6_opt_glb"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/mbare_loc03/mbare_musika_precinct.tscn" id="7_musika"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/mbare_loc03/magaba_siyaso_yards.tscn" id="8_siyaso"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/mbare_loc03/matapi_flats_precinct.tscn" id="9_matapi"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/mbare_loc03/stodart_hall_precinct.tscn" id="10_stodart"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/mbare_loc03/mbare_flyover_corridor.tscn" id="11_flyover"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_mbare"]
+agent_height = 1.8
+agent_radius = 0.45
+agent_max_climb = 0.4
+agent_max_slope = 45.0
 
 [node name="ZoneRoot_Mbare" type="Node3D" groups=["loc03_zone_root", "zesa_grid_listener"]]
 script = ExtResource("1_ctrl")
+precinct_sockets_path = NodePath("PrecinctSockets")
+filler_stripper_path = NodePath("FillerStripper")
+ambience_rig_path = NodePath("AmbienceCrowdRig")
+crowd_nav_path = NodePath("CrowdBlendNavMesh")
+mission_registry_path = NodePath("MissionSocketRegistry")
+strip_fillers_on_ready = true
+initial_zesa_powered = true
 
 [node name="FillerStripper" type="Node" parent="."]
 script = ExtResource("2_strip")
+scan_root_path = NodePath("../..")
+protected_zone_root_path = NodePath("..")
+mbare_bounds = AABB(-420, -20, -420, 840, 180, 840)
+target_name_prefixes = PackedStringArray("Mbare_Filler", "FillerBlock", "Placeholder_", "Blockout_", "LegacyMbare_", "Greybox_")
+target_groups = PackedStringArray("mbare_filler", "legacy_placeholder", "blockout_mesh")
+protected_groups = PackedStringArray("pbr_landmark", "loc03_mounted", "loc03_zone_root")
+dry_run = false
 
 [node name="MissionSocketRegistry" type="Node" parent="."]
 script = ExtResource("5_sock")
+sockets_json_path = "res://data/zones/loc03_mbare_mission_sockets.json"
 
 [node name="AmbienceCrowdRig" type="Node3D" parent="."]
 script = ExtResource("4_amb")
+config_path = "res://data/zones/loc03_mbare_ambience_locomotion.json"
 
 [node name="CrowdBlendNavMesh" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_mbare")
 script = ExtResource("3_nav")
+blend_density_threshold = 3
+blend_radius_m = 2.4
 
 [node name="PrecinctSockets" type="Node3D" parent="."]
 
-[node name="MbareMusikaStalls" parent="PrecinctSockets" groups=["loc03_mounted", "pbr_landmark"] instance=ExtResource("6_musika")]
+[node name="MbareMusikaPrecinct" parent="PrecinctSockets" instance=ExtResource("7_musika")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 4)
 
-[node name="MagabaSiyasoMetalworks" parent="PrecinctSockets" groups=["loc03_mounted", "pbr_landmark"] instance=ExtResource("7_siyaso")]
+[node name="MagabaSiyasoYards" parent="PrecinctSockets" instance=ExtResource("8_siyaso")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 4)
 
-[node name="MatapiFlatsBlock" parent="PrecinctSockets" groups=["loc03_mounted", "pbr_landmark"] instance=ExtResource("8_matapi")]
+[node name="MatapiFlatsPrecinct" parent="PrecinctSockets" instance=ExtResource("9_matapi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -26)
 
-[node name="StodartHall" parent="PrecinctSockets" groups=["loc03_mounted", "pbr_landmark"] instance=ExtResource("9_stodart")]
+[node name="StodartHallPrecinct" parent="PrecinctSockets" instance=ExtResource("10_stodart")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -28)
 
-[node name="MbareFlyover" parent="PrecinctSockets" groups=["loc03_mounted", "pbr_landmark"] instance=ExtResource("10_flyover")]
+[node name="MbareFlyoverCorridor" parent="PrecinctSockets" instance=ExtResource("11_flyover")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 28)
+
+[node name="MbareProps" type="Node3D" parent="PrecinctSockets" groups=["pbr_landmark", "loc03_mounted"]]
+script = ExtResource("6_opt_glb")
+glb_path = "res://assets/models/mbare_loc03/mbare_street_props_pbr.glb"
+auto_mount_on_ready = true
+metadata/precinct_id = &"mbare_props"
+metadata/glb_path = "res://assets/models/mbare_loc03/mbare_street_props_pbr.glb"

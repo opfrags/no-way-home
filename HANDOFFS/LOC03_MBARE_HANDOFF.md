@@ -2,21 +2,22 @@
 
 **Claimed On `main`:** Commit `3275628` (`MISSION_TASKBOARD.md` + `TASK_LOCKS.json`)  
 **Branch:** `agent/gemini/LOC-03`  
-**Owner:** `gemini-loc03-coordinator`  
-**Missions Supported:** `M03`, `M18`, `M31`, `E05`, `S02_02`, `S02_03`
+**Coordinator:** `gemini-loc03-coordinator` (10 specialized sub-agents, `LOC03-A01`–`LOC03-A10` — v2 Real-Reference Blender PBR Rebuild)  
+**Missions Supported:** `M03`, `M18`, `M31`, `E05`, `S02_02`, `S02_03`  
+**Media Reference Gate:** `PASSED` — **50 verified photo references** (`img_01..50`) + **10 verified YouTube field-audio/motion references** (`vid_01..10`) in `assets/references/LOC-03/loc03_media_manifest.json`
 
-## Delivered Modules
-1. **Reference & Media Gate:** `assets/references/LOC-03/loc03_media_manifest.json` + Daytime & ZESA Blackout preview renders (`preview_loc03_day.png`, `preview_loc03_zesa_blackout.png`).
-2. **Blender PBR Hero Landmarks (`assets/models/mbare_loc03/`):**
-   - `mbare_musika_stalls_pbr.glb` — Pitched corrugated wholesale sheds, concrete tables, wooden crates, produce stacks, aisle tarps.
-   - `magaba_siyaso_metalworks_pbr.glb` — Corrugated welding bays, steel frame racks, oil drums, welding arcs, makeshift alternator-generator shed.
-   - `matapi_flats_block_pbr.glb` — 4-story 1950s Matapi walk-up with exterior concrete access galleries, recessed stairwells, rooftop water tanks.
-   - `stodart_hall_pbr.glb` — Historic 1958 Stodart Hall civic centre (Madzima Rd) with colonnaded portico and clerestory windows.
-   - `mbare_flyover_pbr.glb` — Simon Mazorodze / Cripps Rd elevated concrete viaduct with piers, barriers, and overhead sodium lamps.
-3. **Godot 4.3 `ZoneRoot_Mbare` & Systems:**
-   - `scenes/world/zones/mbare_loc03/zone_root_mbare.tscn`
-   - `scripts/world/mbare_loc03/{mbare_zone_controller.gd, mbare_filler_stripper.gd, mbare_crowd_nav_controller.gd, mbare_ambience_audio_rig.gd, mbare_mission_socket_registry.gd}`
-   - `data/zones/{loc03_mbare_mission_sockets.json, loc03_mbare_ambience_locomotion.json}`
+## v2 Real-Reference Blender PBR Rebuild (All 10 Sub-Agents)
+1. **LOC03-A01 — Mbare Musika Wholesale Sheds & Market Stalls (Blender PBR):** `assets/models/mbare_loc03/mbare_musika_stalls_pbr.glb` — Rebuilt from real Mbare Musika photo references (`img_08`, `img_09`, `img_14`, `img_15`, `img_26`–`img_28`): weathered galvanized corrugated roofs, timber/steel truss bays, concrete market tables, stacked orange onion sacks, 20L produce buckets, wooden tomato crates, and shaded pedestrian aisles.
+2. **LOC03-A02 — Magaba / Siyaso Metalworking & Welding Yards (Blender PBR):** `assets/models/mbare_loc03/magaba_siyaso_metalworks_pbr.glb` — Rebuilt from real Siyaso/Magaba references (`img_10`, `img_11`, `img_35`, `img_45`, `img_46`, `vid_05`, `vid_09`): corrugated fabrication bays, welded steel window-frame racks, salvaged oil drums, scrap metal piles, emissive welding-arc points, and off-grid generator shed.
+3. **LOC03-A03 — Matapi Flats 4-Story Walk-Up Blocks (Blender PBR):** `assets/models/mbare_loc03/matapi_flats_block_pbr.glb` — Rebuilt from real Matapi Flats architectural references (`img_04`–`img_07`): 4-story red-brick structural piers, cream infill facade panels, exterior concrete access galleries, recessed stairwells, rooftop water tanks, laundry lines, and exterior DStv satellite dishes.
+4. **LOC03-A04 — Stodart Hall (1958) Modernist Civic Landmark (Blender PBR):** `assets/models/mbare_loc03/stodart_hall_pbr.glb` — Rebuilt from real Madzima Rd heritage references (`img_01`–`img_03`): 1958 modernist white plaster facade with peeling patina, red-brick base & piers, vertical brise-soleil fins, colonnaded forecourt portico, and clerestory glazing.
+5. **LOC03-A05 — Mbare Flyover & Simon Mazorodze / Cripps Rd Viaduct (Blender PBR):** `assets/models/mbare_loc03/mbare_flyover_pbr.glb` — Rebuilt from real flyover & intersection references (`img_13`, `img_34`, `img_36`, `vid_06`, `vid_07`): elevated concrete box-girder viaduct, tapered piers, concrete Jersey barriers, patched asphalt wear, Harare red-earth verges, and overhead sodium streetlamps.
+6. **LOC03-A06 — Mbare Street Dressing, Tuckshops, Bus Terminus & ZESA Lighting Props:** Authentic painted tuckshop storefronts, corrugated vending stalls, Mbare Bus Terminus staging apron cues (ZUPCO/kombi/rural coach scale), Harare red-earth road shoulders, and localized warm-tungsten/generator-lit ZESA blackout pockets (`img_16`–`img_25`, `img_29`–`img_33`, `img_37`–`img_42`).
+7. **LOC03-A07 — Godot 4.3 `ZoneRoot_Mbare`, Filler Stripper & Zone Controller:** `scenes/world/zones/mbare_loc03/zone_root_mbare.tscn`, `scripts/world/mbare_loc03/mbare_zone_controller.gd`, `scripts/world/mbare_loc03/mbare_filler_stripper.gd` — Strips legacy placeholder blocks in Mbare bounds, mounts all Blender PBR `.glb` hero landmarks, and coordinates Daytime vs. ZESA Blackout lighting states.
+8. **LOC03-A08 — Mbare Crowd-Blend NavMesh, Ambience Audio & Locomotion Profiles:** `scripts/world/mbare_loc03/mbare_crowd_nav_controller.gd`, `scripts/world/mbare_loc03/mbare_ambience_audio_rig.gd`, `data/zones/loc03_mbare_ambience_locomotion.json` — Grounded in `img_43`–`img_50` and `vid_01`–`vid_10` (Shona vendor price shouts, wheelbarrow clatter, Siyaso hammering/grinding, hwindi destination calls, and high-density market crowd-blend navigation).
+9. **LOC03-A09 — 6-Mission Socket Registry & Preview Render Pipeline:** `scripts/world/mbare_loc03/mbare_mission_socket_registry.gd`, `data/zones/loc03_mbare_mission_sockets.json`, plus Daytime & ZESA Blackout visual verification renders (`assets/references/LOC-03/preview_loc03_day.png`, `assets/references/LOC-03/preview_loc03_zesa_blackout.png`).
+10. **LOC03-A10 — Real-Reference Audit & 50-Slot Media Gate:** `assets/references/LOC-03/loc03_media_manifest.json` & `HANDOFFS/LOC03_MBARE_HANDOFF.md` — Audited and expanded to **50 unique, real, verified photo reference URLs** across all 5 `MISSION_TASKBOARD.md` categories (`img_01..15` Architecture & Streets, `img_16..25` Interiors & ZESA Blackout Lighting, `img_26..35` Props, Signage & Road Wear, `img_36..42` Vehicles & Traffic, `img_43..50` Characters, Wardrobe & Crowd Motion) plus **10 verified YouTube field-audio/street-walk video references** (`vid_01..10`) with zero fabricated URLs.
 
-## Approval Gate
-- Visual preview renders (`preview_loc03_day.png` and `preview_loc03_zesa_blackout.png`) sent to owner for approval before merging `agent/gemini/LOC-03` -> `main` and marking `LOC-03` as `DONE`.
+## Verification & Approval Gate
+- **50-Slot Media Gate:** Verified 50 unique photo URLs + 10 unique YouTube video URLs in `assets/references/LOC-03/loc03_media_manifest.json`.
+- **Visual Preview Gate:** Awaiting owner visual approval on the v2 Daytime and ZESA Blackout preview renders (`preview_loc03_day.png`, `preview_loc03_zesa_blackout.png`) before merging `agent/gemini/LOC-03` -> `main`, releasing the `TASK_LOCKS.json` lock, and marking `LOC-03` as `DONE`.
