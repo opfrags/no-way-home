@@ -1,0 +1,120 @@
+{
+  "zone_id": "LOC-02",
+  "zone_root": "ZoneRoot_Avenues",
+  "date": "2026-12-18",
+  "harare_geo": {
+    "units": "meters",
+    "east": "+X",
+    "north": "-Z",
+    "up": "+Y",
+    "south_boundary": "Samora Machel Ave"
+  },
+  "acoustic_profiles": {
+    "day_residential": {
+      "jacaranda_wind_birds": -6.0,
+      "herbert_chitepo_traffic": -8.0,
+      "kings_cutz_radio": -11.0,
+      "diesel_inverter_blackout": -80.0,
+      "greenwood_park": -5.0
+    },
+    "evening_streetlife": {
+      "jacaranda_wind_birds": -16.0,
+      "herbert_chitepo_traffic": -10.5,
+      "kings_cutz_radio": -4.0,
+      "diesel_inverter_blackout": -32.0,
+      "greenwood_park": -14.0
+    },
+    "zesa_blackout": {
+      "jacaranda_wind_birds": -18.0,
+      "herbert_chitepo_traffic": -15.0,
+      "kings_cutz_radio": -22.0,
+      "diesel_inverter_blackout": -3.5,
+      "greenwood_park": -15.0
+    }
+  },
+  "acoustic_zones": {
+    "jacaranda_wind_birds": {
+      "pos": [-45.0, 7.5, -260.0],
+      "unit_size_m": 18.0,
+      "max_distance_m": 85.0,
+      "bus": "Ambience"
+    },
+    "herbert_chitepo_traffic": {
+      "pos": [10.0, 2.5, -180.0],
+      "unit_size_m": 24.0,
+      "max_distance_m": 110.0,
+      "bus": "Ambience"
+    },
+    "kings_cutz_radio": {
+      "pos": [38.0, 2.8, -245.0],
+      "unit_size_m": 10.0,
+      "max_distance_m": 55.0,
+      "bus": "Ambience"
+    },
+    "diesel_inverter_blackout": {
+      "pos": [-28.0, 1.4, -310.0],
+      "unit_size_m": 14.0,
+      "max_distance_m": 75.0,
+      "bus": "Ambience"
+    },
+    "greenwood_park": {
+      "pos": [165.0, 5.0, -230.0],
+      "unit_size_m": 28.0,
+      "max_distance_m": 120.0,
+      "bus": "Ambience"
+    }
+  },
+  "crowd_density_curves": {
+    "sample_hours": [0, 6, 9, 13, 17, 20, 23],
+    "commuters": {
+      "density": [0.05, 0.75, 0.95, 0.55, 0.9, 0.35, 0.1],
+      "zesa_blackout_mult": 0.7
+    },
+    "residents": {
+      "density": [0.1, 0.45, 0.6, 0.5, 0.8, 0.65, 0.2],
+      "zesa_blackout_mult": 0.55
+    },
+    "kings_cutz_patrons": {
+      "density": [0.05, 0.05, 0.35, 0.65, 0.9, 1.0, 0.45],
+      "zesa_blackout_mult": 0.4
+    },
+    "night_watchmen": {
+      "density": [1.0, 0.25, 0.05, 0.05, 0.3, 0.85, 1.0],
+      "zesa_blackout_mult": 1.25
+    }
+  },
+  "pedestrian_patrol_routes": {
+    "commuters": {
+      "speed_mps": 1.45,
+      "dwell_sec": [2.0, 5.0],
+      "waypoints": [
+        { "marker": "Commuter_ChitepoWest", "pos": [-90.0, 0.0, -182.0] },
+        { "marker": "Commuter_ChitepoEast", "pos": [110.0, 0.0, -182.0] }
+      ]
+    },
+    "residents": {
+      "speed_mps": 1.15,
+      "dwell_sec": [4.0, 12.0],
+      "waypoints": [
+        { "marker": "Resident_BainesJacaranda", "pos": [-42.0, 0.0, -295.0] },
+        { "marker": "Resident_ChinamanoFlats", "pos": [18.0, 0.0, -262.0] }
+      ]
+    },
+    "kings_cutz_patrons": {
+      "speed_mps": 1.2,
+      "dwell_sec": [8.0, 25.0],
+      "waypoints": [
+        { "marker": "Patron_KingsCutzFront", "pos": [38.0, 0.0, -242.0] },
+        { "marker": "Patron_KingsCutzCorner", "pos": [54.0, 0.0, -218.0] }
+      ]
+    },
+    "night_watchmen": {
+      "speed_mps": 1.05,
+      "dwell_sec": [10.0, 30.0],
+      "waypoints": [
+        { "marker": "Watchman_FlatsGate", "pos": [-30.0, 0.0, -315.0] },
+        { "marker": "Watchman_GreenwoodEdge", "pos": [148.0, 0.0, -235.0] }
+      ]
+    }
+  }
+}
