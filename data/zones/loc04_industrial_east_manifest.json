@@ -1,0 +1,181 @@
+{
+  "zone_id": "LOC-04",
+  "zone_root": "ZoneRoot_IndustrialEast",
+  "district": "Industrial East (Graniteside & Msasa)",
+  "precincts": {
+    "graniteside_yards": {
+      "scene": "res://scenes/world/zones/industrial_east_loc04/graniteside_yards_precinct.tscn",
+      "glb_path": "res://assets/models/industrial_east_loc04/graniteside_bheki_foundry_pbr.glb",
+      "offset": [-28.0, 0.0, 6.0]
+    },
+    "bheki_foundry": {
+      "scene": "res://scenes/world/zones/industrial_east_loc04/bheki_foundry_interior.tscn",
+      "glb_path": "res://assets/models/industrial_east_loc04/graniteside_bheki_foundry_pbr.glb",
+      "offset": [-20.0, 0.0, -14.0]
+    },
+    "msasa_fuel_depot": {
+      "scene": "res://scenes/world/zones/industrial_east_loc04/msasa_fuel_depot_precinct.tscn",
+      "glb_path": "res://assets/models/industrial_east_loc04/msasa_fuel_depot_pbr.glb",
+      "offset": [34.0, 0.0, -8.0]
+    }
+  },
+  "mission_anchors": {
+    "M03": {
+      "title": "Static and Solder",
+      "precinct": "graniteside_yards",
+      "socket": "Socket_M03_GranitesideRelay",
+      "position": [-24.0, 0.2, 1.0],
+      "notes": "Graniteside salvage electronics relay and copper-winding drop."
+    },
+    "M04": {
+      "title": "Bheki's Iron",
+      "precinct": "bheki_foundry",
+      "socket": "Socket_M04_BhekiLatheBench",
+      "position": [-20.0, 0.2, -15.2],
+      "notes": "First visit to Bheki's Foundry & Lathe Shop; WPN-04 Mk.I suppressor commission."
+    },
+    "M10": {
+      "title": "Graniteside Yard Intercept",
+      "precinct": "graniteside_yards",
+      "socket": "Socket_M10_GranitesideYard",
+      "position": [-34.0, 0.2, 10.0],
+      "notes": "Night logistics surveillance and manifest retrieval in Graniteside fabrication yards."
+    },
+    "M12": {
+      "title": "Bay 2 Fuel Sabotage",
+      "precinct": "msasa_fuel_depot",
+      "socket": "Socket_M12_Bay2GantrySabotage",
+      "position": [34.0, 0.2, -10.0],
+      "notes": "Msasa Fuel Depot Bay 2 gantry valve sabotage and VEH-05 10,000L diesel bowser top-hatch infiltration."
+    },
+    "M24": {
+      "title": "Industrial East Corridor",
+      "precinct": "graniteside_yards",
+      "socket": "Socket_M24_GranitesideCorridor",
+      "position": [-18.0, 0.2, 14.0],
+      "notes": "Syndicate convoy ambush along Graniteside / Seke Road spur."
+    },
+    "M29": {
+      "title": "Msasa Perimeter Cut",
+      "precinct": "msasa_fuel_depot",
+      "socket": "Socket_M29_MsasaPerimeter",
+      "position": [48.0, 0.2, 2.0],
+      "notes": "Late-game perimeter breach to starve syndicate backup generators across Harare."
+    },
+    "S05_01": {
+      "title": "Bheki's Iron Part 1 — Scrap & Blanks",
+      "precinct": "graniteside_yards",
+      "socket": "Socket_S05_01_GranitesideScrap",
+      "position": [-38.0, 0.2, 0.0],
+      "notes": "Recover high-carbon steel bar stock from Graniteside scrap yard."
+    },
+    "S05_02": {
+      "title": "Bheki's Iron Part 2 — Lathe Calibration",
+      "precinct": "bheki_foundry",
+      "socket": "Socket_S05_02_FoundryCalibration",
+      "position": [-23.2, 0.2, -16.0],
+      "notes": "Calibrate Bheki's centre lathe and coal forge bellows for monocore baffle turning."
+    },
+    "S05_03": {
+      "title": "Bheki's Iron Part 3 — Msasa Pressure Gauges",
+      "precinct": "msasa_fuel_depot",
+      "socket": "Socket_S05_03_MsasaGaugeRun",
+      "position": [26.0, 0.2, -12.0],
+      "notes": "Acquire brass pressure manifolds from Msasa Bay 2 without tripping the depot alarm."
+    },
+    "S05_04": {
+      "title": "Bheki's Iron Part 4 — Monocore & Double-Barrel",
+      "precinct": "bheki_foundry",
+      "socket": "Socket_S05_04_BhekisIronFinale",
+      "position": [-17.2, 0.2, -13.0],
+      "notes": "Complete WPN-04 Mk.II Machined Monocore suppressor (10-shot) and unlock S05_04 WPN-03 sawed-off reward."
+    }
+  },
+  "vehicle_anchors": {
+    "VEH-05": {
+      "display_name": "10,000L Diesel Bowser",
+      "precinct": "msasa_fuel_depot",
+      "anchor_node": "Anchor_VEH05_Bay2Bowser",
+      "bay_id": "bay_2",
+      "position": [34.0, 0.0, -6.0],
+      "features": ["climbable_rear_ladder", "sabotagable_top_catwalk_hatch"],
+      "missions": ["M12"]
+    }
+  },
+  "weapon_craft_anchors": {
+    "WPN-04": {
+      "station_node": "LatheBench",
+      "socket_node": "Wpn04SuppressorSocket",
+      "precinct": "bheki_foundry",
+      "position": [-19.55, 1.05, -16.5],
+      "tiers": {
+        "mk1_oil_filter": {
+          "display_name": "Bheki Mk. I Oil-Filter Suppressor",
+          "durability_shots": 4,
+          "requires_zesa_power": false
+        },
+        "mk2_machined_monocore": {
+          "display_name": "Bheki Mk. II Machined Monocore Suppressor",
+          "durability_shots": 10,
+          "requires_zesa_power": true
+        }
+      }
+    }
+  },
+  "zesa_industrial_feeder": {
+    "district_id": "industrial_east_feeder",
+    "upstream_substation": "workington_substation",
+    "schedule_24h": [
+      [13.0, 17.0],
+      [21.0, 23.5]
+    ],
+    "standby_genset": {
+      "id": "msasa_depot_genset_01",
+      "capacity_kva": 450.0,
+      "ats_blind_spot_s": 12.0,
+      "contaminated_diesel_blackout_s": 90.0
+    },
+    "blackout_behavior": {
+      "bheki_coal_forge_remains_lit": true,
+      "bheki_electric_lathe_mk2_gated": true,
+      "yard_and_gantry_floodlights_extinguish": true
+    }
+  },
+  "audio_ambience_cues": {
+    "acoustic_zones": [
+      {
+        "id": "graniteside_yards",
+        "noise_floor_db": 76.0,
+        "zesa_blackout_delta_db": -5.0,
+        "cues": [
+          "sheet_metal_shearing",
+          "forklift_reverse_beeper",
+          "heavy_truck_air_brakes",
+          "distant_seke_road_traffic"
+        ]
+      },
+      {
+        "id": "bheki_foundry_interior",
+        "noise_floor_db": 71.0,
+        "zesa_blackout_delta_db": -8.0,
+        "cues": [
+          "coal_forge_bellows_hiss",
+          "lathe_spindle_hum",
+          "steel_chisel_tapping",
+          "quench_barrel_steam"
+        ]
+      },
+      {
+        "id": "msasa_fuel_depot_bay2",
+        "noise_floor_db": 69.0,
+        "zesa_blackout_delta_db": -4.0,
+        "cues": [
+          "diesel_transfer_pump_drone",
+          "manifold_pressure_relief_hiss",
+          "gantry_catwalk_clank",
+          "bowser_idle_rumble"
+        ]
+      }
+    ]
+  }
+}
