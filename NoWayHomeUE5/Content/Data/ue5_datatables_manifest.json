@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0.0",
+  "ue5_version_target": "5.4 / 5.5",
+  "total_datatables": 15,
+  "total_rows": 1976,
+  "zero_res_paths_verified": true,
+  "datatables": [
+    {
+      "datatable_file": "Content/Data/DT_MasterStorylineCast.json",
+      "ue5_asset_path": "/Game/Data/DT_MasterStorylineCast",
+      "row_struct": "FNWHStorylineCharacterRow",
+      "row_count": 10,
+      "zero_res_paths": true
+    },
+    {
+      "datatable_file": "Content/Data/DT_SideQuestCast.json",
+      "ue5_asset_path": "/Game/Data/DT_SideQuestCast",
+      "row_struct": "FNWHSideQuestCharacterRow",
+      "row_count": 10,
+      "zero_res_paths": true
+    },
+    {
+      "datatable_file": "Content/Data/DT_Harare14DistrictsCast.json",
+      "ue5_asset_path": "/Game/Data/DT_Harare14DistrictsCast",
+      "row_struct": "FNWHDistrictCharacterRow",
+      "row_count": 140,
+      "zero_res_paths": true
+    },
+    {
+      "datatable_file": "Content/Data/DT_CastVisualRegistry160.json",
+      "ue5_asset_path": "/Game/Data/DT_CastVisualRegistry160",
+      "row_struct": "FNWHCastVisualRow",
+      "row_count": 160,
+      "zero_res_paths": true
+    },
+    {
+      "datatable_file": "Content/Data/DT_AnimationQueue20.json",
+      "ue5_asset_path": "/Game/Data/DT_AnimationQueue20",
+      "row_struct": "FNWHAnimationQueueRow",
+      "row_count": 20,
+      "zero_res_paths": true
+    },
+    {
+      "datatable_file": "Content/Data/DT_AnimationsStrideLock.json",
+      "ue5_asset_path": "/Game/Data/DT_AnimationsStrideLock",
+      "row_struct": "FNWHAnimationClipRow",
+      "row_count": 16,
+      "zero_res_paths": true
+    },
+    {
+      "datatable_file": "Content/Data/DT_AnimationsInteractions.json",
+      "ue5_asset_path": "/Game/Data/DT_AnimationsInteractions",
+      "row_struct": "FNWHAnimationClipRow",
+      "row_count": 8,
+      "zero_res_paths": true
+    },
+    {
+      "datatable_file": "Content/Data/DT_AnimationsStreetlife.json",
+      "ue5_asset_path": "/Game/Data/DT_AnimationsStreetlife",
+      "row_struct": "FNWHAnimationClipRow",
+      "row_count": 14,
+      "zero_res_paths": true
+    },
+    {
+      "datatable_file": "Content/Data/DT_HarareMissions.json",
+      "ue5_asset_path": "/Game/Data/DT_HarareMissions",
+      "row_struct": "FNWHMissionRow",
+      "row_count": 8,
+      "zero_res_paths": true
+    },
+    {
+      "datatable_file": "Content/Data/DT_HarareLandmarks.json",
+      "ue5_asset_path": "/Game/Data/DT_HarareLandmarks",
+      "row_struct": "FNWHLandmarkRow",
+      "row_count": 114,
+      "zero_res_paths": true
+    },
+    {
+      "datatable_file": "Content/Data/DT_HarareDistricts.json",
+      "ue5_asset_path": "/Game/Data/DT_HarareDistricts",
+      "row_struct": "FNWHDistrictZoneRow",
+      "row_count": 33,
+      "zero_res_paths": true
+    },
+    {
+      "datatable_file": "Content/Data/DT_HarareStreetscape.json",
+      "ue5_asset_path": "/Game/Data/DT_HarareStreetscape",
+      "row_struct": "FNWHStreetscapePropRow",
+      "row_count": 794,
+      "zero_res_paths": true
+    },
+    {
+      "datatable_file": "Content/Data/DT_Harare500NPCs.json",
+      "ue5_asset_path": "/Game/Data/DT_Harare500NPCs",
+      "row_struct": "FNWHCrowdNPCRow",
+      "row_count": 512,
+      "zero_res_paths": true
+    },
+    {
+      "datatable_file": "Content/Data/DT_HarareOSMDistricts.json",
+      "ue5_asset_path": "/Game/Data/DT_HarareOSMDistricts",
+      "row_struct": "FNWHOSMDistrictRow",
+      "row_count": 33,
+      "zero_res_paths": true
+    },
+    {
+      "datatable_file": "Content/Data/DT_HararePropsAndSuburbs.json",
+      "ue5_asset_path": "/Game/Data/DT_HararePropsAndSuburbs",
+      "row_struct": "FNWHWorldAssetRow",
+      "row_count": 104,
+      "zero_res_paths": true
+    }
+  ]
+}

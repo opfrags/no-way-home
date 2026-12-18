@@ -1,0 +1,82 @@
+[
+  {
+    "Name": "sq_sekuru_nyathi",
+    "id": "sq_sekuru_nyathi",
+    "name": "Sekuru Nyathi",
+    "arc": "S01_Echoes_of_the_Bush",
+    "zone": "LOC-13 (Domboshava / Epworth)",
+    "role": "Granite ridge tracker & veteran radio scout"
+  },
+  {
+    "Name": "sq_tatenda_braai",
+    "id": "sq_tatenda_braai",
+    "name": "Tatenda 'Smoke' Gumbo",
+    "arc": "S02_KwaMereki_Nights",
+    "zone": "LOC-06 (KwaMereki)",
+    "role": "KwaMereki gochi-gochi braai master & neighborhood informant"
+  },
+  {
+    "Name": "sq_sister_grace",
+    "id": "sq_sister_grace",
+    "name": "Sister Grace Mutasa",
+    "arc": "S03_The_Prophets_Lamb",
+    "zone": "LOC-10 (Mount Pleasant)",
+    "role": "Disillusioned megachurch choir director & AV vault insider"
+  },
+  {
+    "Name": "sq_king_sparks",
+    "id": "sq_king_sparks",
+    "name": "Tinashe 'Sparks' Mhene",
+    "arc": "S04_Mushikashika_Midnight",
+    "zone": "LOC-07 / LOC-14",
+    "role": "Midnight ex-Jap drift tuner & Gusheshe builder"
+  },
+  {
+    "Name": "sq_farai_lathe",
+    "id": "sq_farai_lathe",
+    "name": "Farai Chigumba",
+    "arc": "S05_Bhekis_Iron",
+    "zone": "LOC-04 (Graniteside / Msasa)",
+    "role": "Precision lathe machinist & custom suppressor fabricator"
+  },
+  {
+    "Name": "sq_kuda_basement",
+    "id": "sq_kuda_basement",
+    "name": "Kuda 'Static' Zvobgo",
+    "arc": "S06_Joina_City_Underground",
+    "zone": "LOC-01 (Joina City)",
+    "role": "2nd-floor grey-market micro-soldering rival turned ally"
+  },
+  {
+    "Name": "sq_zoe_foodtok",
+    "id": "sq_zoe_foodtok",
+    "name": "Zoe 'HarareBites' Mupfumi",
+    "arc": "NITE-01 (Queen of Hearts)",
+    "zone": "LOC-08 (Highlands Park)",
+    "role": "ZimTok food & lifestyle creator filming craft-bar tasting reels"
+  },
+  {
+    "Name": "sq_big_tyre_dj",
+    "id": "sq_big_tyre_dj",
+    "name": "DJ Mhofu",
+    "arc": "NITE-02 (Donnybrook Burnouts)",
+    "zone": "LOC-14 (Donnybrook)",
+    "role": "Spinning pit hype-man & burnout livestream host"
+  },
+  {
+    "Name": "sq_uncle_simba_kernel",
+    "id": "sq_uncle_simba_kernel",
+    "name": "Simba 'Root' Makoni",
+    "arc": "NITE-03 (KuGusha / Unit L)",
+    "zone": "LOC-11 (South High Density)",
+    "role": "Retired Linux kernel engineer running off-grid roof relays"
+  },
+  {
+    "Name": "sq_comedy_duo_tapiwa",
+    "id": "sq_comedy_duo_tapiwa",
+    "name": "Tapiwa & Panashe ('ZimLaughs')",
+    "arc": "NITE-04 (Ama2K Fest)",
+    "zone": "LOC-14 (Old Hararians Milton Park)",
+    "role": "Viral Zimbabwean TikTok comedy duo interviewing VIP-gate festival-goers"
+  }
+]

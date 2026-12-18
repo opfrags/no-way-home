@@ -1,6 +1,53 @@
-# Godot 4+ specific ignores
-.godot/
-*.translation
-export_presets.cfg
+# Unreal Engine 5 Build & Cache Artifacts
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+Platforms/*/Binaries/
+Platforms/*/Intermediate/
+Plugins/*/Binaries/
+Plugins/*/Intermediate/
+NoWayHomeUE5/Binaries/
+NoWayHomeUE5/DerivedDataCache/
+NoWayHomeUE5/Intermediate/
+NoWayHomeUE5/Saved/
+
+# IDE & Project Files (Regenerated from .uproject)
+.vs/
+.vscode/
+.idea/
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+*.xcodeproj/
+*.xcworkspace/
+*.code-workspace
+compile_commands.json
+
+# Compiled Binaries & Debug Symbols
+*.exe
+*.dll
+*.pdb
+*.so
+*.dylib
+*.lib
+*.obj
+*.o
+*.pch
+*.ipch
+
+# Python & Blender Temp Files
+__pycache__/
+*.py[cod]
+*.blend1
+*.blend2
+
+# OS & Privacy Boundaries
 .DS_Store
 Thumbs.db
+Desktop.ini
+private_content/
