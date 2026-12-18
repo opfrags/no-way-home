@@ -1,6 +1,6 @@
 {
   "schema_version": "v5_full_city_harare_taskboard",
-  "updated_at": "2026-12-18T14:38:59Z",
+  "updated_at": "2026-12-18T14:39:31Z",
   "policy": {
     "active_phase": "V5_FULL_CITY_HARARE_AND_GAMEPLAY",
     "asset_pipeline": "BLENDER_FIRST_GLB_TO_GODOT_4_3_OPENGL3",
@@ -2023,7 +2023,7 @@
     {
       "task_id": "WPN-01",
       "taskboard": "MISSION_TASKBOARD.md",
-      "status": "CLAIMED",
+      "status": "DONE",
       "agent_id": "gemini-batch3-coordinator",
       "branch": "agent/gemini/WPN-01",
       "claimed_at": "2026-12-18T13:45:00Z",
@@ -2036,12 +2036,14 @@
         "tests/test_wpn01_cz75.gd",
         "HANDOFFS/WPN01_CZ75.md"
       ],
-      "notes": "Claimed WPN-01 (Worn CZ-75 9x19mm) \u2014 approved by user, staging merge to main."
+      "notes": "Claimed WPN-01 (Worn CZ-75 9x19mm) \u2014 approved by user, staging merge to main.",
+      "completed_at": "2026-12-18T14:39:31Z",
+      "commit_sha": "74b9b363dcddbaf05e282043aadfd3abae04245c"
     },
     {
       "task_id": "WPN-02",
       "taskboard": "MISSION_TASKBOARD.md",
-      "status": "CLAIMED",
+      "status": "DONE",
       "agent_id": "gemini-batch3-coordinator",
       "branch": "agent/gemini/WPN-02",
       "claimed_at": "2026-12-18T13:45:00Z",
@@ -2054,12 +2056,14 @@
         "tests/test_wpn02_tt33.gd",
         "HANDOFFS/WPN02_TOKAREV_TT33.md"
       ],
-      "notes": "Claimed WPN-02 (Vintage Tokarev TT-33 7.62x25mm) \u2014 approved by user, staging merge to main."
+      "notes": "Claimed WPN-02 (Vintage Tokarev TT-33 7.62x25mm) \u2014 approved by user, staging merge to main.",
+      "completed_at": "2026-12-18T14:39:31Z",
+      "commit_sha": "74b9b363dcddbaf05e282043aadfd3abae04245c"
     },
     {
       "task_id": "WPN-03",
       "taskboard": "MISSION_TASKBOARD.md",
-      "status": "CLAIMED",
+      "status": "DONE",
       "agent_id": "gemini-batch3-coordinator",
       "branch": "agent/gemini/WPN-03",
       "claimed_at": "2026-12-18T13:45:00Z",
@@ -2072,12 +2076,14 @@
         "tests/test_wpn03_scavenged_drops.gd",
         "HANDOFFS/WPN03_SCAVENGED_DROPS.md"
       ],
-      "notes": "Claimed WPN-03 (Scavenged Makarov PM & Sawed-Off Double-Barrel) \u2014 approved by user, staging merge to main."
+      "notes": "Claimed WPN-03 (Scavenged Makarov PM & Sawed-Off Double-Barrel) \u2014 approved by user, staging merge to main.",
+      "completed_at": "2026-12-18T14:39:31Z",
+      "commit_sha": "74b9b363dcddbaf05e282043aadfd3abae04245c"
     },
     {
       "task_id": "WPN-04",
       "taskboard": "MISSION_TASKBOARD.md",
-      "status": "CLAIMED",
+      "status": "DONE",
       "agent_id": "gemini-batch3-coordinator",
       "branch": "agent/gemini/WPN-04",
       "claimed_at": "2026-12-18T13:45:00Z",
@@ -2090,12 +2096,14 @@
         "tests/test_wpn04_suppressors.gd",
         "HANDOFFS/WPN04_FINITE_SUPPRESSORS.md"
       ],
-      "notes": "Claimed WPN-04 (Bheki's Finite Suppressors Mk. I & Mk. II) \u2014 approved by user, staging merge to main."
+      "notes": "Claimed WPN-04 (Bheki's Finite Suppressors Mk. I & Mk. II) \u2014 approved by user, staging merge to main.",
+      "completed_at": "2026-12-18T14:39:31Z",
+      "commit_sha": "74b9b363dcddbaf05e282043aadfd3abae04245c"
     },
     {
       "task_id": "WPN-05",
       "taskboard": "MISSION_TASKBOARD.md",
-      "status": "CLAIMED",
+      "status": "DONE",
       "agent_id": "gemini-batch3-coordinator",
       "branch": "agent/gemini/WPN-05",
       "claimed_at": "2026-12-18T13:45:00Z",
@@ -2108,12 +2116,14 @@
         "tests/test_wpn05_bench_tech.gd",
         "HANDOFFS/WPN05_BENCH_TECH_TOOLKIT.md"
       ],
-      "notes": "Claimed WPN-05 (Tendai's Bench-Tech & Non-Lethal Toolkit) \u2014 approved by user, staging merge to main."
+      "notes": "Claimed WPN-05 (Tendai's Bench-Tech & Non-Lethal Toolkit) \u2014 approved by user, staging merge to main.",
+      "completed_at": "2026-12-18T14:39:31Z",
+      "commit_sha": "74b9b363dcddbaf05e282043aadfd3abae04245c"
     },
     {
       "task_id": "WPN-06",
       "taskboard": "MISSION_TASKBOARD.md",
-      "status": "CLAIMED",
+      "status": "DONE",
       "agent_id": "gemini-batch3-coordinator",
       "branch": "agent/gemini/WPN-06",
       "claimed_at": "2026-12-18T13:45:00Z",
@@ -2126,12 +2136,14 @@
         "tests/test_wpn06_loot_and_brass.gd",
         "HANDOFFS/WPN06_LOOTABLE_BODIES_AND_BRASS.md"
       ],
-      "notes": "Claimed WPN-06 (Persistent Lootable Bodies & Brass Policing) \u2014 approved by user, staging merge to main."
+      "notes": "Claimed WPN-06 (Persistent Lootable Bodies & Brass Policing) \u2014 approved by user, staging merge to main.",
+      "completed_at": "2026-12-18T14:39:31Z",
+      "commit_sha": "74b9b363dcddbaf05e282043aadfd3abae04245c"
     },
     {
       "task_id": "SYS-01",
       "taskboard": "MISSION_TASKBOARD.md",
-      "status": "CLAIMED",
+      "status": "DONE",
       "agent_id": "gemini-batch3-coordinator",
       "branch": "agent/gemini/SYS-01",
       "claimed_at": "2026-12-18T13:45:00Z",
@@ -2144,12 +2156,14 @@
         "tests/test_sys01_harare_smartphone.gd",
         "HANDOFFS/SYS01_HARARE_SMARTPHONE_UI.md"
       ],
-      "notes": "Claimed SYS-01 (In-Game Harare Smartphone UI & ZimTok Feed) \u2014 approved by user, staging merge to main."
+      "notes": "Claimed SYS-01 (In-Game Harare Smartphone UI & ZimTok Feed) \u2014 approved by user, staging merge to main.",
+      "completed_at": "2026-12-18T14:39:31Z",
+      "commit_sha": "74b9b363dcddbaf05e282043aadfd3abae04245c"
     },
     {
       "task_id": "SYS-07",
       "taskboard": "MISSION_TASKBOARD.md",
-      "status": "CLAIMED",
+      "status": "DONE",
       "agent_id": "gemini-batch3-coordinator",
       "branch": "agent/gemini/SYS-07",
       "claimed_at": "2026-12-18T13:45:00Z",
@@ -2163,7 +2177,9 @@
         "tests/test_sys07_weather_and_acoustics.gd",
         "HANDOFFS/SYS07_WEATHER_AND_ACOUSTICS.md"
       ],
-      "notes": "Claimed SYS-07 (Dynamic Harare Weather & Crowd Acoustic Engine) \u2014 approved by user, staging merge to main."
+      "notes": "Claimed SYS-07 (Dynamic Harare Weather & Crowd Acoustic Engine) \u2014 approved by user, staging merge to main.",
+      "completed_at": "2026-12-18T14:39:31Z",
+      "commit_sha": "74b9b363dcddbaf05e282043aadfd3abae04245c"
     }
   ],
   "V15-01": {
