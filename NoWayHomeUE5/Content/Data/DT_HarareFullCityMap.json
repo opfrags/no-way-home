@@ -1,6 +1,7 @@
 {
   "project": "No Way Home (Harare: Gold & Static)",
   "city": "Harare, Zimbabwe",
+  "version": "Pass2_Hero_RealReference_2KPBR",
   "world_origin_gps": {
     "name": "Samora Machel Ave x Julius Nyerere Way",
     "lat": -17.8292,
@@ -9,372 +10,191 @@
   "scale_rule": "1.0 Blender meter = 100.0 UE5 cm",
   "totals": {
     "packages": 15,
-    "mesh_objects": 744,
-    "vertices": 7932,
-    "polygons": 5454,
-    "glb_bytes": 1291452,
-    "blend_bytes": 14339968
+    "mesh_objects": 1759,
+    "vertices": 24430,
+    "polygons": 24041,
+    "glb_bytes": 11398000
   },
   "districts": [
     {
       "district_id": "LOC-01",
       "name": "Harare_CBD_Core",
-      "gps_lat_lon": [
-        -17.8292,
-        31.0522
-      ],
-      "origin_offset_m": [
-        0.0,
-        0.0,
-        0.0
-      ],
       "ue5_cm": [
         0.0,
         0.0,
         0.0
       ],
-      "mesh_objects": 137,
-      "vertices": 1456,
-      "polygons": 1002,
-      "blend_file": "loc-01_harare_cbd_core.blend",
-      "glb_file": "loc-01_harare_cbd_core.glb",
-      "glb_bytes": 237044
+      "mesh_objects": 338,
+      "polygons": 4442,
+      "glb_file": "loc-01_harare_cbd_core.glb"
     },
     {
       "district_id": "LOC-02",
       "name": "The_Avenues",
-      "gps_lat_lon": [
-        -17.8249,
-        31.0522
-      ],
-      "origin_offset_m": [
-        0.0,
-        -480.0,
-        0.0
-      ],
       "ue5_cm": [
         0.0,
         -48000.0,
         0.0
       ],
-      "mesh_objects": 79,
-      "vertices": 944,
-      "polygons": 630,
-      "blend_file": "loc-02_the_avenues.blend",
-      "glb_file": "loc-02_the_avenues.glb",
-      "glb_bytes": 147284
+      "mesh_objects": 187,
+      "polygons": 4272,
+      "glb_file": "loc-02_the_avenues.glb"
     },
     {
       "district_id": "LOC-03",
       "name": "Mbare_Musika_Magaba",
-      "gps_lat_lon": [
-        -17.8458,
-        31.0482
-      ],
-      "origin_offset_m": [
-        -420.0,
-        1850.0,
-        0.0
-      ],
       "ue5_cm": [
         -42000.0,
         185000.0,
         0.0
       ],
-      "mesh_objects": 80,
-      "vertices": 688,
-      "polygons": 504,
-      "blend_file": "loc-03_mbare_musika_magaba.blend",
-      "glb_file": "loc-03_mbare_musika_magaba.glb",
-      "glb_bytes": 118640
+      "mesh_objects": 172,
+      "polygons": 1177,
+      "glb_file": "loc-03_mbare_musika_magaba.glb"
     },
     {
       "district_id": "LOC-04",
       "name": "Graniteside_Msasa_Industrial",
-      "gps_lat_lon": [
-        -17.8418,
-        31.072
-      ],
-      "origin_offset_m": [
-        2100.0,
-        1400.0,
-        0.0
-      ],
       "ue5_cm": [
         210000.0,
         140000.0,
         0.0
       ],
-      "mesh_objects": 27,
-      "vertices": 472,
-      "polygons": 290,
-      "blend_file": "loc-04_graniteside_msasa_industrial.blend",
-      "glb_file": "loc-04_graniteside_msasa_industrial.glb",
-      "glb_bytes": 65532
+      "mesh_objects": 80,
+      "polygons": 920,
+      "glb_file": "loc-04_graniteside_msasa_industrial.glb"
     },
     {
       "district_id": "LOC-05",
       "name": "Southerton_Workington_ZESA",
-      "gps_lat_lon": [
-        -17.844,
-        31.0315
-      ],
-      "origin_offset_m": [
-        -2200.0,
-        1650.0,
-        0.0
-      ],
       "ue5_cm": [
         -220000.0,
         165000.0,
         0.0
       ],
-      "mesh_objects": 38,
-      "vertices": 416,
-      "polygons": 284,
-      "blend_file": "loc-05_southerton_workington_zesa.blend",
-      "glb_file": "loc-05_southerton_workington_zesa.glb",
-      "glb_bytes": 66864
+      "mesh_objects": 81,
+      "polygons": 616,
+      "glb_file": "loc-05_southerton_workington_zesa.glb"
     },
     {
       "district_id": "LOC-06",
       "name": "WarrenPark_Highfield_KwaMereki",
-      "gps_lat_lon": [
-        -17.8553,
-        31.0032
-      ],
-      "origin_offset_m": [
-        -5200.0,
-        2900.0,
-        0.0
-      ],
       "ue5_cm": [
         -520000.0,
         290000.0,
         0.0
       ],
-      "mesh_objects": 63,
-      "vertices": 672,
-      "polygons": 462,
-      "blend_file": "loc-06_warrenpark_highfield_kwamereki.blend",
-      "glb_file": "loc-06_warrenpark_highfield_kwamereki.glb",
-      "glb_bytes": 107680
+      "mesh_objects": 128,
+      "polygons": 940,
+      "glb_file": "loc-06_warrenpark_highfield_kwamereki.glb"
     },
     {
       "district_id": "LOC-07",
       "name": "Avondale_Westgate_Belvedere",
-      "gps_lat_lon": [
-        -17.7976,
-        31.0378
-      ],
-      "origin_offset_m": [
-        -1526.0,
-        -3505.0,
-        0.0
-      ],
       "ue5_cm": [
         -152600.0,
         -350500.0,
         0.0
       ],
-      "mesh_objects": 38,
-      "vertices": 352,
-      "polygons": 252,
-      "blend_file": "loc-07_avondale_westgate_belvedere.blend",
-      "glb_file": "loc-07_avondale_westgate_belvedere.glb",
-      "glb_bytes": 61220
+      "mesh_objects": 127,
+      "polygons": 981,
+      "glb_file": "loc-07_avondale_westgate_belvedere.glb"
     },
     {
       "district_id": "LOC-08",
       "name": "Highlands_QueenOfHearts",
-      "gps_lat_lon": [
-        -17.7991,
-        31.0908
-      ],
-      "origin_offset_m": [
-        4100.0,
-        -3340.0,
-        0.0
-      ],
       "ue5_cm": [
         410000.0,
         -334000.0,
         0.0
       ],
-      "mesh_objects": 39,
-      "vertices": 360,
-      "polygons": 258,
-      "blend_file": "loc-08_highlands_queenofhearts.blend",
-      "glb_file": "loc-08_highlands_queenofhearts.glb",
-      "glb_bytes": 62052
+      "mesh_objects": 126,
+      "polygons": 3058,
+      "glb_file": "loc-08_highlands_queenofhearts.glb"
     },
     {
       "district_id": "LOC-09",
       "name": "Borrowdale_Village_Brooke",
-      "gps_lat_lon": [
-        -17.7597,
-        31.0904
-      ],
-      "origin_offset_m": [
-        4058.8,
-        -7707.0,
-        0.0
-      ],
       "ue5_cm": [
         405880.0,
         -770700.0,
         0.0
       ],
-      "mesh_objects": 48,
-      "vertices": 528,
-      "polygons": 360,
-      "blend_file": "loc-09_borrowdale_village_brooke.blend",
-      "glb_file": "loc-09_borrowdale_village_brooke.glb",
-      "glb_bytes": 85804
+      "mesh_objects": 117,
+      "polygons": 3001,
+      "glb_file": "loc-09_borrowdale_village_brooke.glb"
     },
     {
       "district_id": "LOC-10",
       "name": "MountPleasant_Megachurch",
-      "gps_lat_lon": [
-        -17.7787,
-        31.0482
-      ],
-      "origin_offset_m": [
-        -420.0,
-        -5600.0,
-        0.0
-      ],
       "ue5_cm": [
         -42000.0,
         -560000.0,
         0.0
       ],
-      "mesh_objects": 22,
-      "vertices": 296,
-      "polygons": 192,
-      "blend_file": "loc-10_mountpleasant_megachurch.blend",
-      "glb_file": "loc-10_mountpleasant_megachurch.glb",
-      "glb_bytes": 46384
+      "mesh_objects": 61,
+      "polygons": 866,
+      "glb_file": "loc-10_mountpleasant_megachurch.glb"
     },
     {
       "district_id": "LOC-11",
       "name": "SouthHighDensity_KuGusha_Chitungwiza",
-      "gps_lat_lon": [
-        -18.005,
-        31.0765
-      ],
-      "origin_offset_m": [
-        2575.0,
-        19494.0,
-        0.0
-      ],
       "ue5_cm": [
         257500.0,
         1949400.0,
         0.0
       ],
-      "mesh_objects": 54,
-      "vertices": 488,
-      "polygons": 352,
-      "blend_file": "loc-11_southhighdensity_kugusha_chitungwiza.blend",
-      "glb_file": "loc-11_southhighdensity_kugusha_chitungwiza.glb",
-      "glb_bytes": 83444
+      "mesh_objects": 101,
+      "polygons": 724,
+      "glb_file": "loc-11_southhighdensity_kugusha_chitungwiza.glb"
     },
     {
       "district_id": "LOC-12",
       "name": "AirportRd_RGM_International",
-      "gps_lat_lon": [
-        -17.8981,
-        31.0909
-      ],
-      "origin_offset_m": [
-        4104.3,
-        7645.9,
-        0.0
-      ],
       "ue5_cm": [
         410430.0,
         764590.0,
         0.0
       ],
-      "mesh_objects": 23,
-      "vertices": 232,
-      "polygons": 162,
-      "blend_file": "loc-12_airportrd_rgm_international.blend",
-      "glb_file": "loc-12_airportrd_rgm_international.glb",
-      "glb_bytes": 39640
+      "mesh_objects": 70,
+      "polygons": 598,
+      "glb_file": "loc-12_airportrd_rgm_international.glb"
     },
     {
       "district_id": "LOC-13",
       "name": "OuterGranite_Kopje_Epworth_Domboshava",
-      "gps_lat_lon": [
-        -17.8375,
-        31.0414
-      ],
-      "origin_offset_m": [
-        -1150.0,
-        920.0,
-        0.0
-      ],
       "ue5_cm": [
         -115000.0,
         92000.0,
         0.0
       ],
-      "mesh_objects": 35,
-      "vertices": 460,
-      "polygons": 300,
-      "blend_file": "loc-13_outergranite_kopje_epworth_domboshava.blend",
-      "glb_file": "loc-13_outergranite_kopje_epworth_domboshava.glb",
-      "glb_bytes": 70316
+      "mesh_objects": 75,
+      "polygons": 1802,
+      "glb_file": "loc-13_outergranite_kopje_epworth_domboshava.glb"
     },
     {
       "district_id": "LOC-14",
       "name": "Chivero_Donnybrook_OldHararians",
-      "gps_lat_lon": [
-        -17.7642,
-        31.0849
-      ],
-      "origin_offset_m": [
-        3475.9,
-        -7209.4,
-        0.0
-      ],
       "ue5_cm": [
         347590.0,
         -720940.0,
         0.0
       ],
-      "mesh_objects": 33,
-      "vertices": 344,
-      "polygons": 238,
-      "blend_file": "loc-14_chivero_donnybrook_oldhararians.blend",
-      "glb_file": "loc-14_chivero_donnybrook_oldhararians.glb",
-      "glb_bytes": 57140
+      "mesh_objects": 82,
+      "polygons": 630,
+      "glb_file": "loc-14_chivero_donnybrook_oldhararians.glb"
     },
     {
       "district_id": "HARARE-ROADS",
       "name": "Harare_Arterial_Roads",
-      "gps_lat_lon": [
-        -17.8292,
-        31.0522
-      ],
-      "origin_offset_m": [
-        0.0,
-        0.0,
-        0.0
-      ],
       "ue5_cm": [
         0.0,
         0.0,
         0.0
       ],
-      "mesh_objects": 28,
-      "vertices": 224,
-      "polygons": 168,
-      "blend_file": "harare-roads_harare_arterial_roads.blend",
-      "glb_file": "harare-roads_harare_arterial_roads.glb",
-      "glb_bytes": 42408
+      "mesh_objects": 14,
+      "polygons": 14,
+      "glb_file": "harare-roads_harare_arterial_roads.glb"
     }
   ]
 }
