@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_reference": "Unreal Sensei \u2014 Can AI Recreate Real Cities for Unreal Engine and Blender? (https://www.youtube.com/watch?v=nPr1zaww7RE)",
+  "setting": "Harare, Zimbabwe",
+  "world_origin": {
+    "name": "Samora Machel Ave x Julius Nyerere Way (Joina City CBD Core)",
+    "lat": -17.8292,
+    "lon": 31.0522,
+    "ue5_cm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "blender_m": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "scale_contract": {
+    "blender_unit": "1.0 meter",
+    "ue5_unit": "100.0 centimeters",
+    "fbx_export_scale": 1.0,
+    "apply_transforms": true,
+    "ground_z": 0.0
+  },
+  "shared_pbr_materials": [
+    "M_Harare_CBDAsphalt_Wet",
+    "M_Harare_RainPuddle",
+    "M_Harare_CBDSidewalk",
+    "M_Harare_PrecastDurawall",
+    "M_Harare_CorrugatedIBR",
+    "M_Harare_WeatheredTimber",
+    "M_Harare_ConcreteFacade",
+    "M_Harare_CurtainWallGlass",
+    "M_Harare_FestoonEmissive",
+    "M_Harare_LEDBillboard"
+  ],
+  "fake_harare_brands": [
+    "Zambezi Gold Exchange",
+    "Harare Static 5G",
+    "Highveld Express",
+    "Joina Tech Hub",
+    "Ama2K Fest Live",
+    "Mbare Fresh Market",
+    "KwaMereki Grill Co.",
+    "ZimTok Live"
+  ],
+  "districts": [
+    {
+      "id": "LOC-01",
+      "name": "Harare CBD Core",
+      "blend_file": "loc01_cbd_core.blend",
+      "origin_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "LOC-02",
+      "name": "The Avenues",
+      "blend_file": "loc02_avenues.blend",
+      "origin_offset_m": [
+        0.0,
+        -480.0,
+        0.0
+      ]
+    },
+    {
+      "id": "LOC-03",
+      "name": "Mbare",
+      "blend_file": "loc03_mbare.blend",
+      "origin_offset_m": [
+        -420.0,
+        1850.0,
+        0.0
+      ]
+    },
+    {
+      "id": "LOC-04",
+      "name": "Graniteside & Msasa",
+      "blend_file": "loc04_industrial_east.blend",
+      "origin_offset_m": [
+        2100.0,
+        1400.0,
+        0.0
+      ]
+    },
+    {
+      "id": "LOC-05",
+      "name": "Southerton & Workington",
+      "blend_file": "loc05_industrial_west.blend",
+      "origin_offset_m": [
+        -2200.0,
+        1650.0,
+        0.0
+      ]
+    },
+    {
+      "id": "LOC-06",
+      "name": "Warren Park & Highfield",
+      "blend_file": "loc06_west_high_density.blend",
+      "origin_offset_m": [
+        -5200.0,
+        2900.0,
+        0.0
+      ]
+    },
+    {
+      "id": "LOC-07",
+      "name": "Avondale, Westgate & Belvedere",
+      "blend_file": "loc07_mid_ring_west.blend",
+      "origin_offset_m": [
+        -1526.0,
+        -3505.0,
+        0.0
+      ]
+    },
+    {
+      "id": "LOC-08",
+      "name": "Highlands (Queen of Hearts & Solar Mansion)",
+      "blend_file": "loc08_highlands.blend",
+      "origin_offset_m": [
+        4100.0,
+        -3340.0,
+        0.0
+      ]
+    },
+    {
+      "id": "LOC-09",
+      "name": "Borrowdale & Borrowdale Brooke",
+      "blend_file": "loc09_borrowdale.blend",
+      "origin_offset_m": [
+        4058.8,
+        -7707.0,
+        0.0
+      ]
+    },
+    {
+      "id": "LOC-10",
+      "name": "Mount Pleasant Megachurch",
+      "blend_file": "loc10_mount_pleasant.blend",
+      "origin_offset_m": [
+        -420.0,
+        -5600.0,
+        0.0
+      ]
+    },
+    {
+      "id": "LOC-11",
+      "name": "South High Density (Seke / Chitungwiza / KuGusha)",
+      "blend_file": "loc11_south_high_density.blend",
+      "origin_offset_m": [
+        2575.0,
+        19494.0,
+        0.0
+      ]
+    },
+    {
+      "id": "LOC-12",
+      "name": "Airport Rd & RGM International Airport",
+      "blend_file": "loc12_airport.blend",
+      "origin_offset_m": [
+        4104.3,
+        7645.9,
+        0.0
+      ]
+    },
+    {
+      "id": "LOC-13",
+      "name": "Outer Granite (Kopje / Epworth / Domboshava / Mazowe)",
+      "blend_file": "loc13_outer_granite.blend",
+      "origin_offset_m": [
+        -1150.0,
+        920.0,
+        0.0
+      ]
+    },
+    {
+      "id": "LOC-14",
+      "name": "Lake Chivero, Donnybrook Burnouts & Old Hararians",
+      "blend_file": "loc14_chivero_leisure.blend",
+      "origin_offset_m": [
+        3475.9,
+        -7209.4,
+        0.0
+      ]
+    }
+  ]
+}

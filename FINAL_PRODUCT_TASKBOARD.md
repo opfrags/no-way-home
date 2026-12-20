@@ -74,3 +74,10 @@ Every district, interior, vehicle, character rig, animation, Niagara VFX pass, a
 | **04** | **Papa Gold (Prophet Garikai)** | Antagonist (Megachurch & Gold Financier) | `1.85m` | `docs/visual_targets/character_sheets/04_papa_gold_turnaround.jpg` | **READY FOR MODELING** |
 | **05** | **Mai Moyo** | Tendai's Mother (Emotional Anchor) | `1.66m` | `docs/visual_targets/character_sheets/05_mai_moyo_turnaround.jpg` | **READY FOR MODELING** |
 | **06–10** | **The Architect, Bheki, Mdhara Chibwe, Rumbi, Insp. Chikwanda** | Core Storyline Cast (Batch 2) | Per spec | `docs/visual_targets/character_sheets/06..10_*.jpg` | Uploading next (use `DT_MasterStorylineCast.json` meanwhile) |
+
+## 5. REAL-CITY RECREATION WORKFLOW (UNREAL SENSEI UE5 + BLENDER BLUEPRINT)
+Reference Video: https://www.youtube.com/watch?v=nPr1zaww7RE
+1. **Real GPS & Aerial Scale Lock First:** Every Harare landmark and district uses the shared GPS origin (`-17.8292, 31.0522` = Samora Machel Ave x Julius Nyerere Way) defined in `NoWayHomeUE5/Tools/BlenderHarare/HARARE_CITY_BUILD_SPEC.json` and `NoWayHomeUE5/Tools/UE5Import/rebuild_harare_map.py`.
+2. **Isolated Per-District `.blend` Files (Zero Overwrites):** Parallel builders author each district in its own `.blend` + `.fbx` file using `NoWayHomeUE5/Tools/BlenderHarare/harare_city_pipeline.py` with identical world origin, `1.0m = 100 UE cm` scale, and shared PBR material names.
+3. **Orthographic & Street-Level Render-Compare Loop:** Model from real Harare photos + orthographic turnaround sheets (`docs/visual_targets/character_sheets/`), render views, compare against references with an independent Visual Reviewer agent, and iterate.
+4. **Early UE5 Import + Blue-Hour Lighting & Wet Reflective Puddles:** Run `NoWayHomeUE5/Tools/UE5Import/rebuild_harare_map.py` followed by `NoWayHomeUE5/Tools/UE5Import/05_harare_blue_hour_and_puddles.py` to apply Highveld blue-hour dusk lighting, wet reflective asphalt, rain puddles, and glowing fake Harare brand LED billboards (*Zambezi Gold Exchange*, *Harare Static 5G*, *Highveld Express*, *Joina Tech Hub*, *Ama2K Fest Live*, *Mbare Fresh Market*).
