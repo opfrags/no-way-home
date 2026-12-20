@@ -2,7 +2,7 @@
   "FileVersion": 3,
   "EngineAssociation": "5.4",
   "Category": "",
-  "Description": "No Way Home — Open-World Harare, Zimbabwe Narrative Action-Adventure (UE5.4/5.5 Lumen + Nanite)",
+  "Description": "No Way Home \u2014 Open-World Harare, Zimbabwe Narrative Action-Adventure (UE5.4/5.5 Lumen + Nanite + Real-Life Cesium Google 3D Tiles)",
   "Modules": [
     {
       "Name": "NoWayHome",
@@ -85,6 +85,10 @@
     },
     {
       "Name": "ModelingToolsEditorMode",
+      "Enabled": true
+    },
+    {
+      "Name": "CesiumForUnreal",
       "Enabled": true
     }
   ],
